@@ -51,10 +51,18 @@ The project owner is the designated reviewer. Read every lesson, try each exerci
 > ### Créer votre compte en cinq étapes
 
 > 1. Ouvrez chatgpt\.com ou claude\.ai dans votre navigateur, ou l’application officielle\.
-> 2. Choisissez l’inscription avec une adresse e-mail\. Vous pouvez utiliser une adresse personnelle\.
-> 3. Saisissez le code reçu par e-mail pour confirmer votre adresse\.
-> 4. Indiquez votre prénom et confirmez que vous êtes majeur si l’outil le demande\.
-> 5. Restez sur l’offre gratuite\. Aucun paiement n’est nécessaire pour ce cours\.
+> 2. Choisissez l’inscription avec une adresse e-mail \(sur Claude : « Continue with email »\)\. Vous pouvez utiliser une adresse personnelle\.
+> 3. Confirmez votre adresse : cliquez sur le lien reçu par e-mail, ou saisissez le code qu’il contient\.
+> 4. Restez sur l’offre gratuite \(sur Claude : « Use Claude for free »\)\. Aucun paiement n’est nécessaire pour ce cours\.
+> 5. Répondez aux questions d’accueil, comme votre prénom ou votre métier\. Lisez chaque écran avant de continuer : l’un d’eux peut contenir un réglage de confidentialité\.
+
+> Sur Claude, l’écran « Before your first chat » affiche l’interrupteur « Help improve our AI models » déjà activé\. Il autorise l’utilisation de vos conversations pour entraîner les modèles\. Pour un usage professionnel, désactivez-le avant de cliquer sur « Continue »\. Vous pourrez aussi le changer plus tard, comme expliqué plus bas\.
+
+> Illustration \(request, 558×413\) — Capture de l’écran de Claude « Before your first chat » : l’interrupteur « Help improve our AI models », encadré, est activé par défaut\.
+
+![Capture de l’écran de Claude « Before your first chat » : l’interrupteur « Help improve our AI models », encadré, est activé par défaut\.](../../content/drafts/premiers-pas-ia/media/n0-claude-signup-training.webp)
+
+> Les captures de ce cours montrent l’interface en anglais\. Si la vôtre s’affiche dans une autre langue, les emplacements restent les mêmes : repérez les boutons grâce aux numéros\.
 
 > ### Les sept zones à connaître
 
@@ -70,12 +78,20 @@ The project owner is the designated reviewer. Read every lesson, try each exerci
 > 6. Champ de saisie : l’endroit où vous écrivez votre demande\.
 > 7. Envoyer : transmettre la demande à l’assistant\.
 
+> Illustration \(request, 1280×522\) — Capture de l’accueil de Claude sur ordinateur, avec cinq repères : 1 historique « Chats and tasks », 2 choix du modèle, 3 bouton « New », 5 bouton « \+ » pour joindre un fichier, 6 champ de saisie\.
+
+![Capture de l’accueil de Claude sur ordinateur, avec cinq repères : 1 historique « Chats and tasks », 2 choix du modèle, 3 bouton « New », 5 bouton « \+ » pour joindre un fichier, 6 champ de saisie\.](../../content/drafts/premiers-pas-ia/media/n0-claude-home.webp)
+
 > ### Régler la confidentialité
 
 > Sur les offres gratuites, vos conversations peuvent servir à améliorer les futurs modèles\. Ce réglage se trouve dans les paramètres, accessibles depuis le menu \(1\) ou depuis votre nom\.
 
 > - ChatGPT : Paramètres, puis Gestion des données, puis l’option d’amélioration du modèle\.
-> - Claude : Paramètres, puis Confidentialité, puis l’option « Aider à améliorer Claude »\.
+> - Claude : cliquez sur votre nom en bas à gauche, puis « Settings », rubrique « Privacy », interrupteur « Help improve our AI models »\.
+
+> Illustration \(request, 1033×800\) — Capture des paramètres de Claude : la rubrique « Privacy » et l’interrupteur « Help improve our AI models », ici désactivé, sont encadrés\.
+
+![Capture des paramètres de Claude : la rubrique « Privacy » et l’interrupteur « Help improve our AI models », ici désactivé, sont encadrés\.](../../content/drafts/premiers-pas-ia/media/n0-claude-privacy.webp)
 
 > Astuce — Pour un usage professionnel, nous vous conseillons de désactiver cette option\. Même désactivée, elle ne rend pas l’outil adapté aux documents confidentiels : la leçon 5 y revient\.
 
@@ -104,7 +120,11 @@ The project owner is the designated reviewer. Read every lesson, try each exerci
 
 > L’assistant se présente généralement comme un programme d’IA et cite quelques limites : il peut se tromper, il ne connaît pas les événements très récents sans recherche, il ne remplace pas un professionnel\. La formulation exacte varie : c’est normal\.
 
-> Renommer et supprimer se fait depuis l’historique \(1\), souvent avec les trois points ou un appui long sur la conversation\. Supprimer une conversation la retire de votre historique\.
+> Renommer et supprimer se fait depuis l’historique \(1\)\. Sur ordinateur, passez la souris sur la conversation et cliquez sur les trois points qui apparaissent à droite ; sur téléphone, faites un appui long\. Supprimer une conversation la retire de votre historique\.
+
+> Illustration \(request, 1280×840\) — Capture d’une conversation dans Claude, avec quatre repères : 4 la réponse de l’assistant, 6 le champ « Write a message » pour relancer, 1 les trois points à droite de la conversation dans l’historique, et 1 votre nom en bas à gauche, qui ouvre les paramètres\.
+
+![Capture d’une conversation dans Claude, avec quatre repères : 4 la réponse de l’assistant, 6 le champ « Write a message » pour relancer, 1 les trois points à droite de la conversation dans l’historique, et 1 votre nom en bas à gauche, qui ouvre les paramètres\.](../../content/drafts/premiers-pas-ia/media/n0-claude-answer.webp)
 
 ## Lesson 2
 

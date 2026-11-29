@@ -14,13 +14,19 @@ The canonical draft is [v1.json](v1.json): six lessons, status `draft`, authored
 
 `node scripts/preview-draft.mjs content/drafts/premiers-pas-ia [port]` builds the real reader with this draft in a temporary inventory. Inside that inventory the draft is marked published, with metadata labeled “Local preview only — not reviewed”. The script then restores the default build and serves the preview, unindexed, on the local network. Nothing is deployed, and the temporary files are removed when the server stops.
 
-## Unverified vendor details
+## Vendor details
 
-Before review, confirm these against the owner screenshots and correct the text.
+Claude details in lesson 1 were checked on 2026-11-28 against the owner's screenshots of claude.ai on desktop, with the interface in English:
 
-- Lesson 1, privacy paths: ChatGPT “Paramètres → Gestion des données → option d’amélioration du modèle”, and Claude “Paramètres → Confidentialité → « Aider à améliorer Claude »”. These French labels come from Claude's knowledge, not observation.
-- Lesson 1, history: renaming and deleting a conversation through the three dots or a long press.
-- Lesson 1, sign-up: email, code and adult confirmation steps. Free plans may change.
+- **Sign-up.** Steps are “Continue with email”, then an email link or code, “Use Claude for free”, the “Before your first chat” screen, the name and the role. No adult confirmation screen appeared, so that step was removed.
+- **Training toggle.** On the “Before your first chat” screen, the “Help improve our AI models” toggle is **on by default**. Lesson 1 now warns about it.
+- **Settings.** Click your name at the bottom left, then Settings, then Privacy, then the “Help improve our AI models” toggle.
+- **History.** Three dots appear next to a conversation on hover. The menu items behind them were not captured, so the lesson does not name them.
+
+Still unverified, pending the owner's ChatGPT screenshots:
+
+- ChatGPT sign-up steps and the path “Paramètres → Gestion des données → option d’amélioration du modèle”.
+- Gestures on phones: a long press in the history, for both tools.
 - Availability in Cameroon was verified on 2026-11-27 ([sources](../../../docs/SOURCES.md#n0-course-provider-research--2026-11-27)). Recheck it before publication.
 
 ## Diagrams
@@ -48,4 +54,15 @@ The lesson text repeats every piece of information in these images, so no meanin
 
 ## Owner screenshots
 
-There are 8 owner screenshots to supply; the list is in [N0-COURSE.md](../../../docs/product/N0-COURSE.md#visuals). They will be heavier than 40 KiB and will therefore use `display: "request"`.
+The owner took the screenshots on 2026-11-28 with a new test account. On 2026-11-29 the owner chose to keep the English interface; lesson 1 tells learners that positions stay the same in other languages.
+
+Claude cropped the screenshots, added gold markers numbered like the interface map, and exported them to WebP. The originals contain the test account's email, organization ID and city, so they stay outside the repository; every crop excludes them. The four files are each under 40 KiB but use `display: "request"`: learners only need the tool they chose, and the ChatGPT screenshots will join the same page.
+
+| File | Size (px) | Place | Source (owner capture, 2026-11-28) |
+| --- | --- | --- | --- |
+| `n0-claude-signup-training.webp` | 558×413 | Lesson 1, sign-up | 08:32, “Before your first chat” |
+| `n0-claude-home.webp` | 1280×522 | Lesson 1, interface | 08:49, empty home, markers 1, 2, 3, 5, 6 |
+| `n0-claude-privacy.webp` | 1033×800 | Lesson 1, privacy | 08:57, Settings → Privacy |
+| `n0-claude-answer.webp` | 1280×840 | Lesson 1, worked solution | 08:51, answer and history menu, markers 1, 4, 6 |
+
+Still missing: the ChatGPT screenshots (empty home on desktop and on phone, data settings, an answer) and Claude's empty home on a phone. The list is in [N0-COURSE.md](../../../docs/product/N0-COURSE.md#visuals).

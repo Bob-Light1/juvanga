@@ -51,18 +51,18 @@ The project owner is the designated reviewer. Read every lesson, try each exerci
 > ### Créer votre compte en cinq étapes
 
 > 1. Ouvrez chatgpt\.com ou claude\.ai dans votre navigateur, ou l’application officielle\.
-> 2. Choisissez l’inscription avec une adresse e-mail \(sur Claude : « Continue with email »\)\. Vous pouvez utiliser une adresse personnelle\.
-> 3. Confirmez votre adresse : cliquez sur le lien reçu par e-mail, ou saisissez le code qu’il contient\.
+> 2. Choisissez l’inscription avec une adresse e-mail : sur ChatGPT, saisissez-la puis cliquez sur « Continuer » ; sur Claude, « Continue with email »\. Vous pouvez utiliser une adresse personnelle\.
+> 3. Confirmez votre adresse : saisissez le code reçu par e-mail \(ChatGPT\), ou cliquez sur le lien reçu, qui peut aussi contenir un code \(Claude\)\.
 > 4. Restez sur l’offre gratuite \(sur Claude : « Use Claude for free »\)\. Aucun paiement n’est nécessaire pour ce cours\.
-> 5. Répondez aux questions d’accueil, comme votre prénom ou votre métier\. Lisez chaque écran avant de continuer : l’un d’eux peut contenir un réglage de confidentialité\.
+> 5. Répondez aux questions d’accueil : votre nom, votre âge sur ChatGPT \(écran « Quel âge avez-vous ? »\), votre métier sur Claude\. Lisez chaque écran avant de continuer : l’un d’eux peut contenir un réglage de confidentialité\.
 
-> Sur Claude, l’écran « Before your first chat » affiche l’interrupteur « Help improve our AI models » déjà activé\. Il autorise l’utilisation de vos conversations pour entraîner les modèles\. Pour un usage professionnel, désactivez-le avant de cliquer sur « Continue »\. Vous pourrez aussi le changer plus tard, comme expliqué plus bas\.
+> Sur Claude, l’écran « Before your first chat » affiche l’interrupteur « Help improve our AI models » déjà activé\. Il autorise l’utilisation de vos conversations pour entraîner les modèles\. Pour un usage professionnel, désactivez-le avant de cliquer sur « Continue »\. Sur ChatGPT, l’option équivalente, « Améliorer le modèle au profit de tous », est elle aussi activée sur un compte neuf\. Dans les deux outils, vous pourrez la changer plus tard, comme expliqué plus bas\.
 
 > Illustration \(request, 558×413\) — Capture de l’écran de Claude « Before your first chat » : l’interrupteur « Help improve our AI models », encadré, est activé par défaut\.
 
 ![Capture de l’écran de Claude « Before your first chat » : l’interrupteur « Help improve our AI models », encadré, est activé par défaut\.](../../content/drafts/premiers-pas-ia/media/n0-claude-signup-training.webp)
 
-> Les captures de ce cours montrent l’interface en anglais\. Si la vôtre s’affiche dans une autre langue, les emplacements restent les mêmes : repérez les boutons grâce aux numéros\.
+> Les captures de Claude montrent l’interface en anglais ; celles de ChatGPT, en anglais ou en français\. Si la vôtre s’affiche dans une autre langue, les emplacements restent les mêmes : repérez les boutons grâce aux numéros\.
 
 > ### Les sept zones à connaître
 
@@ -78,16 +78,36 @@ The project owner is the designated reviewer. Read every lesson, try each exerci
 > 6. Champ de saisie : l’endroit où vous écrivez votre demande\.
 > 7. Envoyer : transmettre la demande à l’assistant\.
 
+> Illustration \(request, 1280×478\) — Capture de l’accueil de ChatGPT sur ordinateur, avec quatre repères : 1 historique « Recents », 3 bouton « New chat », 5 bouton « \+ » pour joindre un fichier, 6 champ de saisie « Ask ChatGPT »\.
+
+![Capture de l’accueil de ChatGPT sur ordinateur, avec quatre repères : 1 historique « Recents », 3 bouton « New chat », 5 bouton « \+ » pour joindre un fichier, 6 champ de saisie « Ask ChatGPT »\.](../../content/drafts/premiers-pas-ia/media/n0-chatgpt-home.webp)
+
+> Illustration \(request, 480×876\) — Capture de l’accueil de ChatGPT sur téléphone, avec quatre repères : 1 bouton du menu et de l’historique, 3 nouvelle conversation, 5 bouton « \+ » pour joindre un fichier, 6 champ « Demander à ChatGPT »\. Le message de bienvenue, qui affichait un prénom, a été masqué\.
+
+![Capture de l’accueil de ChatGPT sur téléphone, avec quatre repères : 1 bouton du menu et de l’historique, 3 nouvelle conversation, 5 bouton « \+ » pour joindre un fichier, 6 champ « Demander à ChatGPT »\. Le message de bienvenue, qui affichait un prénom, a été masqué\.](../../content/drafts/premiers-pas-ia/media/n0-chatgpt-phone-home.webp)
+
 > Illustration \(request, 1280×522\) — Capture de l’accueil de Claude sur ordinateur, avec cinq repères : 1 historique « Chats and tasks », 2 choix du modèle, 3 bouton « New », 5 bouton « \+ » pour joindre un fichier, 6 champ de saisie\.
 
 ![Capture de l’accueil de Claude sur ordinateur, avec cinq repères : 1 historique « Chats and tasks », 2 choix du modèle, 3 bouton « New », 5 bouton « \+ » pour joindre un fichier, 6 champ de saisie\.](../../content/drafts/premiers-pas-ia/media/n0-claude-home.webp)
+
+> Illustration \(request, 480×876\) — Capture de l’accueil de Claude sur téléphone, avec quatre repères : 1 bouton du menu et de l’historique, 6 champ « How can I help you today? », 5 bouton « \+ » pour joindre un fichier, 2 choix du modèle « Sonnet 5\.5 »\.
+
+![Capture de l’accueil de Claude sur téléphone, avec quatre repères : 1 bouton du menu et de l’historique, 6 champ « How can I help you today? », 5 bouton « \+ » pour joindre un fichier, 2 choix du modèle « Sonnet 5\.5 »\.](../../content/drafts/premiers-pas-ia/media/n0-claude-phone-home.webp)
 
 > ### Régler la confidentialité
 
 > Sur les offres gratuites, vos conversations peuvent servir à améliorer les futurs modèles\. Ce réglage se trouve dans les paramètres, accessibles depuis le menu \(1\) ou depuis votre nom\.
 
-> - ChatGPT : Paramètres, puis Gestion des données, puis l’option d’amélioration du modèle\.
+> - ChatGPT : cliquez sur votre nom en bas à gauche, puis « Paramètres », rubrique « Gestion des données », interrupteur « Améliorer le modèle au profit de tous »\.
 > - Claude : cliquez sur votre nom en bas à gauche, puis « Settings », rubrique « Privacy », interrupteur « Help improve our AI models »\.
+
+> Illustration \(request, 546×766\) — Capture du menu de compte de ChatGPT, ouvert en cliquant sur le nom en bas à gauche : le nom et l’entrée « Paramètres » sont encadrés\.
+
+![Capture du menu de compte de ChatGPT, ouvert en cliquant sur le nom en bas à gauche : le nom et l’entrée « Paramètres » sont encadrés\.](../../content/drafts/premiers-pas-ia/media/n0-chatgpt-settings-menu.webp)
+
+> Illustration \(request, 1100×575\) — Capture des paramètres de ChatGPT : la rubrique « Gestion des données » et l’interrupteur « Améliorer le modèle au profit de tous », ici activé, sont encadrés\.
+
+![Capture des paramètres de ChatGPT : la rubrique « Gestion des données » et l’interrupteur « Améliorer le modèle au profit de tous », ici activé, sont encadrés\.](../../content/drafts/premiers-pas-ia/media/n0-chatgpt-data-controls.webp)
 
 > Illustration \(request, 1033×800\) — Capture des paramètres de Claude : la rubrique « Privacy » et l’interrupteur « Help improve our AI models », ici désactivé, sont encadrés\.
 
@@ -120,11 +140,15 @@ The project owner is the designated reviewer. Read every lesson, try each exerci
 
 > L’assistant se présente généralement comme un programme d’IA et cite quelques limites : il peut se tromper, il ne connaît pas les événements très récents sans recherche, il ne remplace pas un professionnel\. La formulation exacte varie : c’est normal\.
 
-> Renommer et supprimer se fait depuis l’historique \(1\)\. Sur ordinateur, passez la souris sur la conversation et cliquez sur les trois points qui apparaissent à droite ; sur téléphone, faites un appui long\. Supprimer une conversation la retire de votre historique\.
+> Renommer et supprimer se fait depuis l’historique \(1\)\. Sur ordinateur, passez la souris sur la conversation et cliquez sur les trois points qui apparaissent à droite \(sur Claude : « Rename », puis « Delete »\)\. Sur téléphone, ouvrez l’historique avec le bouton du menu \(1\), en haut à gauche, puis cherchez les options de la conversation\. Supprimer une conversation la retire de votre historique\.
 
 > Illustration \(request, 1280×840\) — Capture d’une conversation dans Claude, avec quatre repères : 4 la réponse de l’assistant, 6 le champ « Write a message » pour relancer, 1 les trois points à droite de la conversation dans l’historique, et 1 votre nom en bas à gauche, qui ouvre les paramètres\.
 
 ![Capture d’une conversation dans Claude, avec quatre repères : 4 la réponse de l’assistant, 6 le champ « Write a message » pour relancer, 1 les trois points à droite de la conversation dans l’historique, et 1 votre nom en bas à gauche, qui ouvre les paramètres\.](../../content/drafts/premiers-pas-ia/media/n0-claude-answer.webp)
+
+> Illustration \(request, 480×720\) — Capture d’une conversation dans ChatGPT sur téléphone, avec deux repères : 4 la réponse de l’assistant, 6 le champ « Demander à ChatGPT » pour relancer\.
+
+![Capture d’une conversation dans ChatGPT sur téléphone, avec deux repères : 4 la réponse de l’assistant, 6 le champ « Demander à ChatGPT » pour relancer\.](../../content/drafts/premiers-pas-ia/media/n0-chatgpt-answer.webp)
 
 ## Lesson 2
 

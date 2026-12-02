@@ -73,17 +73,17 @@
               "ordered": true,
               "items": [
                 "Ouvrez chatgpt.com ou claude.ai dans votre navigateur, ou l’application officielle.",
-                "Choisissez l’inscription avec une adresse e-mail (sur Claude : « Continue with email »). Vous pouvez utiliser une adresse personnelle.",
-                "Confirmez votre adresse : cliquez sur le lien reçu par e-mail, ou saisissez le code qu’il contient.",
+                "Choisissez l’inscription avec une adresse e-mail : sur ChatGPT, saisissez-la puis cliquez sur « Continuer » ; sur Claude, « Continue with email ». Vous pouvez utiliser une adresse personnelle.",
+                "Confirmez votre adresse : saisissez le code reçu par e-mail (ChatGPT), ou cliquez sur le lien reçu, qui peut aussi contenir un code (Claude).",
                 "Restez sur l’offre gratuite (sur Claude : « Use Claude for free »). Aucun paiement n’est nécessaire pour ce cours.",
-                "Répondez aux questions d’accueil, comme votre prénom ou votre métier. Lisez chaque écran avant de continuer : l’un d’eux peut contenir un réglage de confidentialité."
+                "Répondez aux questions d’accueil : votre nom, votre âge sur ChatGPT (écran « Quel âge avez-vous ? »), votre métier sur Claude. Lisez chaque écran avant de continuer : l’un d’eux peut contenir un réglage de confidentialité."
               ]
             },
             {
               "type": "note",
               "id": "account-signup-training",
               "tone": "warning",
-              "text": "Sur Claude, l’écran « Before your first chat » affiche l’interrupteur « Help improve our AI models » déjà activé. Il autorise l’utilisation de vos conversations pour entraîner les modèles. Pour un usage professionnel, désactivez-le avant de cliquer sur « Continue ». Vous pourrez aussi le changer plus tard, comme expliqué plus bas."
+              "text": "Sur Claude, l’écran « Before your first chat » affiche l’interrupteur « Help improve our AI models » déjà activé. Il autorise l’utilisation de vos conversations pour entraîner les modèles. Pour un usage professionnel, désactivez-le avant de cliquer sur « Continue ». Sur ChatGPT, l’option équivalente, « Améliorer le modèle au profit de tous », est elle aussi activée sur un compte neuf. Dans les deux outils, vous pourrez la changer plus tard, comme expliqué plus bas."
             },
             {
               "type": "image",
@@ -99,7 +99,7 @@
               "type": "note",
               "id": "account-english-ui",
               "tone": "information",
-              "text": "Les captures de ce cours montrent l’interface en anglais. Si la vôtre s’affiche dans une autre langue, les emplacements restent les mêmes : repérez les boutons grâce aux numéros."
+              "text": "Les captures de Claude montrent l’interface en anglais ; celles de ChatGPT, en anglais ou en français. Si la vôtre s’affiche dans une autre langue, les emplacements restent les mêmes : repérez les boutons grâce aux numéros."
             },
             {
               "type": "heading",
@@ -133,6 +133,26 @@
             },
             {
               "type": "image",
+              "id": "chatgpt-home",
+              "src": "/media/n0-chatgpt-home.webp",
+              "alt": "Capture de l’accueil de ChatGPT sur ordinateur, avec quatre repères : 1 historique « Recents », 3 bouton « New chat », 5 bouton « + » pour joindre un fichier, 6 champ de saisie « Ask ChatGPT ».",
+              "width": 1280,
+              "height": 478,
+              "display": "request",
+              "caption": "ChatGPT sur ordinateur, interface en anglais. Le choix du modèle (2) n’est pas visible sur cet écran (capture du 2 décembre 2026)."
+            },
+            {
+              "type": "image",
+              "id": "chatgpt-phone-home",
+              "src": "/media/n0-chatgpt-phone-home.webp",
+              "alt": "Capture de l’accueil de ChatGPT sur téléphone, avec quatre repères : 1 bouton du menu et de l’historique, 3 nouvelle conversation, 5 bouton « + » pour joindre un fichier, 6 champ « Demander à ChatGPT ». Le message de bienvenue, qui affichait un prénom, a été masqué.",
+              "width": 480,
+              "height": 876,
+              "display": "request",
+              "caption": "ChatGPT sur téléphone, dans le navigateur. Le message de bienvenue, qui affichait un prénom, a été masqué (capture du 2 décembre 2026)."
+            },
+            {
+              "type": "image",
               "id": "claude-home",
               "src": "/media/n0-claude-home.webp",
               "alt": "Capture de l’accueil de Claude sur ordinateur, avec cinq repères : 1 historique « Chats and tasks », 2 choix du modèle, 3 bouton « New », 5 bouton « + » pour joindre un fichier, 6 champ de saisie.",
@@ -140,6 +160,16 @@
               "height": 522,
               "display": "request",
               "caption": "Claude sur ordinateur. Le bouton d’envoi (7) apparaît à droite du champ dès que vous écrivez (capture du 28 novembre 2026)."
+            },
+            {
+              "type": "image",
+              "id": "claude-phone-home",
+              "src": "/media/n0-claude-phone-home.webp",
+              "alt": "Capture de l’accueil de Claude sur téléphone, avec quatre repères : 1 bouton du menu et de l’historique, 6 champ « How can I help you today? », 5 bouton « + » pour joindre un fichier, 2 choix du modèle « Sonnet 5.5 ».",
+              "width": 480,
+              "height": 876,
+              "display": "request",
+              "caption": "Claude sur téléphone, dans le navigateur : la nouvelle conversation (3) se trouve dans le menu (1), sous « New » (capture du 2 décembre 2026)."
             },
             {
               "type": "heading",
@@ -157,9 +187,29 @@
               "id": "account-privacy-paths",
               "ordered": false,
               "items": [
-                "ChatGPT : Paramètres, puis Gestion des données, puis l’option d’amélioration du modèle.",
+                "ChatGPT : cliquez sur votre nom en bas à gauche, puis « Paramètres », rubrique « Gestion des données », interrupteur « Améliorer le modèle au profit de tous ».",
                 "Claude : cliquez sur votre nom en bas à gauche, puis « Settings », rubrique « Privacy », interrupteur « Help improve our AI models »."
               ]
+            },
+            {
+              "type": "image",
+              "id": "chatgpt-settings-menu",
+              "src": "/media/n0-chatgpt-settings-menu.webp",
+              "alt": "Capture du menu de compte de ChatGPT, ouvert en cliquant sur le nom en bas à gauche : le nom et l’entrée « Paramètres » sont encadrés.",
+              "width": 546,
+              "height": 766,
+              "display": "request",
+              "caption": "ChatGPT : cliquez sur votre nom en bas à gauche, puis sur « Paramètres » (capture du 2 décembre 2026)."
+            },
+            {
+              "type": "image",
+              "id": "chatgpt-data-controls",
+              "src": "/media/n0-chatgpt-data-controls.webp",
+              "alt": "Capture des paramètres de ChatGPT : la rubrique « Gestion des données » et l’interrupteur « Améliorer le modèle au profit de tous », ici activé, sont encadrés.",
+              "width": 1100,
+              "height": 575,
+              "display": "request",
+              "caption": "ChatGPT : Paramètres, puis Gestion des données. Interrupteur bleu : activé, comme sur ce compte neuf (capture du 2 décembre 2026)."
             },
             {
               "type": "image",
@@ -231,7 +281,7 @@
               {
                 "type": "paragraph",
                 "id": "first-solution-history",
-                "text": "Renommer et supprimer se fait depuis l’historique (1). Sur ordinateur, passez la souris sur la conversation et cliquez sur les trois points qui apparaissent à droite ; sur téléphone, faites un appui long. Supprimer une conversation la retire de votre historique."
+                "text": "Renommer et supprimer se fait depuis l’historique (1). Sur ordinateur, passez la souris sur la conversation et cliquez sur les trois points qui apparaissent à droite (sur Claude : « Rename », puis « Delete »). Sur téléphone, ouvrez l’historique avec le bouton du menu (1), en haut à gauche, puis cherchez les options de la conversation. Supprimer une conversation la retire de votre historique."
               },
               {
                 "type": "image",
@@ -242,6 +292,16 @@
                 "height": 840,
                 "display": "request",
                 "caption": "Claude : les trois points de l’historique (1) servent à renommer ou supprimer une conversation (capture du 28 novembre 2026)."
+              },
+              {
+                "type": "image",
+                "id": "chatgpt-answer",
+                "src": "/media/n0-chatgpt-answer.webp",
+                "alt": "Capture d’une conversation dans ChatGPT sur téléphone, avec deux repères : 4 la réponse de l’assistant, 6 le champ « Demander à ChatGPT » pour relancer.",
+                "width": 480,
+                "height": 720,
+                "display": "request",
+                "caption": "ChatGPT sur téléphone : la réponse (4) et le champ pour relancer (6) (capture du 2 décembre 2026)."
               }
             ]
           }

@@ -79,7 +79,7 @@ The owner chose a mixed approach on 2026-11-27: schematic diagrams drawn by the 
 | “Never paste” chart | Lesson 5 |
 | Final checklist | Final exercise |
 
-**Owner screenshots.** 8 captures, all with a new account that has a neutral name and no conversation history. Interface language: French as planned; on 2026-11-29 the owner chose to keep the English interface of the 2026-11-28 Claude captures, and lesson 1 says that positions stay the same in other languages. Crop out the browser chrome and email addresses.
+**Owner screenshots.** 8 captures, all with a new account that has a neutral name and no conversation history. Interface language: French as planned; on 2026-11-29 the owner chose to keep the English interface of the 2026-11-28 Claude captures, and on 2026-12-02 the mix of English and French in the ChatGPT captures; lesson 1 says that positions stay the same in other languages. All 8 were supplied by 2026-12-02 (see the [draft README](../../content/drafts/premiers-pas-ia/README.md#owner-screenshots)). Crop out the browser chrome and email addresses.
 
 | # | Tool | Screen | Width |
 | --- | --- | --- | --- |

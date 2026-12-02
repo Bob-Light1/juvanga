@@ -21,12 +21,19 @@ Claude details in lesson 1 were checked on 2026-11-28 against the owner's screen
 - **Sign-up.** Steps are “Continue with email”, then an email link or code, “Use Claude for free”, the “Before your first chat” screen, the name and the role. No adult confirmation screen appeared, so that step was removed.
 - **Training toggle.** On the “Before your first chat” screen, the “Help improve our AI models” toggle is **on by default**. Lesson 1 now warns about it.
 - **Settings.** Click your name at the bottom left, then Settings, then Privacy, then the “Help improve our AI models” toggle.
-- **History.** Three dots appear next to a conversation on hover. The menu items behind them were not captured, so the lesson does not name them.
+- **History.** Three dots appear next to a conversation on hover. On 2026-12-02 an owner capture of the menu behind them showed “Mark as unread”, “Pin”, “Rename”, “Add to project”, “Move to section”, “Archive” and “Delete”. That capture came from the owner's personal account, so it is used only to check the labels and is not in the repository.
+- **Phone.** On claude.ai in a phone browser, the menu button at the top left opens “New”, the projects and the history (owner captures, 2026-12-02).
 
-Still unverified, pending the owner's ChatGPT screenshots:
+ChatGPT details were checked on 2026-12-02 against owner screenshots of chatgpt.com, taken on desktop (home in English, settings in French) and in a phone browser (in French), with a new test account:
 
-- ChatGPT sign-up steps and the path “Paramètres → Gestion des données → option d’amélioration du modèle”.
-- Gestures on phones: a long press in the history, for both tools.
+- **Sign-up.** On desktop, “Continue”, then a verification code sent by email (“Check your inbox”). On the phone, the same steps in French, then the “Quel âge avez-vous ?” screen, which asks for the full name and the age. Lesson 1 now mentions the age.
+- **Settings.** Click your name at the bottom left, then “Paramètres”, then “Gestion des données” under “Données et confidentialité”.
+- **Training toggle.** “Améliorer le modèle au profit de tous” was **on** for the new account. Lesson 1 warns about it in the same note as Claude.
+
+Still unverified:
+
+- The ChatGPT history menu (three dots or long press). Lesson 1 describes the three dots on desktop without naming ChatGPT's items.
+- Phone gestures in the history, for both tools. Lesson 1 no longer mentions a long press; it tells learners to open the history with the menu button and look for the conversation's options.
 - Availability in Cameroon was verified on 2026-11-27 ([sources](../../../docs/SOURCES.md#n0-course-provider-research--2026-11-27)). Recheck it before publication.
 
 ## Diagrams
@@ -54,15 +61,21 @@ The lesson text repeats every piece of information in these images, so no meanin
 
 ## Owner screenshots
 
-The owner took the screenshots on 2026-11-28 with a new test account. On 2026-11-29 the owner chose to keep the English interface; lesson 1 tells learners that positions stay the same in other languages.
+The owner took the Claude screenshots on 2026-11-28 and the ChatGPT and phone screenshots on 2026-12-02, with new test accounts. On 2026-11-29 the owner chose to keep the English interface of the Claude captures. On 2026-12-02 the owner chose to keep the ChatGPT captures as taken, in English or French. Lesson 1 tells learners that positions stay the same in other languages.
 
-Claude cropped the screenshots, added gold markers numbered like the interface map, and exported them to WebP. The originals contain the test account's email, organization ID and city, so they stay outside the repository; every crop excludes them. The four files are each under 40 KiB but use `display: "request"`: learners only need the tool they chose, and the ChatGPT screenshots will join the same page.
+Claude cropped the screenshots, added gold markers numbered like the interface map, and exported them to WebP. The originals contain the test account's email, a first name, a map of the owner's city and the phone status bar, so they stay outside the repository. Every crop excludes them, and the ChatGPT phone home has its first-name greeting masked. Each file is under 40 KiB but uses `display: "request"`, because learners only need the tool they chose.
 
-| File | Size (px) | Place | Source (owner capture, 2026-11-28) |
+| File | Size (px) | Place | Source (owner capture) |
 | --- | --- | --- | --- |
-| `n0-claude-signup-training.webp` | 558×413 | Lesson 1, sign-up | 08:32, “Before your first chat” |
-| `n0-claude-home.webp` | 1280×522 | Lesson 1, interface | 08:49, empty home, markers 1, 2, 3, 5, 6 |
-| `n0-claude-privacy.webp` | 1033×800 | Lesson 1, privacy | 08:57, Settings → Privacy |
-| `n0-claude-answer.webp` | 1280×840 | Lesson 1, worked solution | 08:51, answer and history menu, markers 1, 4, 6 |
+| `n0-claude-signup-training.webp` | 558×413 | Lesson 1, sign-up | 2026-11-28 08:32, “Before your first chat” |
+| `n0-chatgpt-home.webp` | 1280×478 | Lesson 1, interface | 2026-12-02 09:05, desktop, empty home, markers 1, 3, 5, 6 |
+| `n0-chatgpt-phone-home.webp` | 480×876 | Lesson 1, interface | 2026-12-02 09:00, phone, home, greeting masked, markers 1, 3, 5, 6 |
+| `n0-claude-home.webp` | 1280×522 | Lesson 1, interface | 2026-11-28 08:49, desktop, empty home, markers 1, 2, 3, 5, 6 |
+| `n0-claude-phone-home.webp` | 480×876 | Lesson 1, interface | 2026-12-02 09:46, phone, empty home, markers 1, 2, 5, 6 |
+| `n0-chatgpt-settings-menu.webp` | 546×766 | Lesson 1, privacy | 2026-12-02 09:59, desktop, account menu → Paramètres |
+| `n0-chatgpt-data-controls.webp` | 1100×575 | Lesson 1, privacy | 2026-12-02 09:10, desktop, Gestion des données |
+| `n0-claude-privacy.webp` | 1033×800 | Lesson 1, privacy | 2026-11-28 08:57, Settings → Privacy |
+| `n0-claude-answer.webp` | 1280×840 | Lesson 1, worked solution | 2026-11-28 08:51, answer and history menu, markers 1, 4, 6 |
+| `n0-chatgpt-answer.webp` | 480×720 | Lesson 1, worked solution | 2026-12-02 09:00, phone, answer, markers 4, 6 |
 
-Still missing: the ChatGPT screenshots (empty home on desktop and on phone, data settings, an answer) and Claude's empty home on a phone. The list is in [N0-COURSE.md](../../../docs/product/N0-COURSE.md#visuals).
+The 8 planned screens in [N0-COURSE.md](../../../docs/product/N0-COURSE.md#visuals) are covered.

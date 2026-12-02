@@ -1174,7 +1174,7 @@
       "role": "Education/product",
       "priority": "P0",
       "status": "in_progress",
-      "updated_at": "2026-11-27",
+      "updated_at": "2026-12-02",
       "owner": "Claude",
       "branch": "feat/JUV-117-n0-course",
       "blocker": null,

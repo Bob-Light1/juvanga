@@ -25,7 +25,7 @@ Launch with a single domain: using generative AI assistants for everyday profess
 
 | Offer | Working French title (English meaning) | Format | Price (XAF, excl. tax) |
 | --- | --- | --- | --- |
-| N0 | *Premiers pas avec l’IA : comprendre ChatGPT et Claude* (First steps with AI: understanding ChatGPT and Claude) | Online only, no account; about 1.5 hours, to be confirmed by JUV-117 | Free |
+| N0 | *Premiers pas avec l’IA : comprendre ChatGPT et Claude* (First steps with AI: understanding ChatGPT and Claude) | Online only, no account; about 2 hours in eight steps (JUV-117 draft, [DEC-16](DECISIONS.md#dec-16-n0-review-feedback-and-honest-persuasion--2026-12-03)) | Free |
 | N1 online | *L’IA au bureau, en autonomie* (AI at the office, self-paced) | Online only; 3 months of access; group sessions only | 50,000 |
 | N1 | *L’IA au bureau : rédiger, analyser et organiser plus vite* (AI at the office: write, analyze and organize faster) — ChatGPT, Claude, Copilot | 4 weeks in person (16 hours), then 3 months of follow-up and online access; 1 month of one AI assistant subscription offered | 200,000 individual; 170,000 per person for 5–9 (850,000 for 5); 1,500,000 for 10 |
 | N2 | *Vos assistants IA sur mesure : automatiser les tâches répétitives sans coder* (Your custom AI assistants: automate repetitive tasks without code) | 6 weeks in person (24 hours), then 6 months of follow-up and online access; prerequisite N1 or equivalent | 350,000 individual; 300,000 per person for 5–9 (1,500,000 for 5); 2,600,000 for 10 |

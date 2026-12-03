@@ -1,0 +1,34 @@
+# Handoff — 2026-12-03 — Claude
+
+- **Ticket, branch, commit:** JUV-117, `feat/JUV-117-n0-course`; see the commits that follow `fb7e1e8`.
+- **Session objective:** Apply the owner's ten-point review of lesson 1, tested on a computer and a phone.
+- **Completed:**
+  - [ADR-016](../architecture/decisions/016-living-lessons.md) adds schema 3:
+    - inline `diagram` blocks drawn and animated by the reader, which replace the six WebP diagrams;
+    - `quiz` blocks;
+    - lesson `minutes` and `hook`;
+    - exercise `activity`.
+  - [DEC-16](../product/DECISIONS.md#dec-16-n0-review-feedback-and-honest-persuasion--2026-12-03) records two new lessons (context; second opinion) and honest N1 persuasion, with no fake urgency.
+  - The new N1 page `/offers/n1` is not indexed, and its only action is an e-mail to support.
+  - Lesson and exercise pages now have:
+    - one-line progress text with “En savoir plus”;
+    - a folded outline on phones;
+    - a step counter and reading bar;
+    - a “Votre brouillon” field with a copy button;
+    - a quiet, confirmed reset;
+    - a celebration and a next-lesson link;
+    - images that retry when back online.
+  - A repetition audit ran on 4-word n-grams. The [review copy](../reviews/premiers-pas-ia-v1.md) is regenerated.
+- **Commands actually run (Node 24):**
+  - `npm run verify` passed.
+  - `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`: 25 passed.
+  - `PLAYWRIGHT_CHANNEL=chrome npm run test:reader`, run afterwards: 25 passed, including the new `living.spec.ts`.
+  - 360 px screenshots of the draft preview showed no console or CSP errors.
+- **Not verified:**
+  - The cause of “Illustration indisponible” is probable (a page from the offline cache while the preview server was stopped) and was not reproduced on the owner's devices.
+  - Free-plan attachment limits come from search summaries only.
+  - Non-Chromium browsers show static content without scroll animations.
+  - The owner has not yet re-read the eight lessons.
+- **Blockers / owner / next action:** Owner re-review on a phone with `node scripts/preview-draft.mjs content/drafts/premiers-pas-ia 4180`, then a non-author walkthrough.
+- **Files in progress:** None uncommitted after the commits.
+- **Next task:** `npm run task -- JUV-117`.

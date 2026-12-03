@@ -124,3 +124,28 @@ The project owner approved the [N0 course plan](N0-COURSE.md) and made four choi
 
 Alternatives offered and declined: informal address, screenshots only, diagrams only, paper-only or optional tool use, and keeping every image behind a load action or showing every image automatically. Effect: [ADR-015](../architecture/decisions/015-light-illustrations.md) amends ADR-010 image loading and adds tip/try callouts. The N0 course requires a free account with one vendor, but no Juvanga account. Affects JUV-117.
 
+## DEC-16 N0 review feedback and honest persuasion — 2026-12-03
+
+The project owner tested lesson 1 of the N0 draft on a computer and a phone and sent ten points. After Claude's questions, the owner chose:
+
+- two new lessons: lesson 6 covers giving context (texts, files, captures), and lesson 7 covers what to do when you cannot judge the answer. The course grows to eight steps, about 2 hours;
+- an N1 presentation page at the end of the course, whose only action is an e-mail to the existing support address asking to be told about the next session;
+- no fake urgency. There is no N1 date yet, so the page shows only the real cap of ten places per session. Real urgency, such as a session date or a launch price, is added only when the owner sets it;
+- animated in-page diagrams instead of a pilot video. Claude explained that it could only produce silent animations, not a narrated motion-design video.
+
+This replaces the N0 plan's line "There is no sales pressure" with honest persuasion:
+
+- each lesson ends on the question the next lesson answers;
+- a step counter shows progress;
+- three discreet "Pour aller plus loin" cards and an end-of-course card lead to N1.
+
+The N1 wording uses only facts approved in [OFFERS.md](OFFERS.md). It sells nothing, invents no programme detail, and makes no unverified time-saving claim. Regulators treat fake countdowns and invented scarcity as unfair practice ([sources](../SOURCES.md#n0-review-research--2026-12-03)).
+
+Alternatives offered and declined:
+- integrating the new topics into lessons 3 and 4;
+- a WhatsApp contact, which needs a published business number;
+- teasers without an N1 page;
+- a narrated pilot video.
+
+Effect: [ADR-016](../architecture/decisions/016-living-lessons.md). The N1 page is not indexed while nothing is on sale. Affects JUV-117.
+

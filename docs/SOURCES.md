@@ -91,6 +91,23 @@ Search excerpts of Anthropic's [consumer terms update](https://www.anthropic.com
 
 Interface labels, free-plan limits and subscription prices were not researched. Verify them against owner-captured screenshots before authoring. Availability can change: recheck before publication.
 
+## N0 review research — 2026-12-03
+
+For JUV-117 (owner feedback). These are search-engine summaries only, read on 2026-12-03. No page was read end to end.
+
+- **Free-plan attachments.**
+  - Excerpts of OpenAI's [file uploads FAQ](https://help.openai.com/en/articles/8555545-file-uploads-faq) say free users have a lower daily file-upload limit (a figure of 3 per day appears) and that limits may drop at peak hours.
+  - Anthropic's [upload help](https://support.claude.com/en/articles/8241126-upload-files-to-claude) lists PDF, DOCX, CSV, TXT and JPEG/PNG/GIF/WebP images. The excerpts gave no free-plan count.
+  - Lesson 6 therefore says only that free plans limit attachments, and its exercise works by pasting text. Exact limits are unverified.
+- **Fake urgency.**
+  - The Dutch [ACM](https://acm.nl/en/node/23838) and the Finnish [KKV](https://www.kkv.fi/en/consumer-affairs/scams/dark-patterns/) treat countdowns that restart, or whose expiry changes nothing, as prohibited.
+  - Singapore's [CCS](https://www.ccs.gov.sg/consumer-protection/fair-trading-practices/know-more-about-dark-patterns/) requires a reasonable basis for scarcity claims.
+  - The EU's [unfair commercial practices page](https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-commercial-practices/index_ga.htm) covers misleading practices.
+  - Cameroonian law was not researched.
+- **Engagement.**
+  - Practitioner sources ([SHRM](https://shrm.org/hr-today/news/hr-magazine/0516/Pages/0516-microlearning.aspx), [ALA](https://www.journals.ala.org/index.php/ltr/article/download/7821/10895)) recommend short lessons, retrieval practice and immediate feedback.
+  - Vendor completion-rate figures (80% versus 20%) could not be traced to primary studies and are not used.
+
 ## Order of authority
 
 Current user instruction → explicit project decisions → source requirements not superseded → documented assumptions. Resolve and trace significant contradictions; ADRs do not cancel financial requirements for technical convenience.

@@ -561,6 +561,7 @@ Dependencies: JUV-116.
 - Explain the ChatGPT and Claude interfaces step by step with dated, annotated screenshots captured by the project, icons and illustrations using the existing image block
 - Teach data confidentiality: what must never be pasted into a public AI assistant
 - Author the French course under a new course id at version 1, with owner review and a walkthrough by someone who did not write it
+- Apply the owner's 2026-12-03 review: repetition audit, one-line page tops, clearer exercise draft and optional reset, lessons on context and second opinions, inline animated diagrams and quizzes (ADR-016), and an honest N1 page with no fake urgency (DEC-16)
 - Publish it and withdraw meeting-notes-action-plan from the public inventory without changing its immutable version 1
 
 ### Acceptance criteria
@@ -576,7 +577,7 @@ Dependencies: JUV-116.
 
 Requirements: COUR-04, LEARN-01, USR-08.
 
-References: [docs/product/N0-COURSE.md](../../../docs/product/N0-COURSE.md) ; [docs/product/OFFERS.md](../../../docs/product/OFFERS.md) ; [docs/architecture/PUBLIC-CONTENT.md](../../../docs/architecture/PUBLIC-CONTENT.md) ; [docs/product/FREE-COURSE.md](../../../docs/product/FREE-COURSE.md).
+References: [docs/product/N0-COURSE.md](../../../docs/product/N0-COURSE.md) ; [docs/product/OFFERS.md](../../../docs/product/OFFERS.md) ; [docs/architecture/PUBLIC-CONTENT.md](../../../docs/architecture/PUBLIC-CONTENT.md) ; [docs/product/FREE-COURSE.md](../../../docs/product/FREE-COURSE.md) ; [docs/architecture/decisions/016-living-lessons.md](../../../docs/architecture/decisions/016-living-lessons.md).
 
 Owner: Claude ; branch: feat/JUV-117-n0-course.
 

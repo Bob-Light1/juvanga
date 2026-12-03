@@ -13,7 +13,7 @@ test('public snapshot works offline; unknown/private documents stay outside cach
   await page.goto('/courses');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choisir un parcours.');
   // Chromium can report a connected device even while network requests are blocked.
-  if (!await page.evaluate(() => navigator.onLine)) await expect(page.getByText('Votre appareil indique', { exact: false })).toBeVisible();
+  if (!await page.evaluate(() => navigator.onLine)) await expect(page.getByText('Hors connexion :', { exact: false })).toBeVisible();
   const missing = await page.goto('/account?token=fictional');
   expect(missing?.status()).toBe(503);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cette page nécessite une connexion');
@@ -35,7 +35,7 @@ test('public snapshot works offline; unknown/private documents stay outside cach
   await context.setOffline(false);
   await context.unroute('**/*');
   await page.goto('/courses');
-  await expect(page.getByText('Votre appareil indique', { exact: false })).toHaveCount(0);
+  await expect(page.getByText('Hors connexion :', { exact: false })).toHaveCount(0);
 });
 
 test('waiting release offers explicit reload and preserves consented reading storage', async ({ page }) => {
@@ -92,10 +92,11 @@ test('slow 4G and reduced motion measurements', async ({ page, context }, testIn
   await page.screenshot({ path: testInfo.outputPath('slow-4g-home.png'), fullPage: true });
 });
 
-test('a refused worker leaves online reading usable and reports the limitation', async ({ page }) => {
+test('a refused worker leaves online reading usable without a status notice', async ({ page }) => {
   await page.addInitScript(() => { Object.defineProperty(navigator.serviceWorker, 'register', { value: () => Promise.reject(new Error('Storage denied')) }); });
   await page.goto('/');
-  await expect(page.getByText('La préparation hors ligne est indisponible', { exact: false })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.locator('.pwa-status')).toBeEmpty();
   await page.getByRole('link', { name: 'Découvrir les parcours' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choisir un parcours.');
   expect(await page.evaluate(() => caches.keys())).toEqual([]);

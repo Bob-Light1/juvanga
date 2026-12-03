@@ -19,10 +19,16 @@
     - a celebration and a next-lesson link;
     - images that retry when back online.
   - A repetition audit ran on 4-word n-grams. The [review copy](../reviews/premiers-pas-ia-v1.md) is regenerated.
+- **Second owner pass (same day, five points):**
+  - Disclosures read "Réduire" once open, including the phone outline.
+  - The interface diagram's class collided with its own layout class and squeezed the legend on wide screens. The figure now uses `diagram-layout-*`, and the legend sits under the drawing.
+  - "Copier mon brouillon" was hidden on the LAN preview because the Clipboard API needs a secure context. It now falls back to selecting the text and the legacy copy command.
+  - The owner still expected videos. Diagrams gain on-request guided play (ADR-016 point 7).
+  - The "préparation hors ligne indisponible" box is gone. Connection and release notices are one line (ADR-016 point 8).
 - **Commands actually run (Node 24):**
   - `npm run verify` passed.
-  - `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`: 25 passed.
-  - `PLAYWRIGHT_CHANNEL=chrome npm run test:reader`, run afterwards: 25 passed, including the new `living.spec.ts`.
+  - `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`: 25 passed. After the second pass, `fonts.spec.ts` at 360 px failed once inside the full suite (CLS 0.057), then passed three runs alone and the full suite passed on rerun.
+  - `PLAYWRIGHT_CHANNEL=chrome npm run test:reader`, run afterwards: 26 passed after the second pass, including `living.spec.ts`.
   - 360 px screenshots of the draft preview showed no console or CSP errors.
 - **Not verified:**
   - The cause of “Illustration indisponible” is probable (a page from the offline cache while the preview server was stopped) and was not reproduced on the owner's devices.

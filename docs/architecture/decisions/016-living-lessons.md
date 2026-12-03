@@ -37,6 +37,8 @@ ADR-010 excludes SVG from content because an SVG file or markup string can carry
    - Headings, notes and figures rise in subtly with a CSS scroll timeline, and a thin bar shows reading progress. Browsers without scroll timelines show static content.
    - Reduced-motion preferences remove all of it. Delays use classes because the public CSP forbids inline styles.
 6. **Images.** Screenshots stay `request` images. A failed image retries by itself when the browser fires `online`, and its message now points to the connection.
+7. **Guided play (owner's second pass, 2026-12-03).** The owner still expected the motion-design explanations as videos. A diagram now shows a "Voir l’animation (n s)" button once JavaScript runs. Play spotlights one part at a time: a marker and its caption for `interface`, a card, a step or a checklist item. Each part stays for a reading time derived from its words, between 1.8 s and 5 s, and a segmented bar shows progress. Play starts only on request and can be stopped. Reduced motion keeps the spotlight but removes the movement. The interface layout now places the seven explanations under the drawing.
+8. **Quiet status notices.** The connection and release notices are one line, with details behind "En savoir plus". A browser that cannot register the offline worker shows nothing, because no action is possible and online reading is unaffected. This narrows the reporting choice of JUV-112; [ADR-013](013-public-offline.md) is otherwise unchanged.
 
 ## Alternatives and reasons for choosing
 

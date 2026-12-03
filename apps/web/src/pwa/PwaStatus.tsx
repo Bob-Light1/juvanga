@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { Button } from '../components/ui';
+import { Button, More } from '../components/ui';
 import { Icon } from '../components/icons';
 import { messages } from '../i18n/index.ts';
 
@@ -8,37 +8,32 @@ const subscribeConnection = (listener: () => void) => {
   window.addEventListener('offline', listener);
   return () => { window.removeEventListener('online', listener); window.removeEventListener('offline', listener); };
 };
-const subscribeSupport = () => () => {};
 
+// Only actionable conditions are shown: a lost connection and a waiting release. A browser that cannot
+// prepare offline copies stays silent: online reading works and the offline fallback explains real failures.
 export function PwaStatus() {
   const offline = useSyncExternalStore(subscribeConnection, () => !navigator.onLine, () => false);
-  const supported = useSyncExternalStore(subscribeSupport, () => 'serviceWorker' in navigator, () => true);
   const [waiting, setWaiting] = useState<ServiceWorker | null>(null);
-  const [failed, setFailed] = useState(false);
   const [updating, setUpdating] = useState(false);
   useEffect(() => {
-    if (!import.meta.env.PROD) return;
+    if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
     let disposed = false;
     let registration: ServiceWorkerRegistration | undefined;
     let worker: ServiceWorker | null = null;
     const changed = () => {
-      if (disposed) return;
-      if (registration?.waiting && navigator.serviceWorker.controller) setWaiting(registration.waiting);
-      if (worker?.state === 'redundant' && !registration?.active) setFailed(true);
+      if (!disposed && registration?.waiting && navigator.serviceWorker.controller) setWaiting(registration.waiting);
     };
     const found = () => {
       worker?.removeEventListener('statechange', changed);
       worker = registration?.installing ?? null;
       worker?.addEventListener('statechange', changed);
     };
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).then(value => {
-        if (disposed) return;
-        registration = value;
-        changed(); found();
-        value.addEventListener('updatefound', found);
-      }).catch(() => { if (!disposed) setFailed(true); });
-    }
+    navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).then(value => {
+      if (disposed) return;
+      registration = value;
+      changed(); found();
+      value.addEventListener('updatefound', found);
+    }).catch(() => { /* Online reading needs no worker. */ });
     return () => {
       disposed = true;
       registration?.removeEventListener('updatefound', found);
@@ -54,8 +49,9 @@ export function PwaStatus() {
   }
   const copy = messages.pwa;
   return <aside className="pwa-status" aria-label={copy.label}>
-    {offline && <p role="status" className="status-with-icon"><Icon name="offline" />{copy.offline}</p>}
-    {(failed || !supported) && <p role="status">{copy.unavailable}</p>}
-    {waiting && <div><p role="status">{copy.update}</p><Button variant="secondary" disabled={updating} onClick={update}>{updating ? copy.updating : copy.accept}</Button></div>}
+    {offline && <div className="pwa-notice"><p role="status" className="status-with-icon"><Icon name="offline" />{copy.offline}</p><More><p>{copy.offlineMore}</p></More></div>}
+    {waiting && <div className="pwa-notice"><p role="status">{copy.update}</p>
+      <Button variant="secondary" disabled={updating} onClick={update}>{updating ? copy.updating : copy.accept}</Button>
+      <More><p>{copy.updateMore}</p></More></div>}
   </aside>;
 }

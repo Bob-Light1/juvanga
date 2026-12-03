@@ -13,14 +13,29 @@ test('step, compact progress, inline diagram, quiz feedback and up-next hook at 
   await expect(page.getByText('Environ 10 min')).toBeVisible();
   const privacy = page.getByText('Sur un appareil personnel, vous pouvez enregistrer', { exact: false });
   await expect(privacy).not.toBeVisible();
-  await page.locator('.progress-controls summary').click();
+  const more = page.locator('.progress-controls summary');
+  await expect(more.getByText('En savoir plus')).toBeVisible();
+  await expect(more.getByText('Réduire')).toBeHidden();
+  await more.click();
   await expect(privacy).toBeVisible();
+  await expect(more.getByText('Réduire')).toBeVisible();
+  await expect(more.getByText('En savoir plus')).toBeHidden();
+  await more.click();
+  await expect(privacy).not.toBeVisible();
 
   const diagram = page.locator('#block-reader-diagram');
   await diagram.scrollIntoViewIfNeeded();
   await expect(diagram.getByText('Schéma intégré')).toBeVisible();
   await expect(diagram.getByText('Une erreur ?')).toBeVisible();
   await expect(diagram.locator('img')).toHaveCount(0);
+  const play = diagram.getByRole('button', { name: /^Voir l’animation \(\d+ s\)$/ });
+  await play.click();
+  await expect(diagram).toHaveAttribute('data-tour', 'on');
+  await expect(diagram.locator('.diagram-steps > li.is-active')).toHaveText(/Lire la note/);
+  await expect(diagram.locator('.diagram-steps > li.is-active')).toHaveText(/Vérifier/, { timeout: 6000 });
+  await diagram.getByRole('button', { name: 'Arrêter l’animation' }).click();
+  await expect(diagram).not.toHaveAttribute('data-tour');
+  await expect(diagram.locator('.is-active')).toHaveCount(0);
 
   const quiz = page.locator('#block-reader-quiz');
   await quiz.getByRole('group', { name: 'Le responsable est-il connu ?' }).getByLabel('Oui').check();
@@ -47,6 +62,7 @@ test('diagram and quiz answers stay readable without JavaScript', async ({ brows
     await page.goto(lesson(1));
     await expect(page.locator('#block-reader-diagram')).toContainText('Vérifier');
     await expect(page.locator('#block-reader-diagram')).toHaveAttribute('data-motion', 'rest');
+    await expect(page.locator('.diagram-play')).toHaveCount(0);
     await page.locator('#block-reader-quiz .quiz-answers summary').click();
     await expect(page.locator('#block-reader-quiz .quiz-answers')).toContainText('Une date inconnue reste explicite.');
   } finally { await context.close(); }
@@ -100,4 +116,19 @@ test('N1 page presents the offer honestly at 360px, with a waitlist e-mail and n
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
   expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('interface diagram keeps its explanations readable under the drawing on a wide screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(lesson(1));
+  const diagram = page.locator('#block-reader-interface');
+  await diagram.scrollIntoViewIfNeeded();
+  const phone = await diagram.locator('.diagram-phone').boundingBox();
+  const legend = await diagram.locator('.diagram-legend').boundingBox();
+  const item = await diagram.locator('.diagram-legend li').first().boundingBox();
+  expect(phone && legend && legend.y >= phone.y + phone.height).toBe(true);
+  expect(item && item.width >= 250).toBe(true);
+  await diagram.getByRole('button', { name: /Voir l’animation/ }).click();
+  await expect(diagram.locator('.diagram-caption')).toContainText('Zone 1');
+  await expect(diagram.locator('.phone-marker.is-active')).toHaveCount(1);
 });

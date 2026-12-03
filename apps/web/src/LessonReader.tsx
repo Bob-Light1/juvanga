@@ -126,7 +126,7 @@ export function LessonReader({ course, lesson }: { course: ReadingCourse; lesson
       <p className="reader-course-title">{course.title}</p>
       {/* Wide screens list every lesson; phones fold the list so the lesson starts on the first screen. */}
       <div className="outline-wide">{outline}</div>
-      <details className="outline-narrow"><summary>{copy.outlineToggle.replace('{total}', String(lessons.length))}</summary>{outline}</details>
+      <details className="outline-narrow"><summary><span className="more-closed">{copy.outlineToggle.replace('{total}', String(lessons.length))}</span><span className="more-opened">{copy.outlineHide}</span></summary>{outline}</details>
     </nav></aside>
     <article className="lesson-body" aria-labelledby="lesson-title">
       <header className="lesson-header">

@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { ActionLink, Button } from './components/ui';
+import { ActionLink, Button, More } from './components/ui';
 import { Icon } from './components/icons';
 import { findReadingLesson, lessonPath, type ReadingCourse } from './content/reader.ts';
 import { formatDateTime, messages } from './i18n/index.ts';
@@ -17,7 +17,7 @@ export function ProgressControls({ compact = false }: { compact?: boolean }) {
   }
   return <section ref={panel} tabIndex={-1} className={`progress-controls${compact ? ' progress-controls-compact' : ''}`} aria-labelledby="progress-controls-title">
     <h2 id="progress-controls-title">{compact ? copy.compactTitle : copy.controlsTitle}</h2>
-    {compact ? <details className="more"><summary>{copy.more}</summary><p>{copy.privacy}</p></details> : <p>{copy.privacy}</p>}
+    {compact ? <More><p>{copy.privacy}</p></More> : <p>{copy.privacy}</p>}
     {state.status === 'loading' ? <p>{copy.noScript}</p> : state.status === 'disabled' ? <>
       <p role="status">{state.notice === 'cleared' ? copy.cleared : state.declined ? copy.declined : copy.disabled}</p>
       <div className="progress-actions"><Button onClick={() => act(progressStore.enable)}>{copy.enable}</Button>

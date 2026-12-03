@@ -1,4 +1,8 @@
 export const fr = {
+  disclosure: {
+    more: 'En savoir plus',
+    less: 'Réduire',
+  },
   pages: {
     brand: 'Juvanga',
     tagline: 'Apprendre. Pratiquer. Progresser.',
@@ -53,6 +57,10 @@ export const fr = {
     eyebrow: 'Comprendre · Essayer · Améliorer',
     outline: 'Programme du parcours',
     outlineToggle: 'Voir les {total} étapes du parcours',
+    outlineHide: 'Masquer les étapes du parcours',
+    diagramPlay: 'Voir l’animation ({seconds} s)',
+    diagramStop: 'Arrêter l’animation',
+    diagramReplay: 'Revoir l’animation',
     objectives: 'Dans cette leçon',
     example: 'Un exemple pour comprendre',
     backToCourse: 'Voir la présentation du parcours',
@@ -90,7 +98,6 @@ export const fr = {
   practice: {
     eyebrow: 'Exercice',
     introduction: 'Faites l’exercice dans votre assistant, puis comparez avec les critères et le corrigé.',
-    more: 'En savoir plus',
     noCertification: 'Cette auto-évaluation n’est ni une note, ni une validation humaine, ni un certificat. Aucun compte n’est nécessaire et rien n’est enregistré.',
     instructions: 'À vous d’essayer',
     response: 'Votre brouillon (facultatif)',
@@ -98,7 +105,7 @@ export const fr = {
     responsePlaceholder: 'Exemple : « Je travaille au secrétariat… Rédigez… »',
     copy: 'Copier mon brouillon',
     copied: 'Brouillon copié. Collez-le dans votre assistant.',
-    copyFailed: 'La copie n’a pas fonctionné. Sélectionnez le texte et copiez-le à la main.',
+    copyFailed: 'La copie automatique n’a pas fonctionné. Le texte est sélectionné : copiez-le avec le menu de votre téléphone ou Ctrl+C.',
     criteria: 'Mes critères de vérification',
     criteriaHint: 'Lisez ces critères avant de comparer. Cochez seulement ceux que vous retrouvez dans votre travail ; vous pourrez modifier vos choix après lecture du corrigé.',
     critical: 'Point essentiel',
@@ -126,7 +133,6 @@ export const fr = {
     description: 'Retrouvez votre dernière lecture dans ce navigateur, si vous avez choisi de l’enregistrer.',
     controlsTitle: 'Votre choix sur cet appareil',
     compactTitle: 'Retrouver cette page la prochaine fois ? L’enregistrement reste sur cet appareil.',
-    more: 'En savoir plus',
     privacy: 'Sur un appareil personnel, vous pouvez enregistrer votre dernière leçon, sa version, une position approximative et la date de reprise. Vos essais et vos choix d’auto-évaluation ne sont jamais conservés. La reprise reste dans ce navigateur : elle ne se transfère pas sur un autre appareil et ne garantit pas une lecture hors ligne. Vous pouvez l’effacer ici à tout moment. Sur un appareil partagé, continuez sans enregistrer.',
     loading: 'La reprise locale sera vérifiée dans ce navigateur.',
     disabled: 'La reprise locale est désactivée.',
@@ -154,9 +160,10 @@ export const fr = {
   },
   pwa: {
     label: 'Connexion et mises à jour',
-    offline: 'Votre appareil indique une connexion interrompue. Les pages publiques préparées sur cet appareil peuvent rester disponibles ; les illustrations non chargées et les autres pages nécessitent une connexion. La reprise locale reste un choix distinct.',
-    unavailable: 'La préparation hors ligne est indisponible dans ce navigateur. Vous pouvez continuer à lire avec une connexion.',
-    update: 'Une nouvelle version est prête. Vous pouvez poursuivre votre lecture et charger la mise à jour plus tard. Votre reprise enregistrée sera conservée. Terminez votre exercice avant de recharger : son texte n’est pas enregistré. Les autres onglets utiliseront la nouvelle version à leur prochaine ouverture.',
+    offline: 'Hors connexion : les pages déjà préparées sur cet appareil restent lisibles.',
+    offlineMore: 'Votre appareil indique une connexion interrompue. Les autres pages et les illustrations jamais affichées nécessitent une connexion. Enregistrer votre lecture ne rend pas une leçon disponible hors ligne.',
+    update: 'Une nouvelle version de Juvanga est prête.',
+    updateMore: 'Vous pouvez poursuivre votre lecture et charger la mise à jour plus tard. Votre reprise enregistrée sera conservée. Terminez votre exercice avant de recharger : son texte n’est pas enregistré. Les autres onglets utiliseront la nouvelle version à leur prochaine ouverture.',
     accept: 'Charger la nouvelle version', updating: 'Chargement de la nouvelle version…',
     offlineTitle: 'Cette page nécessite une connexion',
     offlineDetail: 'La connexion n’a pas permis de charger cette page et aucune copie publique de cette adresse n’est disponible sur cet appareil. Votre dernière position enregistrée ne garantit pas la disponibilité de la leçon. Réessayez avec une connexion ou retrouvez les parcours publics préparés sur cet appareil.',

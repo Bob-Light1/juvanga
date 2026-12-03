@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { ActionLink, Button } from './components/ui';
+import { ActionLink, Button, More } from './components/ui';
 import { Icon } from './components/icons';
 import { CourseEnd, LessonBlocks } from './LessonReader';
 import { lessonPath, readingLessons, type ReadingCourse, type ReadingLesson } from './content/reader.ts';
@@ -23,7 +23,6 @@ export function ExercisePage({ course, lesson, exercise }: { course: ReadingCour
   const lessons = readingLessons(course);
   const next = lessons[lessons.findIndex(candidate => candidate.id === lesson.id) + 1];
   const offer = offerFor(course.id);
-  const canCopy = typeof navigator !== 'undefined' && Boolean(navigator.clipboard);
 
   function retry() {
     if (response.current) response.current.value = '';
@@ -36,18 +35,27 @@ export function ExercisePage({ course, lesson, exercise }: { course: ReadingCour
     response.current?.focus();
   }
 
+  // The Clipboard API exists only in secure contexts (HTTPS or localhost). A phone reading the draft preview
+  // over the local network, or an older browser, falls back to selecting the text and the legacy copy command.
   async function copyDraft() {
-    try {
-      await navigator.clipboard.writeText(response.current?.value ?? '');
-      setCopyState('copied');
-    } catch { setCopyState('failed'); }
+    const field = response.current;
+    if (!field) return;
+    if (window.isSecureContext && navigator.clipboard) {
+      try { await navigator.clipboard.writeText(field.value); setCopyState('copied'); return; } catch { /* Try the fallback below. */ }
+    }
+    field.focus();
+    field.select();
+    let copied: boolean;
+    try { copied = document.execCommand('copy'); } catch { copied = false; }
+    if (copied) field.setSelectionRange(field.value.length, field.value.length);
+    setCopyState(copied ? 'copied' : 'failed');
   }
 
   return <article className="exercise-page lesson-body" aria-labelledby="exercise-title">
     <Link className="text-link" to={lessonPath(course, lesson)}>{copy.backToLesson}</Link>
     <header><p className="eyebrow eyebrow-icon"><Icon name="exercise" />{copy.eyebrow}</p><h1 id="exercise-title">{lesson.title}</h1>
       <p className="intro">{copy.introduction}</p>
-      <details className="more"><summary>{copy.more}</summary><p>{copy.noCertification}</p></details>
+      <More><p>{copy.noCertification}</p></More>
     </header>
     <section aria-labelledby="exercise-instructions"><h2 id="exercise-instructions">{copy.instructions}</h2><p className="lesson-prose">{exercise.prompt}</p>
       <ol>{exercise.instructions.map((instruction, index) => <li key={index}>{instruction}</li>)}</ol>
@@ -57,7 +65,7 @@ export function ExercisePage({ course, lesson, exercise }: { course: ReadingCour
       <textarea ref={response} id="exercise-response" className="field-input" rows={9} maxLength={20000} autoComplete="off" aria-describedby="exercise-response-hint"
         placeholder={copy.responsePlaceholder}
         onChange={event => { setReset(false); setCopyState('idle'); setHasDraft(event.target.value.length > 0); }} />
-      {canCopy && hasDraft && <div className="draft-actions"><Button variant="secondary" onClick={copyDraft}>{copy.copy}</Button></div>}
+      {hasDraft && <div className="draft-actions"><Button variant="secondary" onClick={copyDraft}>{copy.copy}</Button></div>}
       <p role="status" className="field-hint">{copyState === 'copied' ? copy.copied : copyState === 'failed' ? copy.copyFailed : ''}</p>
     </div>
     <fieldset className="assessment-criteria"><legend>{copy.criteria}</legend><p>{copy.criteriaHint}</p>

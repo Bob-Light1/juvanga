@@ -21,6 +21,7 @@ Living lessons ([ADR-016](../architecture/decisions/016-living-lessons.md), owne
 - Diagram parts rise in sequence (320 ms, 120 ms stagger, markers pop, check marks draw) when they first scroll into view. Diagrams already on screen at hydration stay at rest.
 - Headings, notes and figures rise in through a CSS scroll timeline, and a 4 px gold bar shows reading progress. Browsers without scroll timelines show static content.
 - Quiz feedback rises in (220 ms), the current step bar grows (600 ms), and the completion sun pops (500 ms).
+- On request, "Voir l’animation" spotlights one diagram part at a time (1.8–5 s each, by reading length), with a pulsing marker ring and a segmented progress bar. Reduced motion keeps the spotlight and drops the movement.
 - Reduced motion removes all of it.
 
 Tests: normal and reduced modes; keyboard and focus changes; 360 px width; throttled CPU; interruption/resume; no unexpected content shift. Reference: https://motion.dev/docs/react-accessibility (consulted on 2026-11-06).

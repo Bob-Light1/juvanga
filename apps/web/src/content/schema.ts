@@ -29,6 +29,20 @@ export const PublicUrlSchema = z.string().max(2_000).refine(value => {
   }
 }, 'Use an absolute HTTPS URL without credentials, whitespace or backslashes');
 
+const tone = z.enum(['good', 'check', 'avoid']);
+export const DiagramSchema = z.discriminatedUnion('layout', [
+  // Numbered markers on a generic assistant drawn by the app; labels are the legend.
+  z.strictObject({ layout: z.literal('interface'), markers: z.array(z.strictObject({ label: shortText, detail: shortText })).length(7) }),
+  z.strictObject({ layout: z.literal('cards'), cards: z.array(z.strictObject({ tone, title: shortText, items: z.array(shortText).min(1).max(6) })).min(1).max(4) }),
+  // Ordered steps; an optional side branch returns to the step it follows.
+  z.strictObject({
+    layout: z.literal('steps'),
+    steps: z.array(z.strictObject({ label: shortText, detail: shortText.optional() })).min(2).max(6),
+    branch: z.strictObject({ after: z.number().int().min(0).max(5), label: shortText, detail: shortText }).optional(),
+  }).refine(figure => !figure.branch || figure.branch.after < figure.steps.length - 1, { message: 'A branch must follow a step that is not the last', path: ['branch', 'after'] }),
+  z.strictObject({ layout: z.literal('checklist'), items: z.array(shortText).min(2).max(8) }),
+]);
+
 export const BlockSchema = z.discriminatedUnion('type', [
   z.strictObject({
     type: z.literal('image'), id: ContentIdSchema,
@@ -47,6 +61,16 @@ export const BlockSchema = z.discriminatedUnion('type', [
     type: z.literal('lesson-link'), id: ContentIdSchema, text: shortText,
     courseId: ContentIdSchema, courseVersion: version, lessonId: ContentIdSchema,
   }),
+  // ADR-016: diagrams are drawn by app code from plain-text content; no SVG or markup comes from content.
+  z.strictObject({ type: z.literal('diagram'), id: ContentIdSchema, title: shortText, figure: DiagramSchema }),
+  // ADR-016: an immediate-feedback check whose answers are never stored.
+  z.strictObject({
+    type: z.literal('quiz'), id: ContentIdSchema, question: shortText.optional(),
+    options: z.array(shortText).min(2).max(4),
+    items: z.array(z.strictObject({
+      id: ContentIdSchema, text: shortText, answer: z.number().int().min(0).max(3), explanation: shortText,
+    })).min(1).max(8),
+  }).refine(quiz => quiz.items.every(item => item.answer < quiz.options.length), { message: 'Each answer must index an existing option', path: ['items'] }),
 ]);
 
 const blocks = z.array(BlockSchema).min(1).max(100);
@@ -63,19 +87,24 @@ export const ExerciseSchema = z.strictObject({
   prompt: text,
   instructions: z.array(text).min(1).max(30),
   rubric: RubricSchema,
+  // ADR-016 (schema 3): optional practice blocks shown between the instructions and the draft field.
+  activity: blocks.optional(),
   workedSolution: blocks,
 });
 export const LessonSchema = z.strictObject({
   id: ContentIdSchema,
   title: shortText,
   objectives: z.array(shortText).min(1).max(20),
+  // ADR-016 (schema 3): estimated reading and practice time, and the question this lesson answers.
+  minutes: z.number().int().min(1).max(120).optional(),
+  hook: shortText.optional(),
   blocks,
   example: blocks,
   exercise: ExerciseSchema,
 });
 
 export const CourseSchema = z.strictObject({
-  schemaVersion: z.union([z.literal(1), z.literal(2)]),
+  schemaVersion: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   id: ContentIdSchema,
   version,
   status: z.enum(['draft', 'review', 'published', 'archived']),
@@ -101,7 +130,9 @@ export const CourseSchema = z.strictObject({
     ids.add(id);
   };
   claim(course.id, ['id']);
-  const requireVersion2 = (block: z.infer<typeof BlockSchema>, path: (string | number)[]) => {
+  const checkBlock = (block: z.infer<typeof BlockSchema>, path: (string | number)[]) => {
+    if ((block.type === 'diagram' || block.type === 'quiz') && course.schemaVersion < 3) context.addIssue({ code: 'custom', path, message: 'Diagrams and quizzes require schemaVersion 3' });
+    if (block.type === 'quiz') block.items.forEach((item, ii) => claim(item.id, [...path, 'items', ii, 'id']));
     if (course.schemaVersion !== 1) return;
     if (block.type === 'image') context.addIssue({ code: 'custom', path, message: 'Images require schemaVersion 2' });
     if (block.type === 'note' && (block.tone === 'tip' || block.tone === 'try')) context.addIssue({ code: 'custom', path, message: 'Tip and try notes require schemaVersion 2' });
@@ -115,16 +146,24 @@ export const CourseSchema = z.strictObject({
       for (const field of ['blocks', 'example'] as const) {
         lesson[field].forEach((block, bi) => {
           claim(block.id, [...lp, field, bi, 'id']);
-          requireVersion2(block, [...lp, field, bi]);
+          checkBlock(block, [...lp, field, bi]);
         });
       }
+      if (course.schemaVersion < 3) {
+        for (const field of ['minutes', 'hook'] as const) if (lesson[field] !== undefined) context.addIssue({ code: 'custom', path: [...lp, field], message: 'Lesson minutes and hook require schemaVersion 3' });
+        if (lesson.exercise.activity) context.addIssue({ code: 'custom', path: [...lp, 'exercise', 'activity'], message: 'Exercise activities require schemaVersion 3' });
+      }
+      lesson.exercise.activity?.forEach((block, bi) => {
+        claim(block.id, [...lp, 'exercise', 'activity', bi, 'id']);
+        checkBlock(block, [...lp, 'exercise', 'activity', bi]);
+      });
       claim(lesson.exercise.id, [...lp, 'exercise', 'id']);
       claim(lesson.exercise.rubric.id, [...lp, 'exercise', 'rubric', 'id']);
       lesson.exercise.rubric.criteria.forEach((criterion, ci) =>
         claim(criterion.id, [...lp, 'exercise', 'rubric', 'criteria', ci, 'id']));
       lesson.exercise.workedSolution.forEach((block, bi) => {
         claim(block.id, [...lp, 'exercise', 'workedSolution', bi, 'id']);
-        requireVersion2(block, [...lp, 'exercise', 'workedSolution', bi]);
+        checkBlock(block, [...lp, 'exercise', 'workedSolution', bi]);
       });
     });
   });
@@ -154,3 +193,4 @@ export type Course = z.infer<typeof CourseSchema>;
 export type Lesson = z.infer<typeof LessonSchema>;
 export type Exercise = z.infer<typeof ExerciseSchema>;
 export type Rubric = z.infer<typeof RubricSchema>;
+export type DiagramFigure = z.infer<typeof DiagramSchema>;

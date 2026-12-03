@@ -24,7 +24,7 @@ function library(t, documents = readerFixtures()) {
   return root;
 }
 
-test('unchanged schema 1 and explicit schema 2 coexist; schema 1 stays text-only', () => {
+test('unchanged schema 1 and explicit later schemas coexist; schema 1 stays text-only', () => {
   assert.ok(CourseSchema.safeParse(older).success);
   assert.ok(CourseSchema.safeParse(current).success);
   for (const group of ['blocks', 'example', 'workedSolution']) {
@@ -35,7 +35,7 @@ test('unchanged schema 1 and explicit schema 2 coexist; schema 1 stays text-only
     assert.equal(result.success, false);
     assert.ok(result.error.issues.some(issue => /schemaVersion 2/.test(issue.message)));
   }
-  assert.equal(CourseSchema.safeParse({ ...current, schemaVersion: 3 }).success, false);
+  assert.equal(CourseSchema.safeParse({ ...current, schemaVersion: 4 }).success, false);
 });
 
 for (const [field, values] of [
@@ -55,9 +55,11 @@ test('reader projection excludes exercises, rubrics, solutions and editorial fie
   assert.equal(courses.length, 2);
   assert.deepEqual(Object.keys(courses[1]).sort(), ['id', 'version', 'title', 'modules'].sort());
   for (const course of courses) for (const lesson of readingLessons(course)) {
-    assert.deepEqual(Object.keys(lesson).sort(), ['id', 'title', 'objectives', 'blocks', 'example'].sort());
+    // ADR-016: minutes and hook are reading metadata; exercises and activities stay out.
+    const expected = course.version === 1 ? ['id', 'title', 'objectives', 'blocks', 'example'] : ['id', 'title', 'objectives', 'minutes', 'blocks', 'example', ...(lesson.hook ? ['hook'] : [])];
+    assert.deepEqual(Object.keys(lesson).sort(), expected.sort());
   }
-  assert.doesNotMatch(JSON.stringify(courses), /workedSolution|reviewedAt|rubric|fixture-solution/);
+  assert.doesNotMatch(JSON.stringify(courses), /workedSolution|reviewedAt|rubric|fixture-solution|activity/);
 });
 
 test('reader accepts only published French courses and never loads discovery drafts', t => {

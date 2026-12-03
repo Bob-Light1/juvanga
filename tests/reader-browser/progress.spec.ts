@@ -27,7 +27,7 @@ for (const width of [360, 1280]) test(`refuse, opt in, resume after reload and e
   await page.screenshot({ path: testInfo.outputPath('saved-reading.png'), fullPage: true });
   await page.getByRole('link', { name: 'Reprendre la lecture', exact: true }).click();
   await expect(page).toHaveURL(lesson);
-  await page.getByRole('link', { name: 'Pratiquer et s’auto-évaluer' }).click();
+  await page.getByRole('link', { name: 'Faire l’exercice' }).click();
   await page.getByRole('textbox').fill('Réponse de test qui ne doit jamais être conservée');
   await page.getByRole('checkbox').first().check();
   const raw = (await page.evaluate(key => localStorage.getItem(key), key))!;
@@ -94,8 +94,8 @@ for (const operation of ['getItem', 'setItem', 'removeItem']) test(`storage ${op
     await expect(page.getByText('L’effacement n’a pas pu être confirmé', { exact: false })).toBeVisible();
     expect(await page.evaluate(key => localStorage.getItem(key), key)).not.toBeNull();
   } else await expect(page.locator('.progress-controls [role="status"]')).toContainText(operation === 'getItem' ? 'Le stockage de ce navigateur est indisponible' : 'La reprise n’a pas pu être enregistrée');
-  await page.getByRole('link', { name: 'Pratiquer et s’auto-évaluer' }).click();
+  await page.getByRole('link', { name: 'Faire l’exercice' }).click();
   await page.getByRole('textbox').fill('Essai toujours possible');
-  await page.locator('summary').click();
+  await page.locator('.worked-solution summary').click();
   await expect(page.getByRole('heading', { name: 'Un exemple de corrigé' })).toBeVisible();
 });

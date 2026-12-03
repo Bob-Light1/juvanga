@@ -16,6 +16,20 @@ const list = items => quote(items.map((item, i) => `${i + 1}. ${escapeText(item)
 
 const noteLabels = { tip: 'Astuce', try: 'Essayez' };
 
+const toneLabels = { good: 'vert', check: 'or', avoid: 'rouge' };
+function renderFigure(figure) {
+  switch (figure.layout) {
+    case 'interface': return quote(figure.markers.map((marker, index) => `${index + 1}. **${escapeText(marker.label)}** ${escapeText(marker.detail)}`).join('\n'));
+    case 'cards': return quote(figure.cards.map(card => `- **${escapeText(card.title)}** (${toneLabels[card.tone]}) : ${card.items.map(escapeText).join(' ; ')}`).join('\n'));
+    case 'steps': return quote([
+      ...figure.steps.map((step, index) => `${index + 1}. **${escapeText(step.label)}**${step.detail ? ` — ${escapeText(step.detail)}` : ''}`),
+      ...(figure.branch ? [`- Branch after step ${figure.branch.after + 1}: **${escapeText(figure.branch.label)}** ${escapeText(figure.branch.detail)}`] : []),
+    ].join('\n'));
+    case 'checklist': return quote(figure.items.map(item => `- [ ] ${escapeText(item)}`).join('\n'));
+    default: throw new Error(`Unsupported diagram layout: ${figure.layout}`);
+  }
+}
+
 function renderBlocks(blocks, draft) {
   return blocks.map(block => {
     switch (block.type) {
@@ -33,6 +47,11 @@ function renderBlocks(blocks, draft) {
         `${block.ordered ? `${index + 1}.` : '-'} ${escapeText(item)}`).join('\n'));
       case 'link': return quoteText(`${block.text} — ${block.url}`);
       case 'lesson-link': return quoteText(`${block.text} — ${block.courseId}@${block.courseVersion}/${block.lessonId}`);
+      case 'diagram': return [quoteText(`Animated diagram (${block.figure.layout}) — ${block.title}`), renderFigure(block.figure)].join('\n>\n');
+      case 'quiz': return [
+        quoteText(`Quiz — ${block.question ?? 'Vérifiez votre compréhension'} (choix : ${block.options.join(' / ')})`),
+        quote(block.items.map((item, index) => `${index + 1}. ${escapeText(item.text)} → **${escapeText(block.options[item.answer])}**. ${escapeText(item.explanation)}`).join('\n')),
+      ].join('\n>\n');
       default: throw new Error(`Unsupported review block: ${block.type}`);
     }
   }).join('\n\n');
@@ -59,10 +78,12 @@ export function renderCourseReview(course, draft = drafts[0]) {
     sections.push(
       `## Lesson ${number}`,
       quote(`## ${escapeText(lesson.title)}`),
+      ...(lesson.minutes || lesson.hook ? [quoteText([lesson.minutes ? `Environ ${lesson.minutes} min` : '', lesson.hook ? `Accroche : ${lesson.hook}` : ''].filter(Boolean).join(' · '))] : []),
       '### Objectives', list(lesson.objectives),
       '### Teaching content', renderBlocks(lesson.blocks, draft),
       '### Guided example', renderBlocks(lesson.example, draft),
       '### Exercise', quoteText(lesson.exercise.prompt), list(lesson.exercise.instructions),
+      ...(lesson.exercise.activity ? [renderBlocks(lesson.exercise.activity, draft)] : []),
       '### Self-assessment criteria', list(lesson.exercise.rubric.criteria.map(criterion => criterion.description)),
       '### Worked solution — read after attempting the exercise', renderBlocks(lesson.exercise.workedSolution, draft),
     );

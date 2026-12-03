@@ -1,6 +1,6 @@
 import type { ContentBlock, Course, Lesson } from './schema.ts';
 
-export type ReadingLesson = Pick<Lesson, 'id' | 'title' | 'objectives' | 'blocks' | 'example'>;
+export type ReadingLesson = Pick<Lesson, 'id' | 'title' | 'objectives' | 'minutes' | 'hook' | 'blocks' | 'example'>;
 export type ReadingCourse = Pick<Course, 'id' | 'version' | 'title'> & {
   modules: { id: string; title: string; lessons: ReadingLesson[] }[];
 };
@@ -13,6 +13,8 @@ export function toReadingCourse(course: Course): ReadingCourse {
       id: module.id, title: module.title,
       lessons: module.lessons.map(lesson => ({
         id: lesson.id, title: lesson.title, objectives: lesson.objectives,
+        ...(lesson.minutes === undefined ? {} : { minutes: lesson.minutes }),
+        ...(lesson.hook === undefined ? {} : { hook: lesson.hook }),
         blocks: lesson.blocks, example: lesson.example,
       })),
     })),

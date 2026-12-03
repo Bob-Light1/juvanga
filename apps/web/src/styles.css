@@ -251,3 +251,158 @@ input.field-input:read-only { background: var(--color-sand); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ADR-016 living lessons (owner review, 2026-12-03). Motion uses transform and opacity only. */
+.more summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: var(--space-1); }
+.more p { margin-top: 0; color: var(--color-muted); }
+.progress-controls-compact { padding: var(--space-4) var(--space-6); margin-block: var(--space-6); }
+.progress-controls-compact h2 { font-size: 1rem; line-height: 1.4; margin-bottom: var(--space-1); }
+.outline-narrow { display: none; }
+.outline-narrow summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; }
+@media (max-width: 800px) {
+  .outline-wide { display: none; }
+  .outline-narrow { display: block; }
+  .reader-outline .reader-course-title { margin-block: var(--space-1); }
+}
+.progress-controls-compact .progress-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.progress-controls-compact .button { min-height: 44px; padding: var(--space-2) var(--space-4); font-size: .95rem; }
+.progress-controls-compact [role="status"] { font-size: .9rem; color: var(--color-muted); margin-block: var(--space-1) var(--space-3); }
+
+.lesson-header .lesson-step { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+.lesson-minutes { text-transform: none; letter-spacing: 0; background: var(--color-white); }
+.lesson-steps { display: flex; gap: var(--space-1); max-width: 360px; }
+.lesson-steps span { flex: 1; height: 6px; border-radius: 3px; background: var(--color-white); border: 1px solid var(--color-border); }
+.lesson-steps [data-state="done"] { background: var(--color-night); border-color: var(--color-night); }
+.lesson-steps [data-state="current"] { background: var(--color-gold); border-color: var(--color-night); transform-origin: left; animation: juv-grow 600ms var(--ease-standard) backwards; }
+.lesson-header h1 { margin-top: var(--space-4); }
+@keyframes juv-grow { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes juv-pop { 0% { opacity: 0; transform: scale(.6); } 70% { opacity: 1; transform: scale(1.08); } 100% { transform: none; } }
+
+.reading-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .reading-progress { display: block; position: fixed; inset: 0 0 auto; z-index: 30; height: 4px; background: var(--color-gold); transform-origin: left; transform: scaleX(0); animation: juv-reading linear both; animation-timeline: scroll(root); }
+  @keyframes juv-reading { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .lesson-body > .lesson-note, .lesson-body > .lesson-image, .lesson-body > .quiz, .lesson-body > h2, .lesson-body > h3 { animation: juv-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+  }
+}
+
+.diagram { margin: var(--space-8) 0; padding: var(--space-6); background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+.diagram-title { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; line-height: 1.2; margin: 0 0 var(--space-4); }
+.diagram-badge { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--color-gold); border: 2px solid var(--color-night); font-weight: 700; line-height: 1; }
+.diagram ul, .diagram ol { list-style: none; margin: 0; padding: 0; }
+.diagram li { padding-block: 0; }
+.diagram-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.diagram-interface { display: grid; grid-template-columns: minmax(0, 240px) 1fr; gap: var(--space-6); align-items: start; }
+.diagram-phone { width: 100%; height: auto; }
+.phone-body { fill: var(--color-sand); stroke: var(--color-night); stroke-width: 3; }
+.phone-line { fill: none; stroke: var(--color-night); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.phone-chip { fill: var(--color-white); stroke: var(--color-border); stroke-width: 2; }
+.phone-bubble { fill: var(--color-white); }
+.phone-text rect { fill: var(--color-border); opacity: .45; }
+.phone-input { fill: var(--color-white); stroke: var(--color-border); stroke-width: 2; }
+.phone-send { fill: var(--color-night); }
+.phone-marker circle { fill: var(--color-gold); stroke: var(--color-night); stroke-width: 2.5; }
+.phone-marker text { font: 700 17px var(--font-body); fill: var(--color-night); }
+.phone-marker { transform-box: fill-box; transform-origin: center; }
+.diagram-legend li, .diagram-checklist li { display: flex; gap: var(--space-3); align-items: flex-start; padding-block: var(--space-2); }
+.diagram-cards { display: grid; gap: var(--space-4); }
+.diagram-card { padding: var(--space-4) var(--space-6); border: 3px solid var(--color-night); border-radius: var(--radius-md); }
+.diagram-card-good { border-color: var(--color-leaf); }
+.diagram-card-check { border-color: var(--color-gold); }
+.diagram-card-avoid { border-color: var(--color-danger); }
+.diagram-card-title { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-2); font-weight: 700; font-size: 1.1rem; }
+.diagram-card li { position: relative; padding: var(--space-1) 0 var(--space-1) var(--space-6); }
+.diagram-card li::before { content: ''; position: absolute; left: 4px; top: .85em; width: 8px; height: 8px; border-radius: 50%; background: var(--color-night); }
+.diagram-tone-icon { flex: none; fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.diagram-tone-icon-good { stroke: var(--color-leaf); }
+.diagram-tone-icon-check { stroke: var(--color-warning); }
+.diagram-tone-icon-avoid { stroke: var(--color-danger); }
+.diagram-steps li { position: relative; display: grid; grid-template-columns: 32px 1fr; gap: var(--space-3) var(--space-4); padding-bottom: var(--space-6); }
+.diagram-steps li:not(:last-child)::after { content: ''; position: absolute; left: 15px; top: 36px; bottom: 4px; width: 3px; border-radius: 2px; background: var(--color-night); transform-origin: top; }
+.diagram-step-text strong { display: block; font-size: 1.1rem; }
+.diagram-step-text span { display: block; font-style: italic; color: var(--color-muted); }
+.diagram-branch { grid-column: 2; display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-3) var(--space-4); border: 2px dashed var(--color-danger); border-radius: var(--radius-md); background: var(--color-sand); }
+.diagram-loop { flex: none; fill: none; stroke: var(--color-danger); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.diagram-checklist svg { flex: none; fill: var(--color-white); stroke: var(--color-leaf); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.diagram-checklist path { fill: none; }
+@media (max-width: 700px) {
+  .diagram, .quiz { padding: var(--space-4); }
+  .quiz-option { font-size: .92rem; }
+  .diagram-interface { grid-template-columns: 1fr; }
+  .diagram-phone { max-width: 220px; margin-inline: auto; }
+}
+/* Entrance: hidden only while off screen after hydration ("ready"), then played once. */
+.diagram[data-motion="ready"] .diagram-anim { opacity: 0; }
+.diagram[data-motion="ready"] .diagram-draw { stroke-dashoffset: 1; }
+.diagram[data-motion="play"] .diagram-anim { animation: juv-rise 320ms var(--ease-standard) backwards; }
+.diagram[data-motion="play"] .phone-marker { animation-name: juv-pop; }
+.diagram[data-motion="play"] .diagram-draw { animation: juv-draw 420ms var(--ease-standard) backwards; }
+.diagram[data-motion="play"] .diagram-steps li:not(:last-child)::after { animation: juv-grow-y 300ms var(--ease-standard) backwards; }
+@keyframes juv-grow-y { from { transform: scaleY(0); } to { transform: none; } }
+.diagram-delay-1 { animation-delay: 120ms !important; } .diagram-delay-2 { animation-delay: 240ms !important; }
+.diagram-delay-3 { animation-delay: 360ms !important; } .diagram-delay-4 { animation-delay: 480ms !important; }
+.diagram-delay-5 { animation-delay: 600ms !important; } .diagram-delay-6 { animation-delay: 720ms !important; }
+.diagram-delay-7 { animation-delay: 840ms !important; } .diagram-delay-8 { animation-delay: 960ms !important; }
+.diagram-delay-9 { animation-delay: 1080ms !important; }
+.diagram[data-motion="play"] .diagram-checklist .diagram-delay-1 .diagram-draw { animation-delay: 260ms; }
+.diagram[data-motion="play"] .diagram-checklist .diagram-delay-2 .diagram-draw { animation-delay: 380ms; }
+.diagram[data-motion="play"] .diagram-checklist .diagram-delay-3 .diagram-draw { animation-delay: 500ms; }
+.diagram[data-motion="play"] .diagram-checklist .diagram-delay-4 .diagram-draw { animation-delay: 620ms; }
+.diagram[data-motion="play"] .diagram-checklist .diagram-delay-5 .diagram-draw { animation-delay: 740ms; }
+.diagram[data-motion="play"] .diagram-checklist .diagram-delay-6 .diagram-draw { animation-delay: 860ms; }
+@media print { .diagram .diagram-anim { opacity: 1 !important; } }
+
+.quiz { margin-block: var(--space-8); padding: var(--space-6); background: var(--color-white); border: 2px solid var(--color-night); border-radius: var(--radius-lg); }
+.quiz-label { display: flex; align-items: center; font-weight: 700; margin-top: 0; }
+.quiz-item { margin: var(--space-4) 0 0; padding: var(--space-4) 0 0; border: 0; border-top: 1px solid var(--color-border); min-width: 0; }
+.quiz-item legend { float: left; width: 100%; padding: 0; font-weight: 600; margin-bottom: var(--space-3); }
+.quiz-options { clear: both; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.quiz-option { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: var(--space-1) var(--space-3); border: 2px solid var(--color-border); border-radius: 100px; cursor: pointer; background: var(--color-sand); transition: border-color var(--duration-fast), background-color var(--duration-fast); }
+.quiz-option:has(input:checked) { border-color: var(--color-night); background: var(--color-white); font-weight: 600; }
+.quiz-option input { accent-color: var(--color-night); width: 18px; height: 18px; margin: 0; }
+.quiz-item[data-state="right"] .quiz-option:has(input:checked) { border-color: var(--color-leaf); }
+.quiz-item[data-state="wrong"] .quiz-option:has(input:checked) { border-color: var(--color-danger); border-style: dashed; }
+.quiz-feedback:empty { display: none; }
+.quiz-feedback { margin: var(--space-3) 0 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); background: var(--color-sand); animation: juv-rise 220ms var(--ease-standard) backwards; }
+.quiz-item[data-state="right"] .quiz-feedback strong { color: var(--color-leaf); }
+.quiz-item[data-state="wrong"] .quiz-feedback strong { color: var(--color-danger); }
+.quiz-score { display: flex; align-items: center; font-weight: 600; margin-block: var(--space-4) 0; }
+.quiz-score-icon { animation: juv-pop 300ms var(--ease-standard) backwards; }
+.quiz-answers { margin-top: var(--space-4); }
+.quiz-answers summary { min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: var(--space-1); }
+
+.lesson-practice, .offer-bridge { margin-block: var(--space-8); padding: var(--space-6); border-radius: var(--radius-lg); }
+.lesson-next { flex: 1 1 100%; padding: var(--space-6); border-radius: var(--radius-lg); background: var(--color-white); border-left: 6px solid var(--color-gold); }
+.lesson-next .button { margin-top: var(--space-4); width: 100%; }
+.lesson-practice { background: var(--color-night); color: var(--color-sand); }
+.lesson-practice .button { background: var(--color-gold); color: var(--color-night); border-color: var(--color-gold); }
+.lesson-practice-title { display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; margin: 0; }
+.lesson-practice .icon-line { stroke: var(--color-sand); }
+.offer-bridge { border: 2px dashed var(--color-gold); background: var(--color-white); }
+.offer-bridge .eyebrow, .lesson-next .eyebrow { margin: 0 0 var(--space-2); color: var(--color-muted); }
+.lesson-next-hook { margin: 0; font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; line-height: 1.3; }
+.course-end { margin-block: var(--space-12); padding: var(--space-8); text-align: center; background: var(--color-night); color: var(--color-sand); border-radius: var(--radius-lg); }
+.course-end p { margin-inline: auto; }
+.course-end h2 { margin-top: var(--space-2); }
+.course-end .button { background: var(--color-gold); color: var(--color-night); border-color: var(--color-gold); }
+.course-end-sun { fill: var(--color-gold); stroke: var(--color-gold); stroke-width: 4; stroke-linecap: round; animation: juv-pop 500ms var(--ease-standard) backwards; }
+.course-end-sun path { transform-box: view-box; animation: juv-fade 400ms 200ms var(--ease-standard) backwards; }
+
+.button-stack { flex-direction: column; gap: var(--space-1); }
+.draft-actions { margin-top: var(--space-3); }
+.exercise-reset { margin-block: var(--space-6); }
+.exercise-reset p { margin-bottom: var(--space-3); font-weight: 600; }
+.link-button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--color-muted); text-decoration: underline; text-underline-offset: var(--space-1); }
+.assessment-feedback[data-state="declared"] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); padding: var(--space-4); border-radius: var(--radius-md); background: var(--color-white); border: 2px solid var(--color-leaf); }
+.assessment-celebrate { animation: juv-pop 300ms var(--ease-standard) backwards; }
+
+.offer-page { max-width: 75ch; }
+.offer-list { list-style: none; padding: 0; }
+.offer-list li { display: flex; gap: var(--space-2); align-items: flex-start; }
+.offer-prices { margin: 0; }
+.offer-prices div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-6); padding-block: var(--space-3); border-bottom: 1px solid var(--color-border); }
+.offer-prices dd { margin: 0; font-weight: 700; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .lesson-steps [data-state="current"], .quiz-feedback, .quiz-score-icon, .course-end-sun, .course-end-sun path, .assessment-celebrate { animation: none; }
+}

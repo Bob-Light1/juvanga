@@ -27,4 +27,6 @@
 
 | [ADR-015](015-light-illustrations.md) | Automatic lightweight illustrations and icon callouts | Adopted for JUV-117; amends ADR-010 image loading |
 
+| [ADR-016](016-living-lessons.md) | Inline diagrams, quizzes and lesson rhythm (schema 3) | Adopted for JUV-117; narrows the ADR-010 SVG exclusion and replaces ADR-015 diagrams |
+
 Create a new decision to supersede an old one; do not rewrite history. Template: `docs/templates/ADR.md`.

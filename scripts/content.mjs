@@ -74,6 +74,7 @@ export function validatePublicContent(directory = publicContentDirectory) {
         { blocks: lesson.blocks, path: ['blocks'] },
         { blocks: lesson.example, path: ['example'] },
         { blocks: lesson.exercise.workedSolution, path: ['exercise', 'workedSolution'] },
+        { blocks: lesson.exercise.activity ?? [], path: ['exercise', 'activity'] },
       ];
       for (const group of groups) group.blocks.forEach((block, bi) => {
         if (block.type !== 'lesson-link') return;
@@ -91,7 +92,7 @@ export function validateAutomaticImages(courses, mediaDirectory = publicMediaDir
   for (const course of courses) course.modules.forEach((module, mi) => module.lessons.forEach((lesson, li) => {
     const pages = [
       [['blocks', lesson.blocks], ['example', lesson.example]],
-      [['exercise.workedSolution', lesson.exercise.workedSolution]],
+      [['exercise.activity', lesson.exercise.activity ?? []], ['exercise.workedSolution', lesson.exercise.workedSolution]],
     ];
     for (const page of pages) {
       let total = 0;

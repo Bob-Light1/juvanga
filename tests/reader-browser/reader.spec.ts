@@ -24,7 +24,11 @@ for (const width of [360, 1280]) test(`entire course by keyboard, exact versions
   for (let number = 1; number <= 3; number++) {
     await expect(page).toHaveURL(lesson(number));
     await expect(page.locator('#main')).toBeFocused();
-    await expect(page.locator('[aria-current="page"]').filter({ hasText: ['Lire les notes', 'Préparer une action', 'Vérifier le résultat'][number - 1] })).toBeVisible();
+    await expect(page.locator('#lesson-title')).toHaveText(['Lire les notes', 'Préparer une action', 'Vérifier le résultat'][number - 1]);
+    await expect(page.getByText(`Étape ${number} sur 3`, { exact: false })).toBeVisible();
+    // Phones fold the outline; wide screens show the current lesson in it.
+    if (width > 800) await expect(page.locator('.outline-wide [aria-current="page"]')).toBeVisible();
+    else await expect(page.getByText('Voir les 3 étapes du parcours')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
     await expect(page.locator('audio, video, iframe')).toHaveCount(0);
@@ -104,15 +108,15 @@ test('requested illustration survives slow network, failure and keyboard retry',
   await button.focus();
   await page.keyboard.press('Enter');
   await expect(button).toHaveAttribute('aria-busy', 'true');
-  await expect(figure.getByRole('status')).toHaveText('Chargement de l’illustration…');
+  await expect(figure.getByRole('status')).toHaveText('Chargement de l’image…');
   await expect(page.getByRole('navigation', { name: 'Passer à une autre leçon' }).locator('[rel="next"]')).toBeVisible();
   release!();
-  await expect(button).toHaveText('Réessayer l’illustration');
+  await expect(button).toHaveText('Réessayer d’afficher l’image');
   await expect(button).toBeFocused();
-  await expect(figure.getByRole('status')).toContainText('L’illustration est indisponible');
+  await expect(figure.getByRole('status')).toContainText('L’image n’a pas pu se charger');
   await page.keyboard.press('Enter');
   await expect(figure.getByRole('img')).toHaveAttribute('alt', 'Schéma fictif : une note mène à une action.');
-  await expect(figure.getByRole('status')).toHaveText('Illustration chargée.');
+  await expect(figure.getByRole('status')).toHaveText('Image affichée.');
   expect(await figure.locator('img').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   expect(requests).toBe(2);
   await expect(button).toBeFocused();
@@ -137,8 +141,8 @@ test('automatic illustration is prerendered, shown without action and recovers f
   const figure = page.locator('#block-reader-auto-illustration');
   await figure.scrollIntoViewIfNeeded();
   await expect(figure.getByText('Schéma fictif affiché automatiquement.', { exact: true })).toBeVisible();
-  await expect(figure.getByRole('status')).toContainText('L’illustration est indisponible');
-  const retry = figure.getByRole('button', { name: 'Réessayer l’illustration' });
+  await expect(figure.getByRole('status')).toContainText('L’image n’a pas pu se charger');
+  const retry = figure.getByRole('button', { name: 'Réessayer d’afficher l’image' });
   await retry.focus();
   await page.keyboard.press('Enter');
   await expect(figure.getByRole('img')).toHaveAttribute('alt', 'Schéma fictif affiché automatiquement.');

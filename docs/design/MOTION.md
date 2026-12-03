@@ -16,4 +16,11 @@ Animate mainly transform and opacity; no height transitions on long lists. No an
 
 Orientation motion (JUV-115, owner-selected "lively" level, 2026-11-26): the home loop steps rise 10 px and fade in with a 90 ms stagger (220 ms each), course cards lift 2 px on hover/focus (120 ms) and the worked-solution check draws in 300 ms when opened. These are CSS keyframes, not Motion components, so prerendered and no-JavaScript pages show complete content at rest; the public CSP forbids inline style attributes, so delays live in the stylesheet. Reduced motion keeps an immediate fade only.
 
+Living lessons ([ADR-016](../architecture/decisions/016-living-lessons.md), owner review 2026-12-03):
+
+- Diagram parts rise in sequence (320 ms, 120 ms stagger, markers pop, check marks draw) when they first scroll into view. Diagrams already on screen at hydration stay at rest.
+- Headings, notes and figures rise in through a CSS scroll timeline, and a 4 px gold bar shows reading progress. Browsers without scroll timelines show static content.
+- Quiz feedback rises in (220 ms), the current step bar grows (600 ms), and the completion sun pops (500 ms).
+- Reduced motion removes all of it.
+
 Tests: normal and reduced modes; keyboard and focus changes; 360 px width; throttled CPU; interruption/resume; no unexpected content shift. Reference: https://motion.dev/docs/react-accessibility (consulted on 2026-11-06).

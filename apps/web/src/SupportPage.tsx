@@ -1,10 +1,10 @@
 import { Link } from 'react-router';
 import { messages } from './i18n/index.ts';
 import { ActionLink } from './components/ui.tsx';
+// Contact identifiers are not translated or pseudo-localized.
+import { supportEmail } from './contact.ts';
 
 const copy = messages.support;
-// Contact identifiers are not translated or pseudo-localized.
-const supportEmail = 'juvangasupport@gmail.com';
 export function SupportPage({ kind }: { kind: 'help' | 'privacy' | 'feedback' }) {
   const sections = kind === 'help' ? copy.helpSections : kind === 'privacy' ? copy.privacySections : [];
   return <article className="page-intro support-page">

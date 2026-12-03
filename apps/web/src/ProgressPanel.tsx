@@ -7,15 +7,17 @@ import { progressStore, useProgress } from './progress/use-progress.ts';
 
 const copy = messages.progress;
 
-export function ProgressControls() {
+// On lesson pages the controls stay to one sentence; the full explanation is one tap away.
+export function ProgressControls({ compact = false }: { compact?: boolean }) {
   const state = useProgress();
   const panel = useRef<HTMLElement>(null);
   function act(action: () => unknown) {
     action();
     requestAnimationFrame(() => panel.current?.focus({ preventScroll: true }));
   }
-  return <section ref={panel} tabIndex={-1} className="progress-controls" aria-labelledby="progress-controls-title">
-    <h2 id="progress-controls-title">{copy.controlsTitle}</h2><p>{copy.privacy}</p>
+  return <section ref={panel} tabIndex={-1} className={`progress-controls${compact ? ' progress-controls-compact' : ''}`} aria-labelledby="progress-controls-title">
+    <h2 id="progress-controls-title">{compact ? copy.compactTitle : copy.controlsTitle}</h2>
+    {compact ? <details className="more"><summary>{copy.more}</summary><p>{copy.privacy}</p></details> : <p>{copy.privacy}</p>}
     {state.status === 'loading' ? <p>{copy.noScript}</p> : state.status === 'disabled' ? <>
       <p role="status">{state.notice === 'cleared' ? copy.cleared : state.declined ? copy.declined : copy.disabled}</p>
       <div className="progress-actions"><Button onClick={() => act(progressStore.enable)}>{copy.enable}</Button>

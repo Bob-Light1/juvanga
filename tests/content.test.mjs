@@ -232,3 +232,66 @@ test('automatic images share one page budget per lesson and per worked solution'
   validateAutomaticImages([version2(full, [autoImage('d-solution', '/media/d.webp')])], directory);
   assert.throws(() => validateAutomaticImages([version2([...full, autoImage('d-image', '/media/d.webp')])], directory), /exceed 122880 bytes/);
 });
+
+// ADR-016: schema 3 blocks and lesson fields.
+const schema3 = () => {
+  const course = validCourse();
+  course.schemaVersion = 3;
+  const first = lesson(course);
+  first.minutes = 12;
+  first.hook = 'Une question à laquelle la leçon répond.';
+  first.blocks.push(
+    { type: 'diagram', id: 'fixture-steps', title: 'Étapes', figure: { layout: 'steps', steps: [{ label: 'Lire' }, { label: 'Vérifier', detail: 'Avec la source.' }, { label: 'Utiliser' }], branch: { after: 1, label: 'Une erreur ?', detail: 'Relancez.' } } },
+    { type: 'diagram', id: 'fixture-cards', title: 'Cartes', figure: { layout: 'cards', cards: [{ tone: 'good', title: 'Utile', items: ['Rédiger'] }, { tone: 'avoid', title: 'À éviter', items: ['Décider'] }] } },
+    { type: 'quiz', id: 'fixture-quiz', options: ['Oui', 'Non'], items: [{ id: 'fixture-quiz-a', text: 'Question ?', answer: 1, explanation: 'Parce que.' }] },
+  );
+  first.exercise.activity = [{ type: 'quiz', id: 'fixture-activity', question: 'Classez', options: ['A', 'B', 'C'], items: [{ id: 'fixture-activity-a', text: 'Tâche', answer: 2, explanation: 'Raison.' }] }];
+  return course;
+};
+
+test('schema 3 accepts diagrams, quizzes, lesson minutes and hooks, and exercise activities', () => {
+  const course = CourseSchema.parse(schema3());
+  assert.equal(lesson(course).minutes, 12);
+  assert.equal(lesson(course).exercise.activity[0].type, 'quiz');
+  assert.equal(lesson(course).blocks.at(-1).items[0].answer, 1);
+});
+
+test('schema 1 and 2 reject every schema 3 feature', () => {
+  for (const version of [1, 2]) {
+    const course = schema3();
+    course.schemaVersion = version;
+    const messages = CourseSchema.safeParse(course).error.issues.map(issue => issue.message);
+    assert.ok(messages.includes('Diagrams and quizzes require schemaVersion 3'));
+    assert.ok(messages.includes('Lesson minutes and hook require schemaVersion 3'));
+    assert.ok(messages.includes('Exercise activities require schemaVersion 3'));
+  }
+});
+
+test('quiz answers must exist, quiz item IDs are unique and diagrams accept no markup or unknown layout', () => {
+  const outOfRange = schema3();
+  lesson(outOfRange).blocks.at(-1).items[0].answer = 2;
+  assert.equal(CourseSchema.safeParse(outOfRange).success, false);
+  const duplicate = schema3();
+  lesson(duplicate).exercise.activity[0].items[0].id = 'fixture-quiz-a';
+  assert.ok(CourseSchema.safeParse(duplicate).error.issues.some(issue => issue.message === 'Duplicate ID within this course version'));
+  const markup = schema3();
+  lesson(markup).blocks.find(block => block.id === 'fixture-cards').figure.cards[0].items[0] = '<svg onload="x()">';
+  assert.equal(CourseSchema.safeParse(markup).success, false);
+  const unknown = schema3();
+  lesson(unknown).blocks.find(block => block.id === 'fixture-cards').figure.layout = 'svg';
+  assert.equal(CourseSchema.safeParse(unknown).success, false);
+  const lastBranch = schema3();
+  lesson(lastBranch).blocks.find(block => block.id === 'fixture-steps').figure.branch.after = 2;
+  assert.equal(CourseSchema.safeParse(lastBranch).success, false);
+});
+
+test('the N0 draft uses schema 3, eight lessons and no raster diagram', () => {
+  const draft = CourseSchema.parse(JSON.parse(fs.readFileSync(new URL('../content/drafts/premiers-pas-ia/v1.json', import.meta.url), 'utf8')));
+  const lessons = draft.modules.flatMap(module => module.lessons);
+  assert.equal(draft.schemaVersion, 3);
+  assert.equal(lessons.length, 8);
+  assert.ok(lessons.every(item => item.minutes));
+  assert.ok(lessons.slice(1).every(item => item.hook));
+  const images = lessons.flatMap(item => [...item.blocks, ...item.example, ...item.exercise.workedSolution]).filter(block => block.type === 'image');
+  assert.ok(images.every(image => image.display !== 'auto'));
+});

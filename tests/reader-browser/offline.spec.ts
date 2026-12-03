@@ -15,7 +15,7 @@ test('published exact lessons and exercises reload offline without persisting a 
   expect((await page.reload())?.status()).toBe(200);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Lire les notes');
   await expect.poll(() => page.evaluate(() => scrollY / (document.documentElement.scrollHeight - innerHeight))).toBeGreaterThan(0.4);
-  await page.getByRole('link', { name: 'Pratiquer et s’auto-évaluer' }).click();
+  await page.getByRole('link', { name: 'Faire l’exercice' }).click();
   await page.getByRole('textbox').fill('Offline response must stay ephemeral');
   await page.reload();
   await expect(page.getByRole('textbox')).toHaveValue('');

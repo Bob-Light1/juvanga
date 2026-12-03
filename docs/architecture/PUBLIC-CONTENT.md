@@ -70,12 +70,13 @@ The reader projection excludes exercise instructions, rubrics, worked solutions 
 
 An image must have a meaningful equivalent description, intrinsic dimensions, reviewed rights and a matching raster asset in `apps/web/public/media/`. No remote URL, traversal, SVG, data URL, video or iframe is accepted. Images with `display: "request"` (the default) require an explicit load action and need JavaScript to load. Images with `display: "auto"` ([ADR-015](decisions/015-light-illustrations.md)) are prerendered with lazy loading and appear without JavaScript. The build fails unless each automatic image exists in `apps/web/public/media/` and weighs at most 40 KiB, with at most 120 KiB of automatic images per lesson page or per worked solution. Every image retains its description during failure and offers a retry. Text remains readable with JavaScript disabled. Request images are not checked for existence or bytes, and no image is checked for pixel dimensions, relevance or rights: check those before publication. `tip` and `try` notes render with a decorative icon and their visible label (*Astuce*, *Essayez*).
 
-### Schema 3: diagrams, quizzes and lesson rhythm (ADR-016)
+### Schema 3: diagrams, quizzes, demos and lesson rhythm (ADR-016)
 
 Schema 3 adds the following, all plain text; versions 1 and 2 reject them:
 
 - `diagram` blocks with a title and one of four layouts, drawn by the reader: `interface`, `cards`, `steps` and `checklist`;
 - `quiz` blocks with immediate, unsaved feedback;
+- `demo` blocks: a scripted conversation with marks on exact quotes, played on request and shown complete at rest;
 - lesson `minutes` and `hook`;
 - exercise `activity` blocks.
 

@@ -261,7 +261,7 @@ test('schema 1 and 2 reject every schema 3 feature', () => {
     const course = schema3();
     course.schemaVersion = version;
     const messages = CourseSchema.safeParse(course).error.issues.map(issue => issue.message);
-    assert.ok(messages.includes('Diagrams and quizzes require schemaVersion 3'));
+    assert.ok(messages.includes('Diagrams, quizzes and demos require schemaVersion 3'));
     assert.ok(messages.includes('Lesson minutes and hook require schemaVersion 3'));
     assert.ok(messages.includes('Exercise activities require schemaVersion 3'));
   }
@@ -294,4 +294,23 @@ test('the N0 draft uses schema 3, eight lessons and no raster diagram', () => {
   assert.ok(lessons.slice(1).every(item => item.hook));
   const images = lessons.flatMap(item => [...item.blocks, ...item.example, ...item.exercise.workedSolution]).filter(block => block.type === 'image');
   assert.ok(images.every(image => image.display !== 'auto'));
+});
+
+test('demos accept exact marks only and require schema 3', () => {
+  const demo = () => ({ type: 'demo', id: 'fixture-demo', title: 'Démo', steps: [
+    { kind: 'source', label: 'La note', text: 'Réunion jeudi à 15 h.' },
+    { kind: 'user', text: 'Résumez la note.', attachments: ['note.pdf'] },
+    { kind: 'assistant', text: 'Réunion jeudi à 16 h.', marks: [{ quote: '16 h', tone: 'avoid', note: 'Faux.', sourceQuote: '15 h' }] },
+    { kind: 'new-chat' },
+  ] });
+  const withDemo = change => { const course = schema3(); const block = demo(); change?.(block); lesson(course).blocks.push(block); return CourseSchema.safeParse(course); };
+  assert.equal(withDemo().success, true);
+  assert.equal(withDemo(block => { block.steps[2].marks[0].quote = '17 h'; }).success, false);
+  assert.equal(withDemo(block => { block.steps[2].marks.push({ quote: 'h.', tone: 'good', note: 'Chevauche.' }, { quote: '6 h', tone: 'good', note: 'Chevauche.' }); }).success, false);
+  assert.equal(withDemo(block => { block.steps[2].marks[0].sourceQuote = 'vendredi'; }).success, false);
+  assert.equal(withDemo(block => { block.steps[1].text = 'Résumez <b>la</b> note.'; }).success, false);
+  assert.equal(withDemo(block => { block.steps[1].attachments = ['../secret.pdf']; }).success, false);
+  assert.equal(withDemo(block => { block.steps = [block.steps[0]]; }).success, false);
+  const old = schema3(); old.schemaVersion = 2; lesson(old).blocks.push(demo());
+  assert.ok(CourseSchema.safeParse(old).error.issues.some(issue => issue.message === 'Diagrams, quizzes and demos require schemaVersion 3'));
 });

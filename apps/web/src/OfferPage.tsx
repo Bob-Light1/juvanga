@@ -1,17 +1,24 @@
-import { Link } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { ActionLink } from './components/ui';
 import { Icon } from './components/icons';
 import { supportEmail } from './contact.ts';
-import { n1Prices } from './content/offers.ts';
+import { n1Prices, returnPath } from './content/offers.ts';
 import { formatXaf, messages } from './i18n/index.ts';
 
 const copy = messages.offer;
 
 // DEC-16: an honest presentation of N1. Nothing is on sale; the only action is a waitlist e-mail.
 export function OfferPage({ backTo }: { backTo?: string }) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const from = returnPath(location.state);
+  // Coming from a lesson, "back" is a real Back: the browser returns to the same scroll position.
+  const back = from
+    ? <Link className="text-link" to={from} onClick={event => { if (location.key !== 'default') { event.preventDefault(); navigate(-1); } }}>{copy.backToReading}</Link>
+    : backTo && <Link className="text-link" to={backTo}>{copy.backToCourse}</Link>;
   const mail = `mailto:${supportEmail}?subject=${encodeURIComponent(copy.mailSubject)}&body=${encodeURIComponent(copy.mailBody)}`;
   return <article className="page-intro offer-page" aria-labelledby="offer-title">
-    {backTo && <Link className="text-link" to={backTo}>{copy.backToCourse}</Link>}
+    {back}
     <p className="eyebrow eyebrow-icon"><Icon name="course" />{copy.eyebrow}</p>
     <h1 id="offer-title">{copy.title}</h1>
     <p className="intro">{copy.intro}</p>

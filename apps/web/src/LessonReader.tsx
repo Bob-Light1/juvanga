@@ -8,9 +8,10 @@ import { coursePath } from './content/overview.ts';
 import { lessonLinkPath, lessonPath, readingLessons, type ReadingCourse, type ReadingLesson } from './content/reader.ts';
 import type { ContentBlock } from './content/schema.ts';
 import { exercisePath } from './content/practice.ts';
-import { bridgeFor, offerFor } from './content/offers.ts';
+import { bridgeFor, offerFor, returnState } from './content/offers.ts';
 import { messages } from './i18n/index.ts';
 import { Diagram } from './lesson/Diagram';
+import { Demo } from './lesson/Demo';
 import { Quiz } from './lesson/Quiz';
 
 const copy = messages.reader;
@@ -102,6 +103,7 @@ export function LessonBlocks({ blocks }: { blocks: ContentBlock[] }) {
       case 'lesson-link': return <p key={block.id} id={`block-${block.id}`}><Link className="text-link" to={lessonLinkPath(block)}>{block.text}</Link></p>;
       case 'image': return block.display === 'auto' ? <AutoImage key={block.id} block={block} /> : <LessonImage key={block.id} block={block} />;
       case 'diagram': return <Diagram key={block.id} block={block} />;
+      case 'demo': return <Demo key={block.id} block={block} />;
       case 'quiz': return <Quiz key={block.id} block={block} />;
       default: return unreachable(block);
     }
@@ -147,9 +149,9 @@ export function LessonReader({ course, lesson }: { course: ReadingCourse; lesson
       {bridge !== undefined && offer && <aside className="offer-bridge" aria-labelledby="offer-bridge-title">
         <p className="eyebrow" id="offer-bridge-title">{messages.offer.bridgeLabel}</p>
         <p>{messages.offer.bridges[bridge]}</p>
-        <Link className="text-link" to={offer}>{messages.offer.bridgeLink}</Link>
+        <Link className="text-link" to={offer} state={returnState(lessonPath(course, lesson))}>{messages.offer.bridgeLink}</Link>
       </aside>}
-      {!next && offer && <CourseEnd course={course} offer={offer} />}
+      {!next && offer && <CourseEnd course={course} offer={offer} from={lessonPath(course, lesson)} />}
       <nav className="lesson-pagination" aria-label={copy.pagination}>
         {next ? <div className="lesson-next">
           <p className="eyebrow">{copy.upNext}</p>
@@ -163,7 +165,7 @@ export function LessonReader({ course, lesson }: { course: ReadingCourse; lesson
 }
 
 // DEC-16: the end of a free course presents the next offer honestly, with no countdown or invented scarcity.
-export function CourseEnd({ course, offer }: { course: Pick<ReadingCourse, 'title'>; offer: string }) {
+export function CourseEnd({ course, offer, from }: { course: Pick<ReadingCourse, 'title'>; offer: string; from: string }) {
   const end = messages.offer;
   return <aside className="course-end" aria-labelledby="course-end-title">
     <svg className="course-end-sun" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false">
@@ -173,7 +175,7 @@ export function CourseEnd({ course, offer }: { course: Pick<ReadingCourse, 'titl
     <h2 id="course-end-title">{end.endTitle}</h2>
     <p>{end.endText}</p>
     <p><strong>{end.endNext}</strong></p>
-    <ActionLink internal href={offer}>{end.endAction}</ActionLink>
+    <ActionLink internal href={offer} state={returnState(from)}>{end.endAction}</ActionLink>
   </aside>;
 }
 

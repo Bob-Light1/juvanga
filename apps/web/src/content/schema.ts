@@ -43,6 +43,36 @@ export const DiagramSchema = z.discriminatedUnion('layout', [
   z.strictObject({ layout: z.literal('checklist'), items: z.array(shortText).min(2).max(8) }),
 ]);
 
+// ADR-016: a scripted conversation that the reader plays like a short silent film. Every word is plain
+// text from the course; marks point at exact quotes, so the animation can highlight them.
+const DemoMarkSchema = z.strictObject({ quote: shortText, tone, note: shortText, sourceQuote: shortText.optional() });
+const demoText = text.max(1_200);
+export const DemoStepSchema = z.discriminatedUnion('kind', [
+  // A document shown beside the chat, for example the facts an answer must match.
+  z.strictObject({ kind: z.literal('source'), label: shortText, text: demoText }),
+  // `draft` is typed but never sent: the demo shows what not to send.
+  z.strictObject({ kind: z.literal('user'), text: demoText, attachments: z.array(z.string().min(1).max(80).regex(/^[\p{L}\p{N}][\p{L}\p{N} ._-]*$/u)).min(1).max(3).optional(), draft: z.boolean().optional(), marks: z.array(DemoMarkSchema).min(1).max(4).optional() }),
+  z.strictObject({ kind: z.literal('assistant'), text: demoText, second: z.boolean().optional(), marks: z.array(DemoMarkSchema).min(1).max(4).optional() }),
+  z.strictObject({ kind: z.literal('note'), text: shortText }),
+  z.strictObject({ kind: z.literal('new-chat') }),
+]);
+export const DemoSchema = z.array(DemoStepSchema).min(2).max(10).superRefine((steps, context) => {
+  steps.forEach((step, si) => {
+    if (step.kind !== 'user' && step.kind !== 'assistant') return;
+    const taken: [number, number][] = [];
+    step.marks?.forEach((mark, mi) => {
+      const start = step.text.indexOf(mark.quote);
+      if (start < 0) { context.addIssue({ code: 'custom', path: [si, 'marks', mi, 'quote'], message: 'A mark must quote its message exactly' }); return; }
+      const end = start + mark.quote.length;
+      if (taken.some(([from, to]) => start < to && end > from)) context.addIssue({ code: 'custom', path: [si, 'marks', mi, 'quote'], message: 'Marks must not overlap' });
+      taken.push([start, end]);
+      if (mark.sourceQuote && !steps.slice(0, si).some(earlier => earlier.kind === 'source' && earlier.text.includes(mark.sourceQuote as string))) {
+        context.addIssue({ code: 'custom', path: [si, 'marks', mi, 'sourceQuote'], message: 'A source quote must appear in an earlier source step' });
+      }
+    });
+  });
+});
+
 export const BlockSchema = z.discriminatedUnion('type', [
   z.strictObject({
     type: z.literal('image'), id: ContentIdSchema,
@@ -63,6 +93,7 @@ export const BlockSchema = z.discriminatedUnion('type', [
   }),
   // ADR-016: diagrams are drawn by app code from plain-text content; no SVG or markup comes from content.
   z.strictObject({ type: z.literal('diagram'), id: ContentIdSchema, title: shortText, figure: DiagramSchema }),
+  z.strictObject({ type: z.literal('demo'), id: ContentIdSchema, title: shortText, steps: DemoSchema }),
   // ADR-016: an immediate-feedback check whose answers are never stored.
   z.strictObject({
     type: z.literal('quiz'), id: ContentIdSchema, question: shortText.optional(),
@@ -131,7 +162,7 @@ export const CourseSchema = z.strictObject({
   };
   claim(course.id, ['id']);
   const checkBlock = (block: z.infer<typeof BlockSchema>, path: (string | number)[]) => {
-    if ((block.type === 'diagram' || block.type === 'quiz') && course.schemaVersion < 3) context.addIssue({ code: 'custom', path, message: 'Diagrams and quizzes require schemaVersion 3' });
+    if ((block.type === 'diagram' || block.type === 'quiz' || block.type === 'demo') && course.schemaVersion < 3) context.addIssue({ code: 'custom', path, message: 'Diagrams, quizzes and demos require schemaVersion 3' });
     if (block.type === 'quiz') block.items.forEach((item, ii) => claim(item.id, [...path, 'items', ii, 'id']));
     if (course.schemaVersion !== 1) return;
     if (block.type === 'image') context.addIssue({ code: 'custom', path, message: 'Images require schemaVersion 2' });
@@ -194,3 +225,4 @@ export type Lesson = z.infer<typeof LessonSchema>;
 export type Exercise = z.infer<typeof ExerciseSchema>;
 export type Rubric = z.infer<typeof RubricSchema>;
 export type DiagramFigure = z.infer<typeof DiagramSchema>;
+export type DemoStep = z.infer<typeof DemoStepSchema>;

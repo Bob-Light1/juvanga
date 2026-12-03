@@ -31,8 +31,8 @@ export function Button({ type = 'button', variant = 'primary', busy = false, dis
   );
 }
 
-export function ActionLink({ variant = 'primary', className = '', internal = false, href, ...props }: ComponentProps<'a'> & { href: string; variant?: ActionVariant; internal?: boolean }) {
-  if (internal) return <Link {...props} to={href} className={`button button-${variant} ${className}`} />;
+export function ActionLink({ variant = 'primary', className = '', internal = false, href, state, ...props }: ComponentProps<'a'> & { href: string; variant?: ActionVariant; internal?: boolean; state?: unknown }) {
+  if (internal) return <Link {...props} to={href} state={state} className={`button button-${variant} ${className}`} />;
   return <a {...props} href={href} className={`button button-${variant} ${className}`} />;
 }
 

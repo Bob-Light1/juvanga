@@ -28,14 +28,6 @@ test('step, compact progress, inline diagram, quiz feedback and up-next hook at 
   await expect(diagram.getByText('Schéma intégré')).toBeVisible();
   await expect(diagram.getByText('Une erreur ?')).toBeVisible();
   await expect(diagram.locator('img')).toHaveCount(0);
-  const play = diagram.getByRole('button', { name: /^Voir l’animation \(\d+ s\)$/ });
-  await play.click();
-  await expect(diagram).toHaveAttribute('data-tour', 'on');
-  await expect(diagram.locator('.diagram-steps > li.is-active')).toHaveText(/Lire la note/);
-  await expect(diagram.locator('.diagram-steps > li.is-active')).toHaveText(/Vérifier/, { timeout: 6000 });
-  await diagram.getByRole('button', { name: 'Arrêter l’animation' }).click();
-  await expect(diagram).not.toHaveAttribute('data-tour');
-  await expect(diagram.locator('.is-active')).toHaveCount(0);
 
   const quiz = page.locator('#block-reader-quiz');
   await quiz.getByRole('group', { name: 'Le responsable est-il connu ?' }).getByLabel('Oui').check();
@@ -62,7 +54,8 @@ test('diagram and quiz answers stay readable without JavaScript', async ({ brows
     await page.goto(lesson(1));
     await expect(page.locator('#block-reader-diagram')).toContainText('Vérifier');
     await expect(page.locator('#block-reader-diagram')).toHaveAttribute('data-motion', 'rest');
-    await expect(page.locator('.diagram-play')).toHaveCount(0);
+    await expect(page.locator('#block-reader-demo')).toContainText('Heure fausse.');
+    await expect(page.locator('#block-reader-demo button')).toHaveCount(0);
     await page.locator('#block-reader-quiz .quiz-answers summary').click();
     await expect(page.locator('#block-reader-quiz .quiz-answers')).toContainText('Une date inconnue reste explicite.');
   } finally { await context.close(); }
@@ -128,7 +121,62 @@ test('interface diagram keeps its explanations readable under the drawing on a w
   const item = await diagram.locator('.diagram-legend li').first().boundingBox();
   expect(phone && legend && legend.y >= phone.y + phone.height).toBe(true);
   expect(item && item.width >= 250).toBe(true);
-  await diagram.getByRole('button', { name: /Voir l’animation/ }).click();
-  await expect(diagram.locator('.diagram-caption')).toContainText('Zone 1');
-  await expect(diagram.locator('.phone-marker.is-active')).toHaveCount(1);
+});
+
+test('a demo plays like a short film, pauses, shows everything on request and ends complete', async ({ page }) => {
+  await page.clock.install();
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto(lesson(1));
+  const demo = page.locator('#block-reader-demo');
+  await demo.scrollIntoViewIfNeeded();
+  // At rest, the complete transcript is readable, with its marks and notes.
+  await expect(demo.getByText('Heure fausse.')).toBeVisible();
+  await expect(demo.getByText('Second assistant')).toBeVisible();
+  await demo.getByRole('button', { name: /^Regarder la démo \(\d+ s\)$/ }).click();
+  await expect(demo).toHaveAttribute('data-playing', 'on');
+  await expect(demo.getByText('Heure fausse.')).toHaveCount(0);
+  await page.clock.runFor(1500);
+  await expect(demo.locator('.demo-composer')).toContainText('note-fictive.pdf');
+  await page.clock.runFor(1500);
+  await expect(demo.locator('.demo-user .demo-bubble')).toHaveText('Résumez la note.');
+  await demo.getByRole('button', { name: 'Pause' }).click();
+  const before = await demo.locator('.demo-chat > li').count();
+  await page.clock.runFor(10000);
+  await expect(demo.locator('.demo-chat > li')).toHaveCount(before);
+  await demo.getByRole('button', { name: 'Reprendre' }).click();
+  // React schedules each frame after rendering the previous one, so advance the clock in small slices.
+  for (let slice = 0; slice < 300 && await demo.getAttribute('data-playing'); slice++) await page.clock.runFor(400);
+  await expect(demo).not.toHaveAttribute('data-playing');
+  await expect(demo.getByRole('button', { name: 'Revoir la démo' })).toBeVisible();
+  await expect(demo.getByText('Heure fausse.')).toBeVisible();
+  await demo.getByRole('button', { name: 'Revoir la démo' }).click();
+  await demo.getByRole('button', { name: 'Tout afficher' }).click();
+  await expect(demo).not.toHaveAttribute('data-playing');
+  await expect(demo.getByText('Relancez en citant la note.')).toBeVisible();
+  expect((await new AxeBuilder({ page }).include('#block-reader-demo').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('Back and the N1 page return the reader to the same place in the lesson', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto(lesson(1));
+  await page.evaluate(() => window.scrollTo({ top: 700, behavior: 'instant' }));
+  await page.waitForTimeout(150);
+  const reading = await page.evaluate(() => Math.round(scrollY));
+  expect(reading).toBeGreaterThan(500);
+  // A link to the offer carries the lesson path in history state, as the bridge and course-end links do.
+  await page.evaluate(path => {
+    history.pushState({ usr: { returnTo: path }, key: 'offer-test', idx: 1 }, '', '/offers/n1');
+    dispatchEvent(new PopStateEvent('popstate', { state: history.state }));
+  }, lesson(1));
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('L’IA au bureau');
+  await page.getByRole('link', { name: 'Revenir à ma lecture' }).click();
+  await expect(page).toHaveURL(lesson(1));
+  await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(reading);
+
+  await page.getByRole('link', { name: 'Faire l’exercice' }).click();
+  await expect(page).toHaveURL(`${lesson(1)}/exercise`);
+  await page.goBack();
+  await expect(page).toHaveURL(lesson(1));
+  await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBeGreaterThan(0);
 });

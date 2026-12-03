@@ -46,6 +46,14 @@ export function readerFixtures() {
       // ADR-016: an inline diagram and an immediate-feedback quiz.
       { type: 'diagram', id: 'reader-diagram', title: 'Schéma intégré', figure: { layout: 'steps', steps: [{ label: 'Lire la note' }, { label: 'Vérifier', detail: 'Avec la source.' }, { label: 'Agir' }], branch: { after: 1, label: 'Une erreur ?', detail: 'Corrigez-la.' } } },
       { type: 'diagram', id: 'reader-interface', title: 'Interface intégrée', figure: { layout: 'interface', markers: [{ label: 'Zone 1', detail: 'Une explication assez longue pour vérifier que le texte reste lisible sur grand écran.' }, { label: 'Zone 2', detail: 'Une explication assez longue pour vérifier que le texte reste lisible sur grand écran.' }, { label: 'Zone 3', detail: 'Une explication assez longue pour vérifier que le texte reste lisible sur grand écran.' }, { label: 'Zone 4', detail: 'Une explication assez longue pour vérifier que le texte reste lisible sur grand écran.' }, { label: 'Zone 5', detail: 'Une explication assez longue pour vérifier que le texte reste lisible sur grand écran.' }, { label: 'Zone 6', detail: 'Une explication assez longue pour vérifier que le texte reste lisible sur grand écran.' }, { label: 'Zone 7', detail: 'Une explication assez longue pour vérifier que le texte reste lisible sur grand écran.' }] } },
+      { type: 'demo', id: 'reader-demo', title: 'Démo intégrée', steps: [
+        { kind: 'source', label: 'La note', text: 'Réunion jeudi à 15 h.' },
+        { kind: 'user', text: 'Résumez la note.', attachments: ['note-fictive.pdf'] },
+        { kind: 'assistant', text: 'Réunion jeudi à 16 h.', marks: [{ quote: '16 h', tone: 'avoid', note: 'Heure fausse.', sourceQuote: '15 h' }] },
+        { kind: 'note', text: 'Relancez en citant la note.' },
+        { kind: 'new-chat' },
+        { kind: 'assistant', text: 'Réunion jeudi à 15 h.', second: true },
+      ] },
       { type: 'quiz', id: 'reader-quiz', question: 'Vérifiez votre lecture', options: ['Oui', 'Non'], items: [
         { id: 'reader-quiz-a', text: 'Le responsable est-il connu ?', answer: 0, explanation: 'La note le nomme.' },
         { id: 'reader-quiz-b', text: 'Faut-il inventer une date ?', answer: 1, explanation: 'Une date inconnue reste explicite.' },
@@ -61,7 +69,7 @@ export function readerFixtures() {
   older.version = 1;
   older.title += ' — version conservée';
   for (const module of older.modules) for (const lesson of module.lessons) {
-    lesson.blocks = lesson.blocks.filter(block => !['image', 'diagram', 'quiz'].includes(block.type) && !(block.type === 'note' && ['tip', 'try'].includes(block.tone)));
+    lesson.blocks = lesson.blocks.filter(block => !['image', 'diagram', 'quiz', 'demo'].includes(block.type) && !(block.type === 'note' && ['tip', 'try'].includes(block.tone)));
     delete lesson.minutes; delete lesson.hook; delete lesson.exercise.activity;
     for (const block of lesson.blocks) if (block.type === 'lesson-link') block.courseVersion = 1;
   }

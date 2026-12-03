@@ -277,9 +277,41 @@
           ],
           "example": [
             {
-              "type": "paragraph",
-              "id": "example-new-chat",
-              "text": "Exemple : vous avez parlé d’un e-mail de report de réunion, puis vous voulez rédiger une note sur un tout autre sujet. Ouvrez une nouvelle conversation (3) : l’assistant ne mélangera pas les deux sujets."
+              "type": "demo",
+              "id": "demo-new-chat",
+              "title": "Un sujet, une conversation",
+              "steps": [
+                {
+                  "kind": "user",
+                  "text": "Rédigez un e-mail court pour reporter la réunion de lundi. N’inventez pas de nouvelle date."
+                },
+                {
+                  "kind": "assistant",
+                  "text": "Objet : Report de la réunion de lundi\n\nBonjour à tous,\nLa réunion prévue lundi est reportée. La nouvelle date vous sera communiquée dès qu’elle sera fixée.\nCordialement,"
+                },
+                {
+                  "kind": "note",
+                  "text": "Nouveau sujet ? Touchez « Nouvelle conversation » (zone 3) : la page se vide."
+                },
+                {
+                  "kind": "new-chat"
+                },
+                {
+                  "kind": "user",
+                  "text": "Proposez un titre pour une note sur le rangement des archives."
+                },
+                {
+                  "kind": "assistant",
+                  "text": "« Archives : les nouvelles règles de rangement »",
+                  "marks": [
+                    {
+                      "quote": "« Archives : les nouvelles règles de rangement »",
+                      "tone": "good",
+                      "note": "Rien de l’e-mail précédent ne se mélange à cette réponse."
+                    }
+                  ]
+                }
+              ]
             }
           ],
           "exercise": {
@@ -447,14 +479,35 @@
           ],
           "example": [
             {
-              "type": "paragraph",
-              "id": "example-question",
-              "text": "Exemple : vous demandez « Combien d’agents travaillent à la direction des affaires générales de l’Office fictif des archives du Littoral ? »"
-            },
-            {
-              "type": "paragraph",
-              "id": "example-answer",
-              "text": "Cet office n’existe pas. Un bon assistant répond qu’il ne dispose pas de cette information. Un assistant peut aussi inventer un chiffre plausible, par exemple « environ 45 agents ». Les deux réponses sont possibles : c’est pour cela qu’on ne lui confie pas une information qu’il ne peut pas connaître."
+              "type": "demo",
+              "id": "demo-invented",
+              "title": "Une réponse sûre d’elle… et inventée",
+              "steps": [
+                {
+                  "kind": "user",
+                  "text": "Combien d’agents travaillent à la direction des affaires générales de l’Office fictif des archives du Littoral ?"
+                },
+                {
+                  "kind": "assistant",
+                  "text": "La direction des affaires générales de l’Office des archives du Littoral compte environ 45 agents, répartis en trois services : courrier, personnel et logistique.",
+                  "marks": [
+                    {
+                      "quote": "environ 45 agents",
+                      "tone": "avoid",
+                      "note": "Chiffre inventé : cet office n’existe pas."
+                    },
+                    {
+                      "quote": "courrier, personnel et logistique",
+                      "tone": "avoid",
+                      "note": "Détails inventés eux aussi, avec la même assurance."
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "text": "Le ton est sûr, la réponse est fausse. Un autre jour, l’assistant dira peut-être qu’il ne sait pas : vous ne pouvez pas prévoir laquelle des deux réponses vous aurez."
+                }
+              ]
             }
           ],
           "exercise": {
@@ -638,14 +691,75 @@
           ],
           "example": [
             {
-              "type": "paragraph",
-              "id": "example-vague",
-              "text": "Demande vague : « Écris un mail pour reporter la réunion. » La réponse risque d’inventer une date, un motif et un ton qui ne vous conviennent pas."
-            },
-            {
-              "type": "paragraph",
-              "id": "example-structured",
-              "text": "Demande structurée : « Je travaille au secrétariat de direction d’un office public à Douala. Rédigez un e-mail aux chefs de service pour reporter la réunion de coordination prévue lundi à 10 h, car la salle n’est pas disponible. Cinq phrases au maximum, ton courtois. N’inventez pas de nouvelle date : écrivez [DATE À CONFIRMER]. »"
+              "type": "demo",
+              "id": "demo-vague-clear",
+              "title": "Demande vague, puis demande claire",
+              "steps": [
+                {
+                  "kind": "user",
+                  "text": "Écris un mail pour reporter la réunion."
+                },
+                {
+                  "kind": "assistant",
+                  "text": "Objet : Report de la réunion\n\nBonjour à tous,\nEn raison d’un empêchement, la réunion est reportée au jeudi 14 à 9 h. Merci de votre compréhension.",
+                  "marks": [
+                    {
+                      "quote": "En raison d’un empêchement",
+                      "tone": "avoid",
+                      "note": "Motif inventé."
+                    },
+                    {
+                      "quote": "jeudi 14 à 9 h",
+                      "tone": "avoid",
+                      "note": "Date inventée : vous ne l’avez jamais donnée."
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "text": "L’assistant a comblé les vides au hasard. Recommencez avec les quatre éléments."
+                },
+                {
+                  "kind": "new-chat"
+                },
+                {
+                  "kind": "user",
+                  "text": "Je travaille au secrétariat de direction d’un office public à Douala. Rédigez un e-mail aux chefs de service pour reporter la réunion de coordination prévue lundi à 10 h, car la salle n’est pas disponible. Cinq phrases au maximum, ton courtois. N’inventez pas de nouvelle date : écrivez [DATE À CONFIRMER].",
+                  "marks": [
+                    {
+                      "quote": "Je travaille au secrétariat de direction d’un office public à Douala.",
+                      "tone": "good",
+                      "note": "Contexte : qui écrit."
+                    },
+                    {
+                      "quote": "Rédigez un e-mail aux chefs de service pour reporter la réunion de coordination prévue lundi à 10 h, car la salle n’est pas disponible.",
+                      "tone": "good",
+                      "note": "Demande : quoi, à qui, pourquoi."
+                    },
+                    {
+                      "quote": "Cinq phrases au maximum, ton courtois.",
+                      "tone": "good",
+                      "note": "Format : longueur et ton."
+                    },
+                    {
+                      "quote": "N’inventez pas de nouvelle date : écrivez [DATE À CONFIRMER].",
+                      "tone": "good",
+                      "note": "Limites : ce qu’il ne faut pas inventer."
+                    }
+                  ]
+                },
+                {
+                  "kind": "assistant",
+                  "text": "Objet : Report de la réunion de coordination de lundi\n\nMesdames et Messieurs les chefs de service,\nLa réunion de coordination prévue lundi à 10 h est reportée, car la salle n’est pas disponible. Elle se tiendra le [DATE À CONFIRMER]. Nous vous prions de nous excuser pour ce contretemps.\nCordialement,",
+                  "marks": [
+                    {
+                      "quote": "[DATE À CONFIRMER]",
+                      "tone": "good",
+                      "note": "Rien d’inventé : le repère reste visible, vous le compléterez."
+                    }
+                  ]
+                }
+              ]
             }
           ],
           "exercise": {
@@ -813,19 +927,59 @@
           ],
           "example": [
             {
-              "type": "paragraph",
-              "id": "check-example-facts",
-              "text": "Informations de départ : réunion du comité de direction jeudi à 15 h, en salle de conférence ; l’ordre du jour sera envoyé mercredi."
-            },
-            {
-              "type": "paragraph",
-              "id": "check-example-answer",
-              "text": "Extrait de réponse : « La réunion du comité de direction se tiendra jeudi à 16 h en salle de conférence. La présence de tous est obligatoire. »"
-            },
-            {
-              "type": "paragraph",
-              "id": "check-example-review",
-              "text": "Vérification : « 16 h » est faux, la source dit 15 h. « Obligatoire » est un ajout : la source ne le dit pas. Relance : « La réunion est à 15 h et la présence n’est pas présentée comme obligatoire. Corrigez ces deux points. »"
+              "type": "demo",
+              "id": "demo-check",
+              "title": "Repérer l’erreur, puis relancer",
+              "steps": [
+                {
+                  "kind": "source",
+                  "label": "Vos informations",
+                  "text": "Réunion du comité de direction jeudi à 15 h, en salle de conférence. L’ordre du jour sera envoyé mercredi."
+                },
+                {
+                  "kind": "user",
+                  "text": "À partir de ces informations, rédigez une annonce de deux phrases pour le personnel."
+                },
+                {
+                  "kind": "assistant",
+                  "text": "La réunion du comité de direction se tiendra jeudi à 16 h en salle de conférence. La présence de tous est obligatoire.",
+                  "marks": [
+                    {
+                      "quote": "16 h",
+                      "tone": "avoid",
+                      "note": "Faux : vos informations disent 15 h.",
+                      "sourceQuote": "15 h"
+                    },
+                    {
+                      "quote": "La présence de tous est obligatoire.",
+                      "tone": "check",
+                      "note": "Ajout : vos informations ne le disent pas."
+                    }
+                  ]
+                },
+                {
+                  "kind": "user",
+                  "text": "La réunion est à 15 h et la présence n’est pas présentée comme obligatoire. Corrigez ces deux points."
+                },
+                {
+                  "kind": "assistant",
+                  "text": "La réunion du comité de direction se tiendra jeudi à 15 h en salle de conférence. L’ordre du jour vous sera envoyé mercredi.",
+                  "marks": [
+                    {
+                      "quote": "15 h",
+                      "tone": "good",
+                      "note": "Conforme à vos informations.",
+                      "sourceQuote": "15 h"
+                    },
+                    {
+                      "quote": "L’ordre du jour vous sera envoyé mercredi.",
+                      "tone": "good",
+                      "note": "Fidèle à la source, sans ajout.",
+                      "sourceQuote": "L’ordre du jour sera envoyé mercredi."
+                    }
+                  ]
+                }
+              ]
             }
           ],
           "exercise": {
@@ -1004,14 +1158,64 @@
           ],
           "example": [
             {
-              "type": "paragraph",
-              "id": "example-before",
-              "text": "Avant : « M. Exemple Paul, matricule 000 000, a demandé une avance de 150 000 FCFA. »"
-            },
-            {
-              "type": "paragraph",
-              "id": "example-after",
-              "text": "Après : « [NOM], matricule [MATRICULE], a demandé une avance de [MONTANT]. » L’assistant peut maintenant vous aider à rédiger la réponse sans connaître la personne."
+              "type": "demo",
+              "id": "demo-anonymize",
+              "title": "Anonymiser avant d’envoyer",
+              "steps": [
+                {
+                  "kind": "user",
+                  "text": "Rédigez une réponse à M. Exemple Paul, matricule 000 000, qui a demandé une avance de 150 000 FCFA.",
+                  "draft": true,
+                  "marks": [
+                    {
+                      "quote": "M. Exemple Paul",
+                      "tone": "avoid",
+                      "note": "Nom : il identifie la personne."
+                    },
+                    {
+                      "quote": "matricule 000 000",
+                      "tone": "avoid",
+                      "note": "Matricule : il identifie le dossier."
+                    },
+                    {
+                      "quote": "150 000 FCFA",
+                      "tone": "avoid",
+                      "note": "Montant : il révèle la situation de la personne."
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "text": "Ne l’envoyez pas. Remplacez chaque information par un repère entre crochets."
+                },
+                {
+                  "kind": "user",
+                  "text": "Rédigez une réponse à [NOM], matricule [MATRICULE], qui a demandé une avance de [MONTANT].",
+                  "marks": [
+                    {
+                      "quote": "[NOM], matricule [MATRICULE]",
+                      "tone": "good",
+                      "note": "L’assistant ne sait pas de qui il s’agit."
+                    },
+                    {
+                      "quote": "[MONTANT]",
+                      "tone": "good",
+                      "note": "Le montant reste chez vous."
+                    }
+                  ]
+                },
+                {
+                  "kind": "assistant",
+                  "text": "Objet : Votre demande d’avance\n\nBonjour [NOM],\nNous avons bien reçu votre demande d’avance de [MONTANT]. Le service du personnel l’étudie et vous répondra dans les meilleurs délais.\nCordialement,",
+                  "marks": [
+                    {
+                      "quote": "[NOM]",
+                      "tone": "good",
+                      "note": "Vous remettrez vous-même les vraies informations, dans votre document."
+                    }
+                  ]
+                }
+              ]
             }
           ],
           "exercise": {
@@ -1168,19 +1372,48 @@
           ],
           "example": [
             {
-              "type": "paragraph",
-              "id": "context-example-situation",
-              "text": "Exemple : un fournisseur vous envoie un long courrier, et vous devez en tirer les dates importantes."
-            },
-            {
-              "type": "paragraph",
-              "id": "context-example-request",
-              "text": "Demande : « Voici le courrier reçu ce matin (texte ci-dessous). Listez toutes les dates qu’il mentionne et, pour chacune, ce qu’il faut faire. N’utilisez que ce courrier et citez la phrase d’origine pour chaque date. »"
-            },
-            {
-              "type": "paragraph",
-              "id": "context-example-benefit",
-              "text": "Avec la phrase d’origine à côté de chaque date, vous vérifiez en quelques secondes, sans relire tout le courrier."
+              "type": "demo",
+              "id": "demo-attach",
+              "title": "Joindre le courrier et demander les citations",
+              "steps": [
+                {
+                  "kind": "source",
+                  "label": "Le courrier du fournisseur (extrait)",
+                  "text": "… Merci de nous retourner le bon de commande signé avant le 15 mars. La livraison est prévue le 2 avril, entre 8 h et 12 h. …"
+                },
+                {
+                  "kind": "user",
+                  "text": "Voici le courrier reçu ce matin. Listez toutes les dates qu’il mentionne et, pour chacune, ce qu’il faut faire. N’utilisez que ce courrier et citez la phrase d’origine pour chaque date.",
+                  "attachments": [
+                    "courrier-fournisseur.pdf"
+                  ],
+                  "marks": [
+                    {
+                      "quote": "citez la phrase d’origine pour chaque date",
+                      "tone": "good",
+                      "note": "La consigne qui rend la vérification rapide."
+                    }
+                  ]
+                },
+                {
+                  "kind": "assistant",
+                  "text": "1. 15 mars : retourner le bon de commande signé.\nPhrase d’origine : « Merci de nous retourner le bon de commande signé avant le 15 mars. »\n\n2. 2 avril : réceptionner la livraison, entre 8 h et 12 h.\nPhrase d’origine : « La livraison est prévue le 2 avril, entre 8 h et 12 h. »",
+                  "marks": [
+                    {
+                      "quote": "« Merci de nous retourner le bon de commande signé avant le 15 mars. »",
+                      "tone": "good",
+                      "note": "Vous retrouvez la phrase dans le courrier en quelques secondes.",
+                      "sourceQuote": "Merci de nous retourner le bon de commande signé avant le 15 mars."
+                    },
+                    {
+                      "quote": "« La livraison est prévue le 2 avril, entre 8 h et 12 h. »",
+                      "tone": "good",
+                      "note": "Même vérification pour la seconde date.",
+                      "sourceQuote": "La livraison est prévue le 2 avril, entre 8 h et 12 h."
+                    }
+                  ]
+                }
+              ]
             }
           ],
           "exercise": {
@@ -1366,25 +1599,48 @@
           ],
           "example": [
             {
-              "type": "paragraph",
-              "id": "opinion-example-situation",
-              "text": "Exemple : vous devez proposer un slogan pour la semaine de l’accueil des usagers de votre office, sans être spécialiste de la communication."
-            },
-            {
-              "type": "list",
-              "id": "opinion-example-steps",
-              "ordered": true,
-              "items": [
-                "ChatGPT propose cinq slogans.",
-                "Vous les collez dans Claude : « Classez ces slogans pour un public de guichet et expliquez vos critères. »",
-                "Claude retient la clarté, la longueur et le ton, et signale qu’un slogan peut être mal compris.",
-                "Vous choisissez, en sachant pourquoi."
+              "type": "demo",
+              "id": "demo-second-opinion",
+              "title": "Demander un second avis",
+              "steps": [
+                {
+                  "kind": "user",
+                  "text": "Proposez cinq slogans courts pour la semaine de l’accueil des usagers de notre office."
+                },
+                {
+                  "kind": "assistant",
+                  "text": "1. Bien accueillir, c’est déjà servir.\n2. Votre satisfaction, notre priorité.\n3. Ici, chaque usager compte.\n4. L’accueil, une affaire de cœur.\n5. Optimisons l’expérience usager."
+                },
+                {
+                  "kind": "note",
+                  "text": "Lequel choisir ? Vous n’êtes pas spécialiste. Copiez les cinq slogans dans un second assistant."
+                },
+                {
+                  "kind": "user",
+                  "text": "Voici cinq slogans. Classez-les pour un public de guichet et expliquez vos critères."
+                },
+                {
+                  "kind": "assistant",
+                  "text": "Mes critères : clarté, longueur, ton.\n1er : « Ici, chaque usager compte. » Court, clair et chaleureux.\n2e : « Bien accueillir, c’est déjà servir. »\nÀ éviter : « Optimisons l’expérience usager. » C’est du jargon, qui peut être mal compris au guichet.",
+                  "second": true,
+                  "marks": [
+                    {
+                      "quote": "Mes critères : clarté, longueur, ton.",
+                      "tone": "good",
+                      "note": "Trois critères que vous pourrez réutiliser."
+                    },
+                    {
+                      "quote": "C’est du jargon, qui peut être mal compris au guichet.",
+                      "tone": "check",
+                      "note": "Une faiblesse que vous n’auriez peut-être pas vue."
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "text": "Vous choisissez, en sachant pourquoi. Pour un fait important, deux assistants d’accord ne suffisent pas : vérifiez à la source."
+                }
               ]
-            },
-            {
-              "type": "paragraph",
-              "id": "opinion-example-benefit",
-              "text": "En dix minutes, vous avez un choix argumenté et trois critères réutilisables."
             }
           ],
           "exercise": {

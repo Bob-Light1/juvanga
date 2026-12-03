@@ -102,3 +102,9 @@ test('unpublished, missing, malformed or unknown version routes give helpful noi
   }
   assert.equal(getPage('/learn/meeting-notes-action-plan/missing', [], []).kind, 'missing-lesson');
 });
+
+test('offer return paths accept same-origin paths only', async () => {
+  const { returnPath, returnState } = await import('../apps/web/src/content/offers.ts');
+  assert.equal(returnPath(returnState('/learn/a/v/1/b')), '/learn/a/v/1/b');
+  for (const state of [null, undefined, {}, { returnTo: 'https://example.com' }, { returnTo: '//example.com' }, { returnTo: 42 }]) assert.equal(returnPath(state), undefined);
+});

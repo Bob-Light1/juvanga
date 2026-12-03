@@ -30,6 +30,17 @@ function renderFigure(figure) {
   }
 }
 
+const demoSpeakers = { user: 'Vous', assistant: 'Assistant' };
+function renderDemoStep(step) {
+  if (step.kind === 'new-chat') return '- *Nouvelle conversation*';
+  if (step.kind === 'note') return `- *Encadré :* ${escapeText(step.text)}`;
+  if (step.kind === 'source') return `- *${escapeText(step.label)} :* ${escapeText(step.text)}`;
+  const speaker = step.kind === 'assistant' && step.second ? 'Second assistant' : step.draft ? 'Vous (brouillon à ne pas envoyer)' : demoSpeakers[step.kind];
+  const files = step.attachments ? ` [pièces jointes : ${step.attachments.map(escapeText).join(', ')}]` : '';
+  const marks = (step.marks ?? []).map((mark, index) => `\n  ${index + 1}. (${mark.tone}) « ${escapeText(mark.quote)} » — ${escapeText(mark.note)}`).join('');
+  return `- **${speaker}**${files} : ${escapeText(step.text).replace(/\n+/g, ' / ')}${marks}`;
+}
+
 function renderBlocks(blocks, draft) {
   return blocks.map(block => {
     switch (block.type) {
@@ -52,6 +63,7 @@ function renderBlocks(blocks, draft) {
         quoteText(`Quiz — ${block.question ?? 'Vérifiez votre compréhension'} (choix : ${block.options.join(' / ')})`),
         quote(block.items.map((item, index) => `${index + 1}. ${escapeText(item.text)} → **${escapeText(block.options[item.answer])}**. ${escapeText(item.explanation)}`).join('\n')),
       ].join('\n>\n');
+      case 'demo': return [quoteText(`Animated demo — ${block.title}`), quote(block.steps.map(renderDemoStep).join('\n'))].join('\n>\n');
       default: throw new Error(`Unsupported review block: ${block.type}`);
     }
   }).join('\n\n');

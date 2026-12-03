@@ -1,0 +1,209 @@
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import type { ContentBlock, DemoStep } from '../content/schema.ts';
+import { messages } from '../i18n/index.ts';
+import { useHydrated } from './use-hydrated.ts';
+
+type DemoBlock = Extract<ContentBlock, { type: 'demo' }>;
+type Mark = NonNullable<Extract<DemoStep, { kind: 'assistant' }>['marks']>[number];
+const copy = messages.reader;
+
+// ADR-016: a demo is a scripted conversation that plays like a short silent film. Without JavaScript, and
+// whenever it is not playing, the complete transcript is shown, so nothing depends on the animation.
+
+type Phase = 'attach' | 'type' | 'think' | 'stream' | 'enter' | 'mark' | 'hold';
+type Frame = { step: number; phase: Phase; n: number; delay: number };
+
+const reading = (characters: number, base: number, max: number) => Math.min(max, base + characters * 32);
+const words = (text: string) => text.split(/(\s+)/u);
+
+// The whole film as a list of frames: each frame says what is visible and how long it stays.
+export function demoFrames(steps: DemoStep[], reduced: boolean): Frame[] {
+  const frames: Frame[] = [];
+  const add = (step: number, phase: Phase, n: number, delay: number) => frames.push({ step, phase, n, delay });
+  const marks = (step: number, list: Mark[] | undefined) => list?.forEach((mark, index) => add(step, 'mark', index + 1, reading(mark.note.length, 1400, 4500)));
+  steps.forEach((step, index) => {
+    switch (step.kind) {
+      case 'source': add(index, 'enter', 0, reading(step.text.length / 2, 1200, 4000)); break;
+      case 'note': add(index, 'enter', 0, reading(step.text.length, 1600, 6000)); break;
+      case 'new-chat': add(index, 'enter', 0, 1300); break;
+      case 'user': {
+        if (step.attachments) add(index, 'attach', 0, 800);
+        if (!reduced) {
+          const chunk = Math.max(2, Math.ceil(step.text.length / 45));
+          for (let typed = chunk; typed < step.text.length; typed += chunk) add(index, 'type', typed, 35);
+        }
+        add(index, 'type', step.text.length, 450);
+        add(index, 'enter', 0, 500);
+        marks(index, step.marks);
+        add(index, 'hold', 0, 700);
+        break;
+      }
+      case 'assistant': {
+        add(index, 'think', 0, reduced ? 400 : 1000);
+        if (!reduced) {
+          const total = words(step.text).length;
+          const chunk = Math.max(2, Math.ceil(total / 35));
+          for (let shown = chunk; shown < total; shown += chunk) add(index, 'stream', shown, 55);
+        }
+        add(index, 'enter', 0, 500);
+        marks(index, step.marks);
+        add(index, 'hold', 0, 900);
+        break;
+      }
+    }
+  });
+  return frames;
+}
+
+// Splits a message into plain runs and marked quotes; `shown` marks are highlighted, `active` pulses.
+function Marked({ text, marks = [], shown, active }: { text: string; marks?: Mark[]; shown: number; active: number }) {
+  const spans = marks.map((mark, index) => ({ index, start: text.indexOf(mark.quote), mark }))
+    .filter(span => span.start >= 0).sort((a, b) => a.start - b.start);
+  const parts: ReactNode[] = [];
+  let cursor = 0;
+  for (const span of spans) {
+    if (span.start < cursor) continue;
+    parts.push(text.slice(cursor, span.start));
+    const end = span.start + span.mark.quote.length;
+    const quote = text.slice(span.start, end);
+    parts.push(span.index < shown
+      ? <mark key={span.index} className={`demo-mark demo-mark-${span.mark.tone}${span.index === active ? ' is-active' : ''}`} data-n={span.index + 1}>{quote}</mark>
+      : <Fragment key={span.index}>{quote}</Fragment>);
+    cursor = end;
+  }
+  parts.push(text.slice(cursor));
+  return <>{parts}</>;
+}
+
+function Notes({ marks = [], shown, active }: { marks?: Mark[]; shown: number; active: number }) {
+  if (!shown) return null;
+  return <ol className="demo-notes">{marks.slice(0, shown).map((mark, index) => <li key={index} className={`demo-note demo-note-${mark.tone}${index === active ? ' is-active' : ''}`}>
+    <span className="demo-note-n" aria-hidden="true">{index + 1}</span><span>{mark.note}</span>
+  </li>)}</ol>;
+}
+
+function highlightSource(text: string, quotes: { quote: string; tone: string; active: boolean }[]) {
+  const spans = quotes.map(item => ({ ...item, start: text.indexOf(item.quote) })).filter(item => item.start >= 0).sort((a, b) => a.start - b.start);
+  const parts: ReactNode[] = [];
+  let cursor = 0;
+  spans.forEach((span, index) => {
+    if (span.start < cursor) return;
+    parts.push(text.slice(cursor, span.start));
+    parts.push(<mark key={index} className={`demo-mark demo-mark-${span.tone}${span.active ? ' is-active' : ''}`}>{span.quote}</mark>);
+    cursor = span.start + span.quote.length;
+  });
+  parts.push(text.slice(cursor));
+  return parts;
+}
+
+export function Demo({ block }: { block: DemoBlock }) {
+  const hydrated = useHydrated();
+  const figure = useRef<HTMLElement>(null);
+  const screen = useRef<HTMLDivElement>(null);
+  const [reduced, setReduced] = useState(false);
+  const [index, setIndex] = useState<number | null>(null);
+  const [paused, setPaused] = useState(false);
+  const [played, setPlayed] = useState(false);
+  const frames = useMemo(() => demoFrames(block.steps, reduced), [block.steps, reduced]);
+  const seconds = useMemo(() => Math.round(demoFrames(block.steps, false).reduce((sum, frame) => sum + frame.delay, 0) / 1000), [block.steps]);
+  const frame = index === null ? null : frames[index];
+
+  useEffect(() => {
+    if (index === null || paused) return;
+    const timer = window.setTimeout(() => {
+      if (index + 1 < frames.length) setIndex(index + 1);
+      else { setIndex(null); setPlayed(true); }
+    }, frames[index].delay);
+    return () => window.clearTimeout(timer);
+  }, [index, paused, frames]);
+  // Follow the conversation inside the demo's own screen; the page itself never scrolls.
+  useEffect(() => { if (frame && screen.current) screen.current.scrollTop = screen.current.scrollHeight; }, [frame]);
+
+  function play() {
+    setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    setPaused(false);
+    setIndex(0);
+    figure.current?.scrollIntoView({ block: 'nearest' });
+  }
+  function stop() { setIndex(null); setPaused(false); setPlayed(true); }
+
+  // What each step shows at this frame. `null` frame means the complete transcript.
+  // While playing, a new chat clears the earlier messages from the screen, as in the real tools.
+  const lastReset = frame ? block.steps.reduce((last, step, i) => step.kind === 'new-chat' && i <= frame.step ? i : last, -1) : -1;
+  const state = (i: number) => {
+    if (!frame || i < frame.step) return { visible: true, complete: true, phase: 'hold' as Phase, n: 0 };
+    if (i > frame.step) return { visible: false, complete: false, phase: 'hold' as Phase, n: 0 };
+    return { visible: true, complete: frame.phase === 'hold', phase: frame.phase, n: frame.n };
+  };
+  const marksShown = (i: number, total: number) => {
+    const current = state(i);
+    if (!current.visible) return 0;
+    if (current.complete) return total;
+    return current.phase === 'mark' ? current.n : 0;
+  };
+  const activeMark = (i: number) => frame && frame.step === i && frame.phase === 'mark' ? frame.n - 1 : -1;
+
+  const sources = block.steps.map((step, i) => ({ step, i })).filter(({ step, i }) => step.kind === 'source' && state(i).visible);
+  const sourceQuotes = block.steps.flatMap((step, i) => step.kind === 'user' || step.kind === 'assistant'
+    ? (step.marks ?? []).slice(0, marksShown(i, step.marks?.length ?? 0)).flatMap((mark, m) => mark.sourceQuote ? [{ quote: mark.sourceQuote, tone: mark.tone, active: activeMark(i) === m }] : [])
+    : []);
+
+  const typing = frame && block.steps[frame.step].kind === 'user' && (frame.phase === 'attach' || frame.phase === 'type') ? block.steps[frame.step] as Extract<DemoStep, { kind: 'user' }> : null;
+
+  return <figure ref={figure} className="demo" id={`block-${block.id}`} data-playing={frame ? 'on' : undefined} aria-labelledby={`block-${block.id}-title`}>
+    <div className="demo-head">
+      <p className="demo-title" id={`block-${block.id}-title`}><span className="demo-eyebrow">{copy.demoEyebrow}</span>{block.title}</p>
+      {hydrated && <div className="demo-controls">
+        {frame
+          ? <button type="button" className="demo-button" onClick={() => setPaused(!paused)}>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">{paused ? <path d="M8 5.5v13l10.5-6.5z" /> : <path d="M7 6h3v12H7zM14 6h3v12h-3z" />}</svg>
+            {paused ? copy.demoResume : copy.demoPause}</button>
+          : <button type="button" className="demo-button demo-button-play" onClick={play}>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+            {played ? copy.demoReplay : copy.demoPlay.replace('{seconds}', String(seconds))}</button>}
+        {frame && <button type="button" className="link-button" onClick={stop}>{copy.demoShowAll}</button>}
+      </div>}
+    </div>
+    {sources.length > 0 && <div className="demo-sources">{sources.map(({ step, i }) => step.kind === 'source' && <div key={i} className="demo-source">
+      <p className="demo-source-label">{step.label}</p><p className="demo-text">{highlightSource(step.text, sourceQuotes)}</p>
+    </div>)}</div>}
+    <div className="demo-phone">
+      <div ref={screen} className="demo-screen" aria-busy={frame ? true : undefined}>
+        <ol className="demo-chat">{block.steps.map((step, i) => {
+          const current = state(i);
+          if (!current.visible || step.kind === 'source') return null;
+          if (frame && step.kind !== 'new-chat' && i < lastReset) return null;
+          if (step.kind === 'new-chat') return <li key={i} className="demo-new-chat"><span>{copy.demoNewChat}</span></li>;
+          if (step.kind === 'note') return <li key={i} className="demo-callout"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" /><path d="M12 11v6M12 7.5v.5" /></svg><span>{step.text}</span></li>;
+          if (step.kind === 'user') {
+            if (!current.complete && (current.phase === 'attach' || current.phase === 'type')) return null;
+            const shown = marksShown(i, step.marks?.length ?? 0);
+            return <li key={i} className={`demo-message demo-user${step.draft ? ' demo-draft' : ''}`}>
+              <p className="demo-speaker">{step.draft ? copy.demoDraft : copy.demoYou}</p>
+              {step.attachments && <ul className="demo-attachments">{step.attachments.map(name => <li key={name} className="demo-file"><FileIcon />{name}</li>)}</ul>}
+              <p className="demo-bubble demo-text"><Marked text={step.text} marks={step.marks} shown={shown} active={activeMark(i)} /></p>
+              <Notes marks={step.marks} shown={shown} active={activeMark(i)} />
+            </li>;
+          }
+          const shown = marksShown(i, step.marks?.length ?? 0);
+          return <li key={i} className={`demo-message demo-assistant${step.second ? ' demo-second' : ''}`}>
+            <p className="demo-speaker">{step.second ? copy.demoSecond : copy.demoAssistant}</p>
+            {!current.complete && current.phase === 'think'
+              ? <p className="demo-bubble demo-thinking"><span className="visually-hidden">{copy.demoThinking}</span><span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" /></p>
+              : <p className="demo-bubble demo-text">{!current.complete && current.phase === 'stream' ? words(step.text).slice(0, current.n).join('') : <Marked text={step.text} marks={step.marks} shown={shown} active={activeMark(i)} />}</p>}
+            <Notes marks={step.marks} shown={shown} active={activeMark(i)} />
+          </li>;
+        })}</ol>
+      </div>
+      <div className="demo-composer" aria-hidden="true">
+        {typing?.attachments && <span className="demo-attachments">{typing.attachments.map(name => <span key={name} className="demo-file"><FileIcon />{name}</span>)}</span>}
+        <span className={`demo-input${typing && frame?.phase === 'type' ? ' is-typing' : ''}`}>{typing && frame?.phase === 'type' ? typing.text.slice(0, frame.n) : copy.demoComposer}</span>
+        <span className="demo-send" />
+      </div>
+    </div>
+  </figure>;
+}
+
+function FileIcon() {
+  return <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 3h7l4 4v14H7z" /><path d="M14 3v4h4" /></svg>;
+}

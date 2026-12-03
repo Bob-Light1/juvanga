@@ -5,7 +5,7 @@ import { Icon } from './components/icons';
 import { CourseEnd, LessonBlocks } from './LessonReader';
 import { lessonPath, readingLessons, type ReadingCourse, type ReadingLesson } from './content/reader.ts';
 import { offerFor } from './content/offers.ts';
-import { selfAssessmentState } from './content/practice.ts';
+import { exercisePath, selfAssessmentState } from './content/practice.ts';
 import type { Exercise } from './content/schema.ts';
 import { messages } from './i18n/index.ts';
 
@@ -87,7 +87,7 @@ export function ExercisePage({ course, lesson, exercise }: { course: ReadingCour
     <noscript><p>{copy.noScript}</p></noscript>
     {next
       ? <p><ActionLink internal href={lessonPath(course, next)} variant={feedback === 'declared' ? 'primary' : 'secondary'} className="button-stack">{copy.nextLesson}<span>{next.title}</span></ActionLink></p>
-      : feedback === 'declared' && offer && <CourseEnd course={course} offer={offer} />}
+      : feedback === 'declared' && offer && <CourseEnd course={course} offer={offer} from={exercisePath(course, lesson)} />}
     {/* Point 4 of the owner's review: resetting is optional, quiet, and confirmed before anything is erased. */}
     {(hasDraft || checked.size > 0) && <div className="exercise-reset">
       {confirming ? <div role="group" aria-label={copy.retryConfirm}>

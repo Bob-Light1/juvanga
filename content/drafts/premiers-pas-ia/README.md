@@ -14,6 +14,7 @@ The canonical draft is [v1.json](v1.json): eight lessons in schema 3, status `dr
   - a sorting quiz for lesson 2;
   - lessons 6 “Donner du contexte” and 7 “Quand vous ne pouvez pas juger la réponse”;
   - quizzes in lessons 1 to 5 and 6 to 7.
+- **Owner passes 2 and 3 of 2026-12-03.** The textual examples of lessons 1 to 7 became demos (ADR-016 point 9). They play the same scenarios with the same fictional data and add no new facts. The lesson 6 file name `courrier-fournisseur.pdf` and the letter extract are fictional.
 - **Attachments on free plans.** Lesson 6 says only that free plans limit attachments, and its exercise works by pasting text. Exact limits are unverified ([sources](../../../docs/SOURCES.md#n0-review-research--2026-12-03)).
 
 ## Phone preview

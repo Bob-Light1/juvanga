@@ -4,7 +4,7 @@ import { OfferPage } from './OfferPage';
 import { offerFor } from './content/offers.ts';
 import { ProgressPage } from './ProgressPanel';
 import { useEffect, useRef } from 'react';
-import { Link, NavLink, Route, Routes, useLocation } from 'react-router';
+import { Link, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router';
 import practice from 'virtual:public-practice';
 import { ExercisePage } from './ExercisePage';
 import { findExercise } from './content/practice.ts';
@@ -64,9 +64,20 @@ function NotFound() {
   return <div className="page-intro"><p className="eyebrow">{copy.notFoundCode}</p><h1>{copy.notFoundTitle}</h1><p className="intro">{copy.notFoundDescription}</p><ActionLink internal href="/courses">{copy.backToCatalogue}</ActionLink></div>;
 }
 
+// Scroll positions per history entry, in memory only (never stored): Back and Forward return the
+// reader to where they were, for example after a look at the N1 page in the middle of a lesson.
+const scrollPositions = new Map<string, number>();
+
 function RouteEffects() {
   const location = useLocation();
+  const navigationType = useNavigationType();
   const previousPath = useRef(location.pathname);
+  useEffect(() => {
+    let frame = 0;
+    const record = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => scrollPositions.set(location.key, window.scrollY)); };
+    window.addEventListener('scroll', record, { passive: true });
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', record); };
+  }, [location.key]);
   useEffect(() => {
     const page = getPage(location.pathname, courses, readers);
     document.title = page.title;
@@ -83,9 +94,11 @@ function RouteEffects() {
     }
     if (previousPath.current !== location.pathname) {
       document.getElementById('main')?.focus({ preventScroll: true });
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      const saved = navigationType === 'POP' ? scrollPositions.get(location.key) : undefined;
+      window.scrollTo({ top: saved ?? 0, behavior: 'instant' });
       previousPath.current = location.pathname;
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once per page; key and type belong to that page change.
   }, [location.pathname]);
   return null;
 }

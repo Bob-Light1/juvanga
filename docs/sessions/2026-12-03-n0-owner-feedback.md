@@ -25,10 +25,13 @@
   - "Copier mon brouillon" was hidden on the LAN preview because the Clipboard API needs a secure context. It now falls back to selecting the text and the legacy copy command.
   - The owner still expected videos. Diagrams gain on-request guided play (ADR-016 point 7).
   - The "préparation hors ligne indisponible" box is gone. Connection and release notices are one line (ADR-016 point 8).
+- **Third owner pass (two points):**
+  - The guided play only replayed the page text. It is replaced by `demo` blocks (ADR-016 point 9): the examples of lessons 1 to 7 are now played conversations.
+  - The N1 back link returned to the course start. It is now a real Back, and scroll positions are restored on Back and Forward (ADR-016 point 10).
 - **Commands actually run (Node 24):**
   - `npm run verify` passed.
   - `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`: 25 passed. After the second pass, `fonts.spec.ts` at 360 px failed once inside the full suite (CLS 0.057), then passed three runs alone and the full suite passed on rerun.
-  - `PLAYWRIGHT_CHANNEL=chrome npm run test:reader`, run afterwards: 26 passed after the second pass, including `living.spec.ts`.
+  - `PLAYWRIGHT_CHANNEL=chrome npm run test:reader`, run afterwards: 26 passed after the second pass and 28 after the third, including `living.spec.ts`. The third pass also ran `npm run verify` and `test:e2e` (25 passed).
   - 360 px screenshots of the draft preview showed no console or CSP errors.
 - **Not verified:**
   - The cause of “Illustration indisponible” is probable (a page from the offline cache while the preview server was stopped) and was not reproduced on the owner's devices.

@@ -125,7 +125,15 @@ The project owner is the designated reviewer. Read every lesson, try each exerci
 
 ### Guided example
 
-> Exemple : vous avez parlé d’un e-mail de report de réunion, puis vous voulez rédiger une note sur un tout autre sujet\. Ouvrez une nouvelle conversation \(3\) : l’assistant ne mélangera pas les deux sujets\.
+> Animated demo — Un sujet, une conversation
+>
+> - **Vous** : Rédigez un e-mail court pour reporter la réunion de lundi\. N’inventez pas de nouvelle date\.
+> - **Assistant** : Objet : Report de la réunion de lundi / Bonjour à tous, / La réunion prévue lundi est reportée\. La nouvelle date vous sera communiquée dès qu’elle sera fixée\. / Cordialement,
+> - *Encadré :* Nouveau sujet ? Touchez « Nouvelle conversation » \(zone 3\) : la page se vide\.
+> - *Nouvelle conversation*
+> - **Vous** : Proposez un titre pour une note sur le rangement des archives\.
+> - **Assistant** : « Archives : les nouvelles règles de rangement »
+>   1. (good) « « Archives : les nouvelles règles de rangement » » — Rien de l’e-mail précédent ne se mélange à cette réponse\.
 
 ### Exercise
 
@@ -195,9 +203,13 @@ The project owner is the designated reviewer. Read every lesson, try each exerci
 
 ### Guided example
 
-> Exemple : vous demandez « Combien d’agents travaillent à la direction des affaires générales de l’Office fictif des archives du Littoral ? »
-
-> Cet office n’existe pas\. Un bon assistant répond qu’il ne dispose pas de cette information\. Un assistant peut aussi inventer un chiffre plausible, par exemple « environ 45 agents »\. Les deux réponses sont possibles : c’est pour cela qu’on ne lui confie pas une information qu’il ne peut pas connaître\.
+> Animated demo — Une réponse sûre d’elle… et inventée
+>
+> - **Vous** : Combien d’agents travaillent à la direction des affaires générales de l’Office fictif des archives du Littoral ?
+> - **Assistant** : La direction des affaires générales de l’Office des archives du Littoral compte environ 45 agents, répartis en trois services : courrier, personnel et logistique\.
+>   1. (avoid) « environ 45 agents » — Chiffre inventé : cet office n’existe pas\.
+>   2. (avoid) « courrier, personnel et logistique » — Détails inventés eux aussi, avec la même assurance\.
+> - *Encadré :* Le ton est sûr, la réponse est fausse\. Un autre jour, l’assistant dira peut-être qu’il ne sait pas : vous ne pouvez pas prévoir laquelle des deux réponses vous aurez\.
 
 ### Exercise
 
@@ -263,9 +275,21 @@ The project owner is the designated reviewer. Read every lesson, try each exerci
 
 ### Guided example
 
-> Demande vague : « Écris un mail pour reporter la réunion\. » La réponse risque d’inventer une date, un motif et un ton qui ne vous conviennent pas\.
-
-> Demande structurée : « Je travaille au secrétariat de direction d’un office public à Douala\. Rédigez un e-mail aux chefs de service pour reporter la réunion de coordination prévue lundi à 10 h, car la salle n’est pas disponible\. Cinq phrases au maximum, ton courtois\. N’inventez pas de nouvelle date : écrivez \[DATE À CONFIRMER\]\. »
+> Animated demo — Demande vague, puis demande claire
+>
+> - **Vous** : Écris un mail pour reporter la réunion\.
+> - **Assistant** : Objet : Report de la réunion / Bonjour à tous, / En raison d’un empêchement, la réunion est reportée au jeudi 14 à 9 h\. Merci de votre compréhension\.
+>   1. (avoid) « En raison d’un empêchement » — Motif inventé\.
+>   2. (avoid) « jeudi 14 à 9 h » — Date inventée : vous ne l’avez jamais donnée\.
+> - *Encadré :* L’assistant a comblé les vides au hasard\. Recommencez avec les quatre éléments\.
+> - *Nouvelle conversation*
+> - **Vous** : Je travaille au secrétariat de direction d’un office public à Douala\. Rédigez un e-mail aux chefs de service pour reporter la réunion de coordination prévue lundi à 10 h, car la salle n’est pas disponible\. Cinq phrases au maximum, ton courtois\. N’inventez pas de nouvelle date : écrivez \[DATE À CONFIRMER\]\.
+>   1. (good) « Je travaille au secrétariat de direction d’un office public à Douala\. » — Contexte : qui écrit\.
+>   2. (good) « Rédigez un e-mail aux chefs de service pour reporter la réunion de coordination prévue lundi à 10 h, car la salle n’est pas disponible\. » — Demande : quoi, à qui, pourquoi\.
+>   3. (good) « Cinq phrases au maximum, ton courtois\. » — Format : longueur et ton\.
+>   4. (good) « N’inventez pas de nouvelle date : écrivez \[DATE À CONFIRMER\]\. » — Limites : ce qu’il ne faut pas inventer\.
+> - **Assistant** : Objet : Report de la réunion de coordination de lundi / Mesdames et Messieurs les chefs de service, / La réunion de coordination prévue lundi à 10 h est reportée, car la salle n’est pas disponible\. Elle se tiendra le \[DATE À CONFIRMER\]\. Nous vous prions de nous excuser pour ce contretemps\. / Cordialement,
+>   1. (good) « \[DATE À CONFIRMER\] » — Rien d’inventé : le repère reste visible, vous le compléterez\.
 
 ### Exercise
 
@@ -335,11 +359,17 @@ The project owner is the designated reviewer. Read every lesson, try each exerci
 
 ### Guided example
 
-> Informations de départ : réunion du comité de direction jeudi à 15 h, en salle de conférence ; l’ordre du jour sera envoyé mercredi\.
-
-> Extrait de réponse : « La réunion du comité de direction se tiendra jeudi à 16 h en salle de conférence\. La présence de tous est obligatoire\. »
-
-> Vérification : « 16 h » est faux, la source dit 15 h\. « Obligatoire » est un ajout : la source ne le dit pas\. Relance : « La réunion est à 15 h et la présence n’est pas présentée comme obligatoire\. Corrigez ces deux points\. »
+> Animated demo — Repérer l’erreur, puis relancer
+>
+> - *Vos informations :* Réunion du comité de direction jeudi à 15 h, en salle de conférence\. L’ordre du jour sera envoyé mercredi\.
+> - **Vous** : À partir de ces informations, rédigez une annonce de deux phrases pour le personnel\.
+> - **Assistant** : La réunion du comité de direction se tiendra jeudi à 16 h en salle de conférence\. La présence de tous est obligatoire\.
+>   1. (avoid) « 16 h » — Faux : vos informations disent 15 h\.
+>   2. (check) « La présence de tous est obligatoire\. » — Ajout : vos informations ne le disent pas\.
+> - **Vous** : La réunion est à 15 h et la présence n’est pas présentée comme obligatoire\. Corrigez ces deux points\.
+> - **Assistant** : La réunion du comité de direction se tiendra jeudi à 15 h en salle de conférence\. L’ordre du jour vous sera envoyé mercredi\.
+>   1. (good) « 15 h » — Conforme à vos informations\.
+>   2. (good) « L’ordre du jour vous sera envoyé mercredi\. » — Fidèle à la source, sans ajout\.
 
 ### Exercise
 
@@ -409,9 +439,18 @@ The project owner is the designated reviewer. Read every lesson, try each exerci
 
 ### Guided example
 
-> Avant : « M\. Exemple Paul, matricule 000 000, a demandé une avance de 150 000 FCFA\. »
-
-> Après : « \[NOM\], matricule \[MATRICULE\], a demandé une avance de \[MONTANT\]\. » L’assistant peut maintenant vous aider à rédiger la réponse sans connaître la personne\.
+> Animated demo — Anonymiser avant d’envoyer
+>
+> - **Vous (brouillon à ne pas envoyer)** : Rédigez une réponse à M\. Exemple Paul, matricule 000 000, qui a demandé une avance de 150 000 FCFA\.
+>   1. (avoid) « M\. Exemple Paul » — Nom : il identifie la personne\.
+>   2. (avoid) « matricule 000 000 » — Matricule : il identifie le dossier\.
+>   3. (avoid) « 150 000 FCFA » — Montant : il révèle la situation de la personne\.
+> - *Encadré :* Ne l’envoyez pas\. Remplacez chaque information par un repère entre crochets\.
+> - **Vous** : Rédigez une réponse à \[NOM\], matricule \[MATRICULE\], qui a demandé une avance de \[MONTANT\]\.
+>   1. (good) « \[NOM\], matricule \[MATRICULE\] » — L’assistant ne sait pas de qui il s’agit\.
+>   2. (good) « \[MONTANT\] » — Le montant reste chez vous\.
+> - **Assistant** : Objet : Votre demande d’avance / Bonjour \[NOM\], / Nous avons bien reçu votre demande d’avance de \[MONTANT\]\. Le service du personnel l’étudie et vous répondra dans les meilleurs délais\. / Cordialement,
+>   1. (good) « \[NOM\] » — Vous remettrez vous-même les vraies informations, dans votre document\.
 
 ### Exercise
 
@@ -475,11 +514,14 @@ The project owner is the designated reviewer. Read every lesson, try each exerci
 
 ### Guided example
 
-> Exemple : un fournisseur vous envoie un long courrier, et vous devez en tirer les dates importantes\.
-
-> Demande : « Voici le courrier reçu ce matin \(texte ci-dessous\)\. Listez toutes les dates qu’il mentionne et, pour chacune, ce qu’il faut faire\. N’utilisez que ce courrier et citez la phrase d’origine pour chaque date\. »
-
-> Avec la phrase d’origine à côté de chaque date, vous vérifiez en quelques secondes, sans relire tout le courrier\.
+> Animated demo — Joindre le courrier et demander les citations
+>
+> - *Le courrier du fournisseur \(extrait\) :* … Merci de nous retourner le bon de commande signé avant le 15 mars\. La livraison est prévue le 2 avril, entre 8 h et 12 h\. …
+> - **Vous** [pièces jointes : courrier-fournisseur\.pdf] : Voici le courrier reçu ce matin\. Listez toutes les dates qu’il mentionne et, pour chacune, ce qu’il faut faire\. N’utilisez que ce courrier et citez la phrase d’origine pour chaque date\.
+>   1. (good) « citez la phrase d’origine pour chaque date » — La consigne qui rend la vérification rapide\.
+> - **Assistant** : 1\. 15 mars : retourner le bon de commande signé\. / Phrase d’origine : « Merci de nous retourner le bon de commande signé avant le 15 mars\. » / 2\. 2 avril : réceptionner la livraison, entre 8 h et 12 h\. / Phrase d’origine : « La livraison est prévue le 2 avril, entre 8 h et 12 h\. »
+>   1. (good) « « Merci de nous retourner le bon de commande signé avant le 15 mars\. » » — Vous retrouvez la phrase dans le courrier en quelques secondes\.
+>   2. (good) « « La livraison est prévue le 2 avril, entre 8 h et 12 h\. » » — Même vérification pour la seconde date\.
 
 ### Exercise
 
@@ -554,14 +596,16 @@ The project owner is the designated reviewer. Read every lesson, try each exerci
 
 ### Guided example
 
-> Exemple : vous devez proposer un slogan pour la semaine de l’accueil des usagers de votre office, sans être spécialiste de la communication\.
-
-> 1. ChatGPT propose cinq slogans\.
-> 2. Vous les collez dans Claude : « Classez ces slogans pour un public de guichet et expliquez vos critères\. »
-> 3. Claude retient la clarté, la longueur et le ton, et signale qu’un slogan peut être mal compris\.
-> 4. Vous choisissez, en sachant pourquoi\.
-
-> En dix minutes, vous avez un choix argumenté et trois critères réutilisables\.
+> Animated demo — Demander un second avis
+>
+> - **Vous** : Proposez cinq slogans courts pour la semaine de l’accueil des usagers de notre office\.
+> - **Assistant** : 1\. Bien accueillir, c’est déjà servir\. / 2\. Votre satisfaction, notre priorité\. / 3\. Ici, chaque usager compte\. / 4\. L’accueil, une affaire de cœur\. / 5\. Optimisons l’expérience usager\.
+> - *Encadré :* Lequel choisir ? Vous n’êtes pas spécialiste\. Copiez les cinq slogans dans un second assistant\.
+> - **Vous** : Voici cinq slogans\. Classez-les pour un public de guichet et expliquez vos critères\.
+> - **Second assistant** : Mes critères : clarté, longueur, ton\. / 1er : « Ici, chaque usager compte\. » Court, clair et chaleureux\. / 2e : « Bien accueillir, c’est déjà servir\. » / À éviter : « Optimisons l’expérience usager\. » C’est du jargon, qui peut être mal compris au guichet\.
+>   1. (good) « Mes critères : clarté, longueur, ton\. » — Trois critères que vous pourrez réutiliser\.
+>   2. (check) « C’est du jargon, qui peut être mal compris au guichet\. » — Une faiblesse que vous n’auriez peut-être pas vue\.
+> - *Encadré :* Vous choisissez, en sachant pourquoi\. Pour un fait important, deux assistants d’accord ne suffisent pas : vérifiez à la source\.
 
 ### Exercise
 

@@ -28,15 +28,18 @@
 - **Third owner pass (two points):**
   - The guided play only replayed the page text. It is replaced by `demo` blocks (ADR-016 point 9): the examples of lessons 1 to 7 are now played conversations.
   - The N1 back link returned to the course start. It is now a real Back, and scroll positions are restored on Back and Forward (ADR-016 point 10).
+  - Fourth pass (2026-12-04): long transcripts shown at rest saturated scrolling and gave away the outcome. Demos are now folded behind "Voir la démo" (play) and "Afficher la démo" (full text), using a native `<details>` (ADR-016 point 11).
 - **Commands actually run (Node 24):**
   - `npm run verify` passed.
   - `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`: 25 passed. After the second pass, `fonts.spec.ts` at 360 px failed once inside the full suite (CLS 0.057), then passed three runs alone and the full suite passed on rerun.
   - `PLAYWRIGHT_CHANNEL=chrome npm run test:reader`, run afterwards: 26 passed after the second pass and 28 after the third, including `living.spec.ts`. The third pass also ran `npm run verify` and `test:e2e` (25 passed).
+  - Fourth pass: `npm run verify` (105 unit tests), then `test:reader` (28 passed) and `test:e2e` (25 passed), run one after the other.
   - 360 px screenshots of the draft preview showed no console or CSP errors.
 - **Not verified:**
   - The cause of “Illustration indisponible” is probable (a page from the offline cache while the preview server was stopped) and was not reproduced on the owner's devices.
   - Free-plan attachment limits come from search summaries only.
   - Non-Chromium browsers show static content without scroll animations.
+  - Printing a folded demo shows the full transcript only in Chromium (`::details-content`).
   - The owner has not yet re-read the eight lessons.
 - **Blockers / owner / next action:** Owner re-review on a phone with `node scripts/preview-draft.mjs content/drafts/premiers-pas-ia 4180`, then a non-author walkthrough.
 - **Files in progress:** None uncommitted after the commits.

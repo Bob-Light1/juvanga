@@ -418,8 +418,17 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 
 /* ADR-016 demos: a scripted conversation played like a short silent film (owner review, 2026-12-03). */
 .demo { margin: var(--space-8) 0; padding: var(--space-6); background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
-.demo-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-4); margin-bottom: var(--space-4); }
-.demo-title { flex: 1 1 16rem; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1.25; }
+/* Folded at rest (owner review, 2026-12-04): the reader chooses to watch or to read; nothing is shown before. */
+.demo-title { margin: 0 0 var(--space-4); font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1.25; }
+.demo-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-3); }
+.demo-transcript { flex: 0 1 auto; }
+.demo-transcript[open] { flex-basis: 100%; }
+.demo-transcript > summary { list-style: none; width: fit-content; }
+.demo-transcript > summary::-webkit-details-marker { display: none; }
+.demo-button-read svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.demo[data-playing] .demo-transcript > summary { display: none; }
+.demo-body { margin-top: var(--space-4); }
+.demo[data-playing] .demo-body { margin-top: 0; }
 .demo-eyebrow { display: block; margin-bottom: var(--space-1); font-family: var(--font-body); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--color-action); }
 .demo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
 .demo-button { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: var(--space-2) var(--space-4); border: 2px solid var(--color-night); border-radius: 999px; background: var(--color-white); color: var(--color-night); font: inherit; font-weight: 700; cursor: pointer; }
@@ -488,4 +497,8 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
   .demo-screen { padding: var(--space-3); }
   .demo-message { max-width: 94%; }
 }
-@media print { .demo-controls, .demo-composer { display: none; } }
+@media print {
+  .demo-controls, .demo-composer, .demo-transcript > summary { display: none; }
+  /* A folded demo still prints in full where the browser supports ::details-content. */
+  .demo-transcript::details-content { content-visibility: visible; }
+}

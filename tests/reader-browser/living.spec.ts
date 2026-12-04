@@ -54,8 +54,11 @@ test('diagram and quiz answers stay readable without JavaScript', async ({ brows
     await page.goto(lesson(1));
     await expect(page.locator('#block-reader-diagram')).toContainText('Vérifier');
     await expect(page.locator('#block-reader-diagram')).toHaveAttribute('data-motion', 'rest');
-    await expect(page.locator('#block-reader-demo')).toContainText('Heure fausse.');
-    await expect(page.locator('#block-reader-demo button')).toHaveCount(0);
+    const demo = page.locator('#block-reader-demo');
+    await expect(demo.locator('button')).toHaveCount(0);
+    await expect(demo.getByText('Heure fausse.')).toBeHidden();
+    await demo.getByText('Afficher la démo').click();
+    await expect(demo.getByText('Heure fausse.')).toBeVisible();
     await page.locator('#block-reader-quiz .quiz-answers summary').click();
     await expect(page.locator('#block-reader-quiz .quiz-answers')).toContainText('Une date inconnue reste explicite.');
   } finally { await context.close(); }
@@ -129,10 +132,22 @@ test('a demo plays like a short film, pauses, shows everything on request and en
   await page.goto(lesson(1));
   const demo = page.locator('#block-reader-demo');
   await demo.scrollIntoViewIfNeeded();
-  // At rest, the complete transcript is readable, with its marks and notes.
+  // At rest, the demo is folded: only its title and the two choices show, so nothing is given away.
+  await expect(demo.getByText('Démo intégrée')).toBeVisible();
+  await expect(demo.getByText('Heure fausse.')).toBeHidden();
+  await expect(demo.locator('.demo-phone')).toBeHidden();
+  const folded = await demo.boundingBox();
+  expect(folded && folded.height < 220).toBe(true);
+  // "Afficher la démo" unfolds the complete transcript, with its marks and notes, and folds it back.
+  const read = demo.locator('.demo-transcript > summary');
+  await read.click();
   await expect(demo.getByText('Heure fausse.')).toBeVisible();
   await expect(demo.getByText('Second assistant')).toBeVisible();
-  await demo.getByRole('button', { name: /^Regarder la démo \(\d+ s\)$/ }).click();
+  await expect(read.getByText('Masquer la démo')).toBeVisible();
+  await read.click();
+  await expect(demo.getByText('Heure fausse.')).toBeHidden();
+  await demo.getByRole('button', { name: /^Voir la démo \(\d+ s\)$/ }).click();
+  await expect(read).toBeHidden();
   await expect(demo).toHaveAttribute('data-playing', 'on');
   await expect(demo.getByText('Heure fausse.')).toHaveCount(0);
   await page.clock.runFor(1500);
@@ -149,6 +164,7 @@ test('a demo plays like a short film, pauses, shows everything on request and en
   await expect(demo).not.toHaveAttribute('data-playing');
   await expect(demo.getByRole('button', { name: 'Revoir la démo' })).toBeVisible();
   await expect(demo.getByText('Heure fausse.')).toBeVisible();
+  await expect(read.getByText('Masquer la démo')).toBeVisible();
   await demo.getByRole('button', { name: 'Revoir la démo' }).click();
   await demo.getByRole('button', { name: 'Tout afficher' }).click();
   await expect(demo).not.toHaveAttribute('data-playing');

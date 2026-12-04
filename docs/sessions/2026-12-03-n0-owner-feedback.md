@@ -40,7 +40,7 @@
   - Free-plan attachment limits come from search summaries only.
   - Non-Chromium browsers show static content without scroll animations.
   - Printing a folded demo shows the full transcript only in Chromium (`::details-content`).
-  - The owner has not yet re-read the eight lessons.
-- **Blockers / owner / next action:** Owner re-review on a phone with `node scripts/preview-draft.mjs content/drafts/premiers-pas-ia 4180`, then a non-author walkthrough.
+  - On 2026-12-04 the owner reported that the fourth pass works on a phone and in another browser (not named), and asked to move on. Whether this approves the content of all eight lessons is not yet recorded.
+- **Blockers / owner / next action:** Owner editorial approval of the eight lessons, a non-author walkthrough, a recheck of free-plan vendor facts, then the owner's publication decision.
 - **Files in progress:** None uncommitted after the commits.
 - **Next task:** `npm run task -- JUV-117`.

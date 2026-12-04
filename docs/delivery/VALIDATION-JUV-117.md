@@ -22,7 +22,10 @@ Plan: [N0-COURSE.md](../product/N0-COURSE.md). Decisions: [DEC-16](../product/DE
 - `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`: 25 passed. `PLAYWRIGHT_CHANNEL=chrome npm run test:reader`, run afterwards: 28 passed.
 - The owner tested the draft on a phone and on a second browser (2026-12-04).
 
+## Deployment
+
+PR #9 was merged on 2026-12-04 (`main` `22d97b5`), and its CI passed. The live `pages.dev` site matches a local build file for file, and headless Chrome checks passed ([deployment evidence](../operations/M0-RELEASE.md#n0-course-deployment-evidence--2026-12-04)).
+
 ## Not verified
 
-- The deployed site after merge. Check it on `pages.dev` once `main` deploys.
 - Screen readers and independent tester observations (JUV-113).

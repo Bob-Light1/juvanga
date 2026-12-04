@@ -436,7 +436,7 @@ Owner: Claude ; branch: docs/JUV-113-acceptance-artifact.
 
 Evidence: docs/reviews/M0-ACCEPTANCE.md ; docs/sessions/2026-11-07-acceptance-preparation.md ; docs/sessions/2026-11-26-course-publication.md ; docs/operations/M0-RELEASE.md#acceptance-candidate-deployment-evidence--2026-11-27 ; docs/sessions/2026-11-27-acceptance-artifact.md.
 
-Blocker: DEC-15 (2026-11-27): acceptance now waits for the new N0 course (JUV-117) instead of testing meeting-notes-action-plan. The 5e80fcc candidate evidence is history. Five consenting real testers, a facilitator and participant-record retention are still needed; no observations exist.
+Blocker: DEC-15 (2026-11-27): acceptance uses the N0 course, live since 2026-12-04 (main 22d97b5, DEC-18). The 5e80fcc candidate evidence is history. Five consenting real testers, a facilitator and participant-record retention are still needed; no observations exist.
 
 ---
 
@@ -551,7 +551,7 @@ Evidence: docs/product/OFFERS.md ; docs/sessions/2026-11-27-launch-offer.md.
 
 ## JUV-117 — Plan and author the free N0 course on AI assistants
 
-Milestone **M0** · Education/product · 5–10 person-days · status **in_progress**
+Milestone **M0** · Education/product · 5–10 person-days · status **done**
 
 Dependencies: JUV-116.
 

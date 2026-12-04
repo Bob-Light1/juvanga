@@ -40,7 +40,7 @@
   - Free-plan attachment limits come from search summaries only.
   - Non-Chromium browsers show static content without scroll animations.
   - Printing a folded demo shows the full transcript only in Chromium (`::details-content`).
-  - On 2026-12-04 the owner reported that the fourth pass works on a phone and in another browser (not named), and asked to move on. Whether this approves the content of all eight lessons is not yet recorded.
-- **Blockers / owner / next action:** Owner editorial approval of the eight lessons, a non-author walkthrough, a recheck of free-plan vendor facts, then the owner's publication decision.
+  - On 2026-12-04 the owner reported that the fourth pass works on a phone and in another browser (not named), and asked to move on. The owner then stated that the editorial review, a non-author walkthrough and the vendor check were complete ([DEC-17](../product/DECISIONS.md#dec-17-n0-editorial-approval--2026-12-04)); no observation sheet or new dated source backs this.
+- **Blockers / owner / next action:** The owner's explicit publication decision (DEC-17 is editorial approval only).
 - **Files in progress:** None uncommitted after the commits.
 - **Next task:** `npm run task -- JUV-117`.

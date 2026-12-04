@@ -149,3 +149,19 @@ Alternatives offered and declined:
 
 Effect: [ADR-016](../architecture/decisions/016-living-lessons.md). The N1 page is not indexed while nothing is on sale. Affects JUV-117.
 
+## DEC-17 N0 editorial approval — 2026-12-04
+
+On 2026-12-04 the project owner stated that three pre-publication steps for the N0 draft `premiers-pas-ia` v1 were complete, and that the review passes of 2026-12-03 and 2026-12-04 came from them:
+
+- the owner's editorial review of the eight lessons;
+- a walkthrough by someone who did not write the course;
+- a check of the vendor facts: free-plan features and availability.
+
+The owner also re-tested the folded demos on a phone and on a second browser, which the owner did not name.
+
+Limits:
+- This record rests on the owner's statement. The walkthrough has no observation sheet in the repository, and the tester is not named.
+- The vendor check added no new dated sources to [SOURCES.md](../SOURCES.md). Exact free-plan attachment limits remain unverified, and lesson 6 does not state them.
+
+Editorial approval is not publication. Publishing v1 and withdrawing `meeting-notes-action-plan` from the public inventory need a separate, explicit owner decision. Affects JUV-117.
+

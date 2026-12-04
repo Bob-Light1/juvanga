@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
 
-const course = JSON.parse(fs.readFileSync(new URL('../../content/public/meeting-notes-action-plan/v1.json', import.meta.url), 'utf8'));
+const course = JSON.parse(fs.readFileSync(new URL('../../content/public/premiers-pas-ia/v1.json', import.meta.url), 'utf8'));
 const detail = `/courses/${course.id}`;
 const firstLesson = `/learn/${course.id}/v/${course.version}/${course.modules[0].lessons[0].id}`;
 const routes = ['/', '/courses', detail];
@@ -69,7 +69,7 @@ test('initial HTML and deep links work without JavaScript, including a real HTTP
     await expect(page).toHaveURL('/courses');
     await page.getByRole('link', { name: 'Voir le parcours' }).click();
     await expect(page).toHaveURL(detail);
-    for (const route of ['/missing-page', '/courses/missing', '/courses/meeting-notes-action-plan/private']) {
+    for (const route of ['/missing-page', '/courses/missing', '/courses/premiers-pas-ia/private']) {
       const response = await page.goto(route);
       expect(response?.status()).toBe(404);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cette page est introuvable.');
@@ -114,9 +114,10 @@ test('client missing-page metadata, release policy, sitemap and publication boun
   expect(script).toBeTruthy();
   const bundle = await (await request.get(script!)).text();
   // The exact published version ships in the public artifact; review metadata does not.
-  expect(bundle).toContain(course.modules[0].lessons[0].blocks[0].text);
+  // The bundler escapes non-breaking spaces (\xA0), so compare the text up to the first one.
+  expect(bundle).toContain(course.modules[0].lessons[0].blocks[0].text.split(/[\u00a0\u202f]/u)[0]);
   expect(bundle).not.toMatch(/reviewedAt|publishedAt/);
-  expect((await request.get('/content/drafts/meeting-notes-action-plan/v1.json')).status()).toBe(404);
+  expect((await request.get('/content/drafts/premiers-pas-ia/v1.json')).status()).toBe(404);
   expect(sitemap).not.toContain('/workshop');
   expect(sitemap).not.toContain('/404');
   if (!origin) { expect(sitemap).not.toContain('<loc>'); expect(robots).toContain('Disallow: /'); }

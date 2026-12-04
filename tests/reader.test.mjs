@@ -67,7 +67,7 @@ test('reader accepts only published French courses and never loads discovery dra
   const english = structuredClone(older);
   english.locale = 'en';
   assert.deepEqual(loadReadingCourses(library(t, [english])), []);
-  assert.deepEqual(loadReadingCourses().map(({ id, version }) => [id, version]), [['meeting-notes-action-plan', 1]]);
+  assert.deepEqual(loadReadingCourses().map(({ id, version }) => [id, version]), [['premiers-pas-ia', 1]]);
 });
 
 test('canonical routes retain exact versions; latest aliases resolve consistently', () => {
@@ -100,7 +100,7 @@ test('unpublished, missing, malformed or unknown version routes give helpful noi
     assert.equal(page.indexable, false);
     assert.ok(page.description.includes('Vérifiez le lien'));
   }
-  assert.equal(getPage('/learn/meeting-notes-action-plan/missing', [], []).kind, 'missing-lesson');
+  assert.equal(getPage('/learn/premiers-pas-ia/missing', [], []).kind, 'missing-lesson');
 });
 
 test('offer return paths accept same-origin paths only', async () => {

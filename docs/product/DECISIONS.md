@@ -165,3 +165,13 @@ Limits:
 
 Editorial approval is not publication. Publishing v1 and withdrawing `meeting-notes-action-plan` from the public inventory need a separate, explicit owner decision. Affects JUV-117.
 
+## DEC-18 N0 publication and withdrawal — 2026-12-04
+
+The project owner explicitly decided to publish the N0 course `premiers-pas-ia` version 1, approved in [DEC-17](#dec-17-n0-editorial-approval--2026-12-04), and to open the pull request.
+
+- The public file is the approved draft unchanged. Only `status: published` and `publishedAt` (the time the decision was carried out) differ, and a content test enforces that equality.
+- Its ten screenshots are served from `/media/`. They are byte-identical to the reviewed draft assets, which a test also checks.
+- `meeting-notes-action-plan` v1 is withdrawn from the public inventory, as JUV-117 planned. Its published file is not edited: it remains in Git history (commit `d48370a`), and its draft remains the editorial source. Its routes will return 404.
+
+Effect: once merged to `main`, the course is readable on the public nonindexable `pages.dev` technical site. This is not the official launch: it does not authorize `SITE_URL`, indexing, `juvanga.com` attachment or JUV-114. Version 1 is now immutable; any correction requires version 2 with its own review. Affects JUV-117 and JUV-113, which now has the course its testers will use.
+

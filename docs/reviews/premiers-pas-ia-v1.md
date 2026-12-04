@@ -2,7 +2,7 @@
 
 Generated from [the canonical French draft](../../content/drafts/premiers-pas-ia/v1.json) by `npm run course:review`. Do not edit this view; edit the JSON and regenerate.
 
-Status: `draft`. The French text in block quotes is learner-facing product content. English headings organize this review document and are not application copy.
+Status: `review`. The French text in block quotes is learner-facing product content. English headings organize this review document and are not application copy.
 
 ## Reviewer instructions
 

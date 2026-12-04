@@ -581,4 +581,4 @@ References: [docs/product/N0-COURSE.md](../../../docs/product/N0-COURSE.md) ; [d
 
 Owner: Claude ; branch: feat/JUV-117-n0-course.
 
-Evidence: none — task not delivered.
+Evidence: docs/delivery/VALIDATION-JUV-117.md.

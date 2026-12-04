@@ -41,6 +41,7 @@
   - Non-Chromium browsers show static content without scroll animations.
   - Printing a folded demo shows the full transcript only in Chromium (`::details-content`).
   - On 2026-12-04 the owner reported that the fourth pass works on a phone and in another browser (not named), and asked to move on. The owner then stated that the editorial review, a non-author walkthrough and the vendor check were complete ([DEC-17](../product/DECISIONS.md#dec-17-n0-editorial-approval--2026-12-04)); no observation sheet or new dated source backs this.
-- **Blockers / owner / next action:** The owner's explicit publication decision (DEC-17 is editorial approval only).
+- **Publication (2026-12-04):** the owner decided to publish and to open the pull request ([DEC-18](../product/DECISIONS.md#dec-18-n0-publication-and-withdrawal--2026-12-04)). Afterwards, verify passed with 106 tests, `test:e2e` passed 25 and `test:reader` passed 28. [Evidence](../delivery/VALIDATION-JUV-117.md).
+- **Blockers / owner / next action:** Merge the pull request, check the deployed `pages.dev` site, then mark JUV-117 `done`.
 - **Files in progress:** None uncommitted after the commits.
 - **Next task:** `npm run task -- JUV-117`.

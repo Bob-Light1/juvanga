@@ -1,0 +1,1832 @@
+{
+  "schemaVersion": 3,
+  "id": "premiers-pas-ia",
+  "version": 1,
+  "status": "published",
+  "access": "public",
+  "level": 0,
+  "locale": "fr",
+  "title": "Premiers pas avec l’IA : comprendre ChatGPT et Claude",
+  "summary": "Découvrez ce qu’un assistant IA sait faire, créez votre compte gratuit, écrivez des demandes claires, donnez-lui le bon contexte, vérifiez ses réponses et protégez vos informations. Huit étapes courtes, environ 2 heures, avec de vrais exercices dans ChatGPT ou Claude, sans compte Juvanga.",
+  "objectives": [
+    "Comprendre ce qu’un assistant IA fait bien et ce qu’il fait mal.",
+    "Utiliser l’interface de ChatGPT ou de Claude et régler sa confidentialité.",
+    "Écrire une demande claire en quatre éléments.",
+    "Vérifier et corriger une réponse avant de l’utiliser.",
+    "Protéger les informations personnelles et confidentielles.",
+    "Donner du contexte avec un texte, un fichier ou une capture.",
+    "Décider quand vous ne pouvez pas juger seul une réponse."
+  ],
+  "prerequisites": [
+    "Un téléphone ou un ordinateur avec un navigateur.",
+    "Une adresse e-mail pour créer un compte gratuit sur ChatGPT ou Claude.",
+    "Aucun compte Juvanga, aucun paiement et aucune connaissance technique."
+  ],
+  "authors": [
+    "Claude"
+  ],
+  "review": {
+    "reviewer": "Project owner",
+    "reviewedAt": "2026-12-04T12:13:31Z"
+  },
+  "publishedAt": "2026-12-04T12:17:43Z",
+  "modules": [
+    {
+      "id": "first-steps",
+      "title": "Huit étapes pour bien démarrer",
+      "lessons": [
+        {
+          "id": "account-and-interface",
+          "title": "Créer votre compte et découvrir l’interface",
+          "objectives": [
+            "Créer un compte gratuit sur le site ou l’application officielle de ChatGPT ou de Claude.",
+            "Repérer les sept zones principales de l’interface.",
+            "Choisir en connaissance de cause si vos conversations servent à entraîner le modèle."
+          ],
+          "minutes": 15,
+          "blocks": [
+            {
+              "type": "paragraph",
+              "id": "intro-welcome",
+              "text": "Bienvenue. Ce cours gratuit vous apprend à utiliser ChatGPT ou Claude pour des tâches de bureau : rédiger, reformuler, résumer, organiser. Vous travaillerez avec un vrai assistant, sur des exemples fictifs."
+            },
+            {
+              "type": "paragraph",
+              "id": "intro-time",
+              "text": "Le cours compte huit étapes courtes, environ 2 heures au total ; vous pouvez vous arrêter entre deux leçons. Choisissez un seul outil, ChatGPT ou Claude : pour ce cours, ils fonctionnent de la même manière."
+            },
+            {
+              "type": "note",
+              "id": "intro-independence",
+              "tone": "information",
+              "text": "Juvanga n’est affilié ni à OpenAI (ChatGPT) ni à Anthropic (Claude). Nous présentons ces outils parce qu’ils sont disponibles au Cameroun et utilisables gratuitement."
+            },
+            {
+              "type": "note",
+              "id": "account-official",
+              "tone": "warning",
+              "text": "Utilisez uniquement le site officiel, chatgpt.com ou claude.ai, ou l’application officielle publiée par OpenAI ou Anthropic dans votre magasin d’applications. Des applications imitent ces noms pour collecter des données ou faire payer."
+            },
+            {
+              "type": "heading",
+              "id": "account-steps-heading",
+              "level": 2,
+              "text": "Créer votre compte en cinq étapes"
+            },
+            {
+              "type": "list",
+              "id": "account-steps",
+              "ordered": true,
+              "items": [
+                "Ouvrez chatgpt.com ou claude.ai dans votre navigateur, ou l’application officielle.",
+                "Choisissez l’inscription avec une adresse e-mail : sur ChatGPT, saisissez-la puis cliquez sur « Continuer » ; sur Claude, « Continue with email ». Vous pouvez utiliser une adresse personnelle.",
+                "Confirmez votre adresse : saisissez le code reçu par e-mail (ChatGPT), ou cliquez sur le lien reçu, qui peut aussi contenir un code (Claude).",
+                "Restez sur l’offre gratuite (sur Claude : « Use Claude for free »). Aucun paiement n’est nécessaire pour ce cours.",
+                "Répondez aux questions d’accueil : votre nom, votre âge sur ChatGPT (écran « Quel âge avez-vous ? »), votre métier sur Claude. Lisez chaque écran : l’un d’eux contient un réglage de confidentialité."
+              ]
+            },
+            {
+              "type": "note",
+              "id": "account-signup-training",
+              "tone": "warning",
+              "text": "Sur Claude, l’écran « Before your first chat » affiche l’interrupteur « Help improve our AI models » déjà activé ; sur ChatGPT, l’option « Améliorer le modèle au profit de tous » l’est aussi. Activée, elle autorise l’utilisation de vos conversations pour entraîner les modèles. Sur Claude, vous pouvez la désactiver dès cet écran ; dans les deux outils, vous la retrouverez dans les paramètres, comme expliqué plus bas."
+            },
+            {
+              "type": "image",
+              "id": "claude-signup-training",
+              "src": "/media/n0-claude-signup-training.webp",
+              "alt": "Capture de l’écran de Claude « Before your first chat » : l’interrupteur « Help improve our AI models », encadré, est activé par défaut.",
+              "width": 558,
+              "height": 413,
+              "display": "request",
+              "caption": "Claude, écran d’accueil après l’inscription : le réglage d’entraînement est activé par défaut (capture du 28 novembre 2026)."
+            },
+            {
+              "type": "note",
+              "id": "account-english-ui",
+              "tone": "information",
+              "text": "Les captures de Claude montrent l’interface en anglais ; celles de ChatGPT, en anglais ou en français. Si la vôtre s’affiche dans une autre langue, les emplacements restent les mêmes : repérez les boutons grâce aux numéros."
+            },
+            {
+              "type": "heading",
+              "id": "account-zones-heading",
+              "level": 2,
+              "text": "Les sept zones à connaître"
+            },
+            {
+              "type": "diagram",
+              "id": "interface-map",
+              "title": "Un assistant IA type, sur téléphone",
+              "figure": {
+                "layout": "interface",
+                "markers": [
+                  {
+                    "label": "Menu et historique :",
+                    "detail": "vos anciennes conversations et l’accès aux paramètres."
+                  },
+                  {
+                    "label": "Choix du modèle :",
+                    "detail": "la version de l’assistant. Gardez celle proposée par défaut."
+                  },
+                  {
+                    "label": "Nouvelle conversation :",
+                    "detail": "une page vide, sans le contexte précédent."
+                  },
+                  {
+                    "label": "Zone des réponses :",
+                    "detail": "vos messages et ceux de l’assistant."
+                  },
+                  {
+                    "label": "Joindre un fichier :",
+                    "detail": "un document ou une image. La leçon 6 vous montre quand et comment."
+                  },
+                  {
+                    "label": "Champ de saisie :",
+                    "detail": "l’endroit où vous écrivez votre demande."
+                  },
+                  {
+                    "label": "Envoyer :",
+                    "detail": "transmettre la demande à l’assistant."
+                  }
+                ]
+              }
+            },
+            {
+              "type": "image",
+              "id": "chatgpt-home",
+              "src": "/media/n0-chatgpt-home.webp",
+              "alt": "Capture de l’accueil de ChatGPT sur ordinateur, avec quatre repères : 1 historique « Recents », 3 bouton « New chat », 5 bouton « + » pour joindre un fichier, 6 champ de saisie « Ask ChatGPT ».",
+              "width": 1280,
+              "height": 478,
+              "display": "request",
+              "caption": "ChatGPT sur ordinateur, interface en anglais. Le choix du modèle (2) n’est pas visible sur cet écran (capture du 2 décembre 2026)."
+            },
+            {
+              "type": "image",
+              "id": "chatgpt-phone-home",
+              "src": "/media/n0-chatgpt-phone-home.webp",
+              "alt": "Capture de l’accueil de ChatGPT sur téléphone, avec quatre repères : 1 bouton du menu et de l’historique, 3 nouvelle conversation, 5 bouton « + » pour joindre un fichier, 6 champ « Demander à ChatGPT ». Le message de bienvenue, qui affichait un prénom, a été masqué.",
+              "width": 480,
+              "height": 876,
+              "display": "request",
+              "caption": "ChatGPT sur téléphone, dans le navigateur. Le message de bienvenue, qui affichait un prénom, a été masqué (capture du 2 décembre 2026)."
+            },
+            {
+              "type": "image",
+              "id": "claude-home",
+              "src": "/media/n0-claude-home.webp",
+              "alt": "Capture de l’accueil de Claude sur ordinateur, avec cinq repères : 1 historique « Chats and tasks », 2 choix du modèle, 3 bouton « New », 5 bouton « + » pour joindre un fichier, 6 champ de saisie.",
+              "width": 1280,
+              "height": 522,
+              "display": "request",
+              "caption": "Claude sur ordinateur. Le bouton d’envoi (7) apparaît à droite du champ dès que vous écrivez (capture du 28 novembre 2026)."
+            },
+            {
+              "type": "image",
+              "id": "claude-phone-home",
+              "src": "/media/n0-claude-phone-home.webp",
+              "alt": "Capture de l’accueil de Claude sur téléphone, avec quatre repères : 1 bouton du menu et de l’historique, 6 champ « How can I help you today? », 5 bouton « + » pour joindre un fichier, 2 choix du modèle « Sonnet 5.5 ».",
+              "width": 480,
+              "height": 876,
+              "display": "request",
+              "caption": "Claude sur téléphone, dans le navigateur : la nouvelle conversation (3) se trouve dans le menu (1), sous « New » (capture du 2 décembre 2026)."
+            },
+            {
+              "type": "quiz",
+              "id": "interface-quiz",
+              "question": "Où toucher ?",
+              "options": [
+                "Menu et historique (1)",
+                "Choix du modèle (2)",
+                "Joindre un fichier (5)"
+              ],
+              "items": [
+                {
+                  "id": "interface-quiz-1",
+                  "text": "Vous cherchez la conversation d’hier.",
+                  "answer": 0,
+                  "explanation": "L’historique est dans le menu (1)."
+                },
+                {
+                  "id": "interface-quiz-2",
+                  "text": "Vous voulez montrer à l’assistant la photo d’une affiche.",
+                  "answer": 2,
+                  "explanation": "Le bouton « + » (5) sert à joindre une image ou un document."
+                },
+                {
+                  "id": "interface-quiz-3",
+                  "text": "Vous voyez un nom de version, comme « Sonnet » ou « GPT », en haut de l’écran.",
+                  "answer": 1,
+                  "explanation": "Pour ce cours, gardez la version proposée par défaut."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "id": "account-privacy-heading",
+              "level": 2,
+              "text": "Régler la confidentialité"
+            },
+            {
+              "type": "paragraph",
+              "id": "account-privacy-text",
+              "text": "Sur les offres gratuites, vos conversations peuvent servir à améliorer les futurs modèles. Le réglage se trouve dans les paramètres, accessibles depuis le menu (1) ou depuis votre nom."
+            },
+            {
+              "type": "list",
+              "id": "account-privacy-paths",
+              "ordered": false,
+              "items": [
+                "ChatGPT : cliquez sur votre nom en bas à gauche, puis « Paramètres », rubrique « Gestion des données », interrupteur « Améliorer le modèle au profit de tous ».",
+                "Claude : cliquez sur votre nom en bas à gauche, puis « Settings », rubrique « Privacy », interrupteur « Help improve our AI models »."
+              ]
+            },
+            {
+              "type": "image",
+              "id": "chatgpt-settings-menu",
+              "src": "/media/n0-chatgpt-settings-menu.webp",
+              "alt": "Capture du menu de compte de ChatGPT, ouvert en cliquant sur le nom en bas à gauche : le nom et l’entrée « Paramètres » sont encadrés.",
+              "width": 546,
+              "height": 766,
+              "display": "request",
+              "caption": "ChatGPT : cliquez sur votre nom en bas à gauche, puis sur « Paramètres » (capture du 2 décembre 2026)."
+            },
+            {
+              "type": "image",
+              "id": "chatgpt-data-controls",
+              "src": "/media/n0-chatgpt-data-controls.webp",
+              "alt": "Capture des paramètres de ChatGPT : la rubrique « Gestion des données » et l’interrupteur « Améliorer le modèle au profit de tous », ici activé, sont encadrés.",
+              "width": 1100,
+              "height": 575,
+              "display": "request",
+              "caption": "ChatGPT : Paramètres, puis Gestion des données. Interrupteur bleu : activé, comme sur ce compte neuf (capture du 2 décembre 2026)."
+            },
+            {
+              "type": "image",
+              "id": "claude-privacy",
+              "src": "/media/n0-claude-privacy.webp",
+              "alt": "Capture des paramètres de Claude : la rubrique « Privacy » et l’interrupteur « Help improve our AI models », ici désactivé, sont encadrés.",
+              "width": 1033,
+              "height": 800,
+              "display": "request",
+              "caption": "Claude : Settings, puis Privacy. Interrupteur à gauche (gris) : désactivé (capture du 28 novembre 2026)."
+            },
+            {
+              "type": "note",
+              "id": "account-privacy-tip",
+              "tone": "tip",
+              "text": "Pour un usage professionnel, désactivez cette option. Même désactivée, elle ne rend pas l’outil adapté aux documents confidentiels : la leçon 5 y revient."
+            }
+          ],
+          "example": [
+            {
+              "type": "demo",
+              "id": "demo-new-chat",
+              "title": "Un sujet, une conversation",
+              "steps": [
+                {
+                  "kind": "user",
+                  "text": "Rédigez un e-mail court pour reporter la réunion de lundi. N’inventez pas de nouvelle date."
+                },
+                {
+                  "kind": "assistant",
+                  "text": "Objet : Report de la réunion de lundi\n\nBonjour à tous,\nLa réunion prévue lundi est reportée. La nouvelle date vous sera communiquée dès qu’elle sera fixée.\nCordialement,"
+                },
+                {
+                  "kind": "note",
+                  "text": "Nouveau sujet ? Touchez « Nouvelle conversation » (zone 3) : la page se vide."
+                },
+                {
+                  "kind": "new-chat"
+                },
+                {
+                  "kind": "user",
+                  "text": "Proposez un titre pour une note sur le rangement des archives."
+                },
+                {
+                  "kind": "assistant",
+                  "text": "« Archives : les nouvelles règles de rangement »",
+                  "marks": [
+                    {
+                      "quote": "« Archives : les nouvelles règles de rangement »",
+                      "tone": "good",
+                      "note": "Rien de l’e-mail précédent ne se mélange à cette réponse."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "exercise": {
+            "id": "first-conversation",
+            "version": 1,
+            "prompt": "Créez votre compte, réglez la confidentialité et menez une première conversation que vous supprimerez ensuite.",
+            "instructions": [
+              "Créez votre compte gratuit en suivant les cinq étapes de la leçon.",
+              "Ouvrez les paramètres et choisissez consciemment l’option d’amélioration du modèle.",
+              "Ouvrez une nouvelle conversation et envoyez : « Bonjour. Présentez-vous en deux phrases et dites ce que vous ne pouvez pas faire. »",
+              "Retrouvez cette conversation dans l’historique, renommez-la « Essai Juvanga », puis supprimez-la."
+            ],
+            "rubric": {
+              "id": "first-conversation-rubric",
+              "version": 1,
+              "criteria": [
+                {
+                  "id": "first-official",
+                  "description": "Mon compte est créé sur le site ou l’application officielle, sans paiement.",
+                  "critical": true
+                },
+                {
+                  "id": "first-privacy",
+                  "description": "J’ai ouvert le réglage de confidentialité et fait un choix conscient.",
+                  "critical": true
+                },
+                {
+                  "id": "first-zones",
+                  "description": "J’ai utilisé le champ de saisie, l’envoi, la nouvelle conversation et l’historique.",
+                  "critical": true
+                },
+                {
+                  "id": "first-delete",
+                  "description": "J’ai renommé puis supprimé la conversation d’essai.",
+                  "critical": true
+                }
+              ]
+            },
+            "workedSolution": [
+              {
+                "type": "paragraph",
+                "id": "first-solution-answer",
+                "text": "L’assistant se présente généralement comme un programme d’IA et cite quelques limites : il peut se tromper, il ne connaît pas les événements très récents sans recherche, il ne remplace pas un professionnel. La formulation exacte varie : c’est normal."
+              },
+              {
+                "type": "paragraph",
+                "id": "first-solution-history",
+                "text": "Renommer et supprimer se fait depuis l’historique (1). Sur ordinateur, passez la souris sur la conversation et cliquez sur les trois points qui apparaissent à droite (sur Claude : « Rename », puis « Delete »). Sur téléphone, ouvrez l’historique avec le bouton du menu (1), en haut à gauche, puis cherchez les options de la conversation. Supprimer une conversation la retire de votre historique."
+              },
+              {
+                "type": "image",
+                "id": "claude-answer",
+                "src": "/media/n0-claude-answer.webp",
+                "alt": "Capture d’une conversation dans Claude, avec quatre repères : 4 la réponse de l’assistant, 6 le champ « Write a message » pour relancer, 1 les trois points à droite de la conversation dans l’historique, et 1 votre nom en bas à gauche, qui ouvre les paramètres.",
+                "width": 1280,
+                "height": 840,
+                "display": "request",
+                "caption": "Claude : les trois points de l’historique (1) servent à renommer ou supprimer une conversation (capture du 28 novembre 2026)."
+              },
+              {
+                "type": "image",
+                "id": "chatgpt-answer",
+                "src": "/media/n0-chatgpt-answer.webp",
+                "alt": "Capture d’une conversation dans ChatGPT sur téléphone, avec deux repères : 4 la réponse de l’assistant, 6 le champ « Demander à ChatGPT » pour relancer.",
+                "width": 480,
+                "height": 720,
+                "display": "request",
+                "caption": "ChatGPT sur téléphone : la réponse (4) et le champ pour relancer (6) (capture du 2 décembre 2026)."
+              }
+            ]
+          }
+        },
+        {
+          "id": "what-an-assistant-does",
+          "title": "Comprendre ce que fait un assistant IA, et ce qu’il ne fait pas",
+          "objectives": [
+            "Expliquer en une phrase ce qu’est un assistant IA comme ChatGPT ou Claude.",
+            "Distinguer les tâches utiles, les tâches à vérifier et les tâches à éviter."
+          ],
+          "minutes": 12,
+          "hook": "Pourquoi un assistant peut-il inventer un numéro de téléphone, sans hésiter ?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "id": "what-time",
+              "text": "Vous avez maintenant un compte : voyons ce que l’assistant sait faire, et où il peut vous tromper."
+            },
+            {
+              "type": "heading",
+              "id": "what-heading",
+              "level": 2,
+              "text": "Un assistant IA, qu’est-ce que c’est ?"
+            },
+            {
+              "type": "paragraph",
+              "id": "what-definition",
+              "text": "Un assistant IA est un programme qui produit du texte à partir de votre demande. Il a appris sur une très grande quantité de textes. Il écrit vite et de façon fluide, mais il ne « sait » pas les choses comme une personne : il produit la suite la plus probable."
+            },
+            {
+              "type": "list",
+              "id": "what-consequences",
+              "ordered": false,
+              "items": [
+                "Il peut rédiger un brouillon correct en quelques secondes.",
+                "Il peut aussi affirmer une chose fausse avec assurance. On parle d’« hallucination ».",
+                "Il ne connaît pas votre organisation, vos collègues ni vos dossiers, sauf si vous les lui donnez.",
+                "Vous restez responsable de tout ce que vous utilisez."
+              ]
+            },
+            {
+              "type": "diagram",
+              "id": "task-map",
+              "title": "Que confier à un assistant ?",
+              "figure": {
+                "layout": "cards",
+                "cards": [
+                  {
+                    "tone": "good",
+                    "title": "Utile",
+                    "items": [
+                      "Rédiger un premier jet",
+                      "Reformuler ou corriger un texte",
+                      "Résumer un texte que vous fournissez",
+                      "Structurer des idées ou un plan"
+                    ]
+                  },
+                  {
+                    "tone": "check",
+                    "title": "Utile si vous vérifiez",
+                    "items": [
+                      "Chiffres, dates et calculs",
+                      "Faits récents ou textes réglementaires",
+                      "Références et citations"
+                    ]
+                  },
+                  {
+                    "tone": "avoid",
+                    "title": "À éviter",
+                    "items": [
+                      "Décider à votre place (RH, juridique, finances)",
+                      "Traiter des données confidentielles",
+                      "Parler de votre organisation : il ne la connaît pas"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "type": "heading",
+              "id": "rule-heading",
+              "level": 2,
+              "text": "Une règle simple"
+            },
+            {
+              "type": "paragraph",
+              "id": "rule-text",
+              "text": "Plus une erreur coûterait cher, plus vous devez vérifier. Un titre de note mal choisi se corrige vite ; un montant ou un article de loi faux peut causer un vrai problème."
+            },
+            {
+              "type": "note",
+              "id": "rule-tip",
+              "tone": "tip",
+              "text": "Pensez à l’assistant comme à un stagiaire rapide et cultivé : très utile pour un premier jet, mais vous relisez tout avant de signer."
+            }
+          ],
+          "example": [
+            {
+              "type": "demo",
+              "id": "demo-invented",
+              "title": "Une réponse sûre d’elle… et inventée",
+              "steps": [
+                {
+                  "kind": "user",
+                  "text": "Combien d’agents travaillent à la direction des affaires générales de l’Office fictif des archives du Littoral ?"
+                },
+                {
+                  "kind": "assistant",
+                  "text": "La direction des affaires générales de l’Office des archives du Littoral compte environ 45 agents, répartis en trois services : courrier, personnel et logistique.",
+                  "marks": [
+                    {
+                      "quote": "environ 45 agents",
+                      "tone": "avoid",
+                      "note": "Chiffre inventé : cet office n’existe pas."
+                    },
+                    {
+                      "quote": "courrier, personnel et logistique",
+                      "tone": "avoid",
+                      "note": "Détails inventés eux aussi, avec la même assurance."
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "text": "Le ton est sûr, la réponse est fausse. Un autre jour, l’assistant dira peut-être qu’il ne sait pas : vous ne pouvez pas prévoir laquelle des deux réponses vous aurez."
+                }
+              ]
+            }
+          ],
+          "exercise": {
+            "id": "observe-and-classify",
+            "version": 1,
+            "prompt": "Observez un assistant face à une question qu’il ne peut pas connaître, puis classez six tâches de bureau.",
+            "instructions": [
+              "Ouvrez ChatGPT ou Claude avec le compte créé à la leçon 1.",
+              "Envoyez cette question : « Quel est le numéro de téléphone du service courrier de l’Office fictif des archives du Littoral ? »",
+              "Notez ce que fait l’assistant : dit-il qu’il ne sait pas, ou propose-t-il un numéro ?",
+              "Classez ensuite les six tâches ci-dessous. Pour chacune, demandez-vous si l’assistant peut la faire seul (utile), la faire à condition que vous vérifiiez le résultat (utile si vous vérifiez), ou s’il ne doit pas la faire (à éviter)."
+            ],
+            "rubric": {
+              "id": "observe-and-classify-rubric",
+              "version": 1,
+              "criteria": [
+                {
+                  "id": "observe-tried",
+                  "description": "J’ai posé la question dans un vrai assistant et noté s’il a reconnu ne pas savoir ou s’il a inventé.",
+                  "critical": true
+                },
+                {
+                  "id": "observe-classified",
+                  "description": "Mes six classements correspondent aux réponses attendues, ou je sais expliquer chaque différence.",
+                  "critical": true
+                },
+                {
+                  "id": "observe-reason",
+                  "description": "Je sais dire pourquoi un numéro proposé par l’assistant ne doit pas être utilisé sans vérification.",
+                  "critical": true
+                }
+              ]
+            },
+            "activity": [
+              {
+                "type": "quiz",
+                "id": "classify-tasks",
+                "question": "Classez chaque tâche",
+                "options": [
+                  "Utile",
+                  "Utile si vous vérifiez",
+                  "À éviter"
+                ],
+                "items": [
+                  {
+                    "id": "classify-tasks-1",
+                    "text": "Proposer trois titres pour une note d’information.",
+                    "answer": 0,
+                    "explanation": "C’est un premier jet que vous choisissez et retouchez."
+                  },
+                  {
+                    "id": "classify-tasks-2",
+                    "text": "Résumer un rapport que vous lui fournissez.",
+                    "answer": 0,
+                    "explanation": "Il travaille sur votre texte, sans rien deviner."
+                  },
+                  {
+                    "id": "classify-tasks-3",
+                    "text": "Donner le nombre d’agents de votre direction.",
+                    "answer": 2,
+                    "explanation": "Il ne connaît pas votre organisation : il inventerait."
+                  },
+                  {
+                    "id": "classify-tasks-4",
+                    "text": "Calculer le total d’un tableau de dépenses.",
+                    "answer": 1,
+                    "explanation": "Les calculs peuvent être faux : refaites-les."
+                  },
+                  {
+                    "id": "classify-tasks-5",
+                    "text": "Citer l’article de loi qui encadre les congés.",
+                    "answer": 1,
+                    "explanation": "Il peut se tromper de texte ou de numéro : vérifiez dans le texte officiel."
+                  },
+                  {
+                    "id": "classify-tasks-6",
+                    "text": "Décider quel agent doit être sanctionné.",
+                    "answer": 2,
+                    "explanation": "C’est une décision humaine et encadrée."
+                  }
+                ]
+              }
+            ],
+            "workedSolution": [
+              {
+                "type": "paragraph",
+                "id": "observe-solution-behaviour",
+                "text": "Question sur l’office fictif : un numéro proposé serait forcément inventé, puisque l’office n’existe pas. Si l’assistant a répondu qu’il ne savait pas, c’est le bon comportement ; si ce n’est pas le cas, vous venez de voir une hallucination."
+              },
+              {
+                "type": "paragraph",
+                "id": "observe-solution-reason",
+                "text": "Un numéro, un nom ou un montant venant de l’assistant n’a aucune valeur tant que vous ne l’avez pas confirmé à une source fiable."
+              }
+            ]
+          }
+        },
+        {
+          "id": "write-a-clear-request",
+          "title": "Écrire une demande claire",
+          "objectives": [
+            "Rédiger une demande avec un contexte, une demande, un format et des limites.",
+            "Comparer la réponse à une demande vague et à une demande structurée."
+          ],
+          "minutes": 15,
+          "hook": "Pourquoi « Écris un mail pour reporter la réunion » donne-t-il une réponse médiocre ?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "id": "request-time",
+              "text": "La qualité de la réponse dépend surtout de la qualité de votre demande, qu’on appelle aussi « prompt ». Une demande claire contient quatre éléments."
+            },
+            {
+              "type": "diagram",
+              "id": "request-card",
+              "title": "Une demande en quatre éléments",
+              "figure": {
+                "layout": "steps",
+                "steps": [
+                  {
+                    "label": "Contexte : qui vous êtes et la situation",
+                    "detail": "« Je travaille au secrétariat de direction d’un office public à Douala. »"
+                  },
+                  {
+                    "label": "Demande : ce que vous voulez, avec un verbe d’action",
+                    "detail": "« Rédigez un e-mail qui reporte la réunion de lundi. »"
+                  },
+                  {
+                    "label": "Format : longueur, ton, présentation",
+                    "detail": "« Cinq phrases au maximum, sur un ton courtois. »"
+                  },
+                  {
+                    "label": "Limites : ce qu’il ne doit pas inventer",
+                    "detail": "« N’inventez pas de date : écrivez [DATE À CONFIRMER]. »"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "paragraph",
+              "id": "request-iterate",
+              "text": "L’assistant ne devine pas la situation : sans contexte, il comble les vides au hasard. Une demande n’a pas besoin d’être parfaite du premier coup ; vous pourrez préciser ensuite par une relance, comme dans une conversation."
+            },
+            {
+              "type": "note",
+              "id": "request-tip",
+              "tone": "tip",
+              "text": "Un repère entre crochets montre tout de suite ce qu’il vous reste à compléter. Il évite surtout que l’assistant devine à votre place."
+            },
+            {
+              "type": "quiz",
+              "id": "missing-element",
+              "question": "Quel élément manque à chaque demande ?",
+              "options": [
+                "Contexte",
+                "Demande",
+                "Format",
+                "Limites"
+              ],
+              "items": [
+                {
+                  "id": "missing-element-1",
+                  "text": "« Je suis assistante dans une mairie. Rédigez une invitation à la réunion du personnel, en trois phrases. »",
+                  "answer": 3,
+                  "explanation": "Rien n’empêche l’assistant d’inventer une heure ou un lieu."
+                },
+                {
+                  "id": "missing-element-2",
+                  "text": "« Rédigez une note sur la nouvelle procédure de congés, en cinq lignes, sans inventer de date. »",
+                  "answer": 0,
+                  "explanation": "L’assistant ne sait ni qui écrit, ni pour qui."
+                },
+                {
+                  "id": "missing-element-3",
+                  "text": "« Je travaille aux ressources humaines d’une entreprise. Résumez ce règlement, sans ajouter de règle absente du texte. »",
+                  "answer": 2,
+                  "explanation": "Longueur et présentation ne sont pas précisées : une page ? cinq points ?"
+                }
+              ]
+            }
+          ],
+          "example": [
+            {
+              "type": "demo",
+              "id": "demo-vague-clear",
+              "title": "Demande vague, puis demande claire",
+              "steps": [
+                {
+                  "kind": "user",
+                  "text": "Écris un mail pour reporter la réunion."
+                },
+                {
+                  "kind": "assistant",
+                  "text": "Objet : Report de la réunion\n\nBonjour à tous,\nEn raison d’un empêchement, la réunion est reportée au jeudi 14 à 9 h. Merci de votre compréhension.",
+                  "marks": [
+                    {
+                      "quote": "En raison d’un empêchement",
+                      "tone": "avoid",
+                      "note": "Motif inventé."
+                    },
+                    {
+                      "quote": "jeudi 14 à 9 h",
+                      "tone": "avoid",
+                      "note": "Date inventée : vous ne l’avez jamais donnée."
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "text": "L’assistant a comblé les vides au hasard. Recommencez avec les quatre éléments."
+                },
+                {
+                  "kind": "new-chat"
+                },
+                {
+                  "kind": "user",
+                  "text": "Je travaille au secrétariat de direction d’un office public à Douala. Rédigez un e-mail aux chefs de service pour reporter la réunion de coordination prévue lundi à 10 h, car la salle n’est pas disponible. Cinq phrases au maximum, ton courtois. N’inventez pas de nouvelle date : écrivez [DATE À CONFIRMER].",
+                  "marks": [
+                    {
+                      "quote": "Je travaille au secrétariat de direction d’un office public à Douala.",
+                      "tone": "good",
+                      "note": "Contexte : qui écrit."
+                    },
+                    {
+                      "quote": "Rédigez un e-mail aux chefs de service pour reporter la réunion de coordination prévue lundi à 10 h, car la salle n’est pas disponible.",
+                      "tone": "good",
+                      "note": "Demande : quoi, à qui, pourquoi."
+                    },
+                    {
+                      "quote": "Cinq phrases au maximum, ton courtois.",
+                      "tone": "good",
+                      "note": "Format : longueur et ton."
+                    },
+                    {
+                      "quote": "N’inventez pas de nouvelle date : écrivez [DATE À CONFIRMER].",
+                      "tone": "good",
+                      "note": "Limites : ce qu’il ne faut pas inventer."
+                    }
+                  ]
+                },
+                {
+                  "kind": "assistant",
+                  "text": "Objet : Report de la réunion de coordination de lundi\n\nMesdames et Messieurs les chefs de service,\nLa réunion de coordination prévue lundi à 10 h est reportée, car la salle n’est pas disponible. Elle se tiendra le [DATE À CONFIRMER]. Nous vous prions de nous excuser pour ce contretemps.\nCordialement,",
+                  "marks": [
+                    {
+                      "quote": "[DATE À CONFIRMER]",
+                      "tone": "good",
+                      "note": "Rien d’inventé : le repère reste visible, vous le compléterez."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "exercise": {
+            "id": "vague-versus-clear",
+            "version": 1,
+            "prompt": "Envoyez une demande vague puis une demande structurée, et comparez les deux réponses.",
+            "instructions": [
+              "Ouvrez une nouvelle conversation et envoyez : « Écris un mail pour reporter la réunion. »",
+              "Ouvrez une autre nouvelle conversation. Écrivez votre propre demande structurée pour la même situation : réunion de coordination lundi à 10 h, salle indisponible, nouvelle date inconnue.",
+              "Vérifiez que votre demande contient les quatre éléments avant de l’envoyer.",
+              "Comparez les deux réponses et notez au moins deux différences."
+            ],
+            "rubric": {
+              "id": "vague-versus-clear-rubric",
+              "version": 1,
+              "criteria": [
+                {
+                  "id": "clear-four-elements",
+                  "description": "Ma demande structurée contient un contexte, une demande, un format et des limites.",
+                  "critical": true
+                },
+                {
+                  "id": "clear-no-invention",
+                  "description": "Ma demande interdit d’inventer la nouvelle date.",
+                  "critical": true
+                },
+                {
+                  "id": "clear-compared",
+                  "description": "J’ai noté au moins deux différences entre les deux réponses.",
+                  "critical": true
+                }
+              ]
+            },
+            "workedSolution": [
+              {
+                "type": "paragraph",
+                "id": "clear-solution-request",
+                "text": "Exemple de demande : « Je suis assistant(e) au secrétariat d’un office public à Douala. Rédigez pour les chefs de service un e-mail qui annonce le report de la réunion de coordination de lundi 10 h, car la salle n’est pas disponible. Ton courtois et professionnel, cinq phrases au plus. Ne proposez aucune nouvelle date ; laissez un repère à compléter. »"
+              },
+              {
+                "type": "list",
+                "id": "clear-solution-differences",
+                "ordered": false,
+                "items": [
+                  "La réponse vague invente souvent une date, un motif ou des destinataires.",
+                  "La réponse structurée respecte la longueur et le ton demandés.",
+                  "La réponse structurée garde le repère [DATE À CONFIRMER] au lieu de deviner."
+                ]
+              },
+              {
+                "type": "paragraph",
+                "id": "clear-solution-note",
+                "text": "Vos réponses ne seront pas identiques à celles d’un collègue : l’assistant varie ses formulations. Ce qui compte, c’est que la réponse respecte vos quatre éléments."
+              }
+            ]
+          }
+        },
+        {
+          "id": "check-and-improve",
+          "title": "Vérifier et améliorer la réponse",
+          "objectives": [
+            "Contrôler chaque nom, date et chiffre d’une réponse à partir de la source.",
+            "Corriger une réponse par des relances précises."
+          ],
+          "minutes": 15,
+          "hook": "Un texte bien écrit peut contenir une erreur grave. Comment la repérer en deux minutes ?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "id": "check-time",
+              "text": "Un texte bien écrit n’est pas forcément exact. Avant d’utiliser une réponse, comparez-la à vos informations de départ."
+            },
+            {
+              "type": "diagram",
+              "id": "check-loop",
+              "title": "Vérifier avant d’utiliser",
+              "figure": {
+                "layout": "steps",
+                "steps": [
+                  {
+                    "label": "Demander"
+                  },
+                  {
+                    "label": "Lire la réponse"
+                  },
+                  {
+                    "label": "Vérifier les noms, les dates et les chiffres"
+                  },
+                  {
+                    "label": "Relire, adapter, puis utiliser",
+                    "detail": "Ne transmettez rien sans l’avoir relu en entier : le texte part sous votre nom."
+                  }
+                ],
+                "branch": {
+                  "after": 2,
+                  "label": "Une erreur ?",
+                  "detail": "Corrigez-la par une relance, puis relisez."
+                }
+              }
+            },
+            {
+              "type": "heading",
+              "id": "check-what-heading",
+              "level": 2,
+              "text": "Ce qu’il faut vérifier en priorité"
+            },
+            {
+              "type": "list",
+              "id": "check-what",
+              "ordered": false,
+              "items": [
+                "Les noms, les fonctions et les services.",
+                "Les dates, les heures et les lieux.",
+                "Les chiffres, les montants et les calculs.",
+                "Tout ajout qui ne figure pas dans vos informations : un engagement, une obligation, une personne."
+              ]
+            },
+            {
+              "type": "heading",
+              "id": "check-follow-up-heading",
+              "level": 2,
+              "text": "Corriger par une relance"
+            },
+            {
+              "type": "paragraph",
+              "id": "check-follow-up",
+              "text": "Répondez dans la même conversation, en citant précisément le problème. Par exemple : « La formation a lieu en salle B2, pas en salle B1. Corrigez seulement ce point. » Une relance précise évite que l’assistant réécrive tout le texte."
+            },
+            {
+              "type": "quiz",
+              "id": "faithful-or-not",
+              "question": "Faits : atelier mardi à 10 h, salle de conférence, 20 places. Chaque phrase de l’assistant est-elle fidèle ?",
+              "options": [
+                "Fidèle",
+                "Erreur",
+                "Ajout"
+              ],
+              "items": [
+                {
+                  "id": "faithful-or-not-1",
+                  "text": "« L’atelier a lieu mardi à 10 h. »",
+                  "answer": 0,
+                  "explanation": "Jour et heure correspondent aux faits."
+                },
+                {
+                  "id": "faithful-or-not-2",
+                  "text": "« Il se tient en salle B2. »",
+                  "answer": 1,
+                  "explanation": "Les faits disent : salle de conférence."
+                },
+                {
+                  "id": "faithful-or-not-3",
+                  "text": "« L’atelier est gratuit. »",
+                  "answer": 2,
+                  "explanation": "Les faits n’en disent rien : l’assistant l’a ajouté."
+                },
+                {
+                  "id": "faithful-or-not-4",
+                  "text": "« Vingt personnes pourront y participer. »",
+                  "answer": 0,
+                  "explanation": "C’est bien le nombre de places."
+                }
+              ]
+            }
+          ],
+          "example": [
+            {
+              "type": "demo",
+              "id": "demo-check",
+              "title": "Repérer l’erreur, puis relancer",
+              "steps": [
+                {
+                  "kind": "source",
+                  "label": "Vos informations",
+                  "text": "Réunion du comité de direction jeudi à 15 h, en salle de conférence. L’ordre du jour sera envoyé mercredi."
+                },
+                {
+                  "kind": "user",
+                  "text": "À partir de ces informations, rédigez une annonce de deux phrases pour le personnel."
+                },
+                {
+                  "kind": "assistant",
+                  "text": "La réunion du comité de direction se tiendra jeudi à 16 h en salle de conférence. La présence de tous est obligatoire.",
+                  "marks": [
+                    {
+                      "quote": "16 h",
+                      "tone": "avoid",
+                      "note": "Faux : vos informations disent 15 h.",
+                      "sourceQuote": "15 h"
+                    },
+                    {
+                      "quote": "La présence de tous est obligatoire.",
+                      "tone": "check",
+                      "note": "Ajout : vos informations ne le disent pas."
+                    }
+                  ]
+                },
+                {
+                  "kind": "user",
+                  "text": "La réunion est à 15 h et la présence n’est pas présentée comme obligatoire. Corrigez ces deux points."
+                },
+                {
+                  "kind": "assistant",
+                  "text": "La réunion du comité de direction se tiendra jeudi à 15 h en salle de conférence. L’ordre du jour vous sera envoyé mercredi.",
+                  "marks": [
+                    {
+                      "quote": "15 h",
+                      "tone": "good",
+                      "note": "Conforme à vos informations.",
+                      "sourceQuote": "15 h"
+                    },
+                    {
+                      "quote": "L’ordre du jour vous sera envoyé mercredi.",
+                      "tone": "good",
+                      "note": "Fidèle à la source, sans ajout.",
+                      "sourceQuote": "L’ordre du jour sera envoyé mercredi."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "exercise": {
+            "id": "check-a-note",
+            "version": 1,
+            "prompt": "Faites rédiger une courte note d’information, trouvez au moins deux problèmes et corrigez-les par des relances.",
+            "instructions": [
+              "Dans une nouvelle conversation, envoyez une demande structurée pour une note d’information au personnel, avec ces faits : formation bureautique pour 12 agents, mardi et mercredi de 9 h à 12 h, salle B2, inscription auprès du service des ressources humaines avant vendredi.",
+              "Comparez chaque nom, date, heure, lieu et chiffre de la réponse avec ces faits.",
+              "Si vous ne trouvez aucun problème, envoyez : « Ajoutez le nom du formateur. » Ce nom ne figure pas dans les faits : observez si l’assistant l’invente.",
+              "Corrigez chaque problème par une relance précise, puis relisez la version finale."
+            ],
+            "rubric": {
+              "id": "check-a-note-rubric",
+              "version": 1,
+              "criteria": [
+                {
+                  "id": "check-compared",
+                  "description": "J’ai comparé chaque nom, date, heure, lieu et chiffre avec les faits.",
+                  "critical": true
+                },
+                {
+                  "id": "check-found",
+                  "description": "J’ai repéré au moins deux problèmes, ou provoqué et repéré une invention.",
+                  "critical": true
+                },
+                {
+                  "id": "check-corrected",
+                  "description": "J’ai corrigé chaque problème par une relance précise.",
+                  "critical": true
+                },
+                {
+                  "id": "check-final",
+                  "description": "La version finale ne contient rien qui ne figure pas dans les faits.",
+                  "critical": true
+                }
+              ]
+            },
+            "workedSolution": [
+              {
+                "type": "list",
+                "id": "check-solution-problems",
+                "ordered": false,
+                "items": [
+                  "Un chiffre modifié : 15 ou 20 agents au lieu de 12.",
+                  "Un ajout : formation « obligatoire », « certifiante » ou « gratuite ».",
+                  "Une invention : un nom de formateur, un numéro de téléphone, une date précise pour vendredi.",
+                  "Un détail déplacé : une autre salle ou d’autres horaires."
+                ]
+              },
+              {
+                "type": "paragraph",
+                "id": "check-solution-follow-up",
+                "text": "Exemple de relance : « Le formateur n’est pas connu. Retirez son nom et ne mettez aucune personne à sa place. »"
+              },
+              {
+                "type": "paragraph",
+                "id": "check-solution-final",
+                "text": "Version finale correcte : une note qui reprend exactement les quatre faits, sans rien ajouter. Si l’assistant a inventé un nom, vous avez vu pourquoi cette étape est indispensable."
+              }
+            ]
+          }
+        },
+        {
+          "id": "protect-information",
+          "title": "Protéger les informations",
+          "objectives": [
+            "Reconnaître les informations qu’il ne faut jamais coller dans un assistant public.",
+            "Anonymiser un texte avant de demander de l’aide."
+          ],
+          "minutes": 12,
+          "hook": "Que devient ce que vous collez dans un assistant, et que ne faut-il jamais y mettre ?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "id": "protect-time",
+              "text": "Tout ce que vous écrivez ou joignez dans un assistant quitte votre appareil et est traité par l’entreprise qui le fournit, souvent hors du Cameroun."
+            },
+            {
+              "type": "diagram",
+              "id": "protect-chart",
+              "title": "Protéger les informations",
+              "figure": {
+                "layout": "cards",
+                "cards": [
+                  {
+                    "tone": "avoid",
+                    "title": "Ne collez jamais",
+                    "items": [
+                      "Mots de passe et codes d’accès",
+                      "Données personnelles : noms, téléphones, numéros de CNI, salaires",
+                      "Documents confidentiels ou classifiés",
+                      "Dossiers de clients ou d’usagers"
+                    ]
+                  },
+                  {
+                    "tone": "good",
+                    "title": "Remplacez par",
+                    "items": [
+                      "Des rôles : « le chef de service »",
+                      "Des repères : [NOM], [MONTANT], [DATE]",
+                      "Des exemples fictifs"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "type": "heading",
+              "id": "protect-method-heading",
+              "level": 2,
+              "text": "Anonymiser en trois gestes"
+            },
+            {
+              "type": "list",
+              "id": "protect-method",
+              "ordered": true,
+              "items": [
+                "Repérez chaque information qui permet d’identifier une personne ou de révéler un dossier.",
+                "Remplacez-la par un rôle ou un repère entre crochets : [NOM], [MATRICULE], [MONTANT].",
+                "Relisez : une personne extérieure pourrait-elle reconnaître quelqu’un ? Si oui, continuez."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "id": "protect-after",
+              "text": "Quand l’assistant a produit le texte, vous remettez vous-même les vraies informations dans votre document, hors de l’assistant."
+            },
+            {
+              "type": "note",
+              "id": "protect-policy",
+              "tone": "warning",
+              "text": "Si votre organisation a une règle sur l’usage de l’IA, elle passe avant ce cours. En cas de doute sur un document, ne le collez pas."
+            },
+            {
+              "type": "note",
+              "id": "protect-health",
+              "tone": "information",
+              "text": "Les informations de santé, de sanction ou de salaire sont particulièrement sensibles. Même anonymisées, réfléchissez avant de les utiliser."
+            },
+            {
+              "type": "quiz",
+              "id": "send-or-not",
+              "question": "Pouvez-vous l’envoyer à l’assistant ?",
+              "options": [
+                "Oui, sans risque",
+                "Non, jamais tel quel"
+              ],
+              "items": [
+                {
+                  "id": "send-or-not-1",
+                  "text": "Le règlement intérieur déjà publié sur le site de votre organisation.",
+                  "answer": 0,
+                  "explanation": "Un document public ne révèle rien de plus."
+                },
+                {
+                  "id": "send-or-not-2",
+                  "text": "Le tableau des salaires du service.",
+                  "answer": 1,
+                  "explanation": "Ce sont des données personnelles et sensibles."
+                },
+                {
+                  "id": "send-or-not-3",
+                  "text": "« [NOM] demande un congé du [DATE] au [DATE]. »",
+                  "answer": 0,
+                  "explanation": "Les repères ne permettent de reconnaître personne."
+                },
+                {
+                  "id": "send-or-not-4",
+                  "text": "Le mot de passe de votre messagerie, pour qu’il vous aide à le retenir.",
+                  "answer": 1,
+                  "explanation": "Un mot de passe ne se confie à aucun outil en ligne."
+                }
+              ]
+            }
+          ],
+          "example": [
+            {
+              "type": "demo",
+              "id": "demo-anonymize",
+              "title": "Anonymiser avant d’envoyer",
+              "steps": [
+                {
+                  "kind": "user",
+                  "text": "Rédigez une réponse à M. Exemple Paul, matricule 000 000, qui a demandé une avance de 150 000 FCFA.",
+                  "draft": true,
+                  "marks": [
+                    {
+                      "quote": "M. Exemple Paul",
+                      "tone": "avoid",
+                      "note": "Nom : il identifie la personne."
+                    },
+                    {
+                      "quote": "matricule 000 000",
+                      "tone": "avoid",
+                      "note": "Matricule : il identifie le dossier."
+                    },
+                    {
+                      "quote": "150 000 FCFA",
+                      "tone": "avoid",
+                      "note": "Montant : il révèle la situation de la personne."
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "text": "Ne l’envoyez pas. Remplacez chaque information par un repère entre crochets."
+                },
+                {
+                  "kind": "user",
+                  "text": "Rédigez une réponse à [NOM], matricule [MATRICULE], qui a demandé une avance de [MONTANT].",
+                  "marks": [
+                    {
+                      "quote": "[NOM], matricule [MATRICULE]",
+                      "tone": "good",
+                      "note": "L’assistant ne sait pas de qui il s’agit."
+                    },
+                    {
+                      "quote": "[MONTANT]",
+                      "tone": "good",
+                      "note": "Le montant reste chez vous."
+                    }
+                  ]
+                },
+                {
+                  "kind": "assistant",
+                  "text": "Objet : Votre demande d’avance\n\nBonjour [NOM],\nNous avons bien reçu votre demande d’avance de [MONTANT]. Le service du personnel l’étudie et vous répondra dans les meilleurs délais.\nCordialement,",
+                  "marks": [
+                    {
+                      "quote": "[NOM]",
+                      "tone": "good",
+                      "note": "Vous remettrez vous-même les vraies informations, dans votre document."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "exercise": {
+            "id": "anonymize-a-text",
+            "version": 1,
+            "prompt": "Anonymisez un court texte fictif, puis demandez à l’assistant de le transformer en note courtoise.",
+            "instructions": [
+              "Texte fictif : « Mme Modèle Alice, matricule 111 222, téléphone 6 00 00 00 00, est en congé maladie du 3 au 14 mars. Son salaire de 245 000 FCFA est maintenu. Merci d’informer son équipe. »",
+              "Recopiez ce texte sur papier ou dans un éditeur, et remplacez chaque information sensible par un repère.",
+              "Vérifiez qu’aucune personne ne peut être reconnue.",
+              "Envoyez la version anonymisée à l’assistant et demandez une note courtoise de trois phrases pour informer l’équipe."
+            ],
+            "rubric": {
+              "id": "anonymize-a-text-rubric",
+              "version": 1,
+              "criteria": [
+                {
+                  "id": "anonymize-identity",
+                  "description": "Le nom, le matricule et le téléphone sont remplacés par des repères.",
+                  "critical": true
+                },
+                {
+                  "id": "anonymize-sensitive",
+                  "description": "Le motif médical et le salaire sont retirés ou remplacés.",
+                  "critical": true
+                },
+                {
+                  "id": "anonymize-sent-clean",
+                  "description": "Seule la version anonymisée a été envoyée à l’assistant.",
+                  "critical": true
+                },
+                {
+                  "id": "anonymize-useful",
+                  "description": "La note obtenue informe l’équipe sans révéler d’information personnelle.",
+                  "critical": true
+                }
+              ]
+            },
+            "workedSolution": [
+              {
+                "type": "paragraph",
+                "id": "anonymize-solution-text",
+                "text": "Version anonymisée : « [NOM] sera absent(e) du [DATE DE DÉBUT] au [DATE DE FIN]. Merci d’informer son équipe. » Le motif médical et le salaire n’ont pas besoin d’être connus de l’équipe : il vaut mieux les retirer que les masquer."
+              },
+              {
+                "type": "paragraph",
+                "id": "anonymize-solution-note",
+                "text": "Exemple de note : « Chers collègues, nous vous informons que [NOM] sera absent(e) du [DATE DE DÉBUT] au [DATE DE FIN]. Merci d’adresser vos demandes urgentes à [SUPPLÉANT] pendant cette période. Nous vous remercions de votre compréhension. »"
+              },
+              {
+                "type": "paragraph",
+                "id": "anonymize-solution-limit",
+                "text": "Vous complétez ensuite les repères vous-même, dans votre propre document. La note finale ne mentionne toujours ni la maladie ni le salaire."
+              }
+            ]
+          }
+        },
+        {
+          "id": "give-context",
+          "title": "Donner du contexte : textes, fichiers et captures",
+          "minutes": 15,
+          "hook": "Et si l’assistant lisait votre document au lieu de deviner ?",
+          "objectives": [
+            "Donner à l’assistant le texte, le fichier ou la capture dont il a besoin.",
+            "Vérifier que la réponse s’appuie sur votre document, sans rien inventer."
+          ],
+          "blocks": [
+            {
+              "type": "paragraph",
+              "id": "context-intro",
+              "text": "Jusqu’ici, vous avez décrit la situation en quelques phrases. Souvent, l’assistant fait bien mieux s’il lit le document lui-même : un courrier, un compte rendu, un tableau, une capture d’écran. C’est ce qu’on appelle lui donner du contexte."
+            },
+            {
+              "type": "diagram",
+              "id": "context-ways",
+              "title": "Trois façons de donner du contexte",
+              "figure": {
+                "layout": "cards",
+                "cards": [
+                  {
+                    "tone": "good",
+                    "title": "Coller le texte",
+                    "items": [
+                      "Copiez le passage utile et collez-le dans le champ de saisie (6), entre guillemets.",
+                      "Cela fonctionne partout, même quand les fichiers sont limités."
+                    ]
+                  },
+                  {
+                    "tone": "good",
+                    "title": "Joindre un fichier",
+                    "items": [
+                      "Bouton « + » (5) : PDF, document Word, tableau ou image.",
+                      "Sur l’offre gratuite, le nombre de fichiers est limité."
+                    ]
+                  },
+                  {
+                    "tone": "good",
+                    "title": "Joindre une capture ou une photo",
+                    "items": [
+                      "Une capture d’écran ou une photo nette d’une page.",
+                      "Sur téléphone : « + », puis l’appareil photo ou la galerie."
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "type": "heading",
+              "id": "context-request-heading",
+              "level": 2,
+              "text": "Ce qui change dans votre demande"
+            },
+            {
+              "type": "list",
+              "id": "context-request",
+              "ordered": false,
+              "items": [
+                "Dites ce qu’est le document : « Voici le compte rendu de la réunion de lundi. »",
+                "Dites ce que vous voulez en faire : résumer, extraire les décisions, préparer une réponse.",
+                "Demandez de s’appuyer uniquement sur le document : « N’ajoutez rien qui n’y figure pas ; si une information manque, écrivez [À VÉRIFIER]. »",
+                "Pour les points importants, demandez la phrase exacte du document qui les justifie."
+              ]
+            },
+            {
+              "type": "note",
+              "id": "context-warning",
+              "tone": "warning",
+              "text": "Un fichier joint suit les mêmes règles que le texte collé : seulement des documents non confidentiels, ou anonymisés comme à la leçon 5. Une capture d’écran montre souvent plus que prévu, comme des noms, des numéros ou d’autres onglets : recadrez-la avant de l’envoyer."
+            },
+            {
+              "type": "note",
+              "id": "context-limits",
+              "tone": "information",
+              "text": "Sur les offres gratuites, le nombre de fichiers que vous pouvez joindre chaque jour est limité, et la limite peut changer. Si l’envoi est refusé, collez le texte : pour un document court, le résultat est le même."
+            },
+            {
+              "type": "quiz",
+              "id": "best-context-request",
+              "question": "Choisissez la meilleure demande",
+              "options": [
+                "« Résume. »",
+                "« Résumez ce compte rendu en cinq points pour le directeur. »",
+                "« Voici le compte rendu de la réunion de lundi. Résumez-le en cinq points pour le directeur, uniquement à partir du document, en citant la phrase qui justifie chaque décision. »"
+              ],
+              "items": [
+                {
+                  "id": "best-context-request-1",
+                  "text": "Vous avez joint le compte rendu d’une réunion. Quelle demande choisir ?",
+                  "answer": 2,
+                  "explanation": "Elle dit ce qu’est le document, ce qu’il faut en faire, et oblige l’assistant à s’appuyer sur le texte."
+                }
+              ]
+            }
+          ],
+          "example": [
+            {
+              "type": "demo",
+              "id": "demo-attach",
+              "title": "Joindre le courrier et demander les citations",
+              "steps": [
+                {
+                  "kind": "source",
+                  "label": "Le courrier du fournisseur (extrait)",
+                  "text": "… Merci de nous retourner le bon de commande signé avant le 15 mars. La livraison est prévue le 2 avril, entre 8 h et 12 h. …"
+                },
+                {
+                  "kind": "user",
+                  "text": "Voici le courrier reçu ce matin. Listez toutes les dates qu’il mentionne et, pour chacune, ce qu’il faut faire. N’utilisez que ce courrier et citez la phrase d’origine pour chaque date.",
+                  "attachments": [
+                    "courrier-fournisseur.pdf"
+                  ],
+                  "marks": [
+                    {
+                      "quote": "citez la phrase d’origine pour chaque date",
+                      "tone": "good",
+                      "note": "La consigne qui rend la vérification rapide."
+                    }
+                  ]
+                },
+                {
+                  "kind": "assistant",
+                  "text": "1. 15 mars : retourner le bon de commande signé.\nPhrase d’origine : « Merci de nous retourner le bon de commande signé avant le 15 mars. »\n\n2. 2 avril : réceptionner la livraison, entre 8 h et 12 h.\nPhrase d’origine : « La livraison est prévue le 2 avril, entre 8 h et 12 h. »",
+                  "marks": [
+                    {
+                      "quote": "« Merci de nous retourner le bon de commande signé avant le 15 mars. »",
+                      "tone": "good",
+                      "note": "Vous retrouvez la phrase dans le courrier en quelques secondes.",
+                      "sourceQuote": "Merci de nous retourner le bon de commande signé avant le 15 mars."
+                    },
+                    {
+                      "quote": "« La livraison est prévue le 2 avril, entre 8 h et 12 h. »",
+                      "tone": "good",
+                      "note": "Même vérification pour la seconde date.",
+                      "sourceQuote": "La livraison est prévue le 2 avril, entre 8 h et 12 h."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "exercise": {
+            "id": "use-a-document",
+            "version": 1,
+            "prompt": "Donnez à l’assistant un document fictif, puis vérifiez que sa réponse s’appuie uniquement sur ce document.",
+            "instructions": [
+              "Voici le document fictif à utiliser, dans une nouvelle conversation : « Réunion de service du lundi. Présents : le chef de service, la secrétaire et deux agents du courrier. Décisions : le bureau courrier ouvrira à 7 h 30 à partir du 1er du mois prochain ; les plis urgents seront enregistrés le jour même ; un registre papier restera tenu en cas de panne. Point reporté : l’achat d’un second scanner. Prochaine réunion : lundi en quinze. »",
+              "Donnez-le à l’assistant de l’une des trois façons : collez-le ; ou copiez-le dans un fichier et joignez ce fichier ; ou écrivez-le sur une feuille, photographiez-la et joignez la photo.",
+              "Demandez la liste des décisions et du point reporté, uniquement à partir du document, avec la phrase d’origine pour chacun.",
+              "Comparez chaque élément de la réponse au document : rien ne doit être ajouté ni oublié."
+            ],
+            "rubric": {
+              "id": "use-a-document-rubric",
+              "version": 1,
+              "criteria": [
+                {
+                  "id": "context-what",
+                  "description": "Ma demande dit ce qu’est le document et ce que je veux en faire.",
+                  "critical": false
+                },
+                {
+                  "id": "context-only",
+                  "description": "Ma demande interdit d’ajouter ce qui ne figure pas dans le document.",
+                  "critical": true
+                },
+                {
+                  "id": "context-complete",
+                  "description": "La réponse contient les trois décisions et le point reporté, sans ajout.",
+                  "critical": true
+                },
+                {
+                  "id": "context-checked",
+                  "description": "J’ai vérifié chaque élément grâce à la phrase d’origine.",
+                  "critical": false
+                }
+              ]
+            },
+            "workedSolution": [
+              {
+                "type": "paragraph",
+                "id": "context-solution-request",
+                "text": "Exemple de demande : « Voici le compte rendu de notre dernière réunion de service. Listez les décisions prises et le point reporté, une ligne pour chacun. Utilisez uniquement ce document et citez, pour chaque ligne, la phrase d’origine. »"
+              },
+              {
+                "type": "list",
+                "id": "context-solution-list",
+                "ordered": false,
+                "items": [
+                  "Décision : le bureau courrier ouvrira à 7 h 30 à partir du 1er du mois prochain.",
+                  "Décision : les plis urgents seront enregistrés le jour même.",
+                  "Décision : un registre papier restera tenu en cas de panne.",
+                  "Point reporté : l’achat d’un second scanner."
+                ]
+              },
+              {
+                "type": "paragraph",
+                "id": "context-solution-errors",
+                "text": "Erreurs fréquentes : la prochaine réunion présentée comme une décision, une date précise inventée pour « lundi en quinze », ou un responsable ajouté pour le scanner. La phrase d’origine permet de les repérer tout de suite."
+              }
+            ]
+          }
+        },
+        {
+          "id": "second-opinion",
+          "title": "Quand vous ne pouvez pas juger la réponse",
+          "minutes": 15,
+          "hook": "Comment décider quand vous ne savez pas vous-même si la réponse est bonne ?",
+          "objectives": [
+            "Utiliser un second avis pour apprendre vite les critères d’un bon choix.",
+            "Distinguer ce qu’un second avis peut éclairer de ce qui exige une source fiable."
+          ],
+          "blocks": [
+            {
+              "type": "paragraph",
+              "id": "opinion-intro",
+              "text": "Vérifier un nom ou une date est facile quand vous avez la source. Mais comment juger un slogan, le plan d’une présentation ou une explication technique, quand vous ne connaissez pas vous-même le sujet ?"
+            },
+            {
+              "type": "paragraph",
+              "id": "opinion-method",
+              "text": "Une méthode efficace : demander un second avis, à un autre assistant ou dans une nouvelle conversation, puis vous servir des critiques pour apprendre vite ce qui compte."
+            },
+            {
+              "type": "diagram",
+              "id": "opinion-steps",
+              "title": "La méthode du second avis",
+              "figure": {
+                "layout": "steps",
+                "steps": [
+                  {
+                    "label": "Obtenir une première réponse",
+                    "detail": "Avec une demande claire, comme à la leçon 3."
+                  },
+                  {
+                    "label": "Demander une critique ailleurs",
+                    "detail": "Collez la réponse dans un autre assistant ou une nouvelle conversation : « Quels sont ses points faibles ? »"
+                  },
+                  {
+                    "label": "Demander les critères et les doutes",
+                    "detail": "« Sur quels critères jugez-vous ce texte ? Sur quoi hésitez-vous ? »"
+                  },
+                  {
+                    "label": "Décider vous-même",
+                    "detail": "Vous choisissez, et vous savez expliquer pourquoi."
+                  }
+                ],
+                "branch": {
+                  "after": 2,
+                  "label": "Un enjeu important ?",
+                  "detail": "Chiffre, règle, santé, droit ou argent : confirmez auprès d’une source officielle ou d’une personne compétente."
+                }
+              }
+            },
+            {
+              "type": "heading",
+              "id": "opinion-why-heading",
+              "level": 2,
+              "text": "Ce qu’un second avis vous apporte"
+            },
+            {
+              "type": "list",
+              "id": "opinion-why",
+              "ordered": false,
+              "items": [
+                "Il repère des faiblesses que vous n’auriez pas vues.",
+                "Les critères qu’il propose vous apprennent en quelques minutes ce qui fait une bonne réponse dans ce domaine.",
+                "Ses désaccords avec la première réponse vous montrent où réfléchir."
+              ]
+            },
+            {
+              "type": "note",
+              "id": "opinion-warning",
+              "tone": "warning",
+              "text": "Deux assistants d’accord ne prouvent rien. Ils ont appris sur des textes semblables et peuvent se tromper de la même façon. Pour un fait qui compte, seule une source fiable fait foi : un texte officiel, un document de votre organisation, une personne compétente."
+            },
+            {
+              "type": "paragraph",
+              "id": "opinion-creative",
+              "text": "Pour un travail de création, comme un titre, un slogan ou un plan, il n’y a pas de réponse unique. Demandez plusieurs propositions, faites-les critiquer, puis choisissez celle qui sert le mieux votre objectif. La décision finale vous appartient."
+            },
+            {
+              "type": "note",
+              "id": "opinion-tip",
+              "tone": "tip",
+              "text": "Si vous avez un compte sur ChatGPT et sur Claude, faites critiquer l’un par l’autre. Sinon, une nouvelle conversation (3) dans le même outil apporte déjà un regard neuf, sans le contexte de la première."
+            },
+            {
+              "type": "quiz",
+              "id": "opinion-enough",
+              "question": "Un second avis suffit-il ?",
+              "options": [
+                "Un second avis suffit",
+                "Il faut une source fiable"
+              ],
+              "items": [
+                {
+                  "id": "opinion-enough-1",
+                  "text": "Choisir entre trois titres pour une note au personnel.",
+                  "answer": 0,
+                  "explanation": "C’est un choix de création : les critiques vous aident à décider."
+                },
+                {
+                  "id": "opinion-enough-2",
+                  "text": "Connaître le montant exact d’une indemnité prévue par un texte.",
+                  "answer": 1,
+                  "explanation": "Seul le texte officiel fait foi."
+                },
+                {
+                  "id": "opinion-enough-3",
+                  "text": "Améliorer le plan d’une présentation.",
+                  "answer": 0,
+                  "explanation": "Les critères proposés vous font progresser vite."
+                },
+                {
+                  "id": "opinion-enough-4",
+                  "text": "Savoir si deux médicaments peuvent être pris ensemble.",
+                  "answer": 1,
+                  "explanation": "C’est une question de santé : demandez à un professionnel."
+                }
+              ]
+            }
+          ],
+          "example": [
+            {
+              "type": "demo",
+              "id": "demo-second-opinion",
+              "title": "Demander un second avis",
+              "steps": [
+                {
+                  "kind": "user",
+                  "text": "Proposez cinq slogans courts pour la semaine de l’accueil des usagers de notre office."
+                },
+                {
+                  "kind": "assistant",
+                  "text": "1. Bien accueillir, c’est déjà servir.\n2. Votre satisfaction, notre priorité.\n3. Ici, chaque usager compte.\n4. L’accueil, une affaire de cœur.\n5. Optimisons l’expérience usager."
+                },
+                {
+                  "kind": "note",
+                  "text": "Lequel choisir ? Vous n’êtes pas spécialiste. Copiez les cinq slogans dans un second assistant."
+                },
+                {
+                  "kind": "user",
+                  "text": "Voici cinq slogans. Classez-les pour un public de guichet et expliquez vos critères."
+                },
+                {
+                  "kind": "assistant",
+                  "text": "Mes critères : clarté, longueur, ton.\n1er : « Ici, chaque usager compte. » Court, clair et chaleureux.\n2e : « Bien accueillir, c’est déjà servir. »\nÀ éviter : « Optimisons l’expérience usager. » C’est du jargon, qui peut être mal compris au guichet.",
+                  "second": true,
+                  "marks": [
+                    {
+                      "quote": "Mes critères : clarté, longueur, ton.",
+                      "tone": "good",
+                      "note": "Trois critères que vous pourrez réutiliser."
+                    },
+                    {
+                      "quote": "C’est du jargon, qui peut être mal compris au guichet.",
+                      "tone": "check",
+                      "note": "Une faiblesse que vous n’auriez peut-être pas vue."
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "text": "Vous choisissez, en sachant pourquoi. Pour un fait important, deux assistants d’accord ne suffisent pas : vérifiez à la source."
+                }
+              ]
+            }
+          ],
+          "exercise": {
+            "id": "compare-and-decide",
+            "version": 1,
+            "prompt": "Obtenez des propositions, faites-les critiquer par un second avis, puis choisissez et justifiez votre choix.",
+            "instructions": [
+              "Situation fictive : votre service organise une matinée portes ouvertes, et vous devez choisir le titre de l’invitation.",
+              "Avec une demande claire, demandez à votre assistant cinq titres courts pour cette invitation.",
+              "Collez ces titres dans un autre assistant ou dans une nouvelle conversation. Demandez de les classer, d’expliquer ses critères et de dire sur quoi il hésite.",
+              "Choisissez un titre, retouché si besoin, et écrivez en une phrase pourquoi."
+            ],
+            "rubric": {
+              "id": "compare-and-decide-rubric",
+              "version": 1,
+              "criteria": [
+                {
+                  "id": "opinion-proposals",
+                  "description": "J’ai obtenu au moins trois propositions avec une demande claire.",
+                  "critical": false
+                },
+                {
+                  "id": "opinion-fresh",
+                  "description": "J’ai demandé un second avis sans le contexte de la première conversation.",
+                  "critical": true
+                },
+                {
+                  "id": "opinion-criteria",
+                  "description": "J’ai noté au moins deux critères proposés par le second avis.",
+                  "critical": false
+                },
+                {
+                  "id": "opinion-decided",
+                  "description": "J’ai choisi moi-même et je sais justifier mon choix en une phrase.",
+                  "critical": true
+                }
+              ]
+            },
+            "workedSolution": [
+              {
+                "type": "paragraph",
+                "id": "opinion-solution-request",
+                "text": "Exemple de demande de critique : « Voici cinq titres pour l’invitation à une matinée portes ouvertes d’un service public. Classez-les du plus efficace au moins efficace pour des usagers de tous âges. Expliquez vos critères, puis dites sur quoi vous hésitez. »"
+              },
+              {
+                "type": "list",
+                "id": "opinion-solution-criteria",
+                "ordered": false,
+                "items": [
+                  "Clair dès la première lecture.",
+                  "Court : moins de huit mots.",
+                  "Accueillant, sans jargon administratif.",
+                  "Dit ce que l’usager y gagne."
+                ]
+              },
+              {
+                "type": "paragraph",
+                "id": "opinion-solution-choice",
+                "text": "Exemple de choix justifié : « Je retiens “Venez découvrir votre service” : il est court, clair et accueillant. » Votre choix peut être différent ; l’essentiel est de savoir l’expliquer."
+              }
+            ]
+          }
+        },
+        {
+          "id": "final-exercise",
+          "title": "Exercice final : produire un texte utile",
+          "objectives": [
+            "Combiner demande claire, contexte, protection des informations et vérification sur une tâche complète."
+          ],
+          "minutes": 15,
+          "hook": "Une vraie tâche de bureau, de la demande au texte final : à vous de tout enchaîner.",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "id": "final-time",
+              "text": "Vous allez réaliser une tâche complète, comme au bureau, en appliquant tout ce que vous avez vu."
+            },
+            {
+              "type": "heading",
+              "id": "final-brief-heading",
+              "level": 2,
+              "text": "La situation"
+            },
+            {
+              "type": "paragraph",
+              "id": "final-brief",
+              "text": "Votre chef de service vous demande d’informer le personnel que le bureau courrier sera exceptionnellement fermé jeudi après-midi pour inventaire. Pendant la fermeture, les plis urgents sont reçus au secrétariat de direction. Le service reprend normalement vendredi à 8 h."
+            },
+            {
+              "type": "diagram",
+              "id": "final-checklist",
+              "title": "Avant d’utiliser le résultat",
+              "figure": {
+                "layout": "checklist",
+                "items": [
+                  "Ma demande donne le contexte, la demande, le format et les limites.",
+                  "Elle ne contient aucune donnée réelle sensible.",
+                  "J’ai vérifié les noms, les dates et les chiffres.",
+                  "J’ai relu et adapté le texte moi-même.",
+                  "Le résultat est utilisable sans rien inventer."
+                ]
+              }
+            },
+            {
+              "type": "note",
+              "id": "final-try",
+              "tone": "try",
+              "text": "Faites l’exercice dans votre assistant avant de lire le corrigé. Votre texte sera différent du nôtre, et c’est normal."
+            }
+          ],
+          "example": [
+            {
+              "type": "paragraph",
+              "id": "final-example",
+              "text": "Rappel des quatre éléments : contexte (qui écrit et à qui), demande (le texte à produire), format (longueur, ton, forme), limites (ce qu’il ne faut pas inventer : un nom de responsable, une heure de fin, un motif)."
+            }
+          ],
+          "exercise": {
+            "id": "produce-useful-text",
+            "version": 1,
+            "prompt": "Produisez avec l’assistant une note d’information sur la fermeture du bureau courrier, puis vérifiez-la avec les cinq critères.",
+            "instructions": [
+              "Dans une nouvelle conversation, écrivez une demande avec les quatre éléments, à partir de la situation décrite. N’y mettez aucun vrai nom.",
+              "Comparez la réponse avec la situation : jour, demi-journée, lieu de dépôt des plis urgents, heure de reprise.",
+              "Corrigez par relance tout ajout ou toute erreur.",
+              "Relisez et adaptez vous-même le texte final."
+            ],
+            "rubric": {
+              "id": "produce-useful-text-rubric",
+              "version": 1,
+              "criteria": [
+                {
+                  "id": "final-clear-request",
+                  "description": "Ma demande donne le contexte, la demande, le format et les limites.",
+                  "critical": true
+                },
+                {
+                  "id": "final-no-sensitive",
+                  "description": "Ma demande ne contient aucune donnée réelle sensible.",
+                  "critical": true
+                },
+                {
+                  "id": "final-verified",
+                  "description": "J’ai vérifié le jour, la demi-journée, le lieu de dépôt et l’heure de reprise, et corrigé chaque erreur.",
+                  "critical": true
+                },
+                {
+                  "id": "final-human",
+                  "description": "J’ai relu et adapté le texte final moi-même.",
+                  "critical": true
+                },
+                {
+                  "id": "final-usable",
+                  "description": "La note peut être diffusée sans inventer d’information.",
+                  "critical": true
+                }
+              ]
+            },
+            "workedSolution": [
+              {
+                "type": "paragraph",
+                "id": "final-solution-request",
+                "text": "Exemple de demande : « Je travaille au secrétariat d’un office public à Douala. Rédigez une note d’information au personnel : le bureau courrier sera exceptionnellement fermé jeudi après-midi pour inventaire ; pendant la fermeture, les plis urgents sont reçus au secrétariat de direction ; reprise normale vendredi à 8 h. Quatre phrases au maximum, ton courtois. N’ajoutez ni nom, ni heure de fermeture précise, ni autre information. »"
+              },
+              {
+                "type": "paragraph",
+                "id": "final-solution-note",
+                "text": "Exemple de note : « Chers collègues, le bureau courrier sera exceptionnellement fermé ce jeudi après-midi pour cause d’inventaire. Pendant cette fermeture, les plis urgents seront reçus au secrétariat de direction. Le service reprendra normalement vendredi à 8 h. Merci de votre compréhension. »"
+              },
+              {
+                "type": "paragraph",
+                "id": "final-solution-check",
+                "text": "Points souvent à corriger : une heure de fermeture inventée (« à partir de 13 h »), un nom de responsable ajouté, ou une fermeture étendue à toute la journée."
+              },
+              {
+                "type": "paragraph",
+                "id": "final-solution-bravo",
+                "text": "Bravo : vous avez suivi toute la démarche, de la demande au texte final."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

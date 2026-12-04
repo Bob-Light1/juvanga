@@ -165,16 +165,32 @@ test('repository public catalogue is valid', () => {
   assert.doesNotThrow(() => validatePublicContent(directory));
 });
 
-test('published meeting-notes course is the exact owner-approved draft', () => {
-  const read = folder => JSON.parse(fs.readFileSync(new URL(`../content/${folder}/meeting-notes-action-plan/v1.json`, import.meta.url), 'utf8'));
+test('published N0 course is the exact owner-approved draft and ships its screenshots', () => {
+  const read = folder => JSON.parse(fs.readFileSync(new URL(`../content/${folder}/premiers-pas-ia/v1.json`, import.meta.url), 'utf8'));
   const { status, publishedAt, ...published } = read('public');
   const { status: draftStatus, publishedAt: draftPublishedAt, ...draft } = read('drafts');
-  // Only the publication fields may differ; lesson text, exercises and rubrics stay identical.
+  // DEC-18: only the publication fields may differ; lesson text, exercises and rubrics stay identical.
   assert.equal(status, 'published');
-  assert.equal(publishedAt, '2026-11-26T07:50:59Z');
+  assert.equal(publishedAt, '2026-12-04T12:17:43Z');
   assert.equal(draftStatus, 'review');
   assert.equal(draftPublishedAt, null);
   assert.deepEqual(published, draft);
+  // Every screenshot the course references is served, byte for byte the reviewed draft asset.
+  const sources = [...JSON.stringify(published).matchAll(/"src":"\/media\/([^"]+)"/g)].map(match => match[1]);
+  assert.equal(sources.length > 0, true);
+  for (const name of sources) {
+    const served = fs.readFileSync(new URL(`../apps/web/public/media/${name}`, import.meta.url));
+    assert.deepEqual(served, fs.readFileSync(new URL(`../content/drafts/premiers-pas-ia/media/${name}`, import.meta.url)));
+  }
+});
+
+test('withdrawn meeting-notes course leaves the public inventory, its draft unchanged', () => {
+  const catalogue = JSON.parse(fs.readFileSync(new URL('../content/public/catalogue.json', import.meta.url), 'utf8'));
+  assert.deepEqual(catalogue.courses, [{ id: 'premiers-pas-ia', version: 1 }]);
+  assert.equal(fs.existsSync(new URL('../content/public/meeting-notes-action-plan/', import.meta.url)), false);
+  const draft = JSON.parse(fs.readFileSync(new URL('../content/drafts/meeting-notes-action-plan/v1.json', import.meta.url), 'utf8'));
+  assert.equal(draft.version, 1);
+  assert.equal(draft.review.reviewedAt, '2026-11-07T08:22:14Z');
 });
 
 // ADR-015: automatic images and icon callouts.

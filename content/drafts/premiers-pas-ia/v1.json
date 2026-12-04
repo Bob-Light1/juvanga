@@ -2,7 +2,7 @@
   "schemaVersion": 3,
   "id": "premiers-pas-ia",
   "version": 1,
-  "status": "draft",
+  "status": "review",
   "access": "public",
   "level": 0,
   "locale": "fr",
@@ -25,7 +25,10 @@
   "authors": [
     "Claude"
   ],
-  "review": null,
+  "review": {
+    "reviewer": "Project owner",
+    "reviewedAt": "2026-12-04T12:13:31Z"
+  },
   "publishedAt": null,
   "modules": [
     {

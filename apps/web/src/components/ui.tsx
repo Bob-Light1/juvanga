@@ -1,6 +1,15 @@
 import { useId, type ButtonHTMLAttributes, type ComponentProps, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Icon, type IconName } from './icons';
+import { messages } from '../i18n/index.ts';
+
+// Native disclosure whose summary reads "En savoir plus" when closed and "Réduire" when open.
+// The hidden label is removed with CSS, so it also leaves the accessible name; works without JavaScript.
+export function More({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <details className={`more ${className}`}><summary>
+    <span className="more-closed">{messages.disclosure.more}</span><span className="more-opened">{messages.disclosure.less}</span>
+  </summary>{children}</details>;
+}
 
 type ActionVariant = 'primary' | 'secondary';
 
@@ -22,8 +31,8 @@ export function Button({ type = 'button', variant = 'primary', busy = false, dis
   );
 }
 
-export function ActionLink({ variant = 'primary', className = '', internal = false, href, ...props }: ComponentProps<'a'> & { href: string; variant?: ActionVariant; internal?: boolean }) {
-  if (internal) return <Link {...props} to={href} className={`button button-${variant} ${className}`} />;
+export function ActionLink({ variant = 'primary', className = '', internal = false, href, state, ...props }: ComponentProps<'a'> & { href: string; variant?: ActionVariant; internal?: boolean; state?: unknown }) {
+  if (internal) return <Link {...props} to={href} state={state} className={`button button-${variant} ${className}`} />;
   return <a {...props} href={href} className={`button button-${variant} ${className}`} />;
 }
 

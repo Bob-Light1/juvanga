@@ -3,7 +3,7 @@ import fs from 'node:fs';
 // Synthetic publication metadata is test data, never a real course release.
 export function readerFixtures() {
   const base = JSON.parse(fs.readFileSync(new URL('./fixtures/content/valid-course.json', import.meta.url), 'utf8'));
-  base.schemaVersion = 2;
+  base.schemaVersion = 3;
   base.locale = 'fr';
   base.version = 2;
   base.title = 'Parcours synthétique de lecture';
@@ -43,7 +43,25 @@ export function readerFixtures() {
       { type: 'image', id: 'reader-auto-illustration', src: '/media/reader-auto.png', alt: 'Schéma fictif affiché automatiquement.', width: 1, height: 1, display: 'auto' },
       { type: 'note', id: 'reader-tip', tone: 'tip', text: 'Gardez une copie de la note.' },
       { type: 'note', id: 'reader-try', tone: 'try', text: 'Retrouvez la tâche dans votre propre note fictive.' },
+      // ADR-016: an inline diagram and an immediate-feedback quiz.
+      { type: 'diagram', id: 'reader-diagram', title: 'Schéma intégré', figure: { layout: 'steps', steps: [{ label: 'Lire la note' }, { label: 'Vérifier', detail: 'Avec la source.' }, { label: 'Agir' }], branch: { after: 1, label: 'Une erreur ?', detail: 'Corrigez-la.' } } },
+      { type: 'diagram', id: 'reader-interface', title: 'Interface intégrée', figure: { layout: 'interface', markers: [{ label: 'Zone 1', detail: 'Une explication assez longue pour vérifier que le texte reste lisible sur grand écran.' }, { label: 'Zone 2', detail: 'Une explication assez longue pour vérifier que le texte reste lisible sur grand écran.' }, { label: 'Zone 3', detail: 'Une explication assez longue pour vérifier que le texte reste lisible sur grand écran.' }, { label: 'Zone 4', detail: 'Une explication assez longue pour vérifier que le texte reste lisible sur grand écran.' }, { label: 'Zone 5', detail: 'Une explication assez longue pour vérifier que le texte reste lisible sur grand écran.' }, { label: 'Zone 6', detail: 'Une explication assez longue pour vérifier que le texte reste lisible sur grand écran.' }, { label: 'Zone 7', detail: 'Une explication assez longue pour vérifier que le texte reste lisible sur grand écran.' }] } },
+      { type: 'demo', id: 'reader-demo', title: 'Démo intégrée', steps: [
+        { kind: 'source', label: 'La note', text: 'Réunion jeudi à 15 h.' },
+        { kind: 'user', text: 'Résumez la note.', attachments: ['note-fictive.pdf'] },
+        { kind: 'assistant', text: 'Réunion jeudi à 16 h.', marks: [{ quote: '16 h', tone: 'avoid', note: 'Heure fausse.', sourceQuote: '15 h' }] },
+        { kind: 'note', text: 'Relancez en citant la note.' },
+        { kind: 'new-chat' },
+        { kind: 'assistant', text: 'Réunion jeudi à 15 h.', second: true },
+      ] },
+      { type: 'quiz', id: 'reader-quiz', question: 'Vérifiez votre lecture', options: ['Oui', 'Non'], items: [
+        { id: 'reader-quiz-a', text: 'Le responsable est-il connu ?', answer: 0, explanation: 'La note le nomme.' },
+        { id: 'reader-quiz-b', text: 'Faut-il inventer une date ?', answer: 1, explanation: 'Une date inconnue reste explicite.' },
+      ] },
     );
+    lesson.minutes = 10;
+    if (index > 0) lesson.hook = `Accroche de la leçon ${index + 1}.`;
+    if (index === 0) lesson.exercise.activity = [{ type: 'quiz', id: 'reader-activity', options: ['Utile', 'À éviter'], items: [{ id: 'reader-activity-a', text: 'Résumer la note fournie.', answer: 0, explanation: 'Il travaille sur votre texte.' }] }];
     base.modules[index === 2 ? 1 : 0].lessons.push(lesson);
   }
   const older = structuredClone(base);
@@ -51,7 +69,8 @@ export function readerFixtures() {
   older.version = 1;
   older.title += ' — version conservée';
   for (const module of older.modules) for (const lesson of module.lessons) {
-    lesson.blocks = lesson.blocks.filter(block => block.type !== 'image' && !(block.type === 'note' && ['tip', 'try'].includes(block.tone)));
+    lesson.blocks = lesson.blocks.filter(block => !['image', 'diagram', 'quiz', 'demo'].includes(block.type) && !(block.type === 'note' && ['tip', 'try'].includes(block.tone)));
+    delete lesson.minutes; delete lesson.hook; delete lesson.exercise.activity;
     for (const block of lesson.blocks) if (block.type === 'lesson-link') block.courseVersion = 1;
   }
   return [older, base];

@@ -13,7 +13,7 @@ test('public snapshot works offline; unknown/private documents stay outside cach
   await page.goto('/courses');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choisir un parcours.');
   // Chromium can report a connected device even while network requests are blocked.
-  if (!await page.evaluate(() => navigator.onLine)) await expect(page.getByText('Votre appareil indique', { exact: false })).toBeVisible();
+  if (!await page.evaluate(() => navigator.onLine)) await expect(page.getByText('Hors connexion :', { exact: false })).toBeVisible();
   const missing = await page.goto('/account?token=fictional');
   expect(missing?.status()).toBe(503);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cette page nécessite une connexion');
@@ -27,15 +27,15 @@ test('public snapshot works offline; unknown/private documents stay outside cach
   expect(paths).not.toContain('/account');
   // Only the published course is precached: its exact version 1 and latest-version aliases.
   const lessons = paths.filter(path => path.includes('/learn/'));
-  expect(lessons).toContain('/learn/meeting-notes-action-plan/v/1/separate-facts-and-questions');
-  expect(lessons).toContain('/learn/meeting-notes-action-plan/separate-facts-and-questions');
-  expect(lessons.every(path => /^\/learn\/meeting-notes-action-plan\/(v\/1\/)?[a-z0-9-]+(\/exercise)?$/.test(path))).toBe(true);
+  expect(lessons).toContain('/learn/premiers-pas-ia/v/1/check-and-improve');
+  expect(lessons).toContain('/learn/premiers-pas-ia/check-and-improve');
+  expect(lessons.every(path => /^\/learn\/premiers-pas-ia\/(v\/1\/)?[a-z0-9-]+(\/exercise)?$/.test(path))).toBe(true);
   expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
   await page.screenshot({ path: testInfo.outputPath('offline-fallback.png'), fullPage: true });
   await context.setOffline(false);
   await context.unroute('**/*');
   await page.goto('/courses');
-  await expect(page.getByText('Votre appareil indique', { exact: false })).toHaveCount(0);
+  await expect(page.getByText('Hors connexion :', { exact: false })).toHaveCount(0);
 });
 
 test('waiting release offers explicit reload and preserves consented reading storage', async ({ page }) => {
@@ -92,10 +92,11 @@ test('slow 4G and reduced motion measurements', async ({ page, context }, testIn
   await page.screenshot({ path: testInfo.outputPath('slow-4g-home.png'), fullPage: true });
 });
 
-test('a refused worker leaves online reading usable and reports the limitation', async ({ page }) => {
+test('a refused worker leaves online reading usable without a status notice', async ({ page }) => {
   await page.addInitScript(() => { Object.defineProperty(navigator.serviceWorker, 'register', { value: () => Promise.reject(new Error('Storage denied')) }); });
   await page.goto('/');
-  await expect(page.getByText('La préparation hors ligne est indisponible', { exact: false })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.locator('.pwa-status')).toBeEmpty();
   await page.getByRole('link', { name: 'Découvrir les parcours' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choisir un parcours.');
   expect(await page.evaluate(() => caches.keys())).toEqual([]);

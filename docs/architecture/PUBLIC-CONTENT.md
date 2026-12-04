@@ -8,7 +8,7 @@ Implemented by JUV-102. Decision: [ADR-006](decisions/006-public-content.md). Ca
 - `content/public/course-id/v1.json`: the matching reviewed, published course document.
 - Drafts, private files and real learner data must stay outside `content/public` and the frontend's static assets. Unlisted files and symlinks in this tree fail validation.
 
-The catalogue lists only versions whose publication the owner explicitly decided; the first is `meeting-notes-action-plan` v1 ([DEC-07 publication decision](../product/DECISIONS.md#dec-07-publication-decision--2026-11-26)). `content/public` is an authoring inventory, not Vite's automatically copied `public` folder. JUV-106 projects public descriptions; JUV-108 consumes only validated published French reading content. Neither feature publishes an editorial draft.
+The catalogue lists only versions whose publication the owner explicitly decided; the first was `meeting-notes-action-plan` v1 ([DEC-07](../product/DECISIONS.md#dec-07-publication-decision--2026-11-26)), withdrawn on 2026-12-04 when `premiers-pas-ia` v1 replaced it ([DEC-18](../product/DECISIONS.md#dec-18-n0-publication-and-withdrawal--2026-12-04)). Screenshots of a published course are served from `apps/web/public/media/`, copied unchanged from the reviewed draft. `content/public` is an authoring inventory, not Vite's automatically copied `public` folder. JUV-106 projects public descriptions; JUV-108 consumes only validated published French reading content. Neither feature publishes an editorial draft.
 
 ## Document structure
 
@@ -69,6 +69,18 @@ Correct a draft before publication. Correct a published course by adding a new v
 The reader projection excludes exercise instructions, rubrics, worked solutions and editorial metadata. It renders plain text, objectives and examples; exercise interaction remains JUV-109. See [ADR-010](decisions/010-lesson-reader.md). Canonical URLs retain course versions; `/learn/:course/:lesson` selects the latest published French version and points its canonical to the versioned route. Only canonical routes enter the sitemap.
 
 An image must have a meaningful equivalent description, intrinsic dimensions, reviewed rights and a matching raster asset in `apps/web/public/media/`. No remote URL, traversal, SVG, data URL, video or iframe is accepted. Images with `display: "request"` (the default) require an explicit load action and need JavaScript to load. Images with `display: "auto"` ([ADR-015](decisions/015-light-illustrations.md)) are prerendered with lazy loading and appear without JavaScript. The build fails unless each automatic image exists in `apps/web/public/media/` and weighs at most 40 KiB, with at most 120 KiB of automatic images per lesson page or per worked solution. Every image retains its description during failure and offers a retry. Text remains readable with JavaScript disabled. Request images are not checked for existence or bytes, and no image is checked for pixel dimensions, relevance or rights: check those before publication. `tip` and `try` notes render with a decorative icon and their visible label (*Astuce*, *Essayez*).
+
+### Schema 3: diagrams, quizzes, demos and lesson rhythm (ADR-016)
+
+Schema 3 adds the following, all plain text; versions 1 and 2 reject them:
+
+- `diagram` blocks with a title and one of four layouts, drawn by the reader: `interface`, `cards`, `steps` and `checklist`;
+- `quiz` blocks with immediate, unsaved feedback;
+- `demo` blocks: a scripted conversation with marks on exact quotes, played on request and shown complete at rest;
+- lesson `minutes` and `hook`;
+- exercise `activity` blocks.
+
+A diagram is page text, so it never fails to load and needs no alternative text. Content may never carry SVG, markup or styles. A failed image retries when the browser comes back online. See [ADR-016](decisions/016-living-lessons.md).
 
 ## Exercise presentation (JUV-109)
 

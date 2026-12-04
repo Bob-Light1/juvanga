@@ -1,8 +1,10 @@
 import { PwaStatus } from './pwa/PwaStatus';
 import { SupportPage } from './SupportPage';
+import { OfferPage } from './OfferPage';
+import { offerFor } from './content/offers.ts';
 import { ProgressPage } from './ProgressPanel';
 import { useEffect, useRef } from 'react';
-import { Link, NavLink, Route, Routes, useLocation } from 'react-router';
+import { Link, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router';
 import practice from 'virtual:public-practice';
 import { ExercisePage } from './ExercisePage';
 import { findExercise } from './content/practice.ts';
@@ -62,9 +64,20 @@ function NotFound() {
   return <div className="page-intro"><p className="eyebrow">{copy.notFoundCode}</p><h1>{copy.notFoundTitle}</h1><p className="intro">{copy.notFoundDescription}</p><ActionLink internal href="/courses">{copy.backToCatalogue}</ActionLink></div>;
 }
 
+// Scroll positions per history entry, in memory only (never stored): Back and Forward return the
+// reader to where they were, for example after a look at the N1 page in the middle of a lesson.
+const scrollPositions = new Map<string, number>();
+
 function RouteEffects() {
   const location = useLocation();
+  const navigationType = useNavigationType();
   const previousPath = useRef(location.pathname);
+  useEffect(() => {
+    let frame = 0;
+    const record = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => scrollPositions.set(location.key, window.scrollY)); };
+    window.addEventListener('scroll', record, { passive: true });
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', record); };
+  }, [location.key]);
   useEffect(() => {
     const page = getPage(location.pathname, courses, readers);
     document.title = page.title;
@@ -81,15 +94,18 @@ function RouteEffects() {
     }
     if (previousPath.current !== location.pathname) {
       document.getElementById('main')?.focus({ preventScroll: true });
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      const saved = navigationType === 'POP' ? scrollPositions.get(location.key) : undefined;
+      window.scrollTo({ top: saved ?? 0, behavior: 'instant' });
       previousPath.current = location.pathname;
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once per page; key and type belong to that page change.
   }, [location.pathname]);
   return null;
 }
 
 function PublicLayout() {
   const page = getPage(useLocation().pathname, courses, readers);
+  const freeCourse = courses.find(course => offerFor(course.id));
   const exercise = page.readingCourse && page.lesson && findExercise(practice, page.readingCourse.id, page.readingCourse.version, page.lesson.id);
   return <>
     <a className="skip-link" href="#main">{copy.skip}</a>
@@ -97,7 +113,7 @@ function PublicLayout() {
       <nav aria-label={copy.navigation} className="main-nav"><NavLink to="/" end><Icon name="home" />{copy.home}</NavLink><NavLink to="/courses"><Icon name="course" />{copy.catalogue}</NavLink><NavLink to="/progress"><Icon name="progress" />{copy.progress}</NavLink></nav></header>
     <main id="main" className="shell public-main" tabIndex={-1}>
       <PwaStatus />
-      {page.kind === 'help' || page.kind === 'privacy' || page.kind === 'feedback' ? <SupportPage kind={page.kind} /> : page.kind === 'progress' ? <ProgressPage courses={readers} /> : page.kind === 'exercise' && page.readingCourse && page.lesson && exercise ? <ExercisePage key={page.path} course={page.readingCourse} lesson={page.lesson} exercise={exercise} /> : page.kind === 'lesson' && page.readingCourse && page.lesson ? <LessonReader key={page.path} course={page.readingCourse} lesson={page.lesson} /> : page.kind === 'missing-lesson' ? <MissingLesson /> : page.kind === 'home' ? <Home /> : page.kind === 'catalogue' ? <Catalogue /> : page.course ? <CoursePage course={page.course} /> : <NotFound />}
+      {page.kind === 'offer' ? <OfferPage backTo={freeCourse && coursePath(freeCourse)} /> : page.kind === 'help' || page.kind === 'privacy' || page.kind === 'feedback' ? <SupportPage kind={page.kind} /> : page.kind === 'progress' ? <ProgressPage courses={readers} /> : page.kind === 'exercise' && page.readingCourse && page.lesson && exercise ? <ExercisePage key={page.path} course={page.readingCourse} lesson={page.lesson} exercise={exercise} /> : page.kind === 'lesson' && page.readingCourse && page.lesson ? <LessonReader key={page.path} course={page.readingCourse} lesson={page.lesson} /> : page.kind === 'missing-lesson' ? <MissingLesson /> : page.kind === 'home' ? <Home /> : page.kind === 'catalogue' ? <Catalogue /> : page.course ? <CoursePage course={page.course} /> : <NotFound />}
     </main><footer className="shell footer"><span>{copy.brand}</span><span>{copy.tagline}</span><nav aria-label={messages.support.helpLabel}><Link className="text-link" to="/help">{messages.support.helpLabel}</Link><Link className="text-link" to="/privacy">{messages.support.privacyLabel}</Link><Link className="text-link" to="/feedback">{messages.support.feedbackLabel}</Link></nav></footer>
   </>;
 }

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
 
-const published = JSON.parse(fs.readFileSync(new URL('../../content/public/meeting-notes-action-plan/v1.json', import.meta.url), 'utf8'));
+const published = JSON.parse(fs.readFileSync(new URL('../../content/public/premiers-pas-ia/v1.json', import.meta.url), 'utf8'));
 // Only exact listed versions are readable; the next version has not been published.
 const unpublished = `/learn/${published.id}/v/${published.version + 1}/${published.modules[0].lessons[0].id}`;
 

@@ -2,9 +2,10 @@ import { findReadingLesson, latestLessonPath, latestReadingCourses, lessonPath, 
 import { exercisePath } from './content/practice.ts';
 import { messages } from './i18n/index.ts';
 import { coursePath, type CourseOverview } from './content/overview.ts';
+import { offerPath } from './content/offers.ts';
 
 export type Page = {
-  kind: 'home' | 'catalogue' | 'course' | 'workshop' | 'not-found' | 'lesson' | 'exercise' | 'missing-lesson' | 'progress' | 'help' | 'privacy' | 'feedback';
+  kind: 'home' | 'catalogue' | 'course' | 'workshop' | 'not-found' | 'lesson' | 'exercise' | 'missing-lesson' | 'progress' | 'help' | 'privacy' | 'feedback' | 'offer';
   title: string; description: string; path: string; indexable: boolean;
   course?: CourseOverview;
   readingCourse?: ReadingCourse; lesson?: ReadingLesson;
@@ -18,6 +19,8 @@ export function getPage(pathname: string, courses: CourseOverview[], readers: Re
   for (const kind of ['help', 'privacy', 'feedback'] as const) {
     if (path === `/${kind}`) return { kind, title: `${messages.support[`${kind}Label`]} — ${copy.brand}`, description: messages.support[`${kind}Description`], path, indexable: true };
   }
+  // DEC-16: nothing is on sale yet, so the offer page stays out of search results.
+  if (path === offerPath) return { kind: 'offer', title: messages.offer.metaTitle, description: messages.offer.description, path, indexable: false };
   if (path === '/progress') return { kind: 'progress', title: messages.progress.metaTitle, description: messages.progress.description, path, indexable: false };
   if (path === '/workshop') return { kind: 'workshop', title: copy.workshopTitle, description: copy.workshopDescription, path, indexable: false };
   if (path.startsWith('/learn/')) {

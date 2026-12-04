@@ -124,3 +124,54 @@ The project owner approved the [N0 course plan](N0-COURSE.md) and made four choi
 
 Alternatives offered and declined: informal address, screenshots only, diagrams only, paper-only or optional tool use, and keeping every image behind a load action or showing every image automatically. Effect: [ADR-015](../architecture/decisions/015-light-illustrations.md) amends ADR-010 image loading and adds tip/try callouts. The N0 course requires a free account with one vendor, but no Juvanga account. Affects JUV-117.
 
+## DEC-16 N0 review feedback and honest persuasion — 2026-12-03
+
+The project owner tested lesson 1 of the N0 draft on a computer and a phone and sent ten points. After Claude's questions, the owner chose:
+
+- two new lessons: lesson 6 covers giving context (texts, files, captures), and lesson 7 covers what to do when you cannot judge the answer. The course grows to eight steps, about 2 hours;
+- an N1 presentation page at the end of the course, whose only action is an e-mail to the existing support address asking to be told about the next session;
+- no fake urgency. There is no N1 date yet, so the page shows only the real cap of ten places per session. Real urgency, such as a session date or a launch price, is added only when the owner sets it;
+- animated in-page diagrams instead of a pilot video. Claude explained that it could only produce silent animations, not a narrated motion-design video.
+
+This replaces the N0 plan's line "There is no sales pressure" with honest persuasion:
+
+- each lesson ends on the question the next lesson answers;
+- a step counter shows progress;
+- three discreet "Pour aller plus loin" cards and an end-of-course card lead to N1.
+
+The N1 wording uses only facts approved in [OFFERS.md](OFFERS.md). It sells nothing, invents no programme detail, and makes no unverified time-saving claim. Regulators treat fake countdowns and invented scarcity as unfair practice ([sources](../SOURCES.md#n0-review-research--2026-12-03)).
+
+Alternatives offered and declined:
+- integrating the new topics into lessons 3 and 4;
+- a WhatsApp contact, which needs a published business number;
+- teasers without an N1 page;
+- a narrated pilot video.
+
+Effect: [ADR-016](../architecture/decisions/016-living-lessons.md). The N1 page is not indexed while nothing is on sale. Affects JUV-117.
+
+## DEC-17 N0 editorial approval — 2026-12-04
+
+On 2026-12-04 the project owner stated that three pre-publication steps for the N0 draft `premiers-pas-ia` v1 were complete, and that the review passes of 2026-12-03 and 2026-12-04 came from them:
+
+- the owner's editorial review of the eight lessons;
+- a walkthrough by someone who did not write the course;
+- a check of the vendor facts: free-plan features and availability.
+
+The owner also re-tested the folded demos on a phone and on a second browser, which the owner did not name.
+
+Limits:
+- This record rests on the owner's statement. The walkthrough has no observation sheet in the repository, and the tester is not named.
+- The vendor check added no new dated sources to [SOURCES.md](../SOURCES.md). Exact free-plan attachment limits remain unverified, and lesson 6 does not state them.
+
+Editorial approval is not publication. Publishing v1 and withdrawing `meeting-notes-action-plan` from the public inventory need a separate, explicit owner decision. Affects JUV-117.
+
+## DEC-18 N0 publication and withdrawal — 2026-12-04
+
+The project owner explicitly decided to publish the N0 course `premiers-pas-ia` version 1, approved in [DEC-17](#dec-17-n0-editorial-approval--2026-12-04), and to open the pull request.
+
+- The public file is the approved draft unchanged. Only `status: published` and `publishedAt` (the time the decision was carried out) differ, and a content test enforces that equality.
+- Its ten screenshots are served from `/media/`. They are byte-identical to the reviewed draft assets, which a test also checks.
+- `meeting-notes-action-plan` v1 is withdrawn from the public inventory, as JUV-117 planned. Its published file is not edited: it remains in Git history (commit `d48370a`), and its draft remains the editorial source. Its routes will return 404.
+
+Effect: once merged to `main`, the course is readable on the public nonindexable `pages.dev` technical site. This is not the official launch: it does not authorize `SITE_URL`, indexing, `juvanga.com` attachment or JUV-114. Version 1 is now immutable; any correction requires version 2 with its own review. Affects JUV-117 and JUV-113, which now has the course its testers will use.
+

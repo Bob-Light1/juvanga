@@ -165,16 +165,32 @@ test('repository public catalogue is valid', () => {
   assert.doesNotThrow(() => validatePublicContent(directory));
 });
 
-test('published meeting-notes course is the exact owner-approved draft', () => {
-  const read = folder => JSON.parse(fs.readFileSync(new URL(`../content/${folder}/meeting-notes-action-plan/v1.json`, import.meta.url), 'utf8'));
+test('published N0 course is the exact owner-approved draft and ships its screenshots', () => {
+  const read = folder => JSON.parse(fs.readFileSync(new URL(`../content/${folder}/premiers-pas-ia/v1.json`, import.meta.url), 'utf8'));
   const { status, publishedAt, ...published } = read('public');
   const { status: draftStatus, publishedAt: draftPublishedAt, ...draft } = read('drafts');
-  // Only the publication fields may differ; lesson text, exercises and rubrics stay identical.
+  // DEC-18: only the publication fields may differ; lesson text, exercises and rubrics stay identical.
   assert.equal(status, 'published');
-  assert.equal(publishedAt, '2026-11-26T07:50:59Z');
+  assert.equal(publishedAt, '2026-12-04T12:17:43Z');
   assert.equal(draftStatus, 'review');
   assert.equal(draftPublishedAt, null);
   assert.deepEqual(published, draft);
+  // Every screenshot the course references is served, byte for byte the reviewed draft asset.
+  const sources = [...JSON.stringify(published).matchAll(/"src":"\/media\/([^"]+)"/g)].map(match => match[1]);
+  assert.equal(sources.length > 0, true);
+  for (const name of sources) {
+    const served = fs.readFileSync(new URL(`../apps/web/public/media/${name}`, import.meta.url));
+    assert.deepEqual(served, fs.readFileSync(new URL(`../content/drafts/premiers-pas-ia/media/${name}`, import.meta.url)));
+  }
+});
+
+test('withdrawn meeting-notes course leaves the public inventory, its draft unchanged', () => {
+  const catalogue = JSON.parse(fs.readFileSync(new URL('../content/public/catalogue.json', import.meta.url), 'utf8'));
+  assert.deepEqual(catalogue.courses, [{ id: 'premiers-pas-ia', version: 1 }]);
+  assert.equal(fs.existsSync(new URL('../content/public/meeting-notes-action-plan/', import.meta.url)), false);
+  const draft = JSON.parse(fs.readFileSync(new URL('../content/drafts/meeting-notes-action-plan/v1.json', import.meta.url), 'utf8'));
+  assert.equal(draft.version, 1);
+  assert.equal(draft.review.reviewedAt, '2026-11-07T08:22:14Z');
 });
 
 // ADR-015: automatic images and icon callouts.
@@ -231,4 +247,86 @@ test('automatic images share one page budget per lesson and per worked solution'
   const full = ['a', 'b', 'c'].map(name => autoImage(`${name}-image`, `/media/${name}.webp`));
   validateAutomaticImages([version2(full, [autoImage('d-solution', '/media/d.webp')])], directory);
   assert.throws(() => validateAutomaticImages([version2([...full, autoImage('d-image', '/media/d.webp')])], directory), /exceed 122880 bytes/);
+});
+
+// ADR-016: schema 3 blocks and lesson fields.
+const schema3 = () => {
+  const course = validCourse();
+  course.schemaVersion = 3;
+  const first = lesson(course);
+  first.minutes = 12;
+  first.hook = 'Une question à laquelle la leçon répond.';
+  first.blocks.push(
+    { type: 'diagram', id: 'fixture-steps', title: 'Étapes', figure: { layout: 'steps', steps: [{ label: 'Lire' }, { label: 'Vérifier', detail: 'Avec la source.' }, { label: 'Utiliser' }], branch: { after: 1, label: 'Une erreur ?', detail: 'Relancez.' } } },
+    { type: 'diagram', id: 'fixture-cards', title: 'Cartes', figure: { layout: 'cards', cards: [{ tone: 'good', title: 'Utile', items: ['Rédiger'] }, { tone: 'avoid', title: 'À éviter', items: ['Décider'] }] } },
+    { type: 'quiz', id: 'fixture-quiz', options: ['Oui', 'Non'], items: [{ id: 'fixture-quiz-a', text: 'Question ?', answer: 1, explanation: 'Parce que.' }] },
+  );
+  first.exercise.activity = [{ type: 'quiz', id: 'fixture-activity', question: 'Classez', options: ['A', 'B', 'C'], items: [{ id: 'fixture-activity-a', text: 'Tâche', answer: 2, explanation: 'Raison.' }] }];
+  return course;
+};
+
+test('schema 3 accepts diagrams, quizzes, lesson minutes and hooks, and exercise activities', () => {
+  const course = CourseSchema.parse(schema3());
+  assert.equal(lesson(course).minutes, 12);
+  assert.equal(lesson(course).exercise.activity[0].type, 'quiz');
+  assert.equal(lesson(course).blocks.at(-1).items[0].answer, 1);
+});
+
+test('schema 1 and 2 reject every schema 3 feature', () => {
+  for (const version of [1, 2]) {
+    const course = schema3();
+    course.schemaVersion = version;
+    const messages = CourseSchema.safeParse(course).error.issues.map(issue => issue.message);
+    assert.ok(messages.includes('Diagrams, quizzes and demos require schemaVersion 3'));
+    assert.ok(messages.includes('Lesson minutes and hook require schemaVersion 3'));
+    assert.ok(messages.includes('Exercise activities require schemaVersion 3'));
+  }
+});
+
+test('quiz answers must exist, quiz item IDs are unique and diagrams accept no markup or unknown layout', () => {
+  const outOfRange = schema3();
+  lesson(outOfRange).blocks.at(-1).items[0].answer = 2;
+  assert.equal(CourseSchema.safeParse(outOfRange).success, false);
+  const duplicate = schema3();
+  lesson(duplicate).exercise.activity[0].items[0].id = 'fixture-quiz-a';
+  assert.ok(CourseSchema.safeParse(duplicate).error.issues.some(issue => issue.message === 'Duplicate ID within this course version'));
+  const markup = schema3();
+  lesson(markup).blocks.find(block => block.id === 'fixture-cards').figure.cards[0].items[0] = '<svg onload="x()">';
+  assert.equal(CourseSchema.safeParse(markup).success, false);
+  const unknown = schema3();
+  lesson(unknown).blocks.find(block => block.id === 'fixture-cards').figure.layout = 'svg';
+  assert.equal(CourseSchema.safeParse(unknown).success, false);
+  const lastBranch = schema3();
+  lesson(lastBranch).blocks.find(block => block.id === 'fixture-steps').figure.branch.after = 2;
+  assert.equal(CourseSchema.safeParse(lastBranch).success, false);
+});
+
+test('the N0 draft uses schema 3, eight lessons and no raster diagram', () => {
+  const draft = CourseSchema.parse(JSON.parse(fs.readFileSync(new URL('../content/drafts/premiers-pas-ia/v1.json', import.meta.url), 'utf8')));
+  const lessons = draft.modules.flatMap(module => module.lessons);
+  assert.equal(draft.schemaVersion, 3);
+  assert.equal(lessons.length, 8);
+  assert.ok(lessons.every(item => item.minutes));
+  assert.ok(lessons.slice(1).every(item => item.hook));
+  const images = lessons.flatMap(item => [...item.blocks, ...item.example, ...item.exercise.workedSolution]).filter(block => block.type === 'image');
+  assert.ok(images.every(image => image.display !== 'auto'));
+});
+
+test('demos accept exact marks only and require schema 3', () => {
+  const demo = () => ({ type: 'demo', id: 'fixture-demo', title: 'Démo', steps: [
+    { kind: 'source', label: 'La note', text: 'Réunion jeudi à 15 h.' },
+    { kind: 'user', text: 'Résumez la note.', attachments: ['note.pdf'] },
+    { kind: 'assistant', text: 'Réunion jeudi à 16 h.', marks: [{ quote: '16 h', tone: 'avoid', note: 'Faux.', sourceQuote: '15 h' }] },
+    { kind: 'new-chat' },
+  ] });
+  const withDemo = change => { const course = schema3(); const block = demo(); change?.(block); lesson(course).blocks.push(block); return CourseSchema.safeParse(course); };
+  assert.equal(withDemo().success, true);
+  assert.equal(withDemo(block => { block.steps[2].marks[0].quote = '17 h'; }).success, false);
+  assert.equal(withDemo(block => { block.steps[2].marks.push({ quote: 'h.', tone: 'good', note: 'Chevauche.' }, { quote: '6 h', tone: 'good', note: 'Chevauche.' }); }).success, false);
+  assert.equal(withDemo(block => { block.steps[2].marks[0].sourceQuote = 'vendredi'; }).success, false);
+  assert.equal(withDemo(block => { block.steps[1].text = 'Résumez <b>la</b> note.'; }).success, false);
+  assert.equal(withDemo(block => { block.steps[1].attachments = ['../secret.pdf']; }).success, false);
+  assert.equal(withDemo(block => { block.steps = [block.steps[0]]; }).success, false);
+  const old = schema3(); old.schemaVersion = 2; lesson(old).blocks.push(demo());
+  assert.ok(CourseSchema.safeParse(old).error.issues.some(issue => issue.message === 'Diagrams, quizzes and demos require schemaVersion 3'));
 });

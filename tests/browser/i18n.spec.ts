@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 for (const width of [360, 1280]) test(`French catalogue and expanded text reflow at ${width}px`, async ({ page }, testInfo) => {
   await page.setViewportSize({ width, height: 900 });
-  for (const route of ['/', '/courses', '/courses/meeting-notes-action-plan', '/workshop', '/missing']) {
+  for (const route of ['/', '/courses', '/courses/premiers-pas-ia', '/workshop', '/missing']) {
     await page.goto(route);
     await page.evaluate(() => document.fonts.ready);
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');

@@ -1,6 +1,6 @@
 # N0 free course — first steps with AI assistants
 
-Ticket: JUV-117. Date: 2026-11-27. Status: **plan approved by the project owner on 2026-11-27**. All six lessons are drafted ([draft record](../../content/drafts/premiers-pas-ia/README.md), [review copy](../reviews/premiers-pas-ia-v1.md)); owner review is pending. The draft swaps lessons 1 and 2 so that account creation comes first. The reader change is delivered by [ADR-015](../architecture/decisions/015-light-illustrations.md). Decision context: [DEC-15](DECISIONS.md#dec-15-launch-offer--2026-11-27) and the [launch offer](OFFERS.md). This plan supersedes [FREE-COURSE.md](FREE-COURSE.md) as the M0 course direction.
+Ticket: JUV-117. Date: 2026-11-27. Status: **plan approved by the project owner on 2026-11-27**. All eight lessons are drafted ([draft record](../../content/drafts/premiers-pas-ia/README.md), [review copy](../reviews/premiers-pas-ia-v1.md)). The owner reviewed lesson 1 on 2026-12-03 and asked for changes; [DEC-16](DECISIONS.md#dec-16-n0-review-feedback-and-honest-persuasion--2026-12-03) records them. Full owner review is pending. The draft swaps lessons 1 and 2 so that account creation comes first. The reader change is delivered by [ADR-015](../architecture/decisions/015-light-illustrations.md). Decision context: [DEC-15](DECISIONS.md#dec-15-launch-offer--2026-11-27) and the [launch offer](OFFERS.md). This plan supersedes [FREE-COURSE.md](FREE-COURSE.md) as the M0 course direction.
 
 ## Outcome and audience
 
@@ -46,9 +46,11 @@ Each lesson stays short. It follows the same rhythm: objective, explanation in a
 | 3. Write a clear request | Use four elements: context, request, format, limits | Send a vague request (“écris un mail pour reporter la réunion”), then a structured one. Compare the two answers | 15–20 min |
 | 4. Check and improve the answer | Check names, dates and figures against the source. Ask for corrections in follow-ups. Never send unread text | Request a short internal note from fictional facts. Find at least two problems, then correct them with follow-ups | 15–20 min |
 | 5. Protect information | Recognize data that must never be pasted (personal data, passwords, confidential or classified documents, client files) and anonymize a text | Anonymize a short fictional text, then ask for its summary | 10–15 min |
-| Final exercise | Combine lessons 3–5 on one office task | Produce an email or an information note with the assistant from a fictional brief, then verify it with the checklist below | 15 min |
+| 6. Give context (added by DEC-16) | Give the assistant a text, file or capture; demand answers based only on it, with the source sentence | Give a fictional meeting record by pasting, attaching or photographing it; list its decisions with their source sentences | 15 min |
+| 7. When you cannot judge the answer (added by DEC-16) | Use a second opinion to learn criteria fast; know that agreement between assistants proves nothing and that facts at stake need a reliable source | Get five invitation titles, have another assistant or conversation critique them, then choose and justify | 15 min |
+| Final exercise | Combine lessons 3–6 on one office task | Produce an email or an information note with the assistant from a fictional brief, then verify it with the checklist below | 15 min |
 
-The course ends with a link to the N1 description. There is no sales pressure.
+The course ends with a link to the N1 description. ~~There is no sales pressure.~~ Superseded on 2026-12-03 by [DEC-16](DECISIONS.md#dec-16-n0-review-feedback-and-honest-persuasion--2026-12-03): honest persuasion toward N1, with no fake urgency. In the draft, lessons 1 and 2 are swapped, every lesson has a time badge and a hook, and several lessons have quick quizzes.
 
 Exercise scenarios are fictional: a fictional office in Douala, roles rather than names, invented dates and figures. No exercise asks the learner to paste real professional content.
 
@@ -68,7 +70,7 @@ The course is self-assessed only. It awards no certification or competence score
 
 The owner chose a mixed approach on 2026-11-27: schematic diagrams drawn by the project, plus a few real screenshots captured by the owner and annotated by Claude.
 
-**Diagrams.** Six diagrams, drawn by Claude in the Juvanga palette as HTML and inline SVG sources and exported to WebP by `scripts/render-diagrams.mjs`. No new dependency: the existing headless Chrome renders them. Delivered on 2026-11-27; see the [draft record](../../content/drafts/premiers-pas-ia/README.md).
+**Diagrams.** Six diagrams, first drawn by Claude on 2026-11-27 as HTML and inline SVG sources exported to WebP. On 2026-12-03, after the owner saw “Illustration indisponible”, they became animated inline `diagram` blocks drawn by the reader ([ADR-016](../architecture/decisions/016-living-lessons.md)). Lessons 6 and 7 added two more.
 
 | Diagram | Use |
 | --- | --- |
@@ -78,6 +80,8 @@ The owner chose a mixed approach on 2026-11-27: schematic diagrams drawn by the 
 | Verification loop | Lesson 4 |
 | “Never paste” chart | Lesson 5 |
 | Final checklist | Final exercise |
+| Three ways to give context | Lesson 6 |
+| Second-opinion method | Lesson 7 |
 
 **Owner screenshots.** 8 captures, all with a new account that has a neutral name and no conversation history. Interface language: French as planned; on 2026-11-29 the owner chose to keep the English interface of the 2026-11-28 Claude captures, and on 2026-12-02 the mix of English and French in the ChatGPT captures; lesson 1 says that positions stay the same in other languages. All 8 were supplied by 2026-12-02 (see the [draft README](../../content/drafts/premiers-pas-ia/README.md#owner-screenshots)). Crop out the browser chrome and email addresses.
 

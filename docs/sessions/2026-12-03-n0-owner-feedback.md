@@ -1,0 +1,47 @@
+# Handoff — 2026-12-03 — Claude
+
+- **Ticket, branch, commit:** JUV-117, `feat/JUV-117-n0-course`; see the commits that follow `fb7e1e8`.
+- **Session objective:** Apply the owner's ten-point review of lesson 1, tested on a computer and a phone.
+- **Completed:**
+  - [ADR-016](../architecture/decisions/016-living-lessons.md) adds schema 3:
+    - inline `diagram` blocks drawn and animated by the reader, which replace the six WebP diagrams;
+    - `quiz` blocks;
+    - lesson `minutes` and `hook`;
+    - exercise `activity`.
+  - [DEC-16](../product/DECISIONS.md#dec-16-n0-review-feedback-and-honest-persuasion--2026-12-03) records two new lessons (context; second opinion) and honest N1 persuasion, with no fake urgency.
+  - The new N1 page `/offers/n1` is not indexed, and its only action is an e-mail to support.
+  - Lesson and exercise pages now have:
+    - one-line progress text with “En savoir plus”;
+    - a folded outline on phones;
+    - a step counter and reading bar;
+    - a “Votre brouillon” field with a copy button;
+    - a quiet, confirmed reset;
+    - a celebration and a next-lesson link;
+    - images that retry when back online.
+  - A repetition audit ran on 4-word n-grams. The [review copy](../reviews/premiers-pas-ia-v1.md) is regenerated.
+- **Second owner pass (same day, five points):**
+  - Disclosures read "Réduire" once open, including the phone outline.
+  - The interface diagram's class collided with its own layout class and squeezed the legend on wide screens. The figure now uses `diagram-layout-*`, and the legend sits under the drawing.
+  - "Copier mon brouillon" was hidden on the LAN preview because the Clipboard API needs a secure context. It now falls back to selecting the text and the legacy copy command.
+  - The owner still expected videos. Diagrams gain on-request guided play (ADR-016 point 7).
+  - The "préparation hors ligne indisponible" box is gone. Connection and release notices are one line (ADR-016 point 8).
+- **Third owner pass (two points):**
+  - The guided play only replayed the page text. It is replaced by `demo` blocks (ADR-016 point 9): the examples of lessons 1 to 7 are now played conversations.
+  - The N1 back link returned to the course start. It is now a real Back, and scroll positions are restored on Back and Forward (ADR-016 point 10).
+  - Fourth pass (2026-12-04): long transcripts shown at rest saturated scrolling and gave away the outcome. Demos are now folded behind "Voir la démo" (play) and "Afficher la démo" (full text), using a native `<details>` (ADR-016 point 11).
+- **Commands actually run (Node 24):**
+  - `npm run verify` passed.
+  - `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`: 25 passed. After the second pass, `fonts.spec.ts` at 360 px failed once inside the full suite (CLS 0.057), then passed three runs alone and the full suite passed on rerun.
+  - `PLAYWRIGHT_CHANNEL=chrome npm run test:reader`, run afterwards: 26 passed after the second pass and 28 after the third, including `living.spec.ts`. The third pass also ran `npm run verify` and `test:e2e` (25 passed).
+  - Fourth pass: `npm run verify` (105 unit tests), then `test:reader` (28 passed) and `test:e2e` (25 passed), run one after the other.
+  - 360 px screenshots of the draft preview showed no console or CSP errors.
+- **Not verified:**
+  - The cause of “Illustration indisponible” is probable (a page from the offline cache while the preview server was stopped) and was not reproduced on the owner's devices.
+  - Free-plan attachment limits come from search summaries only.
+  - Non-Chromium browsers show static content without scroll animations.
+  - Printing a folded demo shows the full transcript only in Chromium (`::details-content`).
+  - On 2026-12-04 the owner reported that the fourth pass works on a phone and in another browser (not named), and asked to move on. The owner then stated that the editorial review, a non-author walkthrough and the vendor check were complete ([DEC-17](../product/DECISIONS.md#dec-17-n0-editorial-approval--2026-12-04)); no observation sheet or new dated source backs this.
+- **Publication (2026-12-04):** the owner decided to publish and to open the pull request ([DEC-18](../product/DECISIONS.md#dec-18-n0-publication-and-withdrawal--2026-12-04)). Afterwards, verify passed with 106 tests, `test:e2e` passed 25 and `test:reader` passed 28. [Evidence](../delivery/VALIDATION-JUV-117.md).
+- **Blockers / owner / next action:** Merge the pull request, check the deployed `pages.dev` site, then mark JUV-117 `done`.
+- **Files in progress:** None uncommitted after the commits.
+- **Next task:** `npm run task -- JUV-117`.

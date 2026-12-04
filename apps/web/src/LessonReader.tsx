@@ -8,12 +8,29 @@ import { coursePath } from './content/overview.ts';
 import { lessonLinkPath, lessonPath, readingLessons, type ReadingCourse, type ReadingLesson } from './content/reader.ts';
 import type { ContentBlock } from './content/schema.ts';
 import { exercisePath } from './content/practice.ts';
+import { bridgeFor, offerFor, returnState } from './content/offers.ts';
 import { messages } from './i18n/index.ts';
+import { Diagram } from './lesson/Diagram';
+import { Demo } from './lesson/Demo';
+import { Quiz } from './lesson/Quiz';
 
 const copy = messages.reader;
 
+// Retry a failed image once the device reports that the connection is back.
+function useRetryWhenOnline(failed: boolean, retry: () => void) {
+  const latest = useRef(retry);
+  useEffect(() => { latest.current = retry; });
+  useEffect(() => {
+    if (!failed) return;
+    const listener = () => latest.current();
+    window.addEventListener('online', listener);
+    return () => window.removeEventListener('online', listener);
+  }, [failed]);
+}
+
 function LessonImage({ block }: { block: Extract<ContentBlock, { type: 'image' }> }) {
   const [state, setState] = useState<'idle' | 'loading' | 'loaded' | 'error'>('idle');
+  useRetryWhenOnline(state === 'error', () => setState('loading'));
   return <figure className="lesson-image" id={`block-${block.id}`}>
     {state !== 'loaded' && <p>{block.alt}</p>}
     <Button variant="secondary" busy={state === 'loading'} aria-controls={`media-${block.id}`} aria-expanded={state === 'loading' || state === 'loaded'}
@@ -24,7 +41,7 @@ function LessonImage({ block }: { block: Extract<ContentBlock, { type: 'image' }
       {(state === 'loading' || state === 'loaded') && <img src={block.src} alt={block.alt} width={block.width} height={block.height} decoding="async" referrerPolicy="no-referrer"
         onLoad={() => setState('loaded')} onError={() => setState('error')} />}
     </div>
-    <p role="status">{state === 'loading' ? copy.imageLoading : state === 'error' ? copy.imageError : state === 'loaded' ? copy.imageLoaded : copy.imageOptional}</p>
+    <p role="status">{state === 'loading' ? copy.imageLoading : state === 'error' ? copy.imageError : state === 'loaded' ? copy.imageLoaded : ''}</p>
     <noscript><p>{copy.imageNoScript}</p></noscript>
     {block.caption && <figcaption>{block.caption}</figcaption>}
   </figure>;
@@ -36,6 +53,7 @@ function AutoImage({ block }: { block: Extract<ContentBlock, { type: 'image' }> 
   const [attempt, setAttempt] = useState(0);
   const image = useRef<HTMLImageElement>(null);
   const figure = useRef<HTMLElement>(null);
+  useRetryWhenOnline(failed, () => { setFailed(false); setAttempt(attempt + 1); });
   // An error before hydration fires no React handler, so inspect the prerendered element once.
   useEffect(() => {
     const element = image.current;
@@ -84,6 +102,9 @@ export function LessonBlocks({ blocks }: { blocks: ContentBlock[] }) {
       case 'link': return <p key={block.id} id={`block-${block.id}`}><a className="text-link" href={block.url}>{block.text}</a></p>;
       case 'lesson-link': return <p key={block.id} id={`block-${block.id}`}><Link className="text-link" to={lessonLinkPath(block)}>{block.text}</Link></p>;
       case 'image': return block.display === 'auto' ? <AutoImage key={block.id} block={block} /> : <LessonImage key={block.id} block={block} />;
+      case 'diagram': return <Diagram key={block.id} block={block} />;
+      case 'demo': return <Demo key={block.id} block={block} />;
+      case 'quiz': return <Quiz key={block.id} block={block} />;
       default: return unreachable(block);
     }
   })}</>;
@@ -94,27 +115,68 @@ export function LessonReader({ course, lesson }: { course: ReadingCourse; lesson
   const lessons = readingLessons(course);
   const index = lessons.findIndex(candidate => candidate.id === lesson.id);
   const previous = lessons[index - 1], next = lessons[index + 1];
+  const bridge = bridgeFor(course.id, lesson.id);
+  const offer = offerFor(course.id);
+  const outline = course.modules.map(module => <div key={module.id}><p><strong>{module.title}</strong></p><ol>{module.lessons.map(item => <li key={item.id}>
+    <Link className="text-link" to={lessonPath(course, item)} aria-current={item.id === lesson.id ? 'page' : undefined}>{item.title}</Link>
+  </li>)}</ol></div>);
   return <div className="reader-layout">
+    {/* ADR-016: a scroll-driven reading bar; browsers without scroll timelines simply hide it. */}
+    <div className="reading-progress" aria-hidden="true" />
     <aside className="reader-outline"><nav aria-label={copy.outline}>
       <Link className="text-link" to={coursePath(course)}>{copy.backToCourse}</Link>
       <p className="reader-course-title">{course.title}</p>
-      {course.modules.map(module => <div key={module.id}><p><strong>{module.title}</strong></p><ol>{module.lessons.map(item => <li key={item.id}>
-        <Link className="text-link" to={lessonPath(course, item)} aria-current={item.id === lesson.id ? 'page' : undefined}>{item.title}</Link>
-      </li>)}</ol></div>)}
+      {/* Wide screens list every lesson; phones fold the list so the lesson starts on the first screen. */}
+      <div className="outline-wide">{outline}</div>
+      <details className="outline-narrow"><summary><span className="more-closed">{copy.outlineToggle.replace('{total}', String(lessons.length))}</span><span className="more-opened">{copy.outlineHide}</span></summary>{outline}</details>
     </nav></aside>
     <article className="lesson-body" aria-labelledby="lesson-title">
-      <header><p className="eyebrow">{copy.eyebrow}</p><h1 id="lesson-title">{lesson.title}</h1></header>
-      <ProgressControls />
+      <header className="lesson-header">
+        <p className="eyebrow lesson-step">{copy.step.replace('{number}', String(index + 1)).replace('{total}', String(lessons.length))}
+          {lesson.minutes && <span className="pill lesson-minutes">{copy.minutes.replace('{minutes}', String(lesson.minutes))}</span>}</p>
+        <div className="lesson-steps" aria-hidden="true">{lessons.map((item, position) => <span key={item.id} data-state={position < index ? 'done' : position === index ? 'current' : undefined} />)}</div>
+        <h1 id="lesson-title">{lesson.title}</h1>
+      </header>
+      <ProgressControls compact />
       <section aria-labelledby="lesson-objectives"><h2 id="lesson-objectives">{copy.objectives}</h2><ul>{lesson.objectives.map(item => <li key={item}>{item}</li>)}</ul></section>
       <LessonBlocks blocks={lesson.blocks} />
       <section aria-labelledby="lesson-example"><h2 id="lesson-example">{copy.example}</h2><LessonBlocks blocks={lesson.example} /></section>
-      <aside className="lesson-note"><ActionLink internal href={exercisePath(course, lesson)} className="button-with-icon"><Icon name="exercise" sun={false} />{copy.practice}</ActionLink><p>{copy.readingNotice}</p></aside>
+      <aside className="lesson-practice" aria-labelledby="lesson-practice-title">
+        <p className="lesson-practice-title" id="lesson-practice-title"><Icon name="exercise" size={28} />{copy.practiceTitle}</p>
+        <p>{copy.readingNotice}</p>
+        <ActionLink internal href={exercisePath(course, lesson)} className="button-with-icon">{copy.practice}</ActionLink>
+      </aside>
+      {bridge !== undefined && offer && <aside className="offer-bridge" aria-labelledby="offer-bridge-title">
+        <p className="eyebrow" id="offer-bridge-title">{messages.offer.bridgeLabel}</p>
+        <p>{messages.offer.bridges[bridge]}</p>
+        <Link className="text-link" to={offer} state={returnState(lessonPath(course, lesson))}>{messages.offer.bridgeLink}</Link>
+      </aside>}
+      {!next && offer && <CourseEnd course={course} offer={offer} from={lessonPath(course, lesson)} />}
       <nav className="lesson-pagination" aria-label={copy.pagination}>
+        {next ? <div className="lesson-next">
+          <p className="eyebrow">{copy.upNext}</p>
+          {next.hook && <p className="lesson-next-hook">{next.hook}</p>}
+          <ActionLink internal href={lessonPath(course, next)} rel="next">{copy.next}<span>{next.title}</span></ActionLink>
+        </div> : <ActionLink internal href={coursePath(course)} variant="secondary">{copy.finish}</ActionLink>}
         {previous && <ActionLink internal href={lessonPath(course, previous)} variant="secondary" rel="prev">{copy.previous}<span>{previous.title}</span></ActionLink>}
-        {next ? <ActionLink internal href={lessonPath(course, next)} rel="next">{copy.next}<span>{next.title}</span></ActionLink> : <ActionLink internal href={coursePath(course)}>{copy.finish}</ActionLink>}
       </nav>
     </article>
   </div>;
+}
+
+// DEC-16: the end of a free course presents the next offer honestly, with no countdown or invented scarcity.
+export function CourseEnd({ course, offer, from }: { course: Pick<ReadingCourse, 'title'>; offer: string; from: string }) {
+  const end = messages.offer;
+  return <aside className="course-end" aria-labelledby="course-end-title">
+    <svg className="course-end-sun" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false">
+      <circle cx="32" cy="32" r="14" />{Array.from({ length: 8 }, (_, ray) => <path key={ray} d="M32 6v8" transform={`rotate(${ray * 45} 32 32)`} />)}
+    </svg>
+    <p className="eyebrow">{course.title}</p>
+    <h2 id="course-end-title">{end.endTitle}</h2>
+    <p>{end.endText}</p>
+    <p><strong>{end.endNext}</strong></p>
+    <ActionLink internal href={offer} state={returnState(from)}>{end.endAction}</ActionLink>
+  </aside>;
 }
 
 export function MissingLesson() {

@@ -2,6 +2,41 @@
 
 Generated view. Source: ../backlog.json. Indicative estimates; verify criteria before delivery.
 
+<a id="juv-125"></a>
+
+## JUV-125 — Audit every product text for clarity, length and repetition
+
+Milestone **M0** · Editorial/UX · 1–2 person-days · status **in_review**
+
+Dependencies: JUV-117.
+
+### Work
+
+- Owner request, 2026-12-11: list every awkward wording, useless repetition, avoidable length, text that a less experienced administrator could misread, and text that can be removed without hiding what Juvanga offers
+- Cover the interface catalogue, the published course, the course overview, the N1 offer, the home excerpts and the offline page
+- Give each finding a location, the current text, the problem and a proposed French text, and group decisions that need the owner
+- Mark findings in the published course as candidates for a new course version, because published versions are immutable
+
+### Acceptance criteria
+
+- [ ] Every learner-facing text source is listed as covered or explicitly out of scope
+- [ ] Each finding has a stable ID, location, current text, problem type and proposal or removal
+- [ ] Nothing is changed in the product until the owner chooses which findings to apply
+
+### Verification
+
+- npm run check:docs; owner review of the audit
+
+Requirements: USR-04.
+
+References: [apps/web/src/i18n/fr.ts](../../../apps/web/src/i18n/fr.ts) ; [docs/product/FREE-COURSE.md](../../../docs/product/FREE-COURSE.md) ; [docs/design/BRAND.md](../../../docs/design/BRAND.md).
+
+Owner: Claude ; branch: docs/JUV-125-copy-audit.
+
+Evidence: docs/reviews/COPY-AUDIT.md ; docs/sessions/2026-12-11-copy-audit.md.
+
+---
+
 <a id="juv-208"></a>
 
 ## JUV-208 — Import catalogue and public versions into the database

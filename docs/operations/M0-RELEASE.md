@@ -117,6 +117,19 @@ Read-only checks from this workstation on 2026-12-04, against a local Node 24 bu
 
 Not verified: provider deployment ID, real devices after deployment, screen readers and real testers. Any later merge to `main` replaces this artifact.
 
+## JUV-118 deployment evidence — 2026-12-11
+
+This supersedes the `22d97b5` artifact above. On 2026-12-11, at the owner's request, `feat/JUV-118-visual-polish` was merged locally into `main` and pushed. The branch includes the JUV-117 closure commit `637ff96`. `main` is now `d429964`, whose tree equals `abfc03f`. GitHub reported `verify`, `database` and Cloudflare Pages as successful; this was read through the public API, without account access.
+
+Read-only checks from this workstation at 2026-12-11T00:32Z, against a local Node 24 build of the identical tree:
+
+- All 73 served public files matched by SHA-256. HTML pages were fetched by their extensionless route, and `_headers` was excluded.
+- PWA cache `juvanga-public-266dac24b0a4ea636276` is live.
+- The live stylesheet contains the revised page transition.
+- `/offline` and the 404 page serve the learner scenes.
+
+Not verified: provider deployment ID, real devices after deployment, screen readers and real testers. Any later merge to `main` replaces this artifact.
+
 ## Official-release entry checklist (not executed)
 
 1. Complete JUV-111 and JUV-113; record the five real consenting tester sessions, resolved defects and named acceptance review. Select the actual accepted course and code versions. Do not use synthetic reader fixtures in a deployment.

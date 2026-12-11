@@ -569,3 +569,29 @@ h3 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.65rem); }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   .button:active:not(:disabled, [aria-disabled="true"]), .demo-button:active, .quiz-option:active { transform: none; }
 }
+
+/* JUV-119 local reading history (DEC-19): a sun with one ray per lesson, gold once read on this device.
+   Rays follow the text colour, so the same drawing works on sand, on night panels and in the dark scheme. */
+.course-progress { display: flex; align-items: center; gap: var(--space-4); margin-block: var(--space-4); }
+.course-progress .course-sun { flex: none; }
+.course-progress-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-variant-numeric: tabular-nums; }
+.course-progress-facts li { padding: 0; }
+.course-progress-facts li:first-child { font-weight: 700; }
+.sun-ray { fill: none; stroke: currentColor; stroke-opacity: .3; stroke-width: 9; stroke-linecap: round;
+  transition: stroke var(--duration-slow) var(--ease-standard), stroke-opacity var(--duration-slow) var(--ease-standard); }
+.sun-ray[data-current] { stroke-opacity: .75; }
+.sun-ray[data-read] { stroke: var(--color-gold); stroke-opacity: 1; }
+.sun-core { fill: var(--color-gold); }
+.read-mark { display: inline-flex; vertical-align: -3px; margin-left: var(--space-1); color: var(--color-leaf); }
+.read-mark .icon-line { stroke: currentColor; }
+.lesson-recap { margin-block: var(--space-8); padding: var(--space-6); border-radius: var(--radius-lg); background: var(--color-white); border: 1px solid var(--color-border); }
+.lesson-recap h2 { margin-top: 0; }
+.lesson-recap-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.lesson-recap-list li { display: flex; gap: var(--space-2); align-items: flex-start; padding: 0; }
+.lesson-recap-list .icon { flex: none; margin-top: 2px; }
+.lesson-recap-list .icon-line { stroke: var(--color-leaf); }
+.lesson-recap .course-progress { margin-bottom: 0; padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+.progress-overview { margin-top: var(--space-12); }
+.icon-read .icon-line { stroke: var(--color-leaf); }
+.progress-course { margin-block: var(--space-6); }
+.progress-course h3 { margin-bottom: 0; }

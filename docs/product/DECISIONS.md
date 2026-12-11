@@ -21,6 +21,7 @@ Reference date: 2026-11-06. The roles below are responsibilities to assign, not 
 | DEC-13 | Repository maintainer and reviewers | To appoint | Project owner | Before remote teamwork |
 | DEC-14 | English documentation, code, identifiers and code comments; French launch interface | Confirmed by the user on 2026-11-06 | Codex for JUV-007; contributors thereafter | Applies to all maintained documentation and new comments; preserve source archives with English companions |
 | DEC-15 | Launch offer: one domain (AI at work), levels, durations, follow-up and launch prices | Approved by the project owner on 2026-11-27 for planning and presentation; not on sale | Project owner | Sales after JUV-301; N0 course in JUV-117 |
+| DEC-19 | Consented local reading history: lessons read and a count of study days, on the device only | Chosen by the project owner on 2026-12-10; implemented in JUV-119 | Project owner | Applies to M0 local progress; M1 import needs separate consent (ADR-006) |
 
 ## Recording a decision
 
@@ -175,3 +176,14 @@ The project owner explicitly decided to publish the N0 course `premiers-pas-ia` 
 
 Effect: once merged to `main`, the course is readable on the public nonindexable `pages.dev` technical site. This is not the official launch: it does not authorize `SITE_URL`, indexing, `juvanga.com` attachment or JUV-114. Version 1 is now immutable; any correction requires version 2 with its own review. Affects JUV-117 and JUV-113, which now has the course its testers will use.
 
+## DEC-19 Consented local reading history — 2026-12-10
+
+The project owner chose to extend consented local progress, when asked during the frontend plan on 2026-12-10: answer "Élargir (Recommandé)". JUV-119 implements the choice and [ADR-012](../architecture/decisions/012-local-progress.md#amendment--2026-12-11-juv-119-dec-19) records the format.
+
+- **Lessons read:** after the same explicit opt-in as the reading position, the browser keeps which lessons were read. Each entry holds only a course ID, a version and a lesson ID. The list is capped at 200 entries and the oldest are dropped first.
+- **Study days:** the browser keeps a cumulative count of study days and the last study day, as an Africa/Douala calendar date.
+  - The approved plan proposed a list of dates. The implementation keeps only the count and the last day: the display is the same and less history is stored.
+- **What is never stored:** names, answers, self-assessment choices, scores, identifiers, or anything that leaves the device.
+- **How it is shown:** "lessons read", never validated, mastered or a percentage. Study days are a cumulative total, never framed as a streak that can be lost. No notifications. Refusal, erasure and failure handling are unchanged.
+
+Effect: amends ADR-012 and UX.md. Affects JUV-119, then JUV-120 (resume banner) and JUV-121 (course-completion attestation, which requires every lesson of the course read).

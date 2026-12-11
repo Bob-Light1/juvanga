@@ -1,0 +1,28 @@
+# Handoff — 2026-12-11 — Claude
+
+- **Ticket(s), branch and commit:** JUV-119, `feat/JUV-119-local-progress-v2`, from `main` at `d429964`.
+- **Session objective:**
+  - Close and ship JUV-118.
+  - Deliver consented local progress v2: lessons read and study days.
+- **Completed / evidence:**
+  - **JUV-118:**
+    - The owner's phone review found text moving during page changes. The transition was fixed with a regression test.
+    - The owner approved the report, and JUV-118 was merged into `main` and pushed.
+    - CI passed and all 73 live files match a local build ([deployment evidence](../operations/M0-RELEASE.md#juv-118-deployment-evidence--2026-12-11)).
+  - **JUV-119:**
+    - Implemented: schema 2 with migration from version 1, lessons read on reaching the end or moving on, a course sun, study days and time left.
+    - New screens: an end-of-lesson card and a resume overview.
+    - Recorded: [DEC-19](../product/DECISIONS.md#dec-19-consented-local-reading-history--2026-12-10) and the ADR-012 amendment. See the [evidence](../delivery/VALIDATION-JUV-119.md).
+- **Commands actually run and results:**
+  - `npm run verify` passed with 111 unit tests.
+  - `test:e2e` passed 31 scenarios, then `test:reader` passed 33.
+  - JavaScript grew by 2,431 bytes.
+- **Not verified:** the owner's review of the JUV-119 screens, physical devices, non-Chromium browsers and screen readers.
+- **New decisions:** [DEC-19](../product/DECISIONS.md#dec-19-consented-local-reading-history--2026-12-10). Study days are stored as a count rather than a list of dates. Deviations from the plan are listed in the evidence.
+- **Blockers / owner / next action:**
+  - The owner reviews the JUV-119 screens and authorizes the merge and push.
+  - JUV-122 still needs a `.riv` file (owner action).
+- **Files in progress and conflict risks:**
+  - JUV-120 changes `App.tsx` (the home page) and reuses `CourseProgress` for the resume banner.
+  - JUV-121 reads `completed` for the attestation.
+- **Next task and first command:** JUV-120, `npm run --silent task -- JUV-120`.

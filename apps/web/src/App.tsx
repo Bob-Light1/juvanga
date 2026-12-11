@@ -18,6 +18,8 @@ import { LearningLoop } from './components/LearningLoop';
 import { LearnerScene } from './components/illustrations';
 import { CourseProgress, courseReading } from './CourseProgress';
 import { useProgress } from './progress/use-progress.ts';
+import { showcaseCourse } from './content/showcase.ts';
+import { ChallengeSection, CompareSection, DemoSection, HeroNext } from './home/HomeSections';
 import type { CourseOverview } from './content/overview.ts';
 import { coursePath } from './content/overview.ts';
 import courses from 'virtual:public-overviews';
@@ -34,14 +36,20 @@ function OverviewCards() {
     href={coursePath(course)} actionLabel={copy.overview} icon="course" internal />)}</div>;
 }
 
+// JUV-120: the hero says what the free course is in figures taken from its content, then three excerpts
+// let a visitor see the method work: a before/after, a demo that plays in view and a one-question challenge.
 function Home() {
+  const featured = showcaseCourse(readers);
   return <>
     <section className="hero public-hero" aria-labelledby="home-title">
       {/* Flat children: desktop places the loop in its own column; phones keep it in the first screen, under the title. */}
       <p className="eyebrow hero-eyebrow">{copy.eyebrow}</p><h1 id="home-title">{copy.homeTitle}</h1>
       <LearningLoop caption={copy.loopCaption} labels={copy.loop} />
-      <p className="intro">{copy.homeDescription}</p><ActionLink internal href="/courses" className="hero-action">{copy.discover}</ActionLink>
+      <p className="intro">{copy.homeDescription}</p><HeroNext courses={readers} featured={featured} />
     </section>
+    <CompareSection course={featured} />
+    <DemoSection course={featured} />
+    <ChallengeSection course={featured} />
     <section className="section" aria-labelledby="featured-title"><p className="eyebrow">{copy.free}</p><h2 id="featured-title">{copy.featured}</h2><OverviewCards /></section>
     <section className="section" aria-labelledby="approach-title"><h2 id="approach-title">{copy.approachTitle}</h2><ol className="approach-list">{copy.approach.map((step, index) => <li key={step.title}><Icon name={approachIcons[index] ?? 'lesson'} size={40} className="approach-icon" /><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol></section>
   </>;

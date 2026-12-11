@@ -87,7 +87,7 @@ input.field-input:read-only { background: var(--color-sand); }
 .public-hero { grid-template-rows: auto auto auto auto 1fr; row-gap: 0; align-items: start; }
 .public-hero > * { grid-column: 1; }
 .public-hero > .learning-loop { grid-column: 2; grid-row: 1 / -1; }
-.public-hero > .hero-action { justify-self: start; }
+.public-hero > .hero-next { justify-self: stretch; }
 .public-hero .symbol-card p { font-weight: 600; }
 .overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: var(--space-8); }
 .overview-grid > * { min-width: 0; }
@@ -367,9 +367,9 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .quiz-item { margin: var(--space-4) 0 0; padding: var(--space-4) 0 0; border: 0; border-top: 1px solid var(--color-border); min-width: 0; }
 .quiz-item legend { float: left; width: 100%; padding: 0; font-weight: 600; margin-bottom: var(--space-3); }
 .quiz-options { clear: both; display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.quiz-option { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: var(--space-1) var(--space-3); border: 2px solid var(--color-border); border-radius: 100px; cursor: pointer; background: var(--color-sand); transition: border-color var(--duration-fast), background-color var(--duration-fast); }
+.quiz-option { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: var(--space-1) var(--space-3); border: 2px solid var(--color-border); border-radius: 22px; cursor: pointer; background: var(--color-sand); transition: border-color var(--duration-fast), background-color var(--duration-fast); }
 .quiz-option:has(input:checked) { border-color: var(--color-night); background: var(--color-white); font-weight: 600; }
-.quiz-option input { accent-color: var(--color-night); width: 18px; height: 18px; margin: 0; }
+.quiz-option input { flex: none; accent-color: var(--color-night); width: 18px; height: 18px; margin: 0; }
 .quiz-item[data-state="right"] .quiz-option:has(input:checked) { border-color: var(--color-leaf); }
 .quiz-item[data-state="wrong"] .quiz-option:has(input:checked) { border-color: var(--color-danger); border-style: dashed; }
 .quiz-feedback:empty { display: none; }
@@ -475,7 +475,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .demo-composer .demo-attachments { flex-basis: 100%; }
 .demo-input { flex: 1; min-height: 1.5em; color: var(--color-muted); font-size: .92rem; overflow-wrap: anywhere; }
 .demo-input.is-typing { color: var(--color-night); }
-.demo-input.is-typing::after { content: ''; display: inline-block; width: 2px; height: 1.1em; margin-left: 1px; vertical-align: text-bottom; background: var(--color-night); animation: juv-caret 900ms steps(1) infinite; }
+.demo-input.is-typing .demo-typed::after { content: ''; display: inline-block; width: 2px; height: 1.1em; margin-left: 1px; vertical-align: text-bottom; background: var(--color-night); animation: juv-caret 900ms steps(1) infinite; }
 .demo-send { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--color-night); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 @keyframes juv-caret { 50% { opacity: 0; } }
@@ -595,3 +595,52 @@ h3 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.65rem); }
 .icon-read .icon-line { stroke: var(--color-leaf); }
 .progress-course { margin-block: var(--space-6); }
 .progress-course h3 { margin-bottom: 0; }
+
+/* JUV-120 home page: facts and resume in one fixed-height row, a before/after, a demo that plays in view
+   and a one-question challenge. Nothing here moves the page after load. */
+.hero-next { display: grid; justify-items: start; gap: var(--space-4); }
+.hero-facts, .hero-resume { block-size: 3.5rem; }
+.hero-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 var(--space-2); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.hero-facts li { padding: 0; }
+.hero-facts li + li::before { content: '·'; margin-right: var(--space-2); }
+.hero-resume { display: flex; align-items: center; }
+.hero-resume .course-progress { margin: 0; }
+.home-compare .intro, .home-demo .intro, .home-challenge .intro { margin-bottom: var(--space-6); }
+.compare-switch { display: none; margin: 0 0 var(--space-4); padding: 4px; min-inline-size: 0; border: 2px solid var(--color-night); border-radius: 999px; gap: 4px; }
+.compare-switch label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); white-space: nowrap; border-radius: 999px; font-weight: 700; cursor: pointer; }
+.compare-switch input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.compare-switch label:has(input:checked) { background: var(--color-night); color: var(--color-sand); }
+.compare-switch label:has(input:focus-visible) { outline: 3px solid var(--color-action); outline-offset: 2px; }
+.compare-panels { display: grid; gap: var(--space-6); align-items: start; }
+.compare-panel { padding: var(--space-6); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-white); box-shadow: inset 0 4px 0 var(--color-danger); }
+.compare-after { box-shadow: inset 0 4px 0 var(--color-leaf); }
+.compare-panel h3 { margin: 0 0 var(--space-4); font-size: 1.15rem; }
+.compare-panel .demo-assistant .demo-bubble { background: var(--color-sand); }
+.compare-note { margin: var(--space-4) 0 0; }
+.home-demo .demo, .home-challenge .quiz { margin-top: 0; }
+.demo[data-autoplay] .demo-body { flex-basis: 100%; margin-top: 0; }
+.demo[data-autoplay] .demo-controls { flex-basis: 100%; min-height: 44px; }
+.demo[data-autoplay] .demo-screen { height: min(50vh, 30rem); overflow-y: auto; overscroll-behavior: contain; }
+.demo[data-autoplay] .demo-composer { height: 6.5rem; overflow: hidden; align-content: flex-end; }
+.demo[data-autoplay] .demo-input { display: flex; flex-direction: column; justify-content: flex-end; max-height: 2.9em; overflow: hidden; }
+.demo[data-autoplay] .demo-source .demo-mark { padding-inline: 0; }
+.home-challenge .button { margin-top: var(--space-6); }
+@media (min-width: 900px) {
+  .compare-panels { grid-template-columns: 1fr 1fr; }
+}
+/* Wide screens: the row sits beside the action at the button's height, so the hero keeps its previous size
+   and a late display-font swap cannot push the next section. */
+@media (min-width: 1024px) {
+  .hero-next { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--space-6); }
+  .hero-facts, .hero-resume { block-size: 3.25rem; }
+  .hero-facts { display: grid; grid-template-rows: auto auto; grid-auto-flow: column; justify-content: start; align-content: center; column-gap: var(--space-6); font-size: .95rem; line-height: 1.5; }
+  .hero-facts li::before, .hero-facts li + li::before { content: '•'; margin-right: var(--space-2); color: var(--color-gold); }
+}
+@supports selector(:has(*)) {
+  @media (max-width: 899px) {
+    .compare-switch { display: inline-flex; }
+    .compare-panel { animation: juv-fade var(--duration-normal) var(--ease-standard); }
+    .home-compare:has(input[value="before"]:checked) .compare-after,
+    .home-compare:has(input[value="after"]:checked) .compare-before { display: none; }
+  }
+}

@@ -663,7 +663,7 @@ Evidence: docs/delivery/VALIDATION-JUV-119.md ; docs/sessions/2026-12-11-local-p
 
 ## JUV-120 — Make the home page convince within five seconds
 
-Milestone **M0** · Frontend/design · 2–3 person-days · status **todo**
+Milestone **M0** · Frontend/design · 2–3 person-days · status **in_review**
 
 Dependencies: JUV-118, JUV-119.
 
@@ -689,9 +689,9 @@ Requirements: USR-04, USR-07, USR-08.
 
 References: [docs/design/UX.md](../../../docs/design/UX.md) ; [docs/design/MOTION.md](../../../docs/design/MOTION.md) ; [docs/product/DECISIONS.md](../../../docs/product/DECISIONS.md).
 
-Owner: Claude ; branch: —.
+Owner: Claude ; branch: feat/JUV-120-home-page.
 
-Evidence: none — task not delivered.
+Evidence: docs/delivery/VALIDATION-JUV-120.md ; docs/sessions/2026-12-11-home-page.md.
 
 ---
 

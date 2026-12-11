@@ -1328,10 +1328,10 @@
       "title": "Make the home page convince within five seconds",
       "role": "Frontend/design",
       "priority": "P1",
-      "status": "todo",
-      "updated_at": "2026-12-10",
+      "status": "in_review",
+      "updated_at": "2026-12-11",
       "owner": "Claude",
-      "branch": null,
+      "branch": "feat/JUV-120-home-page",
       "blocker": null,
       "depends_on": [
         "JUV-118",
@@ -1362,7 +1362,10 @@
         "docs/design/MOTION.md",
         "docs/product/DECISIONS.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/delivery/VALIDATION-JUV-120.md",
+        "docs/sessions/2026-12-11-home-page.md"
+      ],
       "estimate_days": [
         2,
         3

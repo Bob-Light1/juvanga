@@ -35,4 +35,11 @@ Visual polish (JUV-118, owner-approved plan, 2026-12-10):
 
 Local reading history (JUV-119, 2026-12-11): when a lesson becomes read on this device, its ray on the course sun turns gold over 300 ms (`--duration-slow`) and a 12 ms vibration confirms it. Nothing else moves. Reduced motion makes the change instant and removes the vibration.
 
+Home page (JUV-120, 2026-12-11):
+- The home demo is the one exception to folded demos. Its transcript is open at rest and the film starts once, by itself, when 40% of the demo is in view. Pause, "Tout afficher" and "Revoir la démo" stay available, and the film never starts again by itself.
+- With reduced motion, or without JavaScript, the home demo never starts by itself and shows the complete transcript.
+- The home demo's control row, screen and composer have fixed sizes, so playing never moves the page. The composer shows the last two typed lines.
+- The before/after switch fades the chosen version in (240 ms); reduced motion makes it instant.
+- The hero row keeps one fixed height whether it shows the course facts or a returning learner's resume.
+
 Tests: normal and reduced modes; keyboard and focus changes; 360 px width; throttled CPU; interruption/resume; no unexpected content shift. Reference: https://motion.dev/docs/react-accessibility (consulted on 2026-11-06).

@@ -23,11 +23,42 @@
   --radius-sm: 8px; --radius-md: 16px; --radius-lg: 24px;
   --duration-fast: 120ms; --duration-normal: 200ms; --duration-slow: 300ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  /* Scheme-dependent roles (JUV-124): components use these instead of their own dark-scheme rules,
+     so the scheme is decided in this file only. Night panels: notice, practice call, course end. */
+  --panel-background: var(--color-night);
+  --panel-text: var(--color-sand);
+  --panel-edge: none;
+  --image-filter: none;
+  --card-hover-shadow: 0 10px 28px rgb(20 33 61 / 0.1);
+  --lockup-light-display: block;
+  --lockup-dark-display: none;
 }
 /* JUV-118 dark scheme (owner-approved plan, 2026-12-10): the same roles with night and sand swapped.
-   Every pair in contrast.json is checked in both schemes by scripts/contrast.mjs. */
+   JUV-124 (DEC-20, ADR-018): it applies when the learner chose it (first block), or when the device asks
+   for it and the learner did not choose the light scheme (second block). The two blocks must stay identical:
+   scripts/contrast.mjs refuses to run if they differ, then checks every pair of contrast.json in both schemes. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-night: #F4EBDB;
+  --color-sand: #0E1830;
+  --color-white: #1A2847;
+  --color-action: #FF9F66;
+  --color-leaf: #5FD0A5;
+  --color-muted: #B9C0CD;
+  --color-border: #8C95A8;
+  --color-danger: #FF8F85;
+  --color-warning: #F2C46D;
+  /* Night panels would turn into glaring sand blocks: they become raised surfaces with a gold top edge. */
+  --panel-background: var(--color-white);
+  --panel-text: var(--color-night);
+  --panel-edge: inset 0 4px 0 var(--color-gold);
+  --image-filter: brightness(.9);
+  --card-hover-shadow: 0 10px 28px rgb(0 0 0 / .35);
+  --lockup-light-display: none;
+  --lockup-dark-display: block;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     color-scheme: dark;
     --color-night: #F4EBDB;
     --color-sand: #0E1830;
@@ -38,6 +69,14 @@
     --color-border: #8C95A8;
     --color-danger: #FF8F85;
     --color-warning: #F2C46D;
+    /* Night panels would turn into glaring sand blocks: they become raised surfaces with a gold top edge. */
+    --panel-background: var(--color-white);
+    --panel-text: var(--color-night);
+    --panel-edge: inset 0 4px 0 var(--color-gold);
+    --image-filter: brightness(.9);
+    --card-hover-shadow: 0 10px 28px rgb(0 0 0 / .35);
+    --lockup-light-display: none;
+    --lockup-dark-display: block;
   }
 }
 @media (prefers-reduced-motion: reduce) {

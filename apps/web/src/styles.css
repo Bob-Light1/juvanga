@@ -33,7 +33,7 @@ p { max-width: 68ch; }
 .palette span, .note { color: var(--color-muted); font-size: .9rem; }
 .behavior { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
 .example-card { padding: 32px; background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-lg); align-self: start; }
-.notice { padding: 24px 32px; border-radius: var(--radius-md); background: var(--color-night); color: var(--color-sand); }
+.notice { padding: 24px 32px; border-radius: var(--radius-md); background: var(--panel-background); color: var(--panel-text); box-shadow: var(--panel-edge); }
 .notice p { margin: 8px 0 0; }
 .footer { display: flex; justify-content: space-between; gap: 24px; padding-block: 40px; font-size: .85rem; }
 .skip-link { position: fixed; left: 16px; top: -100px; background: var(--color-white); padding: 12px; z-index: 10; }.skip-link:focus { top: 16px; }
@@ -126,7 +126,7 @@ input.field-input:read-only { background: var(--color-sand); }
 .lesson-note-tip { border-left-color: var(--color-gold); }
 .lesson-note-try { border-left-color: var(--color-night); background: var(--color-sand); }
 .lesson-image { margin: var(--space-8) 0; padding: var(--space-6); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
-.lesson-image img { display: block; max-width: 100%; height: auto; margin-top: var(--space-4); }
+.lesson-image img { display: block; max-width: 100%; height: auto; margin-top: var(--space-4); filter: var(--image-filter); }
 .lesson-image-auto { padding: 0; border: 0; }
 .lesson-image-auto img { margin-top: 0; border-radius: var(--radius-md); }
 .lesson-image-auto figcaption, .lesson-image-auto [role="status"] { margin-top: var(--space-3); }
@@ -158,6 +158,13 @@ input.field-input:read-only { background: var(--color-sand); }
 .support-page { max-width: 75ch; margin: auto; }
 .support-page h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin-top: var(--space-8); }
 .footer nav { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+/* JUV-124 appearance choice (DEC-20): its own row at the end of the footer, the same pill as the home
+   before/after switch. Hidden but in place until React runs, so the footer never moves after load. */
+.footer { flex-wrap: wrap; }
+.theme-switch { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.theme-switch:not([data-ready]) { visibility: hidden; }
+.theme-switch legend { float: left; padding: 0; font-weight: 700; }
+.theme-options { display: inline-flex; flex-wrap: wrap; padding: 4px; gap: 4px; border: 2px solid var(--color-night); border-radius: 999px; }
 
 /* JUV-115 orientation visuals: "line + sun" icons, the learning-loop illustration and "lively" motion.
    Motion stays within MOTION.md budgets; reduced motion keeps only an immediate fade. */
@@ -172,7 +179,7 @@ input.field-input:read-only { background: var(--color-sand); }
 .page-icon { display: block; margin-bottom: calc(-1 * var(--space-4)); }
 .course-card-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
 .course-card { transition: transform var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard); }
-.course-card:hover, .course-card:focus-within { transform: translateY(-2px); box-shadow: 0 10px 28px rgb(20 33 61 / 0.1); }
+.course-card:hover, .course-card:focus-within { transform: translateY(-2px); box-shadow: var(--card-hover-shadow); }
 .approach-icon { display: block; margin-bottom: var(--space-2); }
 .worked-solution summary .icon { width: 28px; height: 28px; }
 .worked-solution[open] summary .icon-detail { stroke-dasharray: 1; animation: juv-draw var(--duration-slow) var(--ease-standard) both; }
@@ -385,14 +392,14 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .lesson-practice, .offer-bridge { margin-block: var(--space-8); padding: var(--space-6); border-radius: var(--radius-lg); }
 .lesson-next { flex: 1 1 100%; padding: var(--space-6); border-radius: var(--radius-lg); background: var(--color-white); border-left: 6px solid var(--color-gold); }
 .lesson-next .button { margin-top: var(--space-4); width: 100%; }
-.lesson-practice { background: var(--color-night); color: var(--color-sand); }
+.lesson-practice { background: var(--panel-background); color: var(--panel-text); box-shadow: var(--panel-edge); }
 .lesson-practice .button { background: var(--color-gold); color: var(--color-on-gold); border-color: var(--color-gold); }
 .lesson-practice-title { display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; margin: 0; }
-.lesson-practice .icon-line { stroke: var(--color-sand); }
+.lesson-practice .icon-line { stroke: currentColor; }
 .offer-bridge { border: 2px dashed var(--color-gold); background: var(--color-white); }
 .offer-bridge .eyebrow, .lesson-next .eyebrow { margin: 0 0 var(--space-2); color: var(--color-muted); }
 .lesson-next-hook { margin: 0; font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; line-height: 1.3; }
-.course-end { margin-block: var(--space-12); padding: var(--space-8); text-align: center; background: var(--color-night); color: var(--color-sand); border-radius: var(--radius-lg); }
+.course-end { margin-block: var(--space-12); padding: var(--space-8); text-align: center; background: var(--panel-background); color: var(--panel-text); box-shadow: var(--panel-edge); border-radius: var(--radius-lg); }
 .course-end p { margin-inline: auto; }
 .course-end h2 { margin-top: var(--space-2); }
 .course-end .button { background: var(--color-gold); color: var(--color-on-gold); border-color: var(--color-gold); }
@@ -520,13 +527,15 @@ h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 h3 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.65rem); }
 .lesson-step, .quiz-score, .offer-prices dd, .lesson-minutes { font-variant-numeric: tabular-nums; }
-.brand-link picture { display: contents; }
+/* JUV-124: both lockups are in the page and the tokens show the one that suits the scheme in use. */
+.brand-lockup-light { display: var(--lockup-light-display); }
+.brand-lockup-dark { display: var(--lockup-dark-display); }
 .page-view { min-width: 0; }
 
 .button { transition: box-shadow var(--duration-fast), transform var(--duration-fast) var(--ease-standard); }
 .demo-button { transition: transform var(--duration-fast) var(--ease-standard); }
 .quiz-option { transition: border-color var(--duration-fast), background-color var(--duration-fast), transform var(--duration-fast) var(--ease-standard); }
-.button:active:not(:disabled, [aria-disabled="true"]), .demo-button:active, .quiz-option:active, .compare-switch label:active { transform: scale(.97); }
+.button:active:not(:disabled, [aria-disabled="true"]), .demo-button:active, .quiz-option:active, :is(.compare-switch, .theme-options) label:active { transform: scale(.97); }
 /* JUV-123 (owner phone review, 2026-12-11): mobile browsers flashed a sky-blue box behind every tapped control.
    That highlight is off for the whole site (html rule above). Every control gets its own feedback instead:
    buttons shrink slightly, the tab bar fills like the current tab, text controls dim while pressed.
@@ -534,7 +543,7 @@ h3 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.65rem); }
 .demo-jump { transition: transform var(--duration-fast) var(--ease-standard); }
 .demo-jump:active { transform: translateX(-50%) scale(.97); }
 .main-nav a:active, .text-link:active, .brand-link:active, summary:not(.demo-button):active, .criterion-choice:active { opacity: .7; }
-.button, .demo-button, .demo-jump, summary, .main-nav a, .compare-switch label, .image-zoom, .viewer-button { -webkit-user-select: none; user-select: none; }
+.button, .demo-button, .demo-jump, summary, .main-nav a, .compare-switch label, .theme-options label, .image-zoom, .viewer-button { -webkit-user-select: none; user-select: none; }
 
 /* JUV-123 image viewer (owner request, 2026-12-11): a displayed image can be enlarged to full screen.
    The page stays still behind the dialog; the image is fitted first, then zoomed and dragged inside the stage. */
@@ -550,7 +559,7 @@ html.viewer-open { overflow: hidden; }
 .viewer-stage { position: relative; overflow: hidden; touch-action: none; cursor: zoom-in; background: color-mix(in srgb, var(--color-border) 14%, var(--color-sand)); }
 .viewer-stage.is-zoomed { cursor: grab; }
 .viewer-stage.is-dragging { cursor: grabbing; }
-.viewer-image { position: absolute; top: 0; left: 0; max-width: none; transform-origin: 0 0; box-shadow: 0 6px 24px rgb(20 33 61 / .18); -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+.viewer-image { position: absolute; top: 0; left: 0; max-width: none; transform-origin: 0 0; filter: var(--image-filter); box-shadow: 0 6px 24px rgb(20 33 61 / .18); -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
 .viewer-image.is-animating { transition: transform var(--duration-normal) var(--ease-standard); }
 .viewer-tools { flex-wrap: wrap; justify-content: center; gap: var(--space-2); padding-bottom: max(var(--space-2), env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--color-border); }
 .viewer-button { display: inline-flex; align-items: center; gap: var(--space-1); min-width: 44px; min-height: 44px; padding: 0 var(--space-3) 0 var(--space-2); border: 2px solid var(--color-night); border-radius: 999px; background: var(--color-white); color: var(--color-night); font: inherit; font-size: .9rem; font-weight: 700; transition: transform var(--duration-fast) var(--ease-standard); }
@@ -609,16 +618,9 @@ html.viewer-open { overflow: hidden; }
 @keyframes juv-cheer { 50% { transform: translateY(-5px); } }
 @keyframes juv-twinkle { 0% { opacity: 0; } 60% { opacity: 1; } 80% { opacity: .55; } 100% { opacity: 1; } }
 
-@media (prefers-color-scheme: dark) {
-  /* Night blocks would turn into glaring sand panels: they become raised surfaces with a gold edge. */
-  .notice, .lesson-practice, .course-end { background: var(--color-white); color: var(--color-night); box-shadow: inset 0 4px 0 var(--color-gold); }
-  .lesson-practice .icon-line { stroke: currentColor; }
-  .lesson-image img, .viewer-image { filter: brightness(.9); }
-  .course-card:hover, .course-card:focus-within { box-shadow: 0 10px 28px rgb(0 0 0 / .35); }
-}
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-  .button:active:not(:disabled, [aria-disabled="true"]), .demo-button:active, .quiz-option:active, .compare-switch label:active { transform: none; }
+  .button:active:not(:disabled, [aria-disabled="true"]), .demo-button:active, .quiz-option:active, :is(.compare-switch, .theme-options) label:active { transform: none; }
   .demo-jump:active { transform: translateX(-50%); }
   .viewer-button:active:not([aria-disabled="true"]) { transform: none; }
 }
@@ -660,10 +662,10 @@ html.viewer-open { overflow: hidden; }
 .hero-resume .course-progress { margin: 0; }
 .home-compare .intro, .home-demo .intro, .home-challenge .intro { margin-bottom: var(--space-6); }
 .compare-switch { display: none; margin: 0 0 var(--space-4); padding: 4px; min-inline-size: 0; border: 2px solid var(--color-night); border-radius: 999px; gap: 4px; }
-.compare-switch label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); white-space: nowrap; border-radius: 999px; font-weight: 700; cursor: pointer; }
-.compare-switch input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-.compare-switch label:has(input:checked) { background: var(--color-night); color: var(--color-sand); }
-.compare-switch label:has(input:focus-visible) { outline: 3px solid var(--color-action); outline-offset: 2px; }
+:is(.compare-switch, .theme-options) label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); white-space: nowrap; border-radius: 999px; font-weight: 700; cursor: pointer; }
+:is(.compare-switch, .theme-options) input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+:is(.compare-switch, .theme-options) label:has(input:checked) { background: var(--color-night); color: var(--color-sand); }
+:is(.compare-switch, .theme-options) label:has(input:focus-visible) { outline: 3px solid var(--color-action); outline-offset: 2px; }
 .compare-panels { display: grid; gap: var(--space-6); align-items: start; }
 .compare-panel { padding: var(--space-6); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-white); box-shadow: inset 0 4px 0 var(--color-danger); }
 .compare-after { box-shadow: inset 0 4px 0 var(--color-leaf); }

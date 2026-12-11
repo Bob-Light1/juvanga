@@ -187,3 +187,15 @@ The project owner chose to extend consented local progress, when asked during th
 - **How it is shown:** "lessons read", never validated, mastered or a percentage. Study days are a cumulative total, never framed as a streak that can be lost. No notifications. Refusal, erasure and failure handling are unchanged.
 
 Effect: amends ADR-012 and UX.md. Affects JUV-119, then JUV-120 (resume banner) and JUV-121 (course-completion attestation, which requires every lesson of the course read).
+
+## DEC-20 Appearance choice stored on the device — 2026-12-11
+
+On 2026-12-11 the project owner asked how a learner switches between the dark and light schemes. Claude answered that the site only follows the device setting, and recommended an optional switch remembered on the device. The owner replied: "Oui, ajoute le sélecteur « Automatique / Clair / Sombre » dans un petit ticket séparé, avec la décision et la mise à jour de la notice." JUV-124 implements the choice, and [ADR-018](../architecture/decisions/018-appearance-choice.md) records the mechanism.
+
+- **Choice:** "Automatique", "Clair" and "Sombre", under "Apparence" at the foot of every public page. "Automatique" is the default and follows the device setting.
+- **What is stored:** nothing until the learner picks "Clair" or "Sombre". Then the browser keeps one key, `juvanga.theme`, whose value is `light` or `dark`, and nothing else. Choosing "Automatique" removes the key. The value is never sent to a server and does not move to another device.
+- **No consent prompt:** the click is itself the request to remember the choice, and the value says nothing about what the learner reads. It is separate from the [DEC-19](#dec-19-consented-local-reading-history--2026-12-10) reading-history consent: choosing an appearance does not enable reading history, and "Effacer ma reprise sur cet appareil" does not remove the appearance. "Automatique" removes it.
+- **Refused storage:** the choice still applies to the pages already open and is forgotten at the next load. No error is shown, because nothing is lost.
+- **Notice:** the privacy page gains an "Apparence choisie" section, and the help page explains where the choice is. The wording was written by Claude and awaits the owner's review. It has not been reviewed by a lawyer.
+
+Effect: supersedes "there is no manual switch" in [BRAND.md](../design/BRAND.md) (2026-12-10) and amends the M0 storage rule in [UX.md](../design/UX.md). Affects JUV-124.

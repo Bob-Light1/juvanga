@@ -21,11 +21,13 @@ for (const width of [360, 1280]) test(`help, privacy and email feedback at ${wid
   expect((await page.locator('main').innerText()).match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi)).toEqual([supportEmail]);
   await expect(page.getByText('Vous devez ensuite envoyer votre message', { exact: false })).toBeVisible();
   await expect(page.getByText('90 jours après la clôture', { exact: false })).toBeVisible();
-  await expect(page.locator('form, input, textarea')).toHaveCount(0);
+  // No form collects a message; the footer only holds the appearance choice (JUV-124).
+  await expect(page.locator('main').locator('form, input, textarea')).toHaveCount(0);
   await page.getByRole('contentinfo').getByRole('link', { name: 'Confidentialité' }).click();
   await expect(page.locator('#main')).toBeFocused();
   await expect(page.getByText('Il n’y a pas de synchronisation', { exact: false })).toBeVisible();
   await expect(page.getByText('Effacer votre reprise locale ne supprime pas ces échanges', { exact: false })).toBeVisible();
+  await expect(page.getByText('« Automatique » l’efface et suit à nouveau le réglage de votre appareil', { exact: false })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Consulter les règles de confidentialité de Google' })).toHaveAttribute('href', 'https://policies.google.com/privacy?hl=fr');
   await page.getByRole('link', { name: 'Gérer ou effacer ma reprise' }).click();
   await page.getByRole('button', { name: 'Enregistrer ma lecture sur cet appareil' }).click();
@@ -44,6 +46,6 @@ test('support pages are useful without JavaScript', async ({ browser }) => {
     await expect(page.getByRole('link', { name: /Écrire au support/ })).toHaveAttribute('href', `mailto:${supportEmail}`);
     await expect(page.getByText(supportEmail, { exact: true })).toBeVisible();
     await expect(page.getByText('copiez l’adresse ci-dessous', { exact: false })).toBeVisible();
-    await expect(page.locator('form, input, textarea')).toHaveCount(0);
+    await expect(page.locator('main').locator('form, input, textarea')).toHaveCount(0);
   } finally { await context.close(); }
 });

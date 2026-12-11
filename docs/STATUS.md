@@ -1,6 +1,6 @@
 # Current status — Juvanga
 
-Updated on 2026-12-11. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course published (DEC-18); frontend plan JUV-118–122 approved, JUV-118–120 done; owner corrections JUV-123 in review; JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
+Updated on 2026-12-11. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course published (DEC-18); frontend plan JUV-118–122 approved, JUV-118–120 done; owner corrections JUV-123 and appearance choice JUV-124 in review; JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
 
 ## Stable decisions
 
@@ -14,6 +14,8 @@ PR #9 (JUV-117, N0 publication) is merged; `22d97b5` passed CI and was verified 
 
 **JUV-123** — owner: Claude; branch: `feat/JUV-123-buttons-demo-phone`; date: 2026-12-11; status: `in_review`. Owner corrections: control audit of 26 pages; fixed-height demo phones scrolling inside ([ADR-016](architecture/decisions/016-living-lessons.md#decision) point 12); no browser tap highlight; full-screen zoom for course images. Verify, 51 default and 33 reader scenarios passed. [Evidence](delivery/VALIDATION-JUV-123.md).
 
+**JUV-124** — owner: Claude; branch: `feat/JUV-124-theme-switch`, stacked on JUV-123 (merge after it); date: 2026-12-11; status: `in_review`. Owner-requested "Automatique / Clair / Sombre" footer switch, applied before first paint; privacy and help text updated ([DEC-20](product/DECISIONS.md#dec-20-appearance-choice-stored-on-the-device--2026-12-11), [ADR-018](architecture/decisions/018-appearance-choice.md)). Verify, reader and affected default specs passed; `fonts.spec` 360 px CLS now also fails on JUV-123's commit. [Evidence](delivery/VALIDATION-JUV-124.md).
+
 **JUV-118–120** (Claude, 2026-12-11, `done`, live): dark scheme, transitions, learner scenes; consented lessons read and study days ([DEC-19](product/DECISIONS.md#dec-19-consented-local-reading-history--2026-12-10)); home page with facts, resume, before/after, demo and challenge. Evidence: [JUV-118](delivery/VALIDATION-JUV-118.md), [JUV-119](delivery/VALIDATION-JUV-119.md), [JUV-120](delivery/VALIDATION-JUV-120.md).
 
 **JUV-201** (Codex, `done`): local PostgreSQL 17 with forced RLS and fictional seed; [ADR-014](architecture/decisions/014-local-database.md), [evidence](delivery/VALIDATION-JUV-201.md). No hosted service or real account configured.
@@ -26,7 +28,7 @@ Earlier learning delivery: [reader](delivery/VALIDATION-JUV-108.md), [practice](
 
 ## Release gates and next work
 
-**JUV-116** — owner: Claude; branch: `docs/JUV-116-launch-offer`; date: 2026-11-27; status: `done`. The owner refocused launch on AI at work for executives and administrators: N0 free, N1, N2, leaders' session and community, with a waitlisted creator track. Durations, follow-up and prices excluding tax are approved; dual payment control is kept; nothing is on sale ([launch offer](product/OFFERS.md), [DEC-15](product/DECISIONS.md#dec-15-launch-offer--2026-11-27)). **JUV-117** (owner Claude, branch `feat/JUV-117-n0-course`, 2026-12-04, `done`): four owner review passes are applied ([DEC-16](product/DECISIONS.md#dec-16-n0-review-feedback-and-honest-persuasion--2026-12-03), [ADR-016](architecture/decisions/016-living-lessons.md)). Eight lessons, schema 3, folded conversation demos, quizzes, honest N1 page; verify and both browser suites passed. Owner-reported approval and walkthrough ([DEC-17](product/DECISIONS.md#dec-17-n0-editorial-approval--2026-12-04)); publication decided ([DEC-18](product/DECISIONS.md#dec-18-n0-publication-and-withdrawal--2026-12-04)), `meeting-notes-action-plan` withdrawn; live on `pages.dev`. [Evidence](delivery/VALIDATION-JUV-117.md).
+**JUV-116** — owner: Claude; branch: `docs/JUV-116-launch-offer`; date: 2026-11-27; status: `done`. Launch offer on AI at work approved; nothing is on sale ([launch offer](product/OFFERS.md), [DEC-15](product/DECISIONS.md#dec-15-launch-offer--2026-11-27)). **JUV-117** (owner Claude, branch `feat/JUV-117-n0-course`, 2026-12-04, `done`): four owner review passes are applied ([DEC-16](product/DECISIONS.md#dec-16-n0-review-feedback-and-honest-persuasion--2026-12-03), [ADR-016](architecture/decisions/016-living-lessons.md)). Owner-reported approval and walkthrough ([DEC-17](product/DECISIONS.md#dec-17-n0-editorial-approval--2026-12-04)); publication decided ([DEC-18](product/DECISIONS.md#dec-18-n0-publication-and-withdrawal--2026-12-04)), `meeting-notes-action-plan` withdrawn; live on `pages.dev`. [Evidence](delivery/VALIDATION-JUV-117.md).
 
 JUV-113: owner Claude (reassigned from Codex by the owner, 2026-11-26); branch `docs/JUV-113-acceptance-artifact`; date 2026-11-27; status `blocked` on real testers (DEC-15); the live N0 course is the artifact they will use. JUV-115 (owner Claude, `done`): owner-approved loop, learner, icons, tab bar and motion ([evidence](delivery/VALIDATION-JUV-115.md)). Five real testers have no observations yet; the [protocol and blank observation sheet](reviews/M0-ACCEPTANCE.md) are prepared. JUV-114: owner Codex, reassigned for repository preparation; branch `feat/JUV-114-domain-record`; date 2026-11-20; status `blocked` (preparation only). **`juvanga.com` is purchased and active at Cloudflare Registrar**, evidenced by owner-supplied screenshots; see [registration facts and limits](operations/M0-RELEASE.md#domain-registration-evidence--2026-11-12). Custom-domain DNS/HTTPS attachment and email verification remain unverified. No official production origin or rollback exists. Official release requires completed acceptance; the separately authorized technical bootstrap is described in [the release record](operations/M0-RELEASE.md#technical-bootstrap-authorized--2026-11-20). Real testers, physical devices, non-Chromium, screen readers and independent learner review remain unverified.
 
@@ -36,4 +38,4 @@ Commands: `npm run context`, `npm run task -- JUV-121`, `npm run verify`, `node 
 
 JUV-202 still depends on JUV-114. Custom-domain DNS/HTTPS, rollback and human acceptance remain unverified.
 
-Latest handoff: [controls and demo phones](sessions/2026-12-11-buttons-demo-phone.md). Prior: [home page](sessions/2026-12-11-home-page.md).
+Latest handoff: [appearance choice](sessions/2026-12-11-theme-switch.md). Prior: [controls and demo phones](sessions/2026-12-11-buttons-demo-phone.md).

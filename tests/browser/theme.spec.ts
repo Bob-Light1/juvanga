@@ -100,6 +100,9 @@ test('the choice is a keyboard radio group with 44 px options, and another open 
   await ready(other);
   const options = page.locator('.theme-options label');
   expect(await options.evaluateAll(labels => labels.map(element => Math.round(element.getBoundingClientRect().height)))).toEqual([44, 44, 44]);
+  // Owner review, 2026-12-11: icons instead of words; each word stays the accessible name and the mouse tooltip.
+  expect(await options.evaluateAll(labels => labels.map(element => [element.title, Boolean(element.querySelector('svg[aria-hidden="true"]')), element.querySelector('.visually-hidden')?.textContent]))).toEqual([
+    ['Automatique', true, 'Automatique'], ['Clair', true, 'Clair'], ['Sombre', true, 'Sombre']]);
   await page.getByRole('radio', { name: label.auto, exact: true }).focus();
   await page.keyboard.press('ArrowRight');
   await expectChoice(page, 'light');

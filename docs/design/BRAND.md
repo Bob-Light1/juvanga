@@ -65,7 +65,7 @@ The owner approved the JUV-118 plan on 2026-12-10. It adds a dark scheme and reu
 
 ## Appearance choice — 2026-12-11
 
-[DEC-20](../product/DECISIONS.md#dec-20-appearance-choice-stored-on-the-device--2026-12-11) supersedes "there is no manual switch" above. Under "Apparence" at the foot of every public page, the learner picks "Automatique" (the default, which follows the device), "Clair" or "Sombre". The tokens and contrast pairs are unchanged; the choice only selects which of the two sets applies. The switch reuses the pill of the home before/after switch.
+[DEC-20](../product/DECISIONS.md#dec-20-appearance-choice-stored-on-the-device--2026-12-11) supersedes "there is no manual switch" above. Under "Apparence" at the foot of every public page, the learner picks "Automatique" (the default, which follows the device), "Clair" or "Sombre". The tokens and contrast pairs are unchanged; the choice only selects which of the two sets applies. The switch reuses the pill of the home before/after switch, with icons instead of words (owner review, same day): a half-filled circle, a line sun and a crescent moon, drawn without the gold sun accent so that the three stay distinct.
 
 ## Tone
 

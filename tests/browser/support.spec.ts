@@ -27,7 +27,7 @@ for (const width of [360, 1280]) test(`help, privacy and email feedback at ${wid
   await expect(page.locator('#main')).toBeFocused();
   await expect(page.getByText('Il n’y a pas de synchronisation', { exact: false })).toBeVisible();
   await expect(page.getByText('Effacer votre reprise locale ne supprime pas ces échanges', { exact: false })).toBeVisible();
-  await expect(page.getByText('« Automatique » l’efface et suit à nouveau le réglage de votre appareil', { exact: false })).toBeVisible();
+  await expect(page.getByText('l’efface et suit de nouveau le réglage de votre appareil', { exact: false })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Consulter les règles de confidentialité de Google' })).toHaveAttribute('href', 'https://policies.google.com/privacy?hl=fr');
   await page.getByRole('link', { name: 'Gérer ou effacer ma reprise' }).click();
   await page.getByRole('button', { name: 'Enregistrer ma lecture sur cet appareil' }).click();

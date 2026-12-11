@@ -47,6 +47,18 @@ The first full default run failed twice:
 
 Owner review captures, at 360 and 1280 px: footer, home, lesson and the privacy section, in `/tmp/claude-1001/s/393224320986/scratchpad/juv124-captures/` (temporary).
 
+## Owner review — icons instead of words (2026-12-11)
+
+The owner preferred icons to the words "Automatique", "Clair" and "Sombre".
+- Each option now shows a line icon, drawn without the gold accent: a half-filled circle, a sun and a moon.
+- The word stays as the accessible name, in visually hidden text, and as the mouse tooltip. The legend "Apparence" stays visible.
+- The help and privacy texts now describe the icons.
+- Results:
+  - Options measure 48 × 44 px at 360 and 1280 px.
+  - `theme.spec` also checks the icon, the name and the tooltip of each option.
+  - theme, support and controls specs: 13 passed (5.3 min). `verify`: exit 0, 123/123 unit tests, 180,478 bytes gzip JS.
+- Captures 6 and 7 are in the same folder.
+
 ## Reproducible validation
 
 ```sh

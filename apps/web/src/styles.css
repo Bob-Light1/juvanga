@@ -165,6 +165,8 @@ input.field-input:read-only { background: var(--color-sand); }
 .theme-switch:not([data-ready]) { visibility: hidden; }
 .theme-switch legend { float: left; padding: 0; font-weight: 700; }
 .theme-options { display: inline-flex; flex-wrap: wrap; padding: 4px; gap: 4px; border: 2px solid var(--color-night); border-radius: 999px; }
+.theme-options label { justify-content: center; min-width: 44px; }
+.theme-options .icon-theme-auto .icon-detail { fill: currentColor; }
 
 /* JUV-115 orientation visuals: "line + sun" icons, the learning-loop illustration and "lively" motion.
    Motion stays within MOTION.md budgets; reduced motion keeps only an immediate fade. */

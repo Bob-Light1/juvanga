@@ -16,7 +16,7 @@ Every screen describes initial, loading, empty, success, error, access-denied an
 | `/progress` | Resume locally | Continue | No consent, unavailable storage, erase all |
 | `/help`, `/privacy`, `/accessibility` | Understand and ask for help | Access support | Actually configured channel |
 
-Optional local storage on a personal device: in M0, the last reading position, the lessons read and a count of study days ([DEC-19](../product/DECISIONS.md#dec-19-consented-local-reading-history--2026-12-10), 2026-12-11), nothing else. Do not retain deliverables or personal data in a shared browser. Show how to erase data and explain that changing devices does not transfer it.
+Optional local storage on a personal device: in M0, the last reading position, the lessons read and a count of study days ([DEC-19](../product/DECISIONS.md#dec-19-consented-local-reading-history--2026-12-10), 2026-12-11), and, once the learner picks "Clair" or "Sombre", that appearance choice ([DEC-20](../product/DECISIONS.md#dec-20-appearance-choice-stored-on-the-device--2026-12-11), 2026-12-11); nothing else. Do not retain deliverables or personal data in a shared browser. Show how to erase data and explain that changing devices does not transfer it.
 
 ## M1
 

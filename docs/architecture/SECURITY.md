@@ -2,7 +2,7 @@
 
 ## M0: public surface
 
-Reviewed content without arbitrary HTML, safe links, locked dependencies, CSP and headers, no implicit collection of deliverables. Optional, erasable local progress limited to reading; [ADR-012](decisions/012-local-progress.md) defines explicit opt-in, strict record validation, consent rechecks and recoverable storage failures. Describe feedback and host logs in the notice; do not publish a form that sends to a fictional address. Foundation preview pages remain `noindex`.
+Reviewed content without arbitrary HTML, safe links, locked dependencies, CSP and headers, no implicit collection of deliverables. Optional, erasable local progress limited to reading; [ADR-012](decisions/012-local-progress.md) defines explicit opt-in, strict record validation, consent rechecks and recoverable storage failures. An explicit appearance choice is the only other stored value: one key holding `light` or `dark` ([DEC-20](../product/DECISIONS.md#dec-20-appearance-choice-stored-on-the-device--2026-12-11)). It is applied by a same-origin boot script, so the CSP is unchanged ([ADR-018](decisions/018-appearance-choice.md)). Describe feedback and host logs in the notice; do not publish a form that sends to a fictional address. Foundation preview pages remain `noindex`.
 
 ## M1: accounts and private data
 

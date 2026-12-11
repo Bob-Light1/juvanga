@@ -1,0 +1,22 @@
+# Handoff — 2026-12-11 — Claude
+
+- Ticket(s), branch and commit if any: JUV-124, `feat/JUV-124-theme-switch`, stacked on `feat/JUV-123-buttons-demo-phone` (`8189cb1`). Merge it after JUV-123.
+- Session objective: the owner's request of 2026-12-11 to add an "Automatique / Clair / Sombre" choice in a separate ticket, with the decision and the notice update.
+- Completed / evidence:
+  - [DEC-20](../product/DECISIONS.md#dec-20-appearance-choice-stored-on-the-device--2026-12-11) and [ADR-018](../architecture/decisions/018-appearance-choice.md) record the decision and mechanism.
+  - The footer switch, the `/theme.js` boot script, the tokens-only scheme and the updated privacy and help text are in place.
+  - [Validation](../delivery/VALIDATION-JUV-124.md).
+- Commands actually run and results:
+  - `verify`: exit 0, 123 unit tests.
+  - Default suite: 54 passed and 2 failed. The offline-page script was then fixed, and the affected specs passed (23).
+  - Reader suite: 33 passed.
+- Not verified:
+  - real phones, Safari, Firefox and screen readers;
+  - the owner's review of the notice wording;
+  - a full default-suite rerun after the offline fix.
+- New decisions: DEC-20 and ADR-018. ADR-017 stays reserved for JUV-122.
+- Blockers / owner / next action:
+  - The owner reviews the switch and the notice wording, then decides on merging JUV-123 and JUV-124.
+  - `fonts.spec` fails at 360 px (CLS 0.0309) on JUV-123's own commit as well. Treat it in the fallback-font follow-up.
+- Files in progress and conflict risks: `styles.css`, `tokens.css`, `fr.ts`, STATUS and the backlog also change in JUV-121. Rebase JUV-121 on this branch, or merge this branch first.
+- Next task and first command: `npm run --silent task -- JUV-121`.

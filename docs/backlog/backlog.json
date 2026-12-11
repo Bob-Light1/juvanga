@@ -1470,7 +1470,7 @@
       "title": "Audit every control, keep demo phones at a fixed height and let learners zoom course images",
       "role": "Frontend/design",
       "priority": "P1",
-      "status": "in_review",
+      "status": "done",
       "updated_at": "2026-12-11",
       "owner": "Claude",
       "branch": "feat/JUV-123-buttons-demo-phone",
@@ -1512,6 +1512,55 @@
       "estimate_days": [
         2,
         3
+      ]
+    },
+    {
+      "id": "JUV-124",
+      "milestone": "M0",
+      "epic": "public-learning",
+      "title": "Let learners choose an automatic, light or dark appearance",
+      "role": "Frontend/design",
+      "priority": "P2",
+      "status": "done",
+      "updated_at": "2026-12-11",
+      "owner": "Claude",
+      "branch": "feat/JUV-124-theme-switch",
+      "blocker": null,
+      "depends_on": [
+        "JUV-118"
+      ],
+      "steps": [
+        "Owner request, 2026-12-11: record the decision to store an explicit appearance choice on the device and update the privacy notice",
+        "Add an Automatique / Clair / Sombre choice to every public page; Automatique follows the device setting and is the default",
+        "Apply a stored choice before the first paint, including the header lockup, with no flash and no change to the content security policy; the offline fallback page stays script-free and follows the device",
+        "Keep scheme-specific values in the design tokens only, and check that the automatic and explicit dark values cannot drift apart",
+        "Explain how to change the appearance on the help page"
+      ],
+      "acceptance": [
+        "Choosing Clair or Sombre changes colours and lockup at once, survives page changes and reloads, and is the only value stored; Automatique removes it and follows the device again",
+        "A reload with a stored choice paints the chosen scheme before the application script runs; every dark-scheme contrast pair still passes",
+        "The choice is a native radio group with a visible name, keyboard use, 44 px targets and no axe violation in either scheme; pages without JavaScript show no dead control and follow the device",
+        "The privacy notice and help page describe the stored choice, how to remove it, and that clearing the reading history does not touch it"
+      ],
+      "verification": [
+        "npm run verify; both browser suites sequentially; reload with the application script blocked in both schemes, under the production CSP; owner review on a phone"
+      ],
+      "requirements": [
+        "USR-04",
+        "USR-07"
+      ],
+      "references": [
+        "docs/product/DECISIONS.md",
+        "docs/design/BRAND.md",
+        "docs/architecture/decisions/012-local-progress.md"
+      ],
+      "evidence": [
+        "docs/delivery/VALIDATION-JUV-124.md",
+        "docs/sessions/2026-12-11-theme-switch.md"
+      ],
+      "estimate_days": [
+        1,
+        1
       ]
     },
     {

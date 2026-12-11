@@ -16,6 +16,7 @@ import { ActionLink, CourseCard } from './components/ui';
 import { Icon, type IconName } from './components/icons';
 import { LearningLoop } from './components/LearningLoop';
 import { LearnerScene } from './components/illustrations';
+import { ThemeSwitch } from './components/ThemeSwitch';
 import { CourseProgress, courseReading } from './CourseProgress';
 import { useProgress } from './progress/use-progress.ts';
 import { showcaseCourse } from './content/showcase.ts';
@@ -129,13 +130,13 @@ function PublicLayout() {
   const exercise = page.readingCourse && page.lesson && findExercise(practice, page.readingCourse.id, page.readingCourse.version, page.lesson.id);
   return <>
     <a className="skip-link" href="#main">{copy.skip}</a>
-    <header className="header shell public-header"><Link className="brand-link" to="/" aria-label={copy.homeLink}><picture><source srcSet="/brand/juvanga-lockup-dark.svg" media="(prefers-color-scheme: dark)" /><img src="/brand/juvanga-lockup.svg" alt="" width="228" height="70" /></picture></Link>
+    <header className="header shell public-header"><Link className="brand-link" to="/" aria-label={copy.homeLink}><img className="brand-lockup-light" src="/brand/juvanga-lockup.svg" alt="" width="228" height="70" /><img className="brand-lockup-dark" src="/brand/juvanga-lockup-dark.svg" alt="" width="228" height="70" /></Link>
       <nav aria-label={copy.navigation} className="main-nav"><NavLink to="/" end><Icon name="home" />{copy.home}</NavLink><NavLink to="/courses"><Icon name="course" />{copy.catalogue}</NavLink><NavLink to="/progress"><Icon name="progress" />{copy.progress}</NavLink></nav></header>
     <main id="main" className="shell public-main" tabIndex={-1}>
       <PwaStatus />
       {/* JUV-118: React cross-fades page changes where the browser supports view transitions; others swap instantly. */}
       <ViewTransition default="juv-page"><div className="page-view">{page.kind === 'offer' ? <OfferPage backTo={freeCourse && coursePath(freeCourse)} /> : page.kind === 'help' || page.kind === 'privacy' || page.kind === 'feedback' ? <SupportPage kind={page.kind} /> : page.kind === 'progress' ? <ProgressPage courses={readers} /> : page.kind === 'exercise' && page.readingCourse && page.lesson && exercise ? <ExercisePage key={page.path} course={page.readingCourse} lesson={page.lesson} exercise={exercise} /> : page.kind === 'lesson' && page.readingCourse && page.lesson ? <LessonReader key={page.path} course={page.readingCourse} lesson={page.lesson} /> : page.kind === 'missing-lesson' ? <MissingLesson /> : page.kind === 'home' ? <Home /> : page.kind === 'catalogue' ? <Catalogue /> : page.course ? <CoursePage course={page.course} /> : <NotFound />}</div></ViewTransition>
-    </main><footer className="shell footer"><span>{copy.brand}</span><span>{copy.tagline}</span><nav aria-label={messages.support.helpLabel}><Link className="text-link" to="/help">{messages.support.helpLabel}</Link><Link className="text-link" to="/privacy">{messages.support.privacyLabel}</Link><Link className="text-link" to="/feedback">{messages.support.feedbackLabel}</Link></nav></footer>
+    </main><footer className="shell footer"><span>{copy.brand}</span><span>{copy.tagline}</span><nav aria-label={messages.support.helpLabel}><Link className="text-link" to="/help">{messages.support.helpLabel}</Link><Link className="text-link" to="/privacy">{messages.support.privacyLabel}</Link><Link className="text-link" to="/feedback">{messages.support.feedbackLabel}</Link></nav><ThemeSwitch /></footer>
   </>;
 }
 

@@ -21,8 +21,8 @@ for (const width of [360, 1280]) {
       expect((await axe(page)).violations).toEqual([]);
       await page.screenshot({ path: testInfo.outputPath(`dark-${name}.png`), fullPage: true });
     }
-    // The header lockup switches to the sand lettering supplied for dark backgrounds.
-    expect(await page.locator('.brand-link img').evaluate(image => (image as HTMLImageElement).currentSrc)).toMatch(/juvanga-lockup-dark\.svg$/);
+    // The header lockup switches to the sand lettering supplied for dark backgrounds (JUV-124: both are in the page, one shows).
+    expect(await page.locator('.brand-link img:visible').evaluate(image => (image as HTMLImageElement).currentSrc)).toMatch(/juvanga-lockup-dark\.svg$/);
   });
 }
 
@@ -30,7 +30,7 @@ test('light scheme keeps the original lockup and sand background', async ({ page
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(251, 243, 228)');
-  expect(await page.locator('.brand-link img').evaluate(image => (image as HTMLImageElement).currentSrc)).toMatch(/juvanga-lockup\.svg$/);
+  expect(await page.locator('.brand-link img:visible').evaluate(image => (image as HTMLImageElement).currentSrc)).toMatch(/juvanga-lockup\.svg$/);
 });
 
 for (const reducedMotion of ['no-preference', 'reduce'] as const) {

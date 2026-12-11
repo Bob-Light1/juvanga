@@ -63,6 +63,10 @@ The owner approved the JUV-118 plan on 2026-12-10. It adds a dark scheme and reu
 - **Illustrated states:** the learner from the loop is now [a reusable drawing](../../apps/web/src/components/illustrations.tsx) with four poses: notebook (empty resume), search with a question mark (not-found, missing lesson, empty catalogue), offline with a crossed cloud (offline page) and celebrate with raised arms and sparkles (course end). The drawings are decorative, contain no text and keep the approved tones.
 - Unchanged: the symbol, the light palette, the typefaces and the logo rules. The symbol is never animated.
 
+## Appearance choice — 2026-12-11
+
+[DEC-20](../product/DECISIONS.md#dec-20-appearance-choice-stored-on-the-device--2026-12-11) supersedes "there is no manual switch" above. Under "Apparence" at the foot of every public page, the learner picks "Automatique" (the default, which follows the device), "Clair" or "Sombre". The tokens and contrast pairs are unchanged; the choice only selects which of the two sets applies. The switch reuses the pill of the home before/after switch, with icons instead of words (owner review, same day): a half-filled circle, a line sun and a crescent moon, drawn without the gold sun accent so that the three stay distinct.
+
 ## Tone
 
 One primary action per screen. Concrete verbs: “Resume the lesson”, “Submit my exercise”, “View my payment” (localized into French for launch). Explain the next step after an error. No false counters, fictional testimonials, autonomous-AI promises or misleading certificates.

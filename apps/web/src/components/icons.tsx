@@ -19,6 +19,11 @@ const paths = {
   'zoom-out': ['M10.5 3.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM15.5 15.5l5 5', 'M7.5 10.5h6'],
   fit: ['M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5', 'M9 9h6v6H9z'],
   close: ['M6 6l12 12', 'M18 6L6 18'],
+  // JUV-124 appearance choice (owner request, 2026-12-11): drawn without the sun accent, which would blur the
+  // difference between the three. "auto" is a half-filled circle: one half light, one half dark.
+  'theme-auto': ['M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17z', 'M12 3.5a8.5 8.5 0 0 1 0 17z'],
+  'theme-light': ['M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8z', 'M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4'],
+  'theme-dark': ['M20 13.9A8.5 8.5 0 1 1 10.1 4a7.2 7.2 0 0 0 9.9 9.9z', 'M18 3v3M16.5 4.5h3'],
 } as const;
 
 export type IconName = keyof typeof paths;

@@ -162,3 +162,7 @@ All commands ran on Node 24 (nvm).
   - Safari, whose touch behavior and `<dialog>` focus restoration differ.
 - **Tap highlight:** the visual flash on a real phone, before and after.
 - **Owner review on a phone:** pending.
+
+## Owner approval
+
+On 2026-12-11 the owner answered the review question with "Fusionne et pousse vers main" (owner statement in the working session). It covers JUV-123 and JUV-124, merged in that order. The `fonts.spec` CLS failure at 360 px is not caused by either ticket; it is recorded in [VALIDATION-JUV-124](VALIDATION-JUV-124.md#evidence) and left to the fallback-font follow-up.

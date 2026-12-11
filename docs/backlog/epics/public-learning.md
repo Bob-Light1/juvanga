@@ -772,7 +772,7 @@ Evidence: none — task not delivered.
 
 ## JUV-123 — Audit every control, keep demo phones at a fixed height and let learners zoom course images
 
-Milestone **M0** · Frontend/design · 2–3 person-days · status **in_review**
+Milestone **M0** · Frontend/design · 2–3 person-days · status **done**
 
 Dependencies: JUV-120.
 
@@ -804,3 +804,40 @@ References: [docs/design/MOTION.md](../../../docs/design/MOTION.md) ; [docs/desi
 Owner: Claude ; branch: feat/JUV-123-buttons-demo-phone.
 
 Evidence: docs/delivery/VALIDATION-JUV-123.md ; docs/sessions/2026-12-11-buttons-demo-phone.md.
+
+---
+
+<a id="juv-124"></a>
+
+## JUV-124 — Let learners choose an automatic, light or dark appearance
+
+Milestone **M0** · Frontend/design · 1–1 person-days · status **done**
+
+Dependencies: JUV-118.
+
+### Work
+
+- Owner request, 2026-12-11: record the decision to store an explicit appearance choice on the device and update the privacy notice
+- Add an Automatique / Clair / Sombre choice to every public page; Automatique follows the device setting and is the default
+- Apply a stored choice before the first paint, including the header lockup, with no flash and no change to the content security policy; the offline fallback page stays script-free and follows the device
+- Keep scheme-specific values in the design tokens only, and check that the automatic and explicit dark values cannot drift apart
+- Explain how to change the appearance on the help page
+
+### Acceptance criteria
+
+- [ ] Choosing Clair or Sombre changes colours and lockup at once, survives page changes and reloads, and is the only value stored; Automatique removes it and follows the device again
+- [ ] A reload with a stored choice paints the chosen scheme before the application script runs; every dark-scheme contrast pair still passes
+- [ ] The choice is a native radio group with a visible name, keyboard use, 44 px targets and no axe violation in either scheme; pages without JavaScript show no dead control and follow the device
+- [ ] The privacy notice and help page describe the stored choice, how to remove it, and that clearing the reading history does not touch it
+
+### Verification
+
+- npm run verify; both browser suites sequentially; reload with the application script blocked in both schemes, under the production CSP; owner review on a phone
+
+Requirements: USR-04, USR-07.
+
+References: [docs/product/DECISIONS.md](../../../docs/product/DECISIONS.md) ; [docs/design/BRAND.md](../../../docs/design/BRAND.md) ; [docs/architecture/decisions/012-local-progress.md](../../../docs/architecture/decisions/012-local-progress.md).
+
+Owner: Claude ; branch: feat/JUV-124-theme-switch.
+
+Evidence: docs/delivery/VALIDATION-JUV-124.md ; docs/sessions/2026-12-11-theme-switch.md.

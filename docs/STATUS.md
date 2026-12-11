@@ -1,6 +1,6 @@
 # Current status — Juvanga
 
-Updated on 2026-12-11. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course published (DEC-18); frontend plan JUV-118–122 approved, JUV-118 done, JUV-119 in review; JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
+Updated on 2026-12-11. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course published (DEC-18); frontend plan JUV-118–122 approved, JUV-118 and JUV-119 done; JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
 
 ## Stable decisions
 
@@ -12,7 +12,7 @@ PR #9 (JUV-117, N0 publication) is merged; `22d97b5` passed CI and was verified 
 
 ## Current work and evidence
 
-**JUV-119** — owner: Claude; branch: `feat/JUV-119-local-progress-v2`; date: 2026-12-11; status: `in_review`. Consented local progress v2: lessons read, study-day count, course sun, time left, end-of-lesson card ([DEC-19](product/DECISIONS.md#dec-19-consented-local-reading-history--2026-12-10), ADR-012 amended). Verify, 31 default and 33 reader scenarios passed. Owner screen review pending; not merged. [Evidence](delivery/VALIDATION-JUV-119.md).
+**JUV-119** — owner: Claude; branch: `feat/JUV-119-local-progress-v2`; date: 2026-12-11; status: `done`. Consented local progress v2: lessons read, study-day count, course sun, time left, end-of-lesson card ([DEC-19](product/DECISIONS.md#dec-19-consented-local-reading-history--2026-12-10), ADR-012 amended). Verify, 31 default and 33 reader scenarios passed. Owner-approved and merged into `main`; the live check is recorded with JUV-120. [Evidence](delivery/VALIDATION-JUV-119.md).
 
 **JUV-118** (Claude, `feat/JUV-118-visual-polish`, 2026-12-11, `done`): dark scheme, page transitions, learner scenes, pressed states and haptics; the owner's phone-review fix has a regression test; owner-approved and merged. [Evidence](delivery/VALIDATION-JUV-118.md).
 

@@ -626,7 +626,7 @@ Evidence: docs/delivery/VALIDATION-JUV-118.md ; docs/sessions/2026-12-10-visual-
 
 ## JUV-119 — Extend consented local progress with completed lessons and study days
 
-Milestone **M0** · Frontend/design · 2–3 person-days · status **in_review**
+Milestone **M0** · Frontend/design · 2–3 person-days · status **done**
 
 Dependencies: JUV-110, JUV-118.
 

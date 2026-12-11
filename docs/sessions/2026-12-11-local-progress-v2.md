@@ -17,10 +17,11 @@
   - `npm run verify` passed with 111 unit tests.
   - `test:e2e` passed 31 scenarios, then `test:reader` passed 33.
   - JavaScript grew by 2,431 bytes.
-- **Not verified:** the owner's review of the JUV-119 screens, physical devices, non-Chromium browsers and screen readers.
+- **Owner approval:** on 2026-12-11 the owner approved JUV-119 ("Validé, fais le merge puis le push"); it is `done` and merged into `main`. Owner statement; the screens or devices they checked were not stated.
+- **Not verified:** physical devices, non-Chromium browsers, screen readers, and the live deployment of JUV-119 (to be checked and recorded with JUV-120).
 - **New decisions:** [DEC-19](../product/DECISIONS.md#dec-19-consented-local-reading-history--2026-12-10). Study days are stored as a count rather than a list of dates. Deviations from the plan are listed in the evidence.
 - **Blockers / owner / next action:**
-  - The owner reviews the JUV-119 screens and authorizes the merge and push.
+  - Check the JUV-119 deployment on `pages.dev` and record it in the release record on the JUV-120 branch.
   - JUV-122 still needs a `.riv` file (owner action).
 - **Files in progress and conflict risks:**
   - JUV-120 changes `App.tsx` (the home page) and reuses `CourseProgress` for the resume banner.

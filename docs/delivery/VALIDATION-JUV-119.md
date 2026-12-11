@@ -56,7 +56,11 @@ All commands ran on Node 24.22.3 (nvm).
 - **Fix during validation:** the end-of-lesson card first repeated "Étape N sur M" from the header. It now says "Leçon N sur M" without consent, so the text is not duplicated on the page.
 - **Screens inspected** at 360 px in light and dark schemes, on the real N0 course with a sample record (three lessons read, four study days): course block, programme marks, lesson header bars, end-of-lesson card and resume page. Long fact lines were shortened after the first look. Captures for the owner are outside the repository.
 
+## Owner approval — 2026-12-11
+
+The owner replied "Validé, fais le merge puis le push" to the report, which listed the screens, the three deviations and the test results, and gave the phone-preview steps. The ticket is `done` and was merged into `main` on the owner's instruction. This is an owner statement: the owner did not say which screens or devices they looked at.
+
 ## Not verified
 
-- **Owner review** of the new screens.
 - **Not tested:** physical devices, Safari/iOS and Firefox, screen readers, and the vibration felt on a real phone.
+- **Remote deployment:** checked after the merge and recorded with the next ticket in the [release record](../operations/M0-RELEASE.md).

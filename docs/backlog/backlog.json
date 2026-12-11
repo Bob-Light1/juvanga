@@ -1277,7 +1277,7 @@
       "title": "Extend consented local progress with completed lessons and study days",
       "role": "Frontend/design",
       "priority": "P1",
-      "status": "in_review",
+      "status": "done",
       "updated_at": "2026-12-11",
       "owner": "Claude",
       "branch": "feat/JUV-119-local-progress-v2",

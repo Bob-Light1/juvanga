@@ -1,63 +1,150 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createProgressStore, isProgressRecord, progressKey, readProgress } from '../apps/web/src/progress/progress.ts';
+import { countStudyDay, createProgressStore, isCalendarDay, isProgressRecord, progressKey, readLessonIds, readLessonsCap, readProgress, studyDaysCap } from '../apps/web/src/progress/progress.ts';
+import { calendarDay, formatDuration, messages, plural } from '../apps/web/src/i18n/index.ts';
 
 const reading = { courseId: 'fixture-course', courseVersion: 2, lessonId: 'fixture-lesson-1', position: 400, updatedAt: '2026-11-07T12:00:00.000Z' };
-const record = { schemaVersion: 1, consent: true, reading };
+const lesson = { courseId: 'fixture-course', courseVersion: 2, lessonId: 'fixture-lesson-1' };
+const empty = { schemaVersion: 2, consent: true, reading: null, completed: [], study: null };
+const record = { ...empty, reading, completed: [lesson], study: { days: 3, last: '2026-12-10' } };
+const legacy = { schemaVersion: 1, consent: true, reading };
 function storage() {
   const values = new Map(); const writes = [];
   return { values, writes, getItem: key => values.get(key) ?? null, setItem(key, value) { writes.push([key, value]); values.set(key, value); }, removeItem: key => values.delete(key) };
 }
+// A fixed Douala calendar day keeps study-day counts deterministic.
+function clock(day = '2026-12-11') { const current = { day }; return Object.assign(() => current.day, { set: next => { current.day = next; } }); }
 
 test('refusal and attempted saves before opt-in never persist anything', () => {
-  const memory = storage(); const store = createProgressStore(() => memory);
+  const memory = storage(); const store = createProgressStore(() => memory, undefined, clock());
   store.subscribe(() => {});
   assert.equal(store.getSnapshot().status, 'disabled');
   store.decline(); assert.equal(store.getSnapshot().declined, true);
   assert.equal(store.save(reading), false);
+  assert.equal(store.complete(lesson), false);
   assert.equal(memory.writes.length, 0);
   assert.equal(memory.values.size, 0);
 });
 
-test('explicit consent saves a minimal versioned record, reloads exactly and preserves unrelated keys on erase', () => {
+test('explicit consent saves a minimal version-2 record, reloads exactly and preserves unrelated keys on erase', () => {
   const memory = storage(); memory.values.set('unrelated', 'keep');
-  const store = createProgressStore(() => memory);
-  assert.ok(store.enable()); assert.equal(store.getSnapshot().record.reading, null);
+  const store = createProgressStore(() => memory, undefined, clock());
+  assert.ok(store.enable()); assert.deepEqual(store.getSnapshot().record, empty);
   assert.ok(store.save(reading));
-  assert.deepEqual(readProgress(memory).record, record);
-  assert.ok(store.enable()); assert.deepEqual(store.getSnapshot().record, record);
+  const saved = { ...empty, reading, study: { days: 1, last: '2026-12-11' } };
+  assert.deepEqual(readProgress(memory).record, saved);
+  assert.ok(store.enable()); assert.deepEqual(store.getSnapshot().record, saved);
   const restored = createProgressStore(() => memory); restored.subscribe(() => {});
-  assert.deepEqual(restored.getSnapshot().record, record);
+  assert.deepEqual(restored.getSnapshot().record, saved);
   assert.ok(restored.clear());
   assert.equal(memory.getItem(progressKey), null);
   assert.equal(memory.getItem('unrelated'), 'keep');
   assert.equal(restored.getSnapshot().notice, 'cleared');
   assert.equal(store.save(reading), false);
+  assert.equal(store.complete(lesson), false);
   assert.equal(memory.getItem(progressKey), null);
 });
 
-test('strict progress schema rejects responses, unknown fields, invalid positions and non-UTC dates', () => {
+test('strict progress schema rejects responses, unknown fields, invalid lists, days and dates', () => {
+  assert.equal(isProgressRecord(record), true);
   for (const candidate of [
-    { ...record, answer: 'deliverable' }, { ...record, consent: false },
+    { ...record, answer: 'deliverable' }, { ...record, consent: false }, { ...record, schemaVersion: 1 },
     { ...record, reading: { ...reading, answer: 'deliverable' } },
     ...[-1, 1001, 0.5].map(position => ({ ...record, reading: { ...reading, position } })),
     ...['2026-02-30T12:00:00Z', '2026-11-07', '2026-11-07T12:00:00+01:00', '2026-11-07T12:00:00.1234Z'].map(updatedAt => ({ ...record, reading: { ...reading, updatedAt } })),
     { ...record, reading: { ...reading, courseId: '../private' } },
-  ]) assert.equal(isProgressRecord(candidate), false);
-  const memory = storage(); const store = createProgressStore(() => memory); store.enable();
+    { ...record, completed: [{ ...lesson, checked: ['criterion'] }] },
+    { ...record, completed: [{ ...lesson, courseVersion: 0 }] },
+    { ...record, completed: [{ ...lesson, lessonId: '../private' }] },
+    { ...record, completed: [lesson, { ...lesson }] },
+    { ...record, completed: Array.from({ length: readLessonsCap + 1 }, (_, index) => ({ ...lesson, lessonId: `lesson-${index}` })) },
+    { ...record, completed: 'fixture-lesson-1' },
+    { ...record, study: { days: 0, last: '2026-12-10' } },
+    { ...record, study: { days: studyDaysCap + 1, last: '2026-12-10' } },
+    { ...record, study: { days: 1.5, last: '2026-12-10' } },
+    { ...record, study: { days: 1, last: '2026-02-30' } },
+    { ...record, study: { days: 1, last: '2026-12-10T00:00:00Z' } },
+    { ...record, study: { days: 1, last: '2026-12-10', name: 'Awa' } },
+  ]) assert.equal(isProgressRecord(candidate), false, JSON.stringify(candidate).slice(0, 120));
+  const memory = storage(); const store = createProgressStore(() => memory, undefined, clock()); store.enable();
   assert.equal(store.save({ ...reading, answer: 'deliverable' }), false);
-  assert.equal(memory.getItem(progressKey), JSON.stringify({ schemaVersion: 1, consent: true, reading: null }));
+  assert.equal(store.complete({ ...lesson, answer: 'deliverable' }), false);
+  assert.equal(memory.getItem(progressKey), JSON.stringify(empty));
 });
 
 test('malformed and unknown-format envelopes fail closed without writes or automatic erasure', () => {
-  for (const [raw, status] of [['{broken', 'corrupt'], [JSON.stringify({ ...record, schemaVersion: 99 }), 'incompatible'], ['null', 'corrupt'], ['x'.repeat(5000), 'corrupt']]) {
-    const memory = storage(); memory.values.set(progressKey, raw); const store = createProgressStore(() => memory);
+  for (const [raw, status] of [
+    ['{broken', 'corrupt'], [JSON.stringify({ ...record, schemaVersion: 99 }), 'incompatible'], [JSON.stringify({ ...record, schemaVersion: 3 }), 'incompatible'],
+    ['null', 'corrupt'], ['x'.repeat(5000), 'corrupt'], [JSON.stringify({ ...record, padding: 'x'.repeat(60000) }), 'corrupt'],
+    [JSON.stringify({ ...legacy, completed: [] }), 'corrupt'],
+  ]) {
+    const memory = storage(); memory.values.set(progressKey, raw); const store = createProgressStore(() => memory, undefined, clock());
     store.subscribe(() => {});
     assert.equal(store.getSnapshot().status, status);
     assert.equal(store.save(reading), false);
+    assert.equal(store.complete(lesson), false);
     assert.equal(memory.writes.length, 0); assert.equal(memory.getItem(progressKey), raw);
     assert.ok(store.clear()); assert.equal(memory.getItem(progressKey), null);
   }
+});
+
+test('a version-1 record is read as version 2 and only rewritten by the next consented write', () => {
+  const memory = storage(); memory.values.set(progressKey, JSON.stringify(legacy));
+  const store = createProgressStore(() => memory, undefined, clock()); store.subscribe(() => {});
+  assert.deepEqual(store.getSnapshot(), { status: 'enabled', record: { ...empty, reading } });
+  assert.ok(store.enable());
+  assert.equal(memory.writes.length, 0);
+  assert.ok(store.complete(lesson));
+  assert.deepEqual(JSON.parse(memory.getItem(progressKey)), { ...empty, reading, completed: [lesson], study: { days: 1, last: '2026-12-11' } });
+});
+
+test('lessons read are exact, deduplicated, capped oldest-first and only stored with consent', () => {
+  const memory = storage(); const today = clock(); const store = createProgressStore(() => memory, undefined, today);
+  store.enable();
+  assert.ok(store.complete(lesson));
+  const writes = memory.writes.length;
+  assert.ok(store.complete({ ...lesson })); assert.equal(memory.writes.length, writes, 'the same lesson on the same day writes nothing');
+  assert.ok(store.complete({ ...lesson, courseVersion: 1 }));
+  const current = store.getSnapshot().record;
+  assert.deepEqual([...readLessonIds(current, 'fixture-course', 2)], ['fixture-lesson-1']);
+  assert.deepEqual([...readLessonIds(current, 'fixture-course', 1)], ['fixture-lesson-1']);
+  assert.deepEqual([...readLessonIds(current, 'fixture-course', 3)], []);
+  assert.deepEqual([...readLessonIds(undefined, 'fixture-course', 2)], []);
+  for (let index = 0; index < readLessonsCap + 5; index++) assert.ok(store.complete({ ...lesson, lessonId: `lesson-${index}` }));
+  const capped = store.getSnapshot().record.completed;
+  assert.equal(capped.length, readLessonsCap);
+  assert.equal(capped[0].lessonId, 'lesson-5');
+  assert.equal(capped.at(-1).lessonId, `lesson-${readLessonsCap + 4}`);
+  assert.ok(isProgressRecord(JSON.parse(memory.getItem(progressKey))));
+  assert.ok(memory.getItem(progressKey).length < 50000);
+});
+
+test('study days count each Douala day once, never fall back and stop at the cap', () => {
+  assert.equal(calendarDay(new Date('2026-12-10T22:59:00Z')), '2026-12-10');
+  assert.equal(calendarDay(new Date('2026-12-10T23:00:00Z')), '2026-12-11');
+  assert.equal(isCalendarDay('2028-02-29'), true); assert.equal(isCalendarDay('2026-02-29'), false); assert.equal(isCalendarDay('2026-1-01'), false);
+  assert.deepEqual(countStudyDay(null, '2026-12-11'), { days: 1, last: '2026-12-11' });
+  const study = { days: 4, last: '2026-12-11' };
+  assert.equal(countStudyDay(study, '2026-12-11'), study);
+  assert.equal(countStudyDay(study, '2026-12-01'), study);
+  assert.equal(countStudyDay(study, 'not-a-day'), study);
+  assert.deepEqual(countStudyDay(study, '2026-12-14'), { days: 5, last: '2026-12-14' });
+  assert.deepEqual(countStudyDay({ days: studyDaysCap, last: '2026-12-11' }, '2026-12-12'), { days: studyDaysCap, last: '2026-12-12' });
+  const memory = storage(); const today = clock('2026-12-11'); const store = createProgressStore(() => memory, undefined, today);
+  store.enable(); store.save(reading); store.save(reading); store.complete(lesson);
+  assert.deepEqual(store.getSnapshot().record.study, { days: 1, last: '2026-12-11' });
+  today.set('2026-12-13'); store.save(reading);
+  today.set('2026-12-12'); store.save(reading);
+  assert.deepEqual(store.getSnapshot().record.study, { days: 2, last: '2026-12-13' });
+});
+
+test('progress wording is plural-aware and shows durations, never percentages', () => {
+  assert.equal(plural(messages.progress.read, 0).replace('{total}', '8'), '0 leçon lue sur 8');
+  assert.equal(plural(messages.progress.read, 3).replace('{total}', '8'), '3 leçons lues sur 8');
+  assert.equal(plural(messages.progress.studyDays, 1), '1 jour d’étude');
+  assert.equal(plural(messages.progress.studyDaysDevice, 12), '12 jours d’étude sur cet appareil');
+  assert.deepEqual([45, 60, 100, 125].map(formatDuration), ['45 min', '1 h', '1 h 40', '2 h 05']);
+  assert.doesNotMatch(JSON.stringify(messages.progress), /%|série|streak|maîtris|certifi/i);
 });
 
 test('denied reads/getters, quota writes and failed erasure are recoverable and never claim removal', () => {
@@ -68,21 +155,22 @@ test('denied reads/getters, quota writes and failed erasure are recoverable and 
   const memory = storage(); memory.setItem(progressKey, JSON.stringify(record));
   memory.setItem = () => { throw new Error('QuotaExceededError'); };
   memory.removeItem = () => { throw new Error('SecurityError'); };
-  const store = createProgressStore(() => memory); store.subscribe(() => {});
+  const store = createProgressStore(() => memory, undefined, clock()); store.subscribe(() => {});
   assert.equal(store.save(reading), false); assert.equal(store.getSnapshot().notice, 'save-failed');
   assert.equal(store.clear(), false); assert.equal(store.getSnapshot().notice, 'erase-failed');
   store.refresh(); assert.equal(store.getSnapshot().notice, 'erase-failed');
   assert.equal(store.save(reading), false);
+  assert.equal(store.complete({ ...lesson, lessonId: 'fixture-lesson-2' }), false);
   assert.equal(memory.getItem(progressKey), JSON.stringify(record));
 });
 
 test('external erasure revokes pending saves; refresh listeners clean up without altering saved content', () => {
   const memory = storage(); let refresh, stopped = 0;
-  const store = createProgressStore(() => memory, listener => { refresh = listener; return () => stopped++; });
+  const store = createProgressStore(() => memory, listener => { refresh = listener; return () => stopped++; }, clock());
   const unsubscribe = store.subscribe(() => {}); store.enable(); store.save(reading);
   memory.removeItem(progressKey); refresh();
   assert.equal(store.getSnapshot().status, 'disabled');
-  assert.equal(store.save(reading), false); assert.equal(memory.getItem(progressKey), null);
+  assert.equal(store.save(reading), false); assert.equal(store.complete(lesson), false); assert.equal(memory.getItem(progressKey), null);
   unsubscribe(); assert.equal(stopped, 1);
 });
 

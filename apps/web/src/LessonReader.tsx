@@ -1,5 +1,8 @@
 import { ProgressControls } from './ProgressPanel';
-import { useReadingPosition } from './progress/use-progress.ts';
+import { progressStore, useLessonRead, useProgress, useReadingPosition } from './progress/use-progress.ts';
+import { CourseProgress, ReadMark } from './CourseProgress';
+import { haptic, haptics } from './components/haptic';
+import { readLessonIds } from './progress/progress.ts';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { ActionLink, Button } from './components/ui';
@@ -113,13 +116,20 @@ export function LessonBlocks({ blocks }: { blocks: ContentBlock[] }) {
 
 export function LessonReader({ course, lesson }: { course: ReadingCourse; lesson: ReadingLesson }) {
   useReadingPosition(course.id, course.version, lesson.id);
+  const state = useProgress();
+  const end = useRef<HTMLElement>(null);
+  const [marked, setMarked] = useState(false);
+  useLessonRead(course.id, course.version, lesson.id, end, () => { setMarked(true); haptic(haptics.success); });
+  // DEC-19: with consent the step bars and outline show lessons read; otherwise they show position only.
+  const read = state.status === 'enabled' ? readLessonIds(state.record, course.id, course.version) : undefined;
+  const markRead = () => progressStore.complete({ courseId: course.id, courseVersion: course.version, lessonId: lesson.id });
   const lessons = readingLessons(course);
   const index = lessons.findIndex(candidate => candidate.id === lesson.id);
   const previous = lessons[index - 1], next = lessons[index + 1];
   const bridge = bridgeFor(course.id, lesson.id);
   const offer = offerFor(course.id);
   const outline = course.modules.map(module => <div key={module.id}><p><strong>{module.title}</strong></p><ol>{module.lessons.map(item => <li key={item.id}>
-    <Link className="text-link" to={lessonPath(course, item)} aria-current={item.id === lesson.id ? 'page' : undefined}>{item.title}</Link>
+    <Link className="text-link" to={lessonPath(course, item)} aria-current={item.id === lesson.id ? 'page' : undefined}>{item.title}</Link>{read?.has(item.id) && <ReadMark />}
   </li>)}</ol></div>);
   return <div className="reader-layout">
     {/* ADR-016: a scroll-driven reading bar; browsers without scroll timelines simply hide it. */}
@@ -135,13 +145,19 @@ export function LessonReader({ course, lesson }: { course: ReadingCourse; lesson
       <header className="lesson-header">
         <p className="eyebrow lesson-step">{copy.step.replace('{number}', String(index + 1)).replace('{total}', String(lessons.length))}
           {lesson.minutes && <span className="pill lesson-minutes">{copy.minutes.replace('{minutes}', String(lesson.minutes))}</span>}</p>
-        <div className="lesson-steps" aria-hidden="true">{lessons.map((item, position) => <span key={item.id} data-state={position < index ? 'done' : position === index ? 'current' : undefined} />)}</div>
+        <div className="lesson-steps" aria-hidden="true">{lessons.map((item, position) => <span key={item.id} data-state={position === index ? 'current' : (read ? read.has(item.id) : position < index) ? 'done' : undefined} />)}</div>
         <h1 id="lesson-title">{lesson.title}</h1>
       </header>
       <ProgressControls compact />
       <section aria-labelledby="lesson-objectives"><h2 id="lesson-objectives">{copy.objectives}</h2><ul>{lesson.objectives.map(item => <li key={item}>{item}</li>)}</ul></section>
       <LessonBlocks blocks={lesson.blocks} />
       <section aria-labelledby="lesson-example"><h2 id="lesson-example">{copy.example}</h2><LessonBlocks blocks={lesson.example} /></section>
+      <section className="lesson-recap" aria-labelledby="lesson-recap-title">
+        <h2 id="lesson-recap-title">{copy.recapTitle}</h2>
+        <ul className="lesson-recap-list">{lesson.objectives.map(item => <li key={item}><Icon name="solution" size={22} sun={false} className="icon-inline" />{item}</li>)}</ul>
+        <CourseProgress course={course} state={state} current={lesson.id} size={64} />
+        <p role="status" className="visually-hidden">{marked ? messages.progress.markedRead : ''}</p>
+      </section>
       <aside className="lesson-practice" aria-labelledby="lesson-practice-title">
         <p className="lesson-practice-title" id="lesson-practice-title"><Icon name="exercise" size={28} />{copy.practiceTitle}</p>
         <p>{copy.readingNotice}</p>
@@ -153,12 +169,12 @@ export function LessonReader({ course, lesson }: { course: ReadingCourse; lesson
         <Link className="text-link" to={offer} state={returnState(lessonPath(course, lesson))}>{messages.offer.bridgeLink}</Link>
       </aside>}
       {!next && offer && <CourseEnd course={course} offer={offer} from={lessonPath(course, lesson)} />}
-      <nav className="lesson-pagination" aria-label={copy.pagination}>
+      <nav className="lesson-pagination" aria-label={copy.pagination} ref={end}>
         {next ? <div className="lesson-next">
           <p className="eyebrow">{copy.upNext}</p>
           {next.hook && <p className="lesson-next-hook">{next.hook}</p>}
-          <ActionLink internal href={lessonPath(course, next)} rel="next">{copy.next}<span>{next.title}</span></ActionLink>
-        </div> : <ActionLink internal href={coursePath(course)} variant="secondary">{copy.finish}</ActionLink>}
+          <ActionLink internal href={lessonPath(course, next)} rel="next" onClick={markRead}>{copy.next}<span>{next.title}</span></ActionLink>
+        </div> : <ActionLink internal href={coursePath(course)} variant="secondary" onClick={markRead}>{copy.finish}</ActionLink>}
         {previous && <ActionLink internal href={lessonPath(course, previous)} variant="secondary" rel="prev">{copy.previous}<span>{previous.title}</span></ActionLink>}
       </nav>
     </article>

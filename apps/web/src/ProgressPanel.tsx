@@ -3,7 +3,8 @@ import { ActionLink, Button, More } from './components/ui';
 import { Icon } from './components/icons';
 import { LearnerScene } from './components/illustrations';
 import { findReadingLesson, lessonPath, type ReadingCourse } from './content/reader.ts';
-import { formatDateTime, messages } from './i18n/index.ts';
+import { CourseProgress, courseReading } from './CourseProgress';
+import { formatDateTime, messages, plural } from './i18n/index.ts';
 import { progressStore, useProgress } from './progress/use-progress.ts';
 
 const copy = messages.progress;
@@ -35,6 +36,9 @@ export function ProgressPage({ courses }: { courses: ReadingCourse[] }) {
   const state = useProgress();
   const saved = state.record?.reading;
   const found = saved && findReadingLesson(lessonPath({ id: saved.courseId, version: saved.courseVersion }, { id: saved.lessonId }), courses);
+  // DEC-19: courses with at least one lesson read in that exact version.
+  const started = courses.map(course => ({ course, reading: courseReading(course, state) })).filter(({ reading }) => reading.readCount > 0);
+  const days = state.record?.study?.days;
   return <div className="page-intro progress-page"><Icon name="progress" size={48} className="page-icon" /><h1>{copy.title}</h1><p className="intro">{copy.description}</p>
     <ProgressControls />
     {state.status === 'enabled' && <section aria-labelledby="saved-reading-title"><h2 id="saved-reading-title">{copy.savedTitle}</h2>
@@ -43,6 +47,15 @@ export function ProgressPage({ courses }: { courses: ReadingCourse[] }) {
         <ActionLink internal href={lessonPath(found.course, found.lesson)}>{copy.resume}</ActionLink>
       </> : <p role="status">{copy.missingVersion}</p>}
     </section>}
+    {state.status === 'enabled' && (started.length > 0 || days) ? <section className="progress-overview" aria-labelledby="course-progress-title"><h2 id="course-progress-title">{copy.coursesTitle}</h2>
+      {days ? <p>{plural(copy.studyDaysDevice, days)}</p> : null}
+      {started.map(({ course, reading }) => <div key={`${course.id}-${course.version}`} className="progress-course">
+        <h3>{course.title}</h3>
+        <CourseProgress course={course} state={state} studyDays={false} />
+        <ActionLink internal href={lessonPath(course, reading.firstUnread ?? reading.lessons[0])} variant="secondary">
+          {reading.firstUnread ? copy.continue.replace('{number}', String(reading.lessons.indexOf(reading.firstUnread) + 1)) : copy.reread}</ActionLink>
+      </div>)}
+    </section> : null}
     <p><ActionLink internal href="/courses" variant="secondary">{messages.pages.backToCatalogue}</ActionLink></p>
   </div>;
 }

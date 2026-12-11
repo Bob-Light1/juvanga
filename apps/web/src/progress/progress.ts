@@ -1,26 +1,77 @@
 import { isContentId } from '../content/id.ts';
-import { isUtcInstant } from '../i18n/index.ts';
+import { calendarDay, isUtcInstant } from '../i18n/index.ts';
 
 export const progressKey = 'juvanga.reading-progress';
+// DEC-19 caps: the oldest read lessons drop first; the study-day count stops growing at its cap.
+export const readLessonsCap = 200;
+export const studyDaysCap = 9999;
+const rawCap = 50_000;
+
 export type ReadingPosition = {
   courseId: string; courseVersion: number; lessonId: string; position: number; updatedAt: string;
 };
-export type ProgressRecord = { schemaVersion: 1; consent: true; reading: ReadingPosition | null };
+export type LessonRef = { courseId: string; courseVersion: number; lessonId: string };
+export type StudyDays = { days: number; last: string };
+// ADR-012 amendment (2026-12-11): schema 2 adds lessons read and a study-day count, nothing personal.
+export type ProgressRecord = {
+  schemaVersion: 2; consent: true; reading: ReadingPosition | null; completed: LessonRef[]; study: StudyDays | null;
+};
+type ProgressRecordV1 = { schemaVersion: 1; consent: true; reading: ReadingPosition | null };
 
 function hasExactKeys(value: unknown, keys: string[]): value is Record<string, unknown> {
   return Boolean(value && typeof value === 'object' && !Array.isArray(value)
     && Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key)));
 }
 
-export function isProgressRecord(value: unknown): value is ProgressRecord {
-  if (!hasExactKeys(value, ['schemaVersion', 'consent', 'reading']) || value.schemaVersion !== 1 || value.consent !== true) return false;
-  const reading = value.reading;
-  if (reading === null) return true;
+const isVersion = (value: unknown) => typeof value === 'number' && Number.isSafeInteger(value) && value > 0;
+
+function isReading(reading: unknown): reading is ReadingPosition {
   return hasExactKeys(reading, ['courseId', 'courseVersion', 'lessonId', 'position', 'updatedAt'])
-    && isContentId(reading.courseId) && isContentId(reading.lessonId)
-    && typeof reading.courseVersion === 'number' && Number.isSafeInteger(reading.courseVersion) && reading.courseVersion > 0
+    && isContentId(reading.courseId) && isContentId(reading.lessonId) && isVersion(reading.courseVersion)
     && typeof reading.position === 'number' && Number.isInteger(reading.position) && reading.position >= 0 && reading.position <= 1000
     && typeof reading.updatedAt === 'string' && isUtcInstant(reading.updatedAt);
+}
+
+export function isLessonRef(value: unknown): value is LessonRef {
+  return hasExactKeys(value, ['courseId', 'courseVersion', 'lessonId'])
+    && isContentId(value.courseId) && isContentId(value.lessonId) && isVersion(value.courseVersion);
+}
+
+export function isCalendarDay(value: unknown): value is string {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [year, month, day] = value.split('-').map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+}
+
+const sameLesson = (a: LessonRef, b: LessonRef) => a.courseId === b.courseId && a.courseVersion === b.courseVersion && a.lessonId === b.lessonId;
+
+export function isProgressRecord(value: unknown): value is ProgressRecord {
+  if (!hasExactKeys(value, ['schemaVersion', 'consent', 'reading', 'completed', 'study']) || value.schemaVersion !== 2 || value.consent !== true) return false;
+  if (value.reading !== null && !isReading(value.reading)) return false;
+  const completed = value.completed;
+  if (!Array.isArray(completed) || completed.length > readLessonsCap || !completed.every(isLessonRef)) return false;
+  if (completed.some((lesson, index) => completed.findIndex(other => sameLesson(lesson, other)) !== index)) return false;
+  const study = value.study;
+  return study === null || (hasExactKeys(study, ['days', 'last']) && typeof study.days === 'number' && Number.isInteger(study.days)
+    && study.days >= 1 && study.days <= studyDaysCap && isCalendarDay(study.last));
+}
+
+function isProgressRecordV1(value: unknown): value is ProgressRecordV1 {
+  return hasExactKeys(value, ['schemaVersion', 'consent', 'reading']) && value.schemaVersion === 1 && value.consent === true
+    && (value.reading === null || isReading(value.reading));
+}
+
+/** Lesson IDs read in exactly this course version; other versions are never substituted. */
+export function readLessonIds(record: ProgressRecord | undefined, courseId: string, courseVersion: number): Set<string> {
+  return new Set((record?.completed ?? []).filter(lesson => lesson.courseId === courseId && lesson.courseVersion === courseVersion).map(lesson => lesson.lessonId));
+}
+
+/** One more study day only when the Douala date moves forward; a clock moved back counts nothing. */
+export function countStudyDay(study: StudyDays | null, today: string): StudyDays | null {
+  if (!isCalendarDay(today)) return study;
+  if (!study) return { days: 1, last: today };
+  return today > study.last ? { days: Math.min(studyDaysCap, study.days + 1), last: today } : study;
 }
 
 export type ProgressStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
@@ -37,15 +88,20 @@ export function readProgress(storage: ProgressStorage): ProgressState {
   try { raw = storage.getItem(progressKey); }
   catch { return { status: 'unavailable' }; }
   if (raw === null) return { status: 'disabled' };
-  if (raw.length > 4000) return { status: 'corrupt' };
+  if (raw.length > rawCap) return { status: 'corrupt' };
   let value: unknown;
   try { value = JSON.parse(raw); } catch { return { status: 'corrupt' }; }
-  if (value && typeof value === 'object' && 'schemaVersion' in value && typeof value.schemaVersion === 'number' && value.schemaVersion !== 1) return { status: 'incompatible' };
-  return isProgressRecord(value) ? { status: 'enabled', record: value } : { status: 'corrupt' };
+  if (value && typeof value === 'object' && 'schemaVersion' in value && typeof value.schemaVersion === 'number'
+    && value.schemaVersion !== 1 && value.schemaVersion !== 2) return { status: 'incompatible' };
+  if (isProgressRecord(value)) return { status: 'enabled', record: value };
+  // A known version-1 record is read as version 2 and only written as such by the next consented write.
+  if (isProgressRecordV1(value)) return { status: 'enabled', record: { schemaVersion: 2, consent: true, reading: value.reading, completed: [], study: null } };
+  return { status: 'corrupt' };
 }
 
 // Only a known validated envelope is serialized: attempts and personal fields cannot enter storage.
-export function createProgressStore(getStorage: () => ProgressStorage, listen?: (refresh: () => void) => () => void) {
+export function createProgressStore(getStorage: () => ProgressStorage, listen?: (refresh: () => void) => () => void,
+  today: () => string = () => calendarDay(new Date())) {
   let state = initialProgress;
   const listeners = new Set<() => void>();
   let stopListening: (() => void) | undefined;
@@ -66,6 +122,13 @@ export function createProgressStore(getStorage: () => ProgressStorage, listen?: 
       return true;
     } catch { publish({ status: 'unavailable', notice: 'save-failed' }); return false; }
   }
+  // Check durable consent again before every write, including during cross-tab revocation.
+  function consented(): ProgressRecord | undefined {
+    if (state.notice === 'erase-failed') return undefined;
+    const current = read();
+    if (current.status !== 'enabled' || !current.record) { publish(current); return undefined; }
+    return current.record;
+  }
   return {
     getSnapshot: () => state,
     getServerSnapshot: () => initialProgress,
@@ -78,15 +141,22 @@ export function createProgressStore(getStorage: () => ProgressStorage, listen?: 
     enable() {
       const existing = read();
       if (existing.status === 'enabled') { publish(existing); return true; }
-      return write({ schemaVersion: 1, consent: true, reading: null });
+      return write({ schemaVersion: 2, consent: true, reading: null, completed: [], study: null });
     },
     decline: () => publish({ status: 'disabled', declined: true }),
     save(reading: ReadingPosition) {
-      if (state.notice === 'erase-failed') return false;
-      // Check durable consent again before every write, including during cross-tab revocation.
-      const current = read();
-      if (current.status !== 'enabled' || !current.record) { publish(current); return false; }
-      return write({ ...current.record, reading });
+      const record = consented();
+      return record ? write({ ...record, reading, study: countStudyDay(record.study, today()) }) : false;
+    },
+    /** Marks a lesson as read; the most recent entries are kept within the cap. */
+    complete(lesson: LessonRef) {
+      if (!isLessonRef(lesson)) return false;
+      const record = consented();
+      if (!record) return false;
+      const study = countStudyDay(record.study, today());
+      if (record.completed.some(other => sameLesson(other, lesson)) && study === record.study) return true;
+      const completed = [...record.completed.filter(other => !sameLesson(other, lesson)), lesson].slice(-readLessonsCap);
+      return write({ ...record, completed, study });
     },
     clear() {
       try {

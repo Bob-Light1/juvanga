@@ -33,4 +33,6 @@ Visual polish (JUV-118, owner-approved plan, 2026-12-10):
 - A short vibration (12 ms) confirms a right quiz answer; a completed quiz or a fully self-assessed exercise vibrates `[12, 70, 18]`. It only follows a learner gesture and never runs with reduced motion or without the Vibration API.
 - Reduced motion removes view-transition animations, the pressed scale, scene motion and vibration.
 
+Local reading history (JUV-119, 2026-12-11): when a lesson becomes read on this device, its ray on the course sun turns gold over 300 ms (`--duration-slow`) and a 12 ms vibration confirms it. Nothing else moves. Reduced motion makes the change instant and removes the vibration.
+
 Tests: normal and reduced modes; keyboard and focus changes; 360 px width; throttled CPU; interruption/resume; no unexpected content shift. Reference: https://motion.dev/docs/react-accessibility (consulted on 2026-11-06).

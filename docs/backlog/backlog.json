@@ -1277,10 +1277,10 @@
       "title": "Extend consented local progress with completed lessons and study days",
       "role": "Frontend/design",
       "priority": "P1",
-      "status": "todo",
-      "updated_at": "2026-12-10",
+      "status": "done",
+      "updated_at": "2026-12-11",
       "owner": "Claude",
-      "branch": null,
+      "branch": "feat/JUV-119-local-progress-v2",
       "blocker": null,
       "depends_on": [
         "JUV-110",
@@ -1312,7 +1312,10 @@
         "docs/design/UX.md",
         "docs/product/DECISIONS.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/delivery/VALIDATION-JUV-119.md",
+        "docs/sessions/2026-12-11-local-progress-v2.md"
+      ],
       "estimate_days": [
         2,
         3

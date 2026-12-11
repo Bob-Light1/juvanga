@@ -1,0 +1,29 @@
+# Handoff — 2026-12-11 — Claude
+
+- **Ticket(s), branch and commit:** JUV-119, `feat/JUV-119-local-progress-v2`, from `main` at `d429964`.
+- **Session objective:**
+  - Close and ship JUV-118.
+  - Deliver consented local progress v2: lessons read and study days.
+- **Completed / evidence:**
+  - **JUV-118:**
+    - The owner's phone review found text moving during page changes. The transition was fixed with a regression test.
+    - The owner approved the report, and JUV-118 was merged into `main` and pushed.
+    - CI passed and all 73 live files match a local build ([deployment evidence](../operations/M0-RELEASE.md#juv-118-deployment-evidence--2026-12-11)).
+  - **JUV-119:**
+    - Implemented: schema 2 with migration from version 1, lessons read on reaching the end or moving on, a course sun, study days and time left.
+    - New screens: an end-of-lesson card and a resume overview.
+    - Recorded: [DEC-19](../product/DECISIONS.md#dec-19-consented-local-reading-history--2026-12-10) and the ADR-012 amendment. See the [evidence](../delivery/VALIDATION-JUV-119.md).
+- **Commands actually run and results:**
+  - `npm run verify` passed with 111 unit tests.
+  - `test:e2e` passed 31 scenarios, then `test:reader` passed 33.
+  - JavaScript grew by 2,431 bytes.
+- **Owner approval:** on 2026-12-11 the owner approved JUV-119 ("Validé, fais le merge puis le push"); it is `done` and merged into `main`. Owner statement; the screens or devices they checked were not stated.
+- **Not verified:** physical devices, non-Chromium browsers, screen readers, and the live deployment of JUV-119 (to be checked and recorded with JUV-120).
+- **New decisions:** [DEC-19](../product/DECISIONS.md#dec-19-consented-local-reading-history--2026-12-10). Study days are stored as a count rather than a list of dates. Deviations from the plan are listed in the evidence.
+- **Blockers / owner / next action:**
+  - Check the JUV-119 deployment on `pages.dev` and record it in the release record on the JUV-120 branch.
+  - JUV-122 still needs a `.riv` file (owner action).
+- **Files in progress and conflict risks:**
+  - JUV-120 changes `App.tsx` (the home page) and reuses `CourseProgress` for the resume banner.
+  - JUV-121 reads `completed` for the attestation.
+- **Next task and first command:** JUV-120, `npm run --silent task -- JUV-120`.

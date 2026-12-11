@@ -626,7 +626,7 @@ Evidence: docs/delivery/VALIDATION-JUV-118.md ; docs/sessions/2026-12-10-visual-
 
 ## JUV-119 — Extend consented local progress with completed lessons and study days
 
-Milestone **M0** · Frontend/design · 2–3 person-days · status **todo**
+Milestone **M0** · Frontend/design · 2–3 person-days · status **done**
 
 Dependencies: JUV-110, JUV-118.
 
@@ -653,9 +653,9 @@ Requirements: DATA-07, USR-04, USR-07.
 
 References: [docs/architecture/decisions/012-local-progress.md](../../../docs/architecture/decisions/012-local-progress.md) ; [docs/design/UX.md](../../../docs/design/UX.md) ; [docs/product/DECISIONS.md](../../../docs/product/DECISIONS.md).
 
-Owner: Claude ; branch: —.
+Owner: Claude ; branch: feat/JUV-119-local-progress-v2.
 
-Evidence: none — task not delivered.
+Evidence: docs/delivery/VALIDATION-JUV-119.md ; docs/sessions/2026-12-11-local-progress-v2.md.
 
 ---
 

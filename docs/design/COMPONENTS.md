@@ -13,6 +13,7 @@ JUV-104; [ADR-007](../architecture/decisions/007-accessible-components.md). Impl
 | `Alert` | Title and optional body; info/success/warning/error have explicit text and a decorative symbol. Status region for routine updates; assertive alert for errors. Keep a live region mounted before updating its text where possible. |
 | `CourseNavigation` | Named navigation landmark and list of native links. Caller provides `current="page"` or `current="location"` as appropriate. Current location has bold text and a thicker border; links retain underlines. |
 | `ContentState` | Named section, h4 title, description and optional recovery action. Use beneath h3. Routine states use a polite status; errors use an assertive alert. State text and recovery behavior belong to the caller. |
+| `CourseSun` / `CourseProgress` | JUV-119 ([DEC-19](../product/DECISIONS.md#dec-19-consented-local-reading-history--2026-12-10)). A decorative sun with one ray per lesson, gold once read, always beside text: "N leçons lues sur M", the time left and the study days. Without consent, and in static HTML, the text gives the lesson count, or the lesson position at the end of a lesson, and the total time, in the same space. Rays follow the text colour, so the drawing works on sand, on night panels and in the dark scheme. Never a percentage, grade or streak. |
 
 ## State inventory
 

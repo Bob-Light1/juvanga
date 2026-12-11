@@ -1,7 +1,7 @@
 # ADR-012 — Consented local reading position
 
 - Date: 2026-11-07
-- Status: adopted for JUV-110.
+- Status: adopted for JUV-110; amended on 2026-12-11 for JUV-119 ([amendment](#amendment--2026-12-11-juv-119-dec-19)).
 
 ## Context and decision
 
@@ -26,3 +26,33 @@ Cookies, a backend and account synchronization introduce infrastructure and data
 This is the first local-progress format. Unknown schema versions fail closed and need explicit erasure; no implicit migration. Published content/rubrics stay unchanged. M1 imports require separate consent and an explicit idempotent conversion (ADR-006); do not infer competence from these records. Reverting the feature disables reads/writes; existing local records can be erased in the browser or by the restored erasure UI before rollback.
 
 Unit tests cover allowlist serialization, refusal, denied reads/writes/removal, malformed/future envelopes, erasure and consent rechecks. Browser tests cover real opt-in/refusal, scroll/reload, exact-version resume, incompatible/missing versions, corrupt/blocked/quota storage, cross-tab erasure, unrelated key preservation and no exercise retention. Static HTML and hydration share a neutral initial state. [Validation](../../delivery/VALIDATION-JUV-110.md).
+
+## Amendment — 2026-12-11 (JUV-119, DEC-19)
+
+[DEC-19](../../product/DECISIONS.md#dec-19-consented-local-reading-history--2026-12-10) extends the record beyond a single reading location. This amendment supersedes three earlier statements: "keep a single last reading location", "display no completion percentage" (narrowed below) and "no implicit migration" (for version 1 only). Everything else above still applies.
+
+**Format, `schemaVersion: 2`:** `{ schemaVersion, consent, reading, completed, study }`.
+- `reading` is unchanged.
+- `completed` holds up to 200 unique `{ courseId, courseVersion, lessonId }` entries, in reading order. Adding one beyond the cap drops the oldest.
+- `study` is `null` or `{ days, last }`. `days` is an integer from 1 to 9,999. `last` is a real `YYYY-MM-DD` calendar date in Africa/Douala.
+- Exact-key validation still rejects any extra field. The raw size limit rises from 4,000 to 50,000 characters to fit the capped list.
+
+**Migration and rollback:**
+- A valid version-1 record is read as version 2, with no lesson read and no study day. It is written as version 2 only at the next consented write.
+- Any other version still fails closed and needs explicit erasure.
+- Version-1 code, for example an older tab or a rollback, treats a version-2 record as incompatible and offers erasure. Nothing is converted or deleted silently.
+
+**When a lesson counts as read:** durable consent is rechecked before every write, as for the reading position. A lesson counts as read when its pagination block enters the viewport, or when the learner follows "Leçon suivante" or "Revenir au parcours". Exercises never write. Matching is exact on course version: lessons read in another version are neither shown nor converted.
+
+**Study days:** any consented write from a lesson counts the current Douala date once. A date earlier than `last`, for example after a clock change, does not count.
+
+**Display:**
+- The course page, the end of each lesson and the resume page show a sun with one ray per lesson. Next to it, text gives "N leçons lues sur M", the minutes left (the sum of the minutes of unread lessons) and the study-day count.
+- The lesson step bars and outlines mark read lessons, with text equivalents.
+- Static HTML and hydration show the unread state, and the read state then fills the same space.
+- The wording is "lue" (read). It never claims validation or mastery, and shows no percentage, grade or streak.
+
+**Verification:**
+- Unit tests cover the version-2 allowlist, the caps, the migration, Douala dates and consent rechecks.
+- Browser tests cover completion, display, migration and erasure.
+- [Validation](../../delivery/VALIDATION-JUV-119.md).

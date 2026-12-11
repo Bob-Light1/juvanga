@@ -16,6 +16,8 @@ import { ActionLink, CourseCard } from './components/ui';
 import { Icon, type IconName } from './components/icons';
 import { LearningLoop } from './components/LearningLoop';
 import { LearnerScene } from './components/illustrations';
+import { CourseProgress, courseReading } from './CourseProgress';
+import { useProgress } from './progress/use-progress.ts';
 import type { CourseOverview } from './content/overview.ts';
 import { coursePath } from './content/overview.ts';
 import courses from 'virtual:public-overviews';
@@ -52,12 +54,19 @@ function Catalogue() {
 function CoursePage({ course }: { course: CourseOverview }) {
   const reader = readers.find(candidate => candidate.id === course.id && candidate.version === course.version);
   const first = reader && readingLessons(reader)[0];
+  const state = useProgress();
+  const reading = reader && courseReading(reader, state);
+  // DEC-19: a returning learner continues at the first unread lesson; nothing read keeps the plain start.
+  const target = reading?.readCount ? reading.firstUnread : undefined;
+  const action = !reading?.readCount ? copy.start : target ? messages.progress.continue.replace('{number}', String(reading.lessons.indexOf(target) + 1)) : messages.progress.reread;
   return <>
     <div className="page-intro course-intro"><Link className="text-link" to="/courses">{copy.backToCatalogue}</Link><p className="eyebrow eyebrow-icon"><Icon name="course" />{copy.level}</p><h1>{course.title}</h1><p className="intro">{course.summary}</p><span className="pill">{copy.free}</span><p>{copy.noPaidTool}</p></div>
-    <aside className="notice">{reader && first ? <ActionLink internal href={lessonPath(reader, first)} variant="secondary">{copy.start}</ActionLink> : <><strong>{copy.comingSoon}</strong><p>{course.availability === 'coming-soon' ? copy.comingSoonDetail : copy.readerPending}</p></>}</aside>
+    <aside className="notice">{reader && first ? <><CourseProgress course={reader} state={state} /><ActionLink internal href={lessonPath(reader, target ?? first)} variant="secondary">{action}</ActionLink></> : <><strong>{copy.comingSoon}</strong><p>{course.availability === 'coming-soon' ? copy.comingSoonDetail : copy.readerPending}</p></>}</aside>
     <div className="course-details"><section className="section" aria-labelledby="objectives-title"><h2 id="objectives-title">{copy.objectives}</h2><ul>{course.objectives.map(objective => <li key={objective}>{objective}</li>)}</ul></section>
     <section className="section" aria-labelledby="prerequisites-title"><h2 id="prerequisites-title">{copy.prerequisites}</h2>{course.prerequisites.length ? <ul>{course.prerequisites.map(item => <li key={item}>{item}</li>)}</ul> : <p>{copy.noPrerequisites}</p>}</section></div>
-    <section className="section" aria-labelledby="programme-title"><h2 id="programme-title">{copy.programme}</h2>{course.modules.map(module => <div key={module.id}><h3>{module.title}</h3><ol className="lesson-outline">{module.lessons.map(lesson => <li key={lesson.id}><Icon name="lesson" className="icon-inline" />{reader ? <Link className="text-link" to={lessonPath(reader, lesson)}>{lesson.title}</Link> : lesson.title}</li>)}</ol></div>)}</section>
+    <section className="section" aria-labelledby="programme-title"><h2 id="programme-title">{copy.programme}</h2>{course.modules.map(module => <div key={module.id}><h3>{module.title}</h3><ol className="lesson-outline">{module.lessons.map(lesson => <li key={lesson.id}>{reader && reading?.read.has(lesson.id)
+      ? <><Icon name="solution" className="icon-inline icon-read" /><Link className="text-link" to={lessonPath(reader, lesson)}>{lesson.title}</Link><span className="visually-hidden"> {messages.progress.readMark}</span></>
+      : <><Icon name="lesson" className="icon-inline" />{reader ? <Link className="text-link" to={lessonPath(reader, lesson)}>{lesson.title}</Link> : lesson.title}</>}</li>)}</ol></div>)}</section>
   </>;
 }
 

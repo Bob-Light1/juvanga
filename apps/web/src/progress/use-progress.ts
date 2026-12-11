@@ -1,5 +1,5 @@
-import { useEffect, useSyncExternalStore } from 'react';
-import { createProgressStore, progressKey, type ReadingPosition } from './progress.ts';
+import { useEffect, useRef, useSyncExternalStore, type RefObject } from 'react';
+import { createProgressStore, progressKey, readLessonIds, type ReadingPosition } from './progress.ts';
 
 export const progressStore = createProgressStore(() => window.localStorage, refresh => {
   const listener = (event: StorageEvent) => { if (event.key === progressKey || event.key === null) refresh(); };
@@ -55,4 +55,25 @@ export function useReadingPosition(courseId: string, courseVersion: number, less
       window.removeEventListener('pagehide', save);
     };
   }, [courseId, courseVersion, lessonId, state.status]);
+}
+
+// ADR-012 amendment (2026-12-11): a lesson counts as read once its end is on screen, only with consent.
+// `onRead` runs when this view marked the lesson, not when it was already read.
+export function useLessonRead(courseId: string, courseVersion: number, lessonId: string, end: RefObject<Element | null>, onRead?: () => void) {
+  const state = useProgress();
+  const read = state.status === 'enabled' && readLessonIds(state.record, courseId, courseVersion).has(lessonId);
+  const latest = useRef(onRead);
+  useEffect(() => { latest.current = onRead; });
+  useEffect(() => {
+    const target = end.current;
+    if (state.status !== 'enabled' || read || !target || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      if (progressStore.complete({ courseId, courseVersion, lessonId })) latest.current?.();
+    });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [courseId, courseVersion, lessonId, end, state.status, read]);
+  return read;
 }

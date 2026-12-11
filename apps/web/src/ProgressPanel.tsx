@@ -17,17 +17,19 @@ export function ProgressControls({ compact = false }: { compact?: boolean }) {
     action();
     requestAnimationFrame(() => panel.current?.focus({ preventScroll: true }));
   }
+  // JUV-123: each action keeps its own element. Without keys React turned the clicked "Enregistrer" button into
+  // "Effacer", so a quick double click could save and then erase.
   return <section ref={panel} tabIndex={-1} className={`progress-controls${compact ? ' progress-controls-compact' : ''}`} aria-labelledby="progress-controls-title">
     <h2 id="progress-controls-title">{compact ? copy.compactTitle : copy.controlsTitle}</h2>
     {compact ? <More><p>{copy.privacy}</p></More> : <p>{copy.privacy}</p>}
     {state.status === 'loading' ? <p>{copy.noScript}</p> : state.status === 'disabled' ? <>
       <p role="status">{state.notice === 'cleared' ? copy.cleared : state.declined ? copy.declined : copy.disabled}</p>
-      <div className="progress-actions"><Button onClick={() => act(progressStore.enable)}>{copy.enable}</Button>
-        {!state.declined && <Button variant="secondary" onClick={() => act(progressStore.decline)}>{copy.decline}</Button>}</div>
+      <div className="progress-actions"><Button key="enable" onClick={() => act(progressStore.enable)}>{copy.enable}</Button>
+        {!state.declined && <Button key="decline" variant="secondary" onClick={() => act(progressStore.decline)}>{copy.decline}</Button>}</div>
     </> : <>
       <p role="status">{state.notice === 'erase-failed' ? copy.eraseFailed : state.notice === 'save-failed' ? copy.saveFailed : copy.states[state.status]}</p>
-      <div className="progress-actions"><Button variant="secondary" onClick={() => act(progressStore.clear)}>{copy.clear}</Button>
-        {state.status !== 'enabled' && <Button variant="secondary" onClick={() => act(progressStore.refresh)}>{copy.retry}</Button>}</div>
+      <div className="progress-actions"><Button key="clear" variant="secondary" onClick={() => act(progressStore.clear)}>{copy.clear}</Button>
+        {state.status !== 'enabled' && <Button key="retry" variant="secondary" onClick={() => act(progressStore.refresh)}>{copy.retry}</Button>}</div>
     </>}
   </section>;
 }

@@ -13,7 +13,7 @@ const pages = ['/', '/courses', `/courses/${course.id}`, ...lessons.flatMap(less
 const externalLinks = new Set(['https://policies.google.com/privacy?hl=fr']);
 const settled = async (page: Page) => { await page.waitForLoadState('networkidle'); await page.waitForTimeout(150); };
 
-type Control = { tag: string; text: string; cls: string; top: number; left: number; right: number; width: number; height: number; inline: boolean };
+type Control = { tag: string; text: string; cls: string; top: number; left: number; right: number; width: number; height: number; inline: boolean; tap: string };
 function measure(): Control[] {
   const selector = 'a[href], button, summary, input:not([type="hidden"]), textarea, select, [tabindex="0"]';
   return [...document.querySelectorAll<HTMLElement>(selector)].flatMap(element => {
@@ -26,7 +26,8 @@ function measure(): Control[] {
     const area = target.getBoundingClientRect();
     const inline = element.matches('a:not(.button)') && style.display === 'inline';
     return [{ tag: element.tagName.toLowerCase(), text: (element.innerText || element.getAttribute('aria-label') || element.getAttribute('href') || '').trim().slice(0, 40),
-      cls: element.className.toString(), top: area.top + window.scrollY, left: area.left, right: area.right, width: area.width, height: area.height, inline }];
+      cls: element.className.toString(), top: area.top + window.scrollY, left: area.left, right: area.right, width: area.width, height: area.height, inline,
+      tap: style.getPropertyValue('-webkit-tap-highlight-color') }];
   });
 }
 
@@ -45,6 +46,8 @@ for (const width of [360, 1280]) {
         if (button && control.height < 44) problems.push(`${where}: ${Math.round(control.height)}px high`);
         if (!control.inline && (control.height < 24 || control.width < 24)) problems.push(`${where}: target ${Math.round(control.width)}×${Math.round(control.height)}`);
         if (control.left < -1 || control.right > width + 1) problems.push(`${where}: outside the screen`);
+        // Owner phone review, 2026-12-11: no browser tap highlight (a sky-blue box on Android) behind any control.
+        if (control.tap !== 'rgba(0, 0, 0, 0)') problems.push(`${where}: tap highlight ${control.tap}`);
       }
       for (const href of await page.locator('a[href]').evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute('href') ?? ''))) {
         if (href.startsWith('/')) links.add(href.split('#')[0]);
@@ -92,6 +95,51 @@ test('every button and disclosure on every public page responds at 360px', async
   }
   expect(dead).toEqual([]);
   expect(clicked).toBeGreaterThan(50);
+});
+
+// Owner request, 2026-12-11: computers must not show a blue flash either. A mouse click draws no focus ring, a
+// control that stays on the page stays under the pointer, and a double click does not select the control's label.
+// A control that the first click replaces (such as "Enregistrer ma lecture") is left out of the selection check.
+test('mouse clicks leave no focus ring, move no control and select no control label at 1280px', async ({ page }) => {
+  test.setTimeout(240_000);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const marked: string[] = [];
+  let checked = 0;
+  const sample = ['/', `/courses/${course.id}`, lessonPath(lessons[0].id), lessonPath(lessons[2].id), lessonPath(lessons[5].id), `${lessonPath(lessons[5].id)}/exercise`, '/progress'];
+  for (const path of sample) {
+    await page.goto(path);
+    await settled(page);
+    const total = await page.locator('button:visible, summary:visible').count();
+    for (let index = 0; index < total; index += 1) {
+      await page.goto(path);
+      await settled(page);
+      const control = page.locator('button:visible, summary:visible').nth(index);
+      if (!await control.count()) continue;
+      const label = (await control.innerText()).trim().replace(/\s+/gu, ' ');
+      const handle = await control.elementHandle();
+      await control.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(100);
+      const box = await control.boundingBox();
+      if (!handle || !box) continue;
+      const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+      await page.mouse.move(point.x, point.y);
+      await page.mouse.down({ clickCount: 1 });
+      await page.mouse.up({ clickCount: 1 });
+      const stayed = await handle.evaluate((element, { x, y }) => !element.isConnected || element.contains(document.elementFromPoint(x, y)), point);
+      await page.mouse.down({ clickCount: 2 });
+      await page.mouse.up({ clickCount: 2 });
+      const state = await handle.evaluate(element => {
+        const selection = getSelection();
+        const inside = !!selection && !selection.isCollapsed && (element.contains(selection.anchorNode) || element.contains(selection.focusNode));
+        return { ring: document.querySelector(':focus-visible')?.tagName ?? '', selected: inside ? selection.toString().trim() : '' };
+      });
+      checked += 1;
+      if (!stayed) marked.push(`${path} "${label}": moved away from the pointer after one click`);
+      if (state.ring || state.selected) marked.push(`${path} "${label}": ${state.ring && `focus ring on ${state.ring}`} ${state.selected && `selected "${state.selected.slice(0, 30)}"`}`);
+    }
+  }
+  expect(marked).toEqual([]);
+  expect(checked).toBeGreaterThan(20);
 });
 
 test('choice controls keep the learner\'s choice and the storage retry reads storage again', async ({ page }) => {

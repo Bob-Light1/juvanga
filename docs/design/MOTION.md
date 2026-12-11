@@ -48,4 +48,9 @@ Demo phones (JUV-123, owner request of 2026-12-11; [ADR-016 point 12](../archite
 - A film pauses when its demo leaves the screen or the tab is hidden. "Masquer la démo" stops it.
 - Nothing here animates: reduced motion changes nothing in this behavior.
 
+Tap feedback and image viewer (JUV-123, owner phone review of 2026-12-11):
+- Mobile browsers painted a sky-blue box behind every tapped control. That highlight is off site-wide. Instead, buttons, the "Voir la suite" pill, the before/after switch and viewer buttons scale to 0.97 while pressed, the phone tab bar fills like the current tab, and text links, disclosures and checklist rows dim to 70%. Control labels are not selectable, so a quick double click or long press does not paint them blue either.
+- A shown course image opens in a full-screen viewer. It fades in over 200 ms, and button, key and double-tap zooms glide over 200 ms. Pinch, drag and wheel follow the pointer with no easing.
+- Reduced motion keeps the dimming and removes the scale, the fade and the zoom glide.
+
 Tests: normal and reduced modes; keyboard and focus changes; 360 px width; throttled CPU; interruption/resume; no unexpected content shift. Reference: https://motion.dev/docs/react-accessibility (consulted on 2026-11-06).

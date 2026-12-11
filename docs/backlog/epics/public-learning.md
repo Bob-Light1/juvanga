@@ -770,9 +770,9 @@ Evidence: none — task not delivered.
 
 <a id="juv-123"></a>
 
-## JUV-123 — Audit every control and keep demo phones at a fixed height
+## JUV-123 — Audit every control, keep demo phones at a fixed height and let learners zoom course images
 
-Milestone **M0** · Frontend/design · 1–2 person-days · status **in_review**
+Milestone **M0** · Frontend/design · 2–3 person-days · status **in_review**
 
 Dependencies: JUV-120.
 
@@ -782,16 +782,20 @@ Dependencies: JUV-120.
 - Give every demo phone one fixed height with an inner scrollbar, while shown, playing and finished
 - Let the reader scroll inside a playing demo without being pulled back, and keep "Masquer la démo" available
 - Audit every published demo phone and improve its behavior where it falls short
+- Owner phone review, 2026-12-11: remove the browser tap highlight from every control, give each control its own pressed feedback, and check that computers show no blue flash either
+- Owner request, 2026-12-11: let learners enlarge every shown course image in a full-screen viewer with zoom and pan on phones and computers
 
 ### Acceptance criteria
 
 - [ ] No public control is dead, unnamed, too small or clipped at 360 and 1280 px; every internal link resolves
 - [ ] A demo phone never grows while it is shown, plays or finishes; overflowing text scrolls inside it and stays keyboard reachable
 - [ ] Reduced motion and pages without JavaScript keep a readable, complete transcript
+- [ ] No control shows the browser tap highlight; every control keeps visible pressed feedback; a mouse click leaves no focus ring, a control stays under the pointer and its label is not selected by a double click
+- [ ] Every shown course image opens a full-screen viewer that fits the image, zooms by button, key, pinch, double tap, wheel and double click, pans by drag and arrow keys, closes with Fermer or Escape back to its link, makes no new request, and works without JavaScript as a link to the image file
 
 ### Verification
 
-- npm run verify; both browser suites sequentially; control sweep at 360 and 1280 px; every published demo played to the end; owner review on a phone
+- npm run verify; both browser suites sequentially; control sweep at 360 and 1280 px; desktop mouse check; every published demo played to the end; viewer gestures at 360 and 1280 px; owner review on a phone
 
 Requirements: USR-04, USR-07.
 

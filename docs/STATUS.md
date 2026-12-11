@@ -12,7 +12,7 @@ PR #9 (JUV-117, N0 publication) is merged; `22d97b5` passed CI and was verified 
 
 ## Current work and evidence
 
-**JUV-123** — owner: Claude; branch: `feat/JUV-123-buttons-demo-phone`; date: 2026-12-11; status: `in_review`. Owner request: no dead, unnamed, undersized or clipped control was found on 26 public pages; demo phones keep one height and scroll inside, with reread hold, auto-pause off-screen and "Masquer la démo" during films ([ADR-016](architecture/decisions/016-living-lessons.md#decision) point 12). Verify, 47 default and 33 reader scenarios passed. [Evidence](delivery/VALIDATION-JUV-123.md).
+**JUV-123** — owner: Claude; branch: `feat/JUV-123-buttons-demo-phone`; date: 2026-12-11; status: `in_review`. Owner corrections: control audit of 26 pages; fixed-height demo phones scrolling inside ([ADR-016](architecture/decisions/016-living-lessons.md#decision) point 12); no browser tap highlight; full-screen zoom for course images. Verify, 51 default and 33 reader scenarios passed. [Evidence](delivery/VALIDATION-JUV-123.md).
 
 **JUV-118–120** (Claude, 2026-12-11, `done`, live): dark scheme, transitions, learner scenes; consented lessons read and study days ([DEC-19](product/DECISIONS.md#dec-19-consented-local-reading-history--2026-12-10)); home page with facts, resume, before/after, demo and challenge. Evidence: [JUV-118](delivery/VALIDATION-JUV-118.md), [JUV-119](delivery/VALIDATION-JUV-119.md), [JUV-120](delivery/VALIDATION-JUV-120.md).
 

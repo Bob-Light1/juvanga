@@ -17,6 +17,8 @@ import { messages } from './i18n/index.ts';
 import { Diagram } from './lesson/Diagram';
 import { Demo } from './lesson/Demo';
 import { Quiz } from './lesson/Quiz';
+import { useImageZoom } from './lesson/ImageViewer';
+import { useHydrated } from './lesson/use-hydrated.ts';
 
 const copy = messages.reader;
 
@@ -34,17 +36,23 @@ function useRetryWhenOnline(failed: boolean, retry: () => void) {
 
 function LessonImage({ block }: { block: Extract<ContentBlock, { type: 'image' }> }) {
   const [state, setState] = useState<'idle' | 'loading' | 'loaded' | 'error'>('idle');
+  const zoom = useImageZoom(block);
   useRetryWhenOnline(state === 'error', () => setState('loading'));
+  // JUV-123: the button comes first and the description sits where the image will appear. When the description
+  // was above the button, it vanished on load and the button jumped up under the pointer.
   return <figure className="lesson-image" id={`block-${block.id}`}>
-    {state !== 'loaded' && <p>{block.alt}</p>}
     <Button variant="secondary" busy={state === 'loading'} aria-controls={`media-${block.id}`} aria-expanded={state === 'loading' || state === 'loaded'}
       onClick={() => setState(state === 'loaded' ? 'idle' : 'loading')}>
       {state === 'loading' ? copy.imageLoading : state === 'error' ? copy.imageRetry : state === 'loaded' ? copy.imageHide : copy.imageShow}
     </Button>
     <div id={`media-${block.id}`} aria-busy={state === 'loading'}>
+      {state !== 'loaded' && <p>{block.alt}</p>}
       {(state === 'loading' || state === 'loaded') && <img src={block.src} alt={block.alt} width={block.width} height={block.height} decoding="async" referrerPolicy="no-referrer"
+        className={state === 'loaded' ? 'is-zoomable' : undefined} onClick={state === 'loaded' ? zoom.show : undefined}
         onLoad={() => setState('loaded')} onError={() => setState('error')} />}
+      {state === 'loaded' && zoom.link}
     </div>
+    {zoom.viewer}
     <p role="status">{state === 'loading' ? copy.imageLoading : state === 'error' ? copy.imageError : state === 'loaded' ? copy.imageLoaded : ''}</p>
     <noscript><p>{copy.imageNoScript}</p></noscript>
     {block.caption && <figcaption>{block.caption}</figcaption>}
@@ -57,6 +65,8 @@ function AutoImage({ block }: { block: Extract<ContentBlock, { type: 'image' }> 
   const [attempt, setAttempt] = useState(0);
   const image = useRef<HTMLImageElement>(null);
   const figure = useRef<HTMLElement>(null);
+  const zoom = useImageZoom(block);
+  const hydrated = useHydrated();
   useRetryWhenOnline(failed, () => { setFailed(false); setAttempt(attempt + 1); });
   // An error before hydration fires no React handler, so inspect the prerendered element once.
   useEffect(() => {
@@ -70,8 +80,12 @@ function AutoImage({ block }: { block: Extract<ContentBlock, { type: 'image' }> 
         <p role="status">{copy.imageError}</p>
         <Button variant="secondary" onClick={() => { setFailed(false); setAttempt(attempt + 1); figure.current?.focus(); }}>{copy.imageRetry}</Button>
       </>
-      : <img key={attempt} ref={image} src={block.src} alt={block.alt} width={block.width} height={block.height} loading="lazy" decoding="async"
-        referrerPolicy="no-referrer" onError={() => setFailed(true)} />}
+      : <>
+        <img key={attempt} ref={image} src={block.src} alt={block.alt} width={block.width} height={block.height} loading="lazy" decoding="async"
+          referrerPolicy="no-referrer" className={hydrated ? 'is-zoomable' : undefined} onClick={hydrated ? zoom.show : undefined} onError={() => setFailed(true)} />
+        {zoom.link}
+      </>}
+    {zoom.viewer}
     {block.caption && <figcaption>{block.caption}</figcaption>}
   </figure>;
 }

@@ -14,6 +14,11 @@ const paths = {
   information: ['M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z', 'M12 11v5.5M12 7.5v.01'],
   warning: ['M12 3.5L21.5 20h-19z', 'M12 9.5v5M12 17.5v.01'],
   tip: ['M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z', 'M10 20.5h4'],
+  // JUV-123 image viewer; drawn without the sun, which would cover the lens.
+  'zoom-in': ['M10.5 3.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM15.5 15.5l5 5', 'M10.5 7.5v6M7.5 10.5h6'],
+  'zoom-out': ['M10.5 3.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM15.5 15.5l5 5', 'M7.5 10.5h6'],
+  fit: ['M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5', 'M9 9h6v6H9z'],
+  close: ['M6 6l12 12', 'M18 6L6 18'],
 } as const;
 
 export type IconName = keyof typeof paths;

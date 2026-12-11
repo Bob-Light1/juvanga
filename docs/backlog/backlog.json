@@ -1328,7 +1328,7 @@
       "title": "Make the home page convince within five seconds",
       "role": "Frontend/design",
       "priority": "P1",
-      "status": "in_review",
+      "status": "done",
       "updated_at": "2026-12-11",
       "owner": "Claude",
       "branch": "feat/JUV-120-home-page",

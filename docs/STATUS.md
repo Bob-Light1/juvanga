@@ -1,6 +1,6 @@
 # Current status — Juvanga
 
-Updated on 2026-12-11. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course published (DEC-18); frontend plan JUV-118–122 approved, JUV-118 and JUV-119 done, JUV-120 in review; JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
+Updated on 2026-12-11. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course published (DEC-18); frontend plan JUV-118–122 approved, JUV-118–120 done; JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
 
 ## Stable decisions
 
@@ -12,7 +12,7 @@ PR #9 (JUV-117, N0 publication) is merged; `22d97b5` passed CI and was verified 
 
 ## Current work and evidence
 
-**JUV-120** — owner: Claude; branch: `feat/JUV-120-home-page`; date: 2026-12-11; status: `in_review`. Home page: hero facts computed from the course, consented resume row, lesson 3 before/after, lesson 6 demo playing in view, lesson 6 quiz as a challenge. Verify, 38 default and 33 reader scenarios passed. Owner review pending; not merged. [Evidence](delivery/VALIDATION-JUV-120.md).
+**JUV-120** — owner: Claude; branch: `feat/JUV-120-home-page`; date: 2026-12-11; status: `done`. Home page: hero facts computed from the course, consented resume row, lesson 3 before/after, lesson 6 demo playing in view, lesson 6 quiz as a challenge. Verify, 38 default and 33 reader scenarios passed. Owner-approved and merged into `main`; the live check is recorded with JUV-121. [Evidence](delivery/VALIDATION-JUV-120.md).
 
 **JUV-118/119** (Claude, 2026-12-11, `done`, merged): dark scheme, transitions, learner scenes; consented lessons read and study days ([DEC-19](product/DECISIONS.md#dec-19-consented-local-reading-history--2026-12-10)). Evidence: [JUV-118](delivery/VALIDATION-JUV-118.md), [JUV-119](delivery/VALIDATION-JUV-119.md).
 

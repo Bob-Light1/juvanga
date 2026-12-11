@@ -60,9 +60,13 @@ All commands ran on Node 24.22.3 (nvm).
   - at 360, 390 and 1280 px, in light and dark schemes, including the demo mid-play and the returning-learner hero;
   - captures for the owner are outside the repository.
 
+## Owner approval — 2026-12-11
+
+The owner replied "Validé, fais le merge puis le push" to the report, which listed the sections, the deviations, the font-swap finding and the test results, and gave the capture paths and the phone-preview steps. The ticket is `done` and was merged into `main` on the owner's instruction. This is an owner statement: the owner did not say which screens or devices they looked at.
+
 ## Not verified
 
-- **Owner review** of the new home page.
+- **Remote deployment:** checked after the merge and recorded with the next ticket in the [release record](../operations/M0-RELEASE.md).
 - **Not tested:**
   - physical devices, Safari/iOS and Firefox, and screen readers;
   - throttled CPU during autoplay;

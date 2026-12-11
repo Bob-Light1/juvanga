@@ -663,7 +663,7 @@ Evidence: docs/delivery/VALIDATION-JUV-119.md ; docs/sessions/2026-12-11-local-p
 
 ## JUV-120 — Make the home page convince within five seconds
 
-Milestone **M0** · Frontend/design · 2–3 person-days · status **in_review**
+Milestone **M0** · Frontend/design · 2–3 person-days · status **done**
 
 Dependencies: JUV-118, JUV-119.
 

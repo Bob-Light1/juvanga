@@ -59,7 +59,7 @@ Usage: `npm run next` for ready tasks; `npm run task -- JUV-101` for a ticket. S
 | [JUV-117](epics/public-learning.md#juv-117) | M0 | Plan and author the free N0 course on AI assistants | JUV-116 | done |
 | [JUV-118](epics/public-learning.md#juv-118) | M0 | Polish visuals with page transitions, dark mode and original illustrations | JUV-115, JUV-117 | done |
 | [JUV-119](epics/public-learning.md#juv-119) | M0 | Extend consented local progress with completed lessons and study days | JUV-110, JUV-118 | done |
-| [JUV-120](epics/public-learning.md#juv-120) | M0 | Make the home page convince within five seconds | JUV-118, JUV-119 | in_review |
+| [JUV-120](epics/public-learning.md#juv-120) | M0 | Make the home page convince within five seconds | JUV-118, JUV-119 | done |
 | [JUV-121](epics/public-learning.md#juv-121) | M0 | Help learners share their progress and come back | JUV-119 | todo |
 | [JUV-122](epics/public-learning.md#juv-122) | M0 | Add a lazily loaded Rive brand animation with an SVG fallback | JUV-118 | todo |
 | [JUV-201](epics/identity-platform.md#juv-201) | M1 | Initialize PostgreSQL, migrations and local environment | JUV-006 | done |

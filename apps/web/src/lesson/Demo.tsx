@@ -57,7 +57,7 @@ export function demoFrames(steps: DemoStep[], reduced: boolean): Frame[] {
 }
 
 // Splits a message into plain runs and marked quotes; `shown` marks are highlighted, `active` pulses.
-function Marked({ text, marks = [], shown, active }: { text: string; marks?: Mark[]; shown: number; active: number }) {
+export function Marked({ text, marks = [], shown, active }: { text: string; marks?: Mark[]; shown: number; active: number }) {
   const spans = marks.map((mark, index) => ({ index, start: text.indexOf(mark.quote), mark }))
     .filter(span => span.start >= 0).sort((a, b) => a.start - b.start);
   const parts: ReactNode[] = [];
@@ -76,7 +76,7 @@ function Marked({ text, marks = [], shown, active }: { text: string; marks?: Mar
   return <>{parts}</>;
 }
 
-function Notes({ marks = [], shown, active }: { marks?: Mark[]; shown: number; active: number }) {
+export function Notes({ marks = [], shown, active }: { marks?: Mark[]; shown: number; active: number }) {
   if (!shown) return null;
   return <ol className="demo-notes">{marks.slice(0, shown).map((mark, index) => <li key={index} className={`demo-note demo-note-${mark.tone}${index === active ? ' is-active' : ''}`}>
     <span className="demo-note-n" aria-hidden="true">{index + 1}</span><span>{mark.note}</span>
@@ -97,11 +97,15 @@ function highlightSource(text: string, quotes: { quote: string; tone: string; ac
   return parts;
 }
 
-export function Demo({ block }: { block: DemoBlock }) {
+// `autoplay` (home page only, JUV-120): the transcript is shown open, the film starts once when the demo
+// comes into view, and never with reduced motion. Its controls, screen and composer keep a fixed size,
+// so playing never moves the page.
+export function Demo({ block, autoplay = false }: { block: DemoBlock; autoplay?: boolean }) {
   const hydrated = useHydrated();
   const figure = useRef<HTMLElement>(null);
   const screen = useRef<HTMLDivElement>(null);
   const transcript = useRef<HTMLDetailsElement>(null);
+  const touched = useRef(false);
   const [reduced, setReduced] = useState(false);
   const [index, setIndex] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
@@ -120,8 +124,22 @@ export function Demo({ block }: { block: DemoBlock }) {
   }, [index, paused, frames]);
   // Follow the conversation inside the demo's own screen; the page itself never scrolls.
   useEffect(() => { if (frame && screen.current) screen.current.scrollTop = screen.current.scrollHeight; }, [frame]);
+  useEffect(() => {
+    const target = figure.current;
+    if (!autoplay || !target || typeof IntersectionObserver === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      if (touched.current) return;
+      setReduced(false); setPaused(false); setIndex(0);
+    }, { threshold: 0.4 });
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [autoplay]);
 
   function play() {
+    touched.current = true;
     setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     setPaused(false);
     setIndex(0);
@@ -129,6 +147,7 @@ export function Demo({ block }: { block: DemoBlock }) {
     figure.current?.scrollIntoView({ block: 'nearest' });
   }
   function stop() {
+    touched.current = true;
     setIndex(null); setPaused(false); setPlayed(true);
     if (transcript.current) transcript.current.open = true;
   }
@@ -156,10 +175,53 @@ export function Demo({ block }: { block: DemoBlock }) {
 
   const typing = frame && block.steps[frame.step].kind === 'user' && (frame.phase === 'attach' || frame.phase === 'type') ? block.steps[frame.step] as Extract<DemoStep, { kind: 'user' }> : null;
 
-  return <figure ref={figure} className="demo" id={`block-${block.id}`} data-playing={frame ? 'on' : undefined} aria-labelledby={`block-${block.id}-title`}>
+  const body = <div className="demo-body">
+    {sources.length > 0 && <div className="demo-sources">{sources.map(({ step, i }) => step.kind === 'source' && <div key={i} className="demo-source">
+      <p className="demo-source-label">{step.label}</p><p className="demo-text">{highlightSource(step.text, sourceQuotes)}</p>
+    </div>)}</div>}
+    <div className="demo-phone">
+      {/* On the home page the screen scrolls inside a fixed height, so keyboard users can focus it. */}
+      <div ref={screen} className="demo-screen" aria-busy={frame ? true : undefined}
+        {...(autoplay ? { tabIndex: 0, role: 'region', 'aria-labelledby': `block-${block.id}-title` } : {})}>
+        <ol className="demo-chat">{block.steps.map((step, i) => {
+          const current = state(i);
+          if (!current.visible || step.kind === 'source') return null;
+          if (frame && step.kind !== 'new-chat' && i < lastReset) return null;
+          if (step.kind === 'new-chat') return <li key={i} className="demo-new-chat"><span>{copy.demoNewChat}</span></li>;
+          if (step.kind === 'note') return <li key={i} className="demo-callout"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" /><path d="M12 11v6M12 7.5v.5" /></svg><span>{step.text}</span></li>;
+          if (step.kind === 'user') {
+            if (!current.complete && (current.phase === 'attach' || current.phase === 'type')) return null;
+            const shown = marksShown(i, step.marks?.length ?? 0);
+            return <li key={i} className={`demo-message demo-user${step.draft ? ' demo-draft' : ''}`}>
+              <p className="demo-speaker">{step.draft ? copy.demoDraft : copy.demoYou}</p>
+              {step.attachments && <ul className="demo-attachments">{step.attachments.map(name => <li key={name} className="demo-file"><FileIcon />{name}</li>)}</ul>}
+              <p className="demo-bubble demo-text"><Marked text={step.text} marks={step.marks} shown={shown} active={activeMark(i)} /></p>
+              <Notes marks={step.marks} shown={shown} active={activeMark(i)} />
+            </li>;
+          }
+          const shown = marksShown(i, step.marks?.length ?? 0);
+          return <li key={i} className={`demo-message demo-assistant${step.second ? ' demo-second' : ''}`}>
+            <p className="demo-speaker">{step.second ? copy.demoSecond : copy.demoAssistant}</p>
+            {!current.complete && current.phase === 'think'
+              ? <p className="demo-bubble demo-thinking"><span className="visually-hidden">{copy.demoThinking}</span><span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" /></p>
+              : <p className="demo-bubble demo-text">{!current.complete && current.phase === 'stream' ? words(step.text).slice(0, current.n).join('') : <Marked text={step.text} marks={step.marks} shown={shown} active={activeMark(i)} />}</p>}
+            <Notes marks={step.marks} shown={shown} active={activeMark(i)} />
+          </li>;
+        })}</ol>
+      </div>
+      <div className="demo-composer" aria-hidden="true">
+        {typing?.attachments && <span className="demo-attachments">{typing.attachments.map(name => <span key={name} className="demo-file"><FileIcon />{name}</span>)}</span>}
+        <span className={`demo-input${typing && frame?.phase === 'type' ? ' is-typing' : ''}`}><span className="demo-typed">{typing && frame?.phase === 'type' ? typing.text.slice(0, frame.n) : copy.demoComposer}</span></span>
+        <span className="demo-send" />
+      </div>
+    </div>
+  </div>;
+
+  return <figure ref={figure} className="demo" id={`block-${block.id}`} data-playing={frame ? 'on' : undefined} data-autoplay={autoplay || undefined} aria-labelledby={`block-${block.id}-title`}>
     <p className="demo-title" id={`block-${block.id}-title`}><span className="demo-eyebrow">{copy.demoEyebrow}</span>{block.title}</p>
     <div className="demo-actions">
-      {hydrated && <div className="demo-controls">
+      {/* With autoplay the controls row is reserved before hydration, so the buttons appear without a shift. */}
+      {(hydrated || autoplay) && <div className="demo-controls">{hydrated && <>
         {frame
           ? <button type="button" className="demo-button" onClick={() => setPaused(!paused)}>
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">{paused ? <path d="M8 5.5v13l10.5-6.5z" /> : <path d="M7 6h3v12H7zM14 6h3v12h-3z" />}</svg>
@@ -168,52 +230,14 @@ export function Demo({ block }: { block: DemoBlock }) {
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" /></svg>
             {played ? copy.demoReplay : copy.demoPlay.replace('{seconds}', String(seconds))}</button>}
         {frame && <button type="button" className="link-button" onClick={stop}>{copy.demoShowAll}</button>}
-      </div>}
-      <details ref={transcript} className="demo-transcript">
+      </>}</div>}
+      {autoplay ? body : <details ref={transcript} className="demo-transcript">
         <summary className="demo-button demo-button-read">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 7h14M5 12h14M5 17h9" /></svg>
           <span className="more-closed">{copy.demoShow}</span><span className="more-opened">{copy.demoHide}</span>
         </summary>
-        <div className="demo-body">
-          {sources.length > 0 && <div className="demo-sources">{sources.map(({ step, i }) => step.kind === 'source' && <div key={i} className="demo-source">
-            <p className="demo-source-label">{step.label}</p><p className="demo-text">{highlightSource(step.text, sourceQuotes)}</p>
-          </div>)}</div>}
-          <div className="demo-phone">
-            <div ref={screen} className="demo-screen" aria-busy={frame ? true : undefined}>
-              <ol className="demo-chat">{block.steps.map((step, i) => {
-                const current = state(i);
-                if (!current.visible || step.kind === 'source') return null;
-                if (frame && step.kind !== 'new-chat' && i < lastReset) return null;
-                if (step.kind === 'new-chat') return <li key={i} className="demo-new-chat"><span>{copy.demoNewChat}</span></li>;
-                if (step.kind === 'note') return <li key={i} className="demo-callout"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" /><path d="M12 11v6M12 7.5v.5" /></svg><span>{step.text}</span></li>;
-                if (step.kind === 'user') {
-                  if (!current.complete && (current.phase === 'attach' || current.phase === 'type')) return null;
-                  const shown = marksShown(i, step.marks?.length ?? 0);
-                  return <li key={i} className={`demo-message demo-user${step.draft ? ' demo-draft' : ''}`}>
-                    <p className="demo-speaker">{step.draft ? copy.demoDraft : copy.demoYou}</p>
-                    {step.attachments && <ul className="demo-attachments">{step.attachments.map(name => <li key={name} className="demo-file"><FileIcon />{name}</li>)}</ul>}
-                    <p className="demo-bubble demo-text"><Marked text={step.text} marks={step.marks} shown={shown} active={activeMark(i)} /></p>
-                    <Notes marks={step.marks} shown={shown} active={activeMark(i)} />
-                  </li>;
-                }
-                const shown = marksShown(i, step.marks?.length ?? 0);
-                return <li key={i} className={`demo-message demo-assistant${step.second ? ' demo-second' : ''}`}>
-                  <p className="demo-speaker">{step.second ? copy.demoSecond : copy.demoAssistant}</p>
-                  {!current.complete && current.phase === 'think'
-                    ? <p className="demo-bubble demo-thinking"><span className="visually-hidden">{copy.demoThinking}</span><span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" /></p>
-                    : <p className="demo-bubble demo-text">{!current.complete && current.phase === 'stream' ? words(step.text).slice(0, current.n).join('') : <Marked text={step.text} marks={step.marks} shown={shown} active={activeMark(i)} />}</p>}
-                  <Notes marks={step.marks} shown={shown} active={activeMark(i)} />
-                </li>;
-              })}</ol>
-            </div>
-            <div className="demo-composer" aria-hidden="true">
-              {typing?.attachments && <span className="demo-attachments">{typing.attachments.map(name => <span key={name} className="demo-file"><FileIcon />{name}</span>)}</span>}
-              <span className={`demo-input${typing && frame?.phase === 'type' ? ' is-typing' : ''}`}>{typing && frame?.phase === 'type' ? typing.text.slice(0, frame.n) : copy.demoComposer}</span>
-              <span className="demo-send" />
-            </div>
-          </div>
-        </div>
-      </details>
+        {body}
+      </details>}
     </div>
   </figure>;
 }

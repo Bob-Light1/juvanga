@@ -772,7 +772,7 @@ Evidence: none — task not delivered.
 
 ## JUV-123 — Audit every control, keep demo phones at a fixed height and let learners zoom course images
 
-Milestone **M0** · Frontend/design · 2–3 person-days · status **in_review**
+Milestone **M0** · Frontend/design · 2–3 person-days · status **done**
 
 Dependencies: JUV-120.
 
@@ -811,7 +811,7 @@ Evidence: docs/delivery/VALIDATION-JUV-123.md ; docs/sessions/2026-12-11-buttons
 
 ## JUV-124 — Let learners choose an automatic, light or dark appearance
 
-Milestone **M0** · Frontend/design · 1–1 person-days · status **in_review**
+Milestone **M0** · Frontend/design · 1–1 person-days · status **done**
 
 Dependencies: JUV-118.
 

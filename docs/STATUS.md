@@ -1,6 +1,6 @@
 # Current status — Juvanga
 
-Updated on 2026-12-11. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course published (DEC-18); frontend plan JUV-118–122 approved, JUV-118–120 done; owner corrections JUV-123 and appearance choice JUV-124 in review; JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
+Updated on 2026-12-11. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course published (DEC-18); frontend plan JUV-118–122 approved, JUV-118–120 done; owner corrections JUV-123 and appearance choice JUV-124 done with owner approval; JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
 
 ## Stable decisions
 
@@ -12,9 +12,9 @@ PR #9 (JUV-117, N0 publication) is merged; `22d97b5` passed CI and was verified 
 
 ## Current work and evidence
 
-**JUV-123** — owner: Claude; branch: `feat/JUV-123-buttons-demo-phone`; date: 2026-12-11; status: `in_review`. Owner corrections: control audit of 26 pages; fixed-height demo phones scrolling inside ([ADR-016](architecture/decisions/016-living-lessons.md#decision) point 12); no browser tap highlight; full-screen zoom for course images. Verify, 51 default and 33 reader scenarios passed. [Evidence](delivery/VALIDATION-JUV-123.md).
+**JUV-123** — owner: Claude; branch: `feat/JUV-123-buttons-demo-phone`; date: 2026-12-11; status: `done` (owner approval, 2026-12-11). Owner corrections: control audit of 26 pages; fixed-height demo phones scrolling inside ([ADR-016](architecture/decisions/016-living-lessons.md#decision) point 12); no browser tap highlight; full-screen zoom for course images. Verify, 51 default and 33 reader scenarios passed. [Evidence](delivery/VALIDATION-JUV-123.md).
 
-**JUV-124** — owner: Claude; branch: `feat/JUV-124-theme-switch`, stacked on JUV-123 (merge after it); date: 2026-12-11; status: `in_review`. Owner-requested "Automatique / Clair / Sombre" footer switch, applied before first paint; privacy and help text updated ([DEC-20](product/DECISIONS.md#dec-20-appearance-choice-stored-on-the-device--2026-12-11), [ADR-018](architecture/decisions/018-appearance-choice.md)). Verify, reader and affected default specs passed; `fonts.spec` 360 px CLS now also fails on JUV-123's commit. [Evidence](delivery/VALIDATION-JUV-124.md).
+**JUV-124** — owner: Claude; branch: `feat/JUV-124-theme-switch`; date: 2026-12-11; status: `done` (owner approval, 2026-12-11). Owner-requested icon "Automatique / Clair / Sombre" footer switch, applied before first paint; privacy and help text updated ([DEC-20](product/DECISIONS.md#dec-20-appearance-choice-stored-on-the-device--2026-12-11), [ADR-018](architecture/decisions/018-appearance-choice.md)). Verify, reader and affected default specs passed; `fonts.spec` 360 px CLS now also fails on JUV-123's commit. [Evidence](delivery/VALIDATION-JUV-124.md).
 
 **JUV-118–120** (Claude, 2026-12-11, `done`, live): dark scheme, transitions, learner scenes; consented lessons read and study days ([DEC-19](product/DECISIONS.md#dec-19-consented-local-reading-history--2026-12-10)); home page with facts, resume, before/after, demo and challenge. Evidence: [JUV-118](delivery/VALIDATION-JUV-118.md), [JUV-119](delivery/VALIDATION-JUV-119.md), [JUV-120](delivery/VALIDATION-JUV-120.md).
 

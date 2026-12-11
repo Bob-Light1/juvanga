@@ -312,6 +312,25 @@ test('the N0 draft uses schema 3, eight lessons and no raster diagram', () => {
   assert.ok(images.every(image => image.display !== 'auto'));
 });
 
+// JUV-127 (DEC-21, D6): version 2 is a draft beside version 1; it keeps every identifier and stays unpublished.
+test('the N0 version 2 draft keeps version 1 identifiers and stays out of the public inventory', () => {
+  const read = file => CourseSchema.parse(JSON.parse(fs.readFileSync(new URL(`../content/drafts/premiers-pas-ia/${file}`, import.meta.url), 'utf8')));
+  const [first, second] = [read('v1.json'), read('v2.json')];
+  assert.equal(second.version, 2);
+  assert.equal(second.status, 'review');
+  assert.equal(second.review, null);
+  assert.equal(second.publishedAt, null);
+  const ids = course => course.modules.flatMap(module => module.lessons.map(lesson => [lesson.id, lesson.exercise.id, lesson.exercise.version,
+    lesson.exercise.rubric.id, lesson.exercise.rubric.version, lesson.exercise.rubric.criteria.map(criterion => criterion.id)]));
+  assert.deepEqual(ids(second), ids(first));
+  // Exercises are unchanged, so their versions stay at 1.
+  const exercises = course => course.modules.flatMap(module => module.lessons.map(lesson => lesson.exercise));
+  assert.deepEqual(exercises(second), exercises(first));
+  const catalogue = JSON.parse(fs.readFileSync(new URL('../content/public/catalogue.json', import.meta.url), 'utf8'));
+  assert.equal(catalogue.courses.some(course => course.id === 'premiers-pas-ia' && course.version === 2), false);
+  assert.equal(fs.existsSync(new URL('../content/public/premiers-pas-ia/v2.json', import.meta.url)), false);
+});
+
 test('demos accept exact marks only and require schema 3', () => {
   const demo = () => ({ type: 'demo', id: 'fixture-demo', title: 'Démo', steps: [
     { kind: 'source', label: 'La note', text: 'Réunion jeudi à 15 h.' },

@@ -108,6 +108,11 @@ For JUV-117 (owner feedback). These are search-engine summaries only, read on 20
   - Practitioner sources ([SHRM](https://shrm.org/hr-today/news/hr-magazine/0516/Pages/0516-microlearning.aspx), [ALA](https://www.journals.ala.org/index.php/ltr/article/download/7821/10895)) recommend short lessons, retrieval practice and immediate feedback.
   - Vendor completion-rate figures (80% versus 20%) could not be traced to primary studies and are not used.
 
+## JUV-118 view transition references — 2026-12-10
+
+- React Router's guide `node_modules/react-router/docs/how-to/view-transitions.md`, in the installed version 8.5.1, recommends React's `<ViewTransition>` (React 19.3 or later) and deprecates the router's `viewTransition` prop. It notes that Back/Forward may not animate, and that browsers without support navigate normally.
+- The `ViewTransition` export was checked in the installed `react` 19.3.1 and `@types/react` 19.3.0.
+
 ## Order of authority
 
 Current user instruction → explicit project decisions → source requirements not superseded → documented assumptions. Resolve and trace significant contradictions; ADRs do not cancel financial requirements for technical convenience.

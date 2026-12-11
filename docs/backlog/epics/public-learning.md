@@ -436,7 +436,7 @@ Owner: Claude ; branch: docs/JUV-113-acceptance-artifact.
 
 Evidence: docs/reviews/M0-ACCEPTANCE.md ; docs/sessions/2026-11-07-acceptance-preparation.md ; docs/sessions/2026-11-26-course-publication.md ; docs/operations/M0-RELEASE.md#acceptance-candidate-deployment-evidence--2026-11-27 ; docs/sessions/2026-11-27-acceptance-artifact.md.
 
-Blocker: DEC-15 (2026-11-27): acceptance now waits for the new N0 course (JUV-117) instead of testing meeting-notes-action-plan. The 5e80fcc candidate evidence is history. Five consenting real testers, a facilitator and participant-record retention are still needed; no observations exist.
+Blocker: DEC-15 (2026-11-27): acceptance uses the N0 course, live since 2026-12-04 (main 22d97b5, DEC-18). The 5e80fcc candidate evidence is history. Five consenting real testers, a facilitator and participant-record retention are still needed; no observations exist.
 
 ---
 
@@ -551,7 +551,7 @@ Evidence: docs/product/OFFERS.md ; docs/sessions/2026-11-27-launch-offer.md.
 
 ## JUV-117 — Plan and author the free N0 course on AI assistants
 
-Milestone **M0** · Education/product · 5–10 person-days · status **in_progress**
+Milestone **M0** · Education/product · 5–10 person-days · status **done**
 
 Dependencies: JUV-116.
 
@@ -582,3 +582,186 @@ References: [docs/product/N0-COURSE.md](../../../docs/product/N0-COURSE.md) ; [d
 Owner: Claude ; branch: feat/JUV-117-n0-course.
 
 Evidence: docs/delivery/VALIDATION-JUV-117.md.
+
+---
+
+<a id="juv-118"></a>
+
+## JUV-118 — Polish visuals with page transitions, dark mode and original illustrations
+
+Milestone **M0** · Frontend/design · 2–3 person-days · status **done**
+
+Dependencies: JUV-115, JUV-117.
+
+### Work
+
+- Add same-document view transitions between public pages with a plain fallback
+- Add a dark color scheme through token variants and checked contrast pairs
+- Add pressed states and an optional haptic helper that respects reduced motion
+- Extract the learner drawing into reusable poses for not-found, offline, empty and course-end states
+- Refine the fluid heading scale, balanced titles and tabular numerals
+
+### Acceptance criteria
+
+- [ ] Palette, symbol and typefaces unchanged; dark pairs pass check:contrast; artwork is original and decorative
+- [ ] Pages render complete without JavaScript and without view-transition support
+- [ ] Reduced motion removes transitions, pressed scaling and haptics
+- [ ] Initial-route JavaScript stays within the QUALITY.md budget at 360 px width
+
+### Verification
+
+- npm run verify; both browser suites sequentially in light, dark and reduced-motion modes; before/after phone screenshots reviewed by the owner
+
+Requirements: USR-04, USR-05, USR-07.
+
+References: [docs/design/BRAND.md](../../../docs/design/BRAND.md) ; [docs/design/MOTION.md](../../../docs/design/MOTION.md) ; [docs/design/UX.md](../../../docs/design/UX.md) ; [docs/delivery/QUALITY.md](../../../docs/delivery/QUALITY.md).
+
+Owner: Claude ; branch: feat/JUV-118-visual-polish.
+
+Evidence: docs/delivery/VALIDATION-JUV-118.md ; docs/sessions/2026-12-10-visual-polish.md.
+
+---
+
+<a id="juv-119"></a>
+
+## JUV-119 — Extend consented local progress with completed lessons and study days
+
+Milestone **M0** · Frontend/design · 2–3 person-days · status **todo**
+
+Dependencies: JUV-110, JUV-118.
+
+### Work
+
+- Record the decision and amend ADR-012 and UX.md before changing storage
+- Migrate the local record to schema 2 with capped completed lessons and Africa/Douala study days
+- Mark a lesson complete when its end is reached or the learner moves on, only with consent
+- Show a course sun, study days and remaining minutes on the course, lesson and resume pages
+- Close each lesson with what the learner can now do
+
+### Acceptance criteria
+
+- [ ] No personal data or deliverable is stored; refusal and erase behave as before
+- [ ] Version 1 records migrate; corrupt, incompatible and unavailable storage stay handled
+- [ ] Study days are cumulative and never framed as a lost streak
+- [ ] Progress visuals have text equivalents and reduced-motion equivalents
+
+### Verification
+
+- npm run verify including progress unit tests; browser progress scenarios; both browser suites sequentially
+
+Requirements: DATA-07, USR-04, USR-07.
+
+References: [docs/architecture/decisions/012-local-progress.md](../../../docs/architecture/decisions/012-local-progress.md) ; [docs/design/UX.md](../../../docs/design/UX.md) ; [docs/product/DECISIONS.md](../../../docs/product/DECISIONS.md).
+
+Owner: Claude ; branch: —.
+
+Evidence: none — task not delivered.
+
+---
+
+<a id="juv-120"></a>
+
+## JUV-120 — Make the home page convince within five seconds
+
+Milestone **M0** · Frontend/design · 2–3 person-days · status **todo**
+
+Dependencies: JUV-118, JUV-119.
+
+### Work
+
+- Add a before/after comparison of a real administrative e-mail improved with an AI assistant
+- Play a short scripted demo when it enters the view, with pause and replay
+- Add a thirty-second challenge that reuses the quiz component
+- Show facts derived from the published course and a resume banner for returning learners
+
+### Acceptance criteria
+
+- [ ] Every claim is true and derived from content; no invented counter or testimonial
+- [ ] Both versions and the demo transcript are readable without JavaScript and in reduced motion
+- [ ] The resume banner causes no layout shift and appears only with consented progress
+- [ ] Home route budget, CLS and accessibility checks still pass
+
+### Verification
+
+- npm run verify; browser home scenarios in normal and reduced-motion modes; owner screenshot review
+
+Requirements: USR-04, USR-07, USR-08.
+
+References: [docs/design/UX.md](../../../docs/design/UX.md) ; [docs/design/MOTION.md](../../../docs/design/MOTION.md) ; [docs/product/DECISIONS.md](../../../docs/product/DECISIONS.md).
+
+Owner: Claude ; branch: —.
+
+Evidence: none — task not delivered.
+
+---
+
+<a id="juv-121"></a>
+
+## JUV-121 — Help learners share their progress and come back
+
+Milestone **M0** · Frontend/design · 2–4 person-days · status **todo**
+
+Dependencies: JUV-119.
+
+### Work
+
+- Generate a local completion attestation image once every lesson is complete, without storing the name
+- Offer native or WhatsApp sharing at lesson end, course end and on the attestation
+- Offer a local calendar reminder for the next lesson in Africa/Douala
+- Offer a dismissible install invitation after the second completed lesson
+- Generate Open Graph images at build time
+
+### Acceptance criteria
+
+- [ ] The attestation states course completion, never mastery or certification
+- [ ] Nothing is sent to a server; the typed name never enters storage
+- [ ] No blocking prompt, notification or sound; every invitation can be dismissed
+- [ ] Build-only dependencies stay out of the shipped bundle
+
+### Verification
+
+- npm run verify; browser scenarios for attestation, share fallback, calendar file and install card
+
+Requirements: USR-04, USR-08, DATA-07.
+
+References: [docs/design/BRAND.md](../../../docs/design/BRAND.md) ; [docs/architecture/decisions/013-public-offline.md](../../../docs/architecture/decisions/013-public-offline.md).
+
+Owner: Claude ; branch: —.
+
+Evidence: none — task not delivered.
+
+---
+
+<a id="juv-122"></a>
+
+## JUV-122 — Add a lazily loaded Rive brand animation with an SVG fallback
+
+Milestone **M0** · Frontend/design · 2–3 person-days · status **todo**
+
+Dependencies: JUV-118.
+
+### Work
+
+- Write ADR-017 covering alternatives, the wasm-unsafe-eval CSP change, budget, offline and rollback
+- Self-host a pinned Rive runtime and load it after idle only when motion, data and network allow
+- Keep the prerendered SVG learner as the fallback and report initial and deferred JavaScript separately
+- Specify the animation asset for the owner, who authors or commissions it in the Rive editor
+
+### Acceptance criteria
+
+- [ ] Initial-route JavaScript stays within budget; Rive never loads in reduced motion or Save-Data mode
+- [ ] Any load failure keeps the SVG without a visible error
+- [ ] The logo symbol is never animated in a loop; the asset licence is recorded
+- [ ] CSP change is documented in SECURITY.md and covered by tests
+
+### Verification
+
+- npm run verify; browser scenarios with the runtime blocked and allowed; budget report
+
+Requirements: USR-04, USR-07, SEC-05.
+
+References: [docs/design/MOTION.md](../../../docs/design/MOTION.md) ; [docs/architecture/SECURITY.md](../../../docs/architecture/SECURITY.md) ; [docs/delivery/QUALITY.md](../../../docs/delivery/QUALITY.md).
+
+Owner: Claude ; branch: —.
+
+Evidence: none — task not delivered.

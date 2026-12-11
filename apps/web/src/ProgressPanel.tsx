@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { ActionLink, Button, More } from './components/ui';
 import { Icon } from './components/icons';
+import { LearnerScene } from './components/illustrations';
 import { findReadingLesson, lessonPath, type ReadingCourse } from './content/reader.ts';
 import { formatDateTime, messages } from './i18n/index.ts';
 import { progressStore, useProgress } from './progress/use-progress.ts';
@@ -37,7 +38,7 @@ export function ProgressPage({ courses }: { courses: ReadingCourse[] }) {
   return <div className="page-intro progress-page"><Icon name="progress" size={48} className="page-icon" /><h1>{copy.title}</h1><p className="intro">{copy.description}</p>
     <ProgressControls />
     {state.status === 'enabled' && <section aria-labelledby="saved-reading-title"><h2 id="saved-reading-title">{copy.savedTitle}</h2>
-      {!saved ? <p>{copy.empty}</p> : found ? <>
+      {!saved ? <div className="state-scene state-scene-inline"><LearnerScene pose="notebook" size={128} /><p>{copy.empty}</p></div> : found ? <>
         <p>{found.course.title}</p><h3>{found.lesson.title}</h3><p>{copy.savedAt} <time dateTime={saved.updatedAt}>{formatDateTime(saved.updatedAt)}</time></p>
         <ActionLink internal href={lessonPath(found.course, found.lesson)}>{copy.resume}</ActionLink>
       </> : <p role="status">{copy.missingVersion}</p>}

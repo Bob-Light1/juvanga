@@ -101,6 +101,22 @@ Read-only checks from this workstation on 2026-11-27 around 07:57Z, against a lo
 
 Local `npm run verify` on the same tree passed (95 tests). Not verified: provider deployment ID, real devices, non-Chromium browsers, screen readers, installed-client update and real testers. Any later merge to `main` replaces this artifact; record the new commit and cache before observing a session.
 
+## N0 course deployment evidence — 2026-12-04
+
+This supersedes the `5e80fcc` state above. PR #9 (JUV-117, publication decided in [DEC-18](../product/DECISIONS.md#dec-18-n0-publication-and-withdrawal--2026-12-04)) was merged; `main` is `22d97b5`, whose tree equals `724bcd6`. GitHub reported `verify`, `database` and Cloudflare Pages as successful (read through the public API; no account access).
+
+Read-only checks from this workstation on 2026-12-04, against a local Node 24 build of the identical tree:
+
+- All 73 served public files matched by SHA-256; HTML pages were fetched by their extensionless route. `_headers` is not served. PWA cache `juvanga-public-966e051f988bceb15988` is live, and the worker activated at scope `/`.
+- The catalogue lists only `premiers-pas-ia`. `/courses/meeting-notes-action-plan` returned 404.
+- Headless Chrome at 360 px, with no console error:
+  - the course page loaded;
+  - a lesson demo was folded at 226 px, then played on request;
+  - a requested screenshot loaded from `/media/`;
+  - the N1 link and "Revenir à ma lecture" returned to the same scroll position (3976 px).
+
+Not verified: provider deployment ID, real devices after deployment, screen readers and real testers. Any later merge to `main` replaces this artifact.
+
 ## Official-release entry checklist (not executed)
 
 1. Complete JUV-111 and JUV-113; record the five real consenting tester sessions, resolved defects and named acceptance review. Select the actual accepted course and code versions. Do not use synthetic reader fixtures in a deployment.

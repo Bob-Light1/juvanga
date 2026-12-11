@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { ActionLink, Button, More } from './components/ui';
 import { Icon } from './components/icons';
+import { haptic, haptics } from './components/haptic';
 import { CourseEnd, LessonBlocks } from './LessonReader';
 import { lessonPath, readingLessons, type ReadingCourse, type ReadingLesson } from './content/reader.ts';
 import { offerFor } from './content/offers.ts';
@@ -74,6 +75,7 @@ export function ExercisePage({ course, lesson, exercise }: { course: ReadingCour
           const next = new Set(checked);
           if (event.target.checked) next.add(criterion.id); else next.delete(criterion.id);
           setChecked(next); setReset(false);
+          if (feedback !== 'declared' && selfAssessmentState(exercise.rubric.criteria, next) === 'declared') haptic(haptics.complete);
         }} />
         <span>{criterion.description}{criterion.critical && <strong className="criterion-critical">{copy.critical}</strong>}</span>
       </label>)}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { ContentBlock } from '../content/schema.ts';
 import { Icon } from '../components/icons';
+import { haptic, haptics } from '../components/haptic';
 import { messages } from '../i18n/index.ts';
 
 type QuizBlock = Extract<ContentBlock, { type: 'quiz' }>;
@@ -22,7 +23,12 @@ export function Quiz({ block }: { block: QuizBlock }) {
         <legend>{item.text}</legend>
         <div className="quiz-options">{block.options.map((option, index) => <label key={option} className="quiz-option">
           <input type="radio" name={`${block.id}-${item.id}`} value={index} checked={chosen === index}
-            onChange={() => setAnswers({ ...answers, [item.id]: index })} />
+            onChange={() => {
+              const next = { ...answers, [item.id]: index };
+              setAnswers(next);
+              if (index !== item.answer) return;
+              haptic(block.items.every(other => next[other.id] === other.answer) && block.items.length > 1 ? haptics.complete : haptics.success);
+            }} />
           <span>{option}</span>
         </label>)}</div>
         <p className="quiz-feedback" aria-live="polite">{chosen === undefined ? '' : correct

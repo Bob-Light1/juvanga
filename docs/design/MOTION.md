@@ -24,4 +24,13 @@ Living lessons ([ADR-016](../architecture/decisions/016-living-lessons.md), owne
 - ~~On request, "Voir l’animation" spotlights one diagram part at a time.~~ Superseded on 2026-12-03 by demos: on request, a scripted conversation types, streams, highlights errors in the answer and the source, and clears on a new chat (typing ≈35 ms per chunk, streaming ≈55 ms, notes held 1.4–4.5 s by length). New messages rise in (260 ms) and the active mark flashes twice. Reduced motion skips typing, streaming and movement but keeps the order. Since 2026-12-04 a demo stays folded until the reader chooses to watch or to read it.
 - Reduced motion removes all of it.
 
+Visual polish (JUV-118, owner-approved plan, 2026-12-10):
+
+- Page changes use React's `<ViewTransition>` around the page content (React 19.3; React Router's own `viewTransition` prop is deprecated). Only the new page body animates: it fades in and rises 8 px in 200 ms (`--duration-normal`). The frame (header, footer, background), the phone tab bar and the old page switch at once. Focus and scroll move in a layout effect, before the browser captures the new page. Browsers without view transitions swap pages instantly, and browser Back/Forward does not animate.
+- Revised after the owner's phone review on 2026-12-11. The first version faded the old page out in 120 ms and let the browser morph the page snapshot. That snapshot sat wherever the reader had scrolled, so text slid across the screen, over the fixed tab bar, while both pages were half transparent. The phone tab bar now has its own `view-transition-name` (`juv-tabs`) so the incoming page is painted under it, as on the live page. Do not reintroduce an old-page or group animation on a scrolled page body.
+- Buttons, demo buttons and quiz options scale to 0.97 while pressed (120 ms).
+- Illustrated states (not-found, missing lesson, offline, empty catalogue, empty resume, course end) pop in once (500 ms). At the course end the learner raises her arms twice (640 ms) and four sparkles twinkle once in sequence. Nothing loops.
+- A short vibration (12 ms) confirms a right quiz answer; a completed quiz or a fully self-assessed exercise vibrates `[12, 70, 18]`. It only follows a learner gesture and never runs with reduced motion or without the Vibration API.
+- Reduced motion removes view-transition animations, the pressed scale, scene motion and vibration.
+
 Tests: normal and reduced modes; keyboard and focus changes; 360 px width; throttled CPU; interruption/resume; no unexpected content shift. Reference: https://motion.dev/docs/react-accessibility (consulted on 2026-11-06).

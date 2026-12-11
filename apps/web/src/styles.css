@@ -297,7 +297,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 
 .diagram { margin: var(--space-8) 0; padding: var(--space-6); background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
 .diagram-title { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; line-height: 1.2; margin: 0 0 var(--space-4); }
-.diagram-badge { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--color-gold); border: 2px solid var(--color-night); font-weight: 700; line-height: 1; }
+.diagram-badge { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--color-gold); color: var(--color-on-gold); border: 2px solid var(--color-night); font-weight: 700; line-height: 1; }
 .diagram ul, .diagram ol { list-style: none; margin: 0; padding: 0; }
 .diagram li { padding-block: 0; }
 .diagram-draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
@@ -313,7 +313,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .phone-input { fill: var(--color-white); stroke: var(--color-border); stroke-width: 2; }
 .phone-send { fill: var(--color-night); }
 .phone-marker circle { fill: var(--color-gold); stroke: var(--color-night); stroke-width: 2.5; }
-.phone-marker text { font: 700 17px var(--font-body); fill: var(--color-night); }
+.phone-marker text { font: 700 17px var(--font-body); fill: var(--color-on-gold); }
 .phone-marker { transform-box: fill-box; transform-origin: center; }
 .diagram-legend li, .diagram-checklist li { display: flex; gap: var(--space-3); align-items: flex-start; padding-block: var(--space-2); }
 .diagram-cards { display: grid; gap: var(--space-4); }
@@ -385,7 +385,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .lesson-next { flex: 1 1 100%; padding: var(--space-6); border-radius: var(--radius-lg); background: var(--color-white); border-left: 6px solid var(--color-gold); }
 .lesson-next .button { margin-top: var(--space-4); width: 100%; }
 .lesson-practice { background: var(--color-night); color: var(--color-sand); }
-.lesson-practice .button { background: var(--color-gold); color: var(--color-night); border-color: var(--color-gold); }
+.lesson-practice .button { background: var(--color-gold); color: var(--color-on-gold); border-color: var(--color-gold); }
 .lesson-practice-title { display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; margin: 0; }
 .lesson-practice .icon-line { stroke: var(--color-sand); }
 .offer-bridge { border: 2px dashed var(--color-gold); background: var(--color-white); }
@@ -394,9 +394,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .course-end { margin-block: var(--space-12); padding: var(--space-8); text-align: center; background: var(--color-night); color: var(--color-sand); border-radius: var(--radius-lg); }
 .course-end p { margin-inline: auto; }
 .course-end h2 { margin-top: var(--space-2); }
-.course-end .button { background: var(--color-gold); color: var(--color-night); border-color: var(--color-gold); }
-.course-end-sun { fill: var(--color-gold); stroke: var(--color-gold); stroke-width: 4; stroke-linecap: round; animation: juv-pop 500ms var(--ease-standard) backwards; }
-.course-end-sun path { transform-box: view-box; animation: juv-fade 400ms 200ms var(--ease-standard) backwards; }
+.course-end .button { background: var(--color-gold); color: var(--color-on-gold); border-color: var(--color-gold); }
 
 .button-stack { flex-direction: column; gap: var(--space-1); }
 .draft-actions { margin-top: var(--space-3); }
@@ -413,7 +411,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .offer-prices div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-6); padding-block: var(--space-3); border-bottom: 1px solid var(--color-border); }
 .offer-prices dd { margin: 0; font-weight: 700; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) {
-  .lesson-steps [data-state="current"], .quiz-feedback, .quiz-score-icon, .course-end-sun, .course-end-sun path, .assessment-celebrate { animation: none; }
+  .lesson-steps [data-state="current"], .quiz-feedback, .quiz-score-icon, .assessment-celebrate { animation: none; }
 }
 
 /* ADR-016 demos: a scripted conversation played like a short silent film (owner review, 2026-12-03). */
@@ -433,7 +431,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .demo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
 .demo-button { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: var(--space-2) var(--space-4); border: 2px solid var(--color-night); border-radius: 999px; background: var(--color-white); color: var(--color-night); font: inherit; font-weight: 700; cursor: pointer; }
 .demo-button svg { fill: currentColor; }
-.demo-button-play { background: var(--color-gold); }
+.demo-button-play { background: var(--color-gold); color: var(--color-on-gold); }
 .demo-sources { display: grid; gap: var(--space-3); margin-bottom: var(--space-4); }
 .demo-source { padding: var(--space-3) var(--space-4); border-left: 4px solid var(--color-gold); border-radius: var(--radius-sm); background: var(--color-sand); }
 .demo-source-label { margin: 0 0 var(--space-1); font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-muted); }
@@ -467,7 +465,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .demo-note-avoid { border-left-color: var(--color-danger); }
 .demo-note-good { border-left-color: var(--color-leaf); }
 .demo-note-n { flex: none; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--color-night); color: var(--color-white); font-size: .75rem; font-weight: 700; }
-.demo-callout { justify-self: center; display: flex; gap: var(--space-2); align-items: flex-start; max-width: 92%; padding: var(--space-3) var(--space-4); border-radius: 16px; background: var(--color-gold); color: var(--color-night); font-weight: 600; line-height: 1.4; }
+.demo-callout { justify-self: center; display: flex; gap: var(--space-2); align-items: flex-start; max-width: 92%; padding: var(--space-3) var(--space-4); border-radius: 16px; background: var(--color-gold); color: var(--color-on-gold); font-weight: 600; line-height: 1.4; }
 .demo-callout svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 .demo-new-chat { display: flex; align-items: center; gap: var(--space-3); color: var(--color-muted); font-size: .85rem; font-weight: 700; }
 .demo-new-chat::before, .demo-new-chat::after { content: ''; flex: 1; height: 2px; background: var(--color-border); opacity: .5; }
@@ -501,4 +499,73 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
   .demo-controls, .demo-composer, .demo-transcript > summary { display: none; }
   /* A folded demo still prints in full where the browser supports ::details-content. */
   .demo-transcript::details-content { content-visibility: visible; }
+}
+
+/* JUV-118 visual polish (owner-approved plan, 2026-12-10): page transitions, pressed states, typography,
+   illustrated states and the dark scheme. Motion uses transform and opacity; reduced motion removes it. */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+h3 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.65rem); }
+.lesson-step, .quiz-score, .offer-prices dd, .lesson-minutes { font-variant-numeric: tabular-nums; }
+.brand-link picture { display: contents; }
+.page-view { min-width: 0; }
+
+.button { transition: box-shadow var(--duration-fast), transform var(--duration-fast) var(--ease-standard); }
+.demo-button { transition: transform var(--duration-fast) var(--ease-standard); }
+.quiz-option { transition: border-color var(--duration-fast), background-color var(--duration-fast), transform var(--duration-fast) var(--ease-standard); }
+.button:active:not(:disabled, [aria-disabled="true"]), .demo-button:active, .quiz-option:active { transform: scale(.97); }
+
+/* Page changes (revised after the owner's phone review, 2026-12-11): only the new page body fades in.
+   The frame (header, footer, background) and the old body switch at once. The old body is hidden, not
+   moved: its snapshot sits wherever the reader had scrolled, so animating it slid text across the
+   screen, over the tab bar, while both pages were half transparent. */
+::view-transition-old(root), ::view-transition-old(.juv-page), ::view-transition-old(juv-tabs) { animation: none; opacity: 0; }
+::view-transition-new(root), ::view-transition-new(juv-tabs),
+::view-transition-group(root), ::view-transition-group(.juv-page), ::view-transition-group(juv-tabs) { animation: none; }
+::view-transition-new(.juv-page) { animation: juv-page-in var(--duration-normal) var(--ease-standard) both; }
+@keyframes juv-page-in { from { opacity: 0; transform: translateY(8px); } }
+/* The fixed phone tab bar gets its own layer, painted above the incoming page like in the live page. */
+@media (max-width: 700px) { .public-header .main-nav { view-transition-name: juv-tabs; } }
+
+/* Reserved image space reads as a soft card while the picture loads. */
+.lesson-image-auto img { background: color-mix(in srgb, var(--color-border) 18%, var(--color-white)); }
+
+.learner-scene { display: block; max-width: 100%; height: auto; }
+.state-scene > .learner-scene { margin-bottom: var(--space-2); }
+.state-scene-inline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6); }
+.state-scene-inline > .learner-scene { margin: 0; }
+.state-scene-inline p { margin: 0; flex: 1 1 16rem; }
+.scene-halo { fill: var(--color-white); }
+.learner-sleeve { fill: none; stroke: var(--color-night); stroke-width: 12; stroke-linecap: round; }
+.learner-arm { fill: none; stroke: var(--illustration-skin); stroke-width: 10; stroke-linecap: round; }
+.scene-sparkle { fill: var(--color-gold); }
+.scene-sparkle:nth-child(even) { fill: var(--color-dawn); }
+.scene-bubble circle:not(.scene-dot), .scene-cloud path:not(.scene-slash) { fill: var(--color-white); stroke: var(--color-night); stroke-width: 2.5; stroke-linejoin: round; }
+.scene-bubble path { fill: none; stroke: var(--color-night); stroke-width: 3; stroke-linecap: round; }
+.scene-dot { fill: var(--color-night); }
+.scene-slash { fill: none; stroke: var(--color-danger); stroke-width: 3; stroke-linecap: round; }
+.course-end-scene { margin: 0 auto var(--space-2); }
+/* On the course-end panel the halo becomes a ring of gold dots, like rays around the sun. */
+.course-end .scene-halo { fill: none; stroke: var(--color-gold); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 0.1 11; }
+@media (prefers-reduced-motion: no-preference) {
+  .learner-scene { animation: juv-pop 500ms var(--ease-standard) backwards; }
+  .learner-scene-celebrate .learner-arms { animation: juv-cheer 640ms 360ms var(--ease-standard) 2; }
+  .scene-sparkle { animation: juv-twinkle 900ms var(--ease-standard) backwards; }
+  .scene-sparkle:nth-child(2) { animation-delay: 180ms; }
+  .scene-sparkle:nth-child(3) { animation-delay: 360ms; }
+  .scene-sparkle:nth-child(4) { animation-delay: 540ms; }
+}
+@keyframes juv-cheer { 50% { transform: translateY(-5px); } }
+@keyframes juv-twinkle { 0% { opacity: 0; } 60% { opacity: 1; } 80% { opacity: .55; } 100% { opacity: 1; } }
+
+@media (prefers-color-scheme: dark) {
+  /* Night blocks would turn into glaring sand panels: they become raised surfaces with a gold edge. */
+  .notice, .lesson-practice, .course-end { background: var(--color-white); color: var(--color-night); box-shadow: inset 0 4px 0 var(--color-gold); }
+  .lesson-practice .icon-line { stroke: currentColor; }
+  .lesson-image img { filter: brightness(.9); }
+  .course-card:hover, .course-card:focus-within { box-shadow: 0 10px 28px rgb(0 0 0 / .35); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .button:active:not(:disabled, [aria-disabled="true"]), .demo-button:active, .quiz-option:active { transform: none; }
 }

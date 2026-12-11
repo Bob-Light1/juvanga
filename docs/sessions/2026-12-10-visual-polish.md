@@ -1,0 +1,26 @@
+# Handoff — 2026-12-10 — Claude
+
+- **Ticket, branch, commit:** JUV-118, `feat/JUV-118-visual-polish`, stacked on the unmerged `docs/JUV-117-closure`.
+- **Session objective:** Make the frontend more attractive and engaging. The owner approved a five-ticket plan:
+  - JUV-118: polish;
+  - JUV-119: local progress v2;
+  - JUV-120: home page;
+  - JUV-121: sharing and return;
+  - JUV-122: Rive animation.
+- **Owner choices, 2026-12-10:**
+  - Extend consented local storage to completed lessons and study days. This is still to be recorded as DEC-19 with an ADR-012 amendment in JUV-119.
+  - Keep Rive despite the `wasm-unsafe-eval` CSP change and its weight. This is still to be recorded as ADR-017 in JUV-122.
+  - Retention must stay honest: no fake counters or urgency, no streak-loss guilt, no notifications.
+- **Completed:** dark scheme, view transitions, learner scenes, pressed states, haptics and typography. See [evidence](../delivery/VALIDATION-JUV-118.md).
+- **Commands actually run, on Node 24:**
+  - `npm run verify` passed.
+  - `test:e2e` passed 31 scenarios, then `test:reader` passed 30.
+  - A pre-existing axe-timing flaky test is fixed.
+- **Not verified:** the owner screenshot review, physical devices, non-Chromium browsers and screen readers.
+- **New decisions:** none recorded yet. The dark scheme is documented in [BRAND.md](../design/BRAND.md#dark-scheme-and-illustrated-states--2026-12-10).
+- **Follow-up, 2026-12-11:** The owner's phone review found text and background moving during page changes. The cause was the view-transition snapshot sliding from the old scroll position over the tab bar. The fix and a regression test are in the [evidence](../delivery/VALIDATION-JUV-118.md#owner-phone-review-and-fix--2026-12-11). An audit of the rest of the ticket found no other defect. All suites passed again.
+- **Closure, 2026-12-11:** The owner approved the report and asked for a commit, a merge into `main` and a push. JUV-118 is `done`. The push redeploys the public technical site; check the live site before relying on it.
+- **Blockers, owner, next action:**
+  - JUV-122 needs a `.riv` file authored in the Rive editor (owner action).
+- **Conflict risks:** `styles.css`, `App.tsx` and `progress.ts` will change again in JUV-119 and JUV-120.
+- **Next task and first command:** JUV-119, `npm run --silent task -- JUV-119`.

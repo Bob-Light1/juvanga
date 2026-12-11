@@ -55,6 +55,14 @@ The project owner selected these JUV-115 options from a proposal sheet: home ill
 
 After reviewing the screenshots the same day, the owner asked for the loop in the first phone screen, a drawn character and a better menu, then selected from a second sheet: **character A**, a learner holding her notebook in front of the sun at the loop centre (rejected: B, a learner with a phone; C, the same learner in brand colors only), and **menu 1**, a bottom tab bar on phones (rejected: a "Menu" button; pill tabs under the logo). The character adds two illustration-only tones, `--illustration-skin` and `--illustration-hair` in `packages/design/tokens.css`, never used for interface text or controls. On phones, the loop sits between the title and the introduction with a side legend. The menu labels are shortened to "Accueil", "Parcours" and "Ma reprise", and wide screens keep the links at the top right.
 
+## Dark scheme and illustrated states — 2026-12-10
+
+The owner approved the JUV-118 plan on 2026-12-10. It adds a dark scheme and reuses the learner drawing in more states.
+
+- **Dark scheme:** it follows the device setting (`prefers-color-scheme`); there is no manual switch. The same roles keep their names with night and sand swapped: page `#0E1830`, raised surfaces `#1A2847`, text `#F4EBDB`, and lighter action, success, error, warning, muted and border tones. Gold is unchanged, and text on gold always uses `--color-on-gold` (night). Night panels (notice, practice call, course end) become raised surfaces with a gold top edge. Lesson screenshots are dimmed to 90% brightness. The header switches to the supplied `juvanga-lockup-dark.svg`. `npm run check:contrast` checks every pair in [contrast.json](../../packages/design/contrast.json) in both schemes.
+- **Illustrated states:** the learner from the loop is now [a reusable drawing](../../apps/web/src/components/illustrations.tsx) with four poses: notebook (empty resume), search with a question mark (not-found, missing lesson, empty catalogue), offline with a crossed cloud (offline page) and celebrate with raised arms and sparkles (course end). The drawings are decorative, contain no text and keep the approved tones.
+- Unchanged: the symbol, the light palette, the typefaces and the logo rules. The symbol is never animated.
+
 ## Tone
 
 One primary action per screen. Concrete verbs: “Resume the lesson”, “Submit my exercise”, “View my payment” (localized into French for launch). Explain the next step after an error. No false counters, fictional testimonials, autonomous-AI promises or misleading certificates.

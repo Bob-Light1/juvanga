@@ -41,6 +41,9 @@ test('step, compact progress, inline diagram, quiz feedback and up-next hook at 
   await expect(quiz.getByText('Tout est juste : 2 sur 2.')).toBeVisible();
 
   await expect(page.locator('.lesson-next')).toContainText('Accroche de la leçon 2.');
+  // Keyboard focus can scroll a later diagram into view; axe must measure its text at rest, not mid-entrance.
+  await page.evaluate(() => Promise.all(document.getAnimations()
+    .filter(animation => animation.timeline === document.timeline && animation.effect?.getComputedTiming().iterations !== Infinity).map(animation => animation.finished.catch(() => undefined))));
   expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(await page.evaluate(() => ({ local: localStorage.length, session: sessionStorage.length }))).toEqual({ local: 0, session: 0 });
@@ -92,6 +95,26 @@ test('a requested image retries by itself when the connection returns', async ({
   await page.evaluate(() => window.dispatchEvent(new Event('online')));
   await expect(figure.getByRole('status')).toHaveText('Image affichée.');
 });
+
+// JUV-118: a short vibration confirms a right answer; nothing vibrates on a wrong one or with reduced motion.
+for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+  test(`quiz haptics follow the learner's answers with ${reducedMotion} motion`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.addInitScript(() => {
+      const calls: unknown[] = [];
+      Object.assign(window, { vibrations: calls });
+      Object.defineProperty(navigator, 'vibrate', { configurable: true, value: (pattern: unknown) => { calls.push(pattern); return true; } });
+    });
+    await page.goto(lesson(1));
+    const quiz = page.locator('#block-reader-quiz');
+    await quiz.getByRole('group', { name: 'Faut-il inventer une date ?' }).getByLabel('Oui').check();
+    await quiz.getByRole('group', { name: 'Le responsable est-il connu ?' }).getByLabel('Oui').check();
+    await quiz.getByRole('group', { name: 'Faut-il inventer une date ?' }).getByLabel('Non').check();
+    await expect(quiz.getByText('Tout est juste : 2 sur 2.')).toBeVisible();
+    expect(await page.evaluate(() => (window as unknown as { vibrations: unknown[] }).vibrations))
+      .toEqual(reducedMotion === 'reduce' ? [] : [12, [12, 70, 18]]);
+  });
+}
 
 test('exercise shows its activity and links to the next lesson', async ({ page }) => {
   await page.goto(`${lesson(1)}/exercise`);

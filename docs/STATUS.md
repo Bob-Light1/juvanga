@@ -1,6 +1,6 @@
 # Current status — Juvanga
 
-Updated on 2026-12-04. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; launch offer redefined (DEC-15); N0 course published (DEC-18); JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
+Updated on 2026-12-11. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course published (DEC-18); frontend plan JUV-118–122 approved, JUV-118 done; JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
 
 ## Stable decisions
 
@@ -8,15 +8,17 @@ Juvanga; symbol B (J + sun); night/sand/gold; React/TypeScript/Vite/Motion. M0 i
 
 ## Repository
 
-PR #9 (JUV-117, N0 publication) is merged; `main` is `22d97b5`, its CI passed and the live site matches it ([evidence](operations/M0-RELEASE.md#n0-course-deployment-evidence--2026-12-04)). Use isolated Node 24/npm 11. Account email verification and active TOTP are recorded. Pages serves `main` with automatic deployments, so every merge to `main` republishes the public nonindexable technical site.
+PR #9 (JUV-117, N0 publication) is merged; `22d97b5` passed CI and was verified live ([evidence](operations/M0-RELEASE.md#n0-course-deployment-evidence--2026-12-04)). On 2026-12-11 JUV-118, with the JUV-117 closure commit beneath it, was merged into `main` locally and pushed; its CI run and automatic deployment were not verified when this file was written. Use isolated Node 24/npm 11. Account email verification and active TOTP are recorded. Pages serves `main` with automatic deployments, so every merge to `main` republishes the public nonindexable technical site.
 
 ## Current work and evidence
 
-**JUV-201** — owner: Codex; branch: `feat/JUV-201-local-database`; date: 2026-11-09; status: `done`. Local PostgreSQL 17, minimal profiles, explicit grants/forced RLS, fictional seed and pinned CLI; [ADR-014](architecture/decisions/014-local-database.md). Full verify passed (94 tests); both reset cycles passed 39 SQL assertions, no migration replay and actual anonymous API denial. Author technical review completed. [Evidence](delivery/VALIDATION-JUV-201.md). No hosted service or real account configured.
+**JUV-118** — owner: Claude; branch: `feat/JUV-118-visual-polish` (stacked on `docs/JUV-117-closure`); date: 2026-12-11; status: `done`. First of the owner-approved frontend plan (JUV-119 local progress v2, JUV-120 home, JUV-121 sharing, JUV-122 Rive). Dark scheme, view transitions, learner scenes, pressed states, haptics. The owner's phone review found text moving during page changes; fixed with a regression test; verify and both browser suites passed. Owner approved the report on 2026-12-11. [Evidence](delivery/VALIDATION-JUV-118.md).
+
+**JUV-201** (Codex, `done`): local PostgreSQL 17 with forced RLS and fictional seed; [ADR-014](architecture/decisions/014-local-database.md), [evidence](delivery/VALIDATION-JUV-201.md). No hosted service or real account configured.
 
 **JUV-111** — owner: Claude, at the owner's request; branch: `docs/JUV-111-closure`; date: 2026-11-21; status: `done`. Support contact, retention rule, operator and owner-validated Cloudflare notice are live on `260ddbf`. Main CI and [remote checks](operations/M0-RELEASE.md#corrected-notice-deployment-evidence--2026-11-21) passed. No precise provider log retention was found, and the notice says so. Not legal review. [Evidence](delivery/VALIDATION-JUV-111.md).
 
-**JUV-112** — owner: Codex; branch: `feat/JUV-112-public-offline-pwa`; date: 2026-11-07; status: `done`; commit: `9ae5e25`. Exact public snapshot, manifest, standalone offline fallback, explicit update, separate progress storage and reduced motion; [ADR-013](architecture/decisions/013-public-offline.md). Verify, 25 default and 17 synthetic-reader browser scenarios passed. Author technical/cache-boundary/visual review completed. [Evidence and measurements](delivery/VALIDATION-JUV-112.md), [handoff](sessions/2026-11-07-public-offline-pwa.md).
+**JUV-112** (Codex, `done`): public snapshot, offline fallback and explicit update; [ADR-013](architecture/decisions/013-public-offline.md), [evidence](delivery/VALIDATION-JUV-112.md).
 
 Earlier learning delivery: [reader](delivery/VALIDATION-JUV-108.md), [practice](delivery/VALIDATION-JUV-109.md), [local resume](delivery/VALIDATION-JUV-110.md); exercises stay ephemeral.
 
@@ -28,8 +30,8 @@ JUV-113: owner Claude (reassigned from Codex by the owner, 2026-11-26); branch `
 
 No business backend, hosted database, real accounts, SMTP, synchronization or configured English translation. JUV-201 uses fictional local data only. ADR-005 requires review before real accounts. M0 course accountable owner/reviewer: project owner, self-appointed on 2026-11-07. Maintainer/C1 roles remain unassigned; the M0 hosting/support operator is confirmed; [decisions](product/DECISIONS.md).
 
-Commands: `npm run context`, `npm run task -- JUV-117`, `npm run verify`, `node scripts/preview-draft.mjs content/drafts/premiers-pas-ia` (phone preview), `npm run db:start`, `npm run test:db`, `npm run db:stop`, `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`, `PLAYWRIGHT_CHANNEL=chrome npm run test:reader`. Run browser suites sequentially; they share the output artifact.
+Commands: `npm run context`, `npm run task -- JUV-119`, `npm run verify`, `node scripts/preview-draft.mjs content/drafts/premiers-pas-ia` (phone preview), `npm run db:start`, `npm run test:db`, `npm run db:stop`, `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`, `PLAYWRIGHT_CHANNEL=chrome npm run test:reader`. Run browser suites sequentially; they share the output artifact.
 
 JUV-202 still depends on JUV-114. Custom-domain DNS/HTTPS, rollback and human acceptance remain unverified.
 
-Latest handoff: [N0 owner feedback](sessions/2026-12-03-n0-owner-feedback.md). Prior: [N0 course draft](sessions/2026-12-02-n0-course-draft.md), [launch offer](sessions/2026-11-27-launch-offer.md).
+Latest handoff: [visual polish](sessions/2026-12-10-visual-polish.md). Prior: [N0 owner feedback](sessions/2026-12-03-n0-owner-feedback.md).

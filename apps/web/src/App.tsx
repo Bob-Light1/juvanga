@@ -3,7 +3,7 @@ import { SupportPage } from './SupportPage';
 import { OfferPage } from './OfferPage';
 import { offerFor } from './content/offers.ts';
 import { ProgressPage } from './ProgressPanel';
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, ViewTransition } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigationType } from 'react-router';
 import practice from 'virtual:public-practice';
 import { ExercisePage } from './ExercisePage';
@@ -15,6 +15,7 @@ import { BrandWorkshop } from './BrandWorkshop';
 import { ActionLink, CourseCard } from './components/ui';
 import { Icon, type IconName } from './components/icons';
 import { LearningLoop } from './components/LearningLoop';
+import { LearnerScene } from './components/illustrations';
 import type { CourseOverview } from './content/overview.ts';
 import { coursePath } from './content/overview.ts';
 import courses from 'virtual:public-overviews';
@@ -25,7 +26,7 @@ const copy = messages.pages;
 const approachIcons: IconName[] = ['lesson', 'exercise', 'solution'];
 
 function OverviewCards() {
-  if (!courses.length) return <div className="empty-catalogue"><h3>{copy.emptyTitle}</h3><p>{copy.emptyDescription}</p><ActionLink internal href="/">{copy.backHome}</ActionLink></div>;
+  if (!courses.length) return <div className="empty-catalogue state-scene"><LearnerScene pose="search" /><h3>{copy.emptyTitle}</h3><p>{copy.emptyDescription}</p><ActionLink internal href="/">{copy.backHome}</ActionLink></div>;
   return <div className="overview-grid">{courses.map(course => <CourseCard key={course.id} title={course.title} description={course.summary}
     badge={copy.free} meta={course.availability === 'coming-soon' ? `${copy.level} · ${copy.comingSoon}` : copy.level}
     href={coursePath(course)} actionLabel={copy.overview} icon="course" internal />)}</div>;
@@ -61,7 +62,7 @@ function CoursePage({ course }: { course: CourseOverview }) {
 }
 
 function NotFound() {
-  return <div className="page-intro"><p className="eyebrow">{copy.notFoundCode}</p><h1>{copy.notFoundTitle}</h1><p className="intro">{copy.notFoundDescription}</p><ActionLink internal href="/courses">{copy.backToCatalogue}</ActionLink></div>;
+  return <div className="page-intro state-scene"><LearnerScene pose="search" /><p className="eyebrow">{copy.notFoundCode}</p><h1>{copy.notFoundTitle}</h1><p className="intro">{copy.notFoundDescription}</p><ActionLink internal href="/courses">{copy.backToCatalogue}</ActionLink></div>;
 }
 
 // Scroll positions per history entry, in memory only (never stored): Back and Forward return the
@@ -92,12 +93,14 @@ function RouteEffects() {
       canonical.rel = 'canonical'; canonical.href = __SITE_ORIGIN__ + page.path; document.head.append(canonical);
       const og = document.createElement('meta'); og.setAttribute('property', 'og:url'); og.content = canonical.href; document.head.append(og);
     }
-    if (previousPath.current !== location.pathname) {
-      document.getElementById('main')?.focus({ preventScroll: true });
-      const saved = navigationType === 'POP' ? scrollPositions.get(location.key) : undefined;
-      window.scrollTo({ top: saved ?? 0, behavior: 'instant' });
-      previousPath.current = location.pathname;
-    }
+  }, [location.pathname]);
+  // Layout effect: the new page must be focused and scrolled before the view transition captures it.
+  useLayoutEffect(() => {
+    if (previousPath.current === location.pathname) return;
+    document.getElementById('main')?.focus({ preventScroll: true });
+    const saved = navigationType === 'POP' ? scrollPositions.get(location.key) : undefined;
+    window.scrollTo({ top: saved ?? 0, behavior: 'instant' });
+    previousPath.current = location.pathname;
   // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once per page; key and type belong to that page change.
   }, [location.pathname]);
   return null;
@@ -109,11 +112,12 @@ function PublicLayout() {
   const exercise = page.readingCourse && page.lesson && findExercise(practice, page.readingCourse.id, page.readingCourse.version, page.lesson.id);
   return <>
     <a className="skip-link" href="#main">{copy.skip}</a>
-    <header className="header shell public-header"><Link className="brand-link" to="/" aria-label={copy.homeLink}><img src="/brand/juvanga-lockup.svg" alt="" width="228" height="70" /></Link>
+    <header className="header shell public-header"><Link className="brand-link" to="/" aria-label={copy.homeLink}><picture><source srcSet="/brand/juvanga-lockup-dark.svg" media="(prefers-color-scheme: dark)" /><img src="/brand/juvanga-lockup.svg" alt="" width="228" height="70" /></picture></Link>
       <nav aria-label={copy.navigation} className="main-nav"><NavLink to="/" end><Icon name="home" />{copy.home}</NavLink><NavLink to="/courses"><Icon name="course" />{copy.catalogue}</NavLink><NavLink to="/progress"><Icon name="progress" />{copy.progress}</NavLink></nav></header>
     <main id="main" className="shell public-main" tabIndex={-1}>
       <PwaStatus />
-      {page.kind === 'offer' ? <OfferPage backTo={freeCourse && coursePath(freeCourse)} /> : page.kind === 'help' || page.kind === 'privacy' || page.kind === 'feedback' ? <SupportPage kind={page.kind} /> : page.kind === 'progress' ? <ProgressPage courses={readers} /> : page.kind === 'exercise' && page.readingCourse && page.lesson && exercise ? <ExercisePage key={page.path} course={page.readingCourse} lesson={page.lesson} exercise={exercise} /> : page.kind === 'lesson' && page.readingCourse && page.lesson ? <LessonReader key={page.path} course={page.readingCourse} lesson={page.lesson} /> : page.kind === 'missing-lesson' ? <MissingLesson /> : page.kind === 'home' ? <Home /> : page.kind === 'catalogue' ? <Catalogue /> : page.course ? <CoursePage course={page.course} /> : <NotFound />}
+      {/* JUV-118: React cross-fades page changes where the browser supports view transitions; others swap instantly. */}
+      <ViewTransition default="juv-page"><div className="page-view">{page.kind === 'offer' ? <OfferPage backTo={freeCourse && coursePath(freeCourse)} /> : page.kind === 'help' || page.kind === 'privacy' || page.kind === 'feedback' ? <SupportPage kind={page.kind} /> : page.kind === 'progress' ? <ProgressPage courses={readers} /> : page.kind === 'exercise' && page.readingCourse && page.lesson && exercise ? <ExercisePage key={page.path} course={page.readingCourse} lesson={page.lesson} exercise={exercise} /> : page.kind === 'lesson' && page.readingCourse && page.lesson ? <LessonReader key={page.path} course={page.readingCourse} lesson={page.lesson} /> : page.kind === 'missing-lesson' ? <MissingLesson /> : page.kind === 'home' ? <Home /> : page.kind === 'catalogue' ? <Catalogue /> : page.course ? <CoursePage course={page.course} /> : <NotFound />}</div></ViewTransition>
     </main><footer className="shell footer"><span>{copy.brand}</span><span>{copy.tagline}</span><nav aria-label={messages.support.helpLabel}><Link className="text-link" to="/help">{messages.support.helpLabel}</Link><Link className="text-link" to="/privacy">{messages.support.privacyLabel}</Link><Link className="text-link" to="/feedback">{messages.support.feedbackLabel}</Link></nav></footer>
   </>;
 }

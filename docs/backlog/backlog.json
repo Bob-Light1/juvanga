@@ -1,7 +1,7 @@
 {
   "$schema": "./backlog.schema.json",
   "schema_version": 1,
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-10",
   "estimate_unit": "indicative person-days, excluding waiting time and provider costs",
   "milestones": [
     "F0",
@@ -1216,6 +1216,245 @@
       "estimate_days": [
         5,
         10
+      ]
+    },
+    {
+      "id": "JUV-118",
+      "milestone": "M0",
+      "epic": "public-learning",
+      "title": "Polish visuals with page transitions, dark mode and original illustrations",
+      "role": "Frontend/design",
+      "priority": "P1",
+      "status": "done",
+      "updated_at": "2026-12-11",
+      "owner": "Claude",
+      "branch": "feat/JUV-118-visual-polish",
+      "blocker": null,
+      "depends_on": [
+        "JUV-115",
+        "JUV-117"
+      ],
+      "steps": [
+        "Add same-document view transitions between public pages with a plain fallback",
+        "Add a dark color scheme through token variants and checked contrast pairs",
+        "Add pressed states and an optional haptic helper that respects reduced motion",
+        "Extract the learner drawing into reusable poses for not-found, offline, empty and course-end states",
+        "Refine the fluid heading scale, balanced titles and tabular numerals"
+      ],
+      "acceptance": [
+        "Palette, symbol and typefaces unchanged; dark pairs pass check:contrast; artwork is original and decorative",
+        "Pages render complete without JavaScript and without view-transition support",
+        "Reduced motion removes transitions, pressed scaling and haptics",
+        "Initial-route JavaScript stays within the QUALITY.md budget at 360 px width"
+      ],
+      "verification": [
+        "npm run verify; both browser suites sequentially in light, dark and reduced-motion modes; before/after phone screenshots reviewed by the owner"
+      ],
+      "requirements": [
+        "USR-04",
+        "USR-05",
+        "USR-07"
+      ],
+      "references": [
+        "docs/design/BRAND.md",
+        "docs/design/MOTION.md",
+        "docs/design/UX.md",
+        "docs/delivery/QUALITY.md"
+      ],
+      "evidence": [
+        "docs/delivery/VALIDATION-JUV-118.md",
+        "docs/sessions/2026-12-10-visual-polish.md"
+      ],
+      "estimate_days": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "JUV-119",
+      "milestone": "M0",
+      "epic": "public-learning",
+      "title": "Extend consented local progress with completed lessons and study days",
+      "role": "Frontend/design",
+      "priority": "P1",
+      "status": "todo",
+      "updated_at": "2026-12-10",
+      "owner": "Claude",
+      "branch": null,
+      "blocker": null,
+      "depends_on": [
+        "JUV-110",
+        "JUV-118"
+      ],
+      "steps": [
+        "Record the decision and amend ADR-012 and UX.md before changing storage",
+        "Migrate the local record to schema 2 with capped completed lessons and Africa/Douala study days",
+        "Mark a lesson complete when its end is reached or the learner moves on, only with consent",
+        "Show a course sun, study days and remaining minutes on the course, lesson and resume pages",
+        "Close each lesson with what the learner can now do"
+      ],
+      "acceptance": [
+        "No personal data or deliverable is stored; refusal and erase behave as before",
+        "Version 1 records migrate; corrupt, incompatible and unavailable storage stay handled",
+        "Study days are cumulative and never framed as a lost streak",
+        "Progress visuals have text equivalents and reduced-motion equivalents"
+      ],
+      "verification": [
+        "npm run verify including progress unit tests; browser progress scenarios; both browser suites sequentially"
+      ],
+      "requirements": [
+        "DATA-07",
+        "USR-04",
+        "USR-07"
+      ],
+      "references": [
+        "docs/architecture/decisions/012-local-progress.md",
+        "docs/design/UX.md",
+        "docs/product/DECISIONS.md"
+      ],
+      "evidence": [],
+      "estimate_days": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "JUV-120",
+      "milestone": "M0",
+      "epic": "public-learning",
+      "title": "Make the home page convince within five seconds",
+      "role": "Frontend/design",
+      "priority": "P1",
+      "status": "todo",
+      "updated_at": "2026-12-10",
+      "owner": "Claude",
+      "branch": null,
+      "blocker": null,
+      "depends_on": [
+        "JUV-118",
+        "JUV-119"
+      ],
+      "steps": [
+        "Add a before/after comparison of a real administrative e-mail improved with an AI assistant",
+        "Play a short scripted demo when it enters the view, with pause and replay",
+        "Add a thirty-second challenge that reuses the quiz component",
+        "Show facts derived from the published course and a resume banner for returning learners"
+      ],
+      "acceptance": [
+        "Every claim is true and derived from content; no invented counter or testimonial",
+        "Both versions and the demo transcript are readable without JavaScript and in reduced motion",
+        "The resume banner causes no layout shift and appears only with consented progress",
+        "Home route budget, CLS and accessibility checks still pass"
+      ],
+      "verification": [
+        "npm run verify; browser home scenarios in normal and reduced-motion modes; owner screenshot review"
+      ],
+      "requirements": [
+        "USR-04",
+        "USR-07",
+        "USR-08"
+      ],
+      "references": [
+        "docs/design/UX.md",
+        "docs/design/MOTION.md",
+        "docs/product/DECISIONS.md"
+      ],
+      "evidence": [],
+      "estimate_days": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "JUV-121",
+      "milestone": "M0",
+      "epic": "public-learning",
+      "title": "Help learners share their progress and come back",
+      "role": "Frontend/design",
+      "priority": "P1",
+      "status": "todo",
+      "updated_at": "2026-12-10",
+      "owner": "Claude",
+      "branch": null,
+      "blocker": null,
+      "depends_on": [
+        "JUV-119"
+      ],
+      "steps": [
+        "Generate a local completion attestation image once every lesson is complete, without storing the name",
+        "Offer native or WhatsApp sharing at lesson end, course end and on the attestation",
+        "Offer a local calendar reminder for the next lesson in Africa/Douala",
+        "Offer a dismissible install invitation after the second completed lesson",
+        "Generate Open Graph images at build time"
+      ],
+      "acceptance": [
+        "The attestation states course completion, never mastery or certification",
+        "Nothing is sent to a server; the typed name never enters storage",
+        "No blocking prompt, notification or sound; every invitation can be dismissed",
+        "Build-only dependencies stay out of the shipped bundle"
+      ],
+      "verification": [
+        "npm run verify; browser scenarios for attestation, share fallback, calendar file and install card"
+      ],
+      "requirements": [
+        "USR-04",
+        "USR-08",
+        "DATA-07"
+      ],
+      "references": [
+        "docs/design/BRAND.md",
+        "docs/architecture/decisions/013-public-offline.md"
+      ],
+      "evidence": [],
+      "estimate_days": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "JUV-122",
+      "milestone": "M0",
+      "epic": "public-learning",
+      "title": "Add a lazily loaded Rive brand animation with an SVG fallback",
+      "role": "Frontend/design",
+      "priority": "P1",
+      "status": "todo",
+      "updated_at": "2026-12-10",
+      "owner": "Claude",
+      "branch": null,
+      "blocker": null,
+      "depends_on": [
+        "JUV-118"
+      ],
+      "steps": [
+        "Write ADR-017 covering alternatives, the wasm-unsafe-eval CSP change, budget, offline and rollback",
+        "Self-host a pinned Rive runtime and load it after idle only when motion, data and network allow",
+        "Keep the prerendered SVG learner as the fallback and report initial and deferred JavaScript separately",
+        "Specify the animation asset for the owner, who authors or commissions it in the Rive editor"
+      ],
+      "acceptance": [
+        "Initial-route JavaScript stays within budget; Rive never loads in reduced motion or Save-Data mode",
+        "Any load failure keeps the SVG without a visible error",
+        "The logo symbol is never animated in a loop; the asset licence is recorded",
+        "CSP change is documented in SECURITY.md and covered by tests"
+      ],
+      "verification": [
+        "npm run verify; browser scenarios with the runtime blocked and allowed; budget report"
+      ],
+      "requirements": [
+        "USR-04",
+        "USR-07",
+        "SEC-05"
+      ],
+      "references": [
+        "docs/design/MOTION.md",
+        "docs/architecture/SECURITY.md",
+        "docs/delivery/QUALITY.md"
+      ],
+      "evidence": [],
+      "estimate_days": [
+        2,
+        3
       ]
     },
     {

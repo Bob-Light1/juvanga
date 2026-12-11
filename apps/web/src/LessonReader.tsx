@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { ActionLink, Button } from './components/ui';
 import { Icon, type IconName } from './components/icons';
+import { LearnerScene } from './components/illustrations';
 import { coursePath } from './content/overview.ts';
 import { lessonLinkPath, lessonPath, readingLessons, type ReadingCourse, type ReadingLesson } from './content/reader.ts';
 import type { ContentBlock } from './content/schema.ts';
@@ -168,9 +169,7 @@ export function LessonReader({ course, lesson }: { course: ReadingCourse; lesson
 export function CourseEnd({ course, offer, from }: { course: Pick<ReadingCourse, 'title'>; offer: string; from: string }) {
   const end = messages.offer;
   return <aside className="course-end" aria-labelledby="course-end-title">
-    <svg className="course-end-sun" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false">
-      <circle cx="32" cy="32" r="14" />{Array.from({ length: 8 }, (_, ray) => <path key={ray} d="M32 6v8" transform={`rotate(${ray * 45} 32 32)`} />)}
-    </svg>
+    <LearnerScene pose="celebrate" size={152} className="course-end-scene" />
     <p className="eyebrow">{course.title}</p>
     <h2 id="course-end-title">{end.endTitle}</h2>
     <p>{end.endText}</p>
@@ -180,6 +179,6 @@ export function CourseEnd({ course, offer, from }: { course: Pick<ReadingCourse,
 }
 
 export function MissingLesson() {
-  return <div className="page-intro"><p className="eyebrow">{messages.pages.notFoundCode}</p><h1>{copy.missingTitle}</h1><p className="intro">{copy.missingHelp}</p>
+  return <div className="page-intro state-scene"><LearnerScene pose="search" /><p className="eyebrow">{messages.pages.notFoundCode}</p><h1>{copy.missingTitle}</h1><p className="intro">{copy.missingHelp}</p>
     <ActionLink internal href="/courses">{messages.pages.backToCatalogue}</ActionLink></div>;
 }

@@ -8,11 +8,14 @@ import courses from 'virtual:public-overviews';
 import { exercisePaths } from './content/practice.ts';
 import { getPage, publicPaths, readerAliases } from './routing';
 import { offerPath } from './content/offers.ts';
+import { LearnerScene } from './components/illustrations';
 
 export const mediaPaths = readers.flatMap(course => course.modules.flatMap(module => module.lessons.flatMap(lesson => [...lesson.blocks, ...lesson.example].flatMap(block => block.type === 'image' ? [block.src] : []))));
 mediaPaths.push(...practice.flatMap(course => course.lessons.flatMap(lesson => [...(lesson.exercise.activity ?? []), ...lesson.exercise.workedSolution].flatMap(block => block.type === 'image' ? [block.src] : []))));
 export const paths = publicPaths(courses, readers);
 export const extraPaths = [...readerAliases(readers), ...exercisePaths(readers), '/progress', offerPath];
+// The standalone offline page is written by scripts/pwa.mjs; it reuses the same decorative drawing.
+export const offlineArt = renderToString(<LearnerScene pose="offline" />);
 export function render(path: string) {
   return {
     page: getPage(path, courses, readers),

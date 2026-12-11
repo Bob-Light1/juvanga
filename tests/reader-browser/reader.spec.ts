@@ -25,14 +25,14 @@ for (const width of [360, 1280]) test(`entire course by keyboard, exact versions
     await expect(page).toHaveURL(lesson(number));
     await expect(page.locator('#main')).toBeFocused();
     await expect(page.locator('#lesson-title')).toHaveText(['Lire les notes', 'Préparer une action', 'Vérifier le résultat'][number - 1]);
-    await expect(page.getByText(`Étape ${number} sur 3`, { exact: false })).toBeVisible();
+    await expect(page.locator('.lesson-step').getByText(`Leçon ${number} sur 3`, { exact: false })).toBeVisible();
     // Phones fold the outline; wide screens show the current lesson in it.
     if (width > 800) await expect(page.locator('.outline-wide [aria-current="page"]')).toBeVisible();
-    else await expect(page.getByText('Voir les 3 étapes du parcours')).toBeVisible();
+    else await expect(page.getByText('Voir les 3 leçons')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
     await expect(page.locator('audio, video, iframe')).toHaveCount(0);
-    await expect(page.getByText('La lecture seule ne valide aucune compétence.', { exact: false })).toBeVisible();
+    await expect(page.getByText('Lire ne suffit pas : faites l’exercice dans votre assistant', { exact: false })).toBeVisible();
     await page.screenshot({ path: testInfo.outputPath(`lesson-${number}.png`), fullPage: true });
     const pagination = page.getByRole('navigation', { name: 'Passer à une autre leçon' });
     if (number === 1) await expect(pagination.locator('[rel="prev"]')).toHaveCount(0);
@@ -75,8 +75,8 @@ test('static aliases, retained versions and useful missing lessons work without 
     for (const path of [lesson(4), lesson(1, 99), '/learn/unknown/missing']) {
       expect((await page.goto(path))?.status()).toBe(404);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cette leçon est introuvable.');
-      await expect(page.getByText('Vérifiez le lien', { exact: false })).toBeVisible();
-      await expect(page.getByRole('link', { name: 'Revenir aux parcours' })).toBeVisible();
+      await expect(page.getByText('Le lien est peut-être incomplet', { exact: false })).toBeVisible();
+      await expect(page.getByRole('link', { name: 'Voir tous les parcours' })).toBeVisible();
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
     }
     const sitemap = await (await request.get('/sitemap.xml')).text();
@@ -111,7 +111,7 @@ test('requested illustration survives slow network, failure and keyboard retry',
   await expect(figure.getByRole('status')).toHaveText('Chargement de l’image…');
   await expect(page.getByRole('navigation', { name: 'Passer à une autre leçon' }).locator('[rel="next"]')).toBeVisible();
   release!();
-  await expect(button).toHaveText('Réessayer d’afficher l’image');
+  await expect(button).toHaveText('Réessayer');
   await expect(button).toBeFocused();
   await expect(figure.getByRole('status')).toContainText('L’image n’a pas pu se charger');
   await page.keyboard.press('Enter');
@@ -142,7 +142,7 @@ test('automatic illustration is prerendered, shown without action and recovers f
   await figure.scrollIntoViewIfNeeded();
   await expect(figure.getByText('Schéma fictif affiché automatiquement.', { exact: true })).toBeVisible();
   await expect(figure.getByRole('status')).toContainText('L’image n’a pas pu se charger');
-  const retry = figure.getByRole('button', { name: 'Réessayer d’afficher l’image' });
+  const retry = figure.getByRole('button', { name: 'Réessayer', exact: true });
   await retry.focus();
   await page.keyboard.press('Enter');
   await expect(figure.getByRole('img')).toHaveAttribute('alt', 'Schéma fictif affiché automatiquement.');

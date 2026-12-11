@@ -130,7 +130,7 @@ test('refused storage still applies the choice to the open pages without an erro
   await ready(page);
   await page.getByRole('radio', { name: label.dark, exact: true }).check();
   await expect.poll(() => state(page)).toMatchObject({ theme: 'dark', background: background.dark, stored: [] });
-  await page.getByRole('navigation', { name: 'Navigation principale' }).getByRole('link', { name: 'Ma reprise' }).click();
+  await page.getByRole('navigation', { name: 'Navigation principale' }).getByRole('link', { name: 'Ma progression' }).click();
   await expect(page).toHaveURL('/progress');
   await expect.poll(async () => (await state(page)).background).toBe(background.dark);
   await page.reload();

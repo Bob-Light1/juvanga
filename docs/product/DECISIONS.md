@@ -200,3 +200,16 @@ On 2026-12-11 the project owner asked how a learner switches between the dark an
 - **Notice:** the privacy page gains an "Apparence choisie" section, and the help page explains where the choice is. The wording was written by Claude and awaits the owner's review. It has not been reviewed by a lawyer.
 
 Effect: supersedes "there is no manual switch" in [BRAND.md](../design/BRAND.md) (2026-12-10) and amends the M0 storage rule in [UX.md](../design/UX.md). Affects JUV-124.
+
+## DEC-21 Copy audit decisions — 2026-12-11
+
+On 2026-12-11 the project owner answered the six questions of the [copy audit](../reviews/COPY-AUDIT.md#decisions-for-the-owner) (JUV-125): "1. D1 oui, D2 oui, D3 oui, D4 oui, D5 oui, D6 maintenant. 2. Applique tous les autres constats de l'interface."
+
+- **D1:** "Ma reprise" becomes "Ma progression", for the navigation tab, the page title and the buttons. This supersedes the tab label chosen on 2026-11-26.
+- **D2:** the paid offer is named "L'IA au bureau" instead of "N1". "Niveau 1" stays in the eyebrow; N1 remains the internal code in the repository.
+- **D3:** the home title becomes "Utilisez l'IA au bureau, sans vous tromper." "Des compétences qui prennent forme." is no longer shown on the home page.
+- **D4:** the home section "Apprendre en faisant" and its three cards are removed.
+- **D5:** the warning that nothing is certified stays on the exercise page and on the help page only. The privacy page opens with an "En bref" summary. Both privacy changes keep every fact of the notice the owner validated in JUV-111 and await the owner's review; they have not been reviewed by a lawyer.
+- **D6:** version 2 of `premiers-pas-ia` is prepared now, from findings C1 to C11, instead of after the first tester observations of JUV-113. Version 1 stays published and immutable. Version 2 enters the public catalogue only after its own editorial approval and publication decision ([DEC-18](#dec-18-n0-publication-and-withdrawal--2026-12-04)). Read marks are matched by exact course version ([ADR-012](../architecture/decisions/012-local-progress.md)), so lessons read in version 1 are not counted in version 2.
+
+Effect: JUV-126 applies the interface findings and D1 to D5; JUV-127 prepares version 2. Affects JUV-113, whose testers will see the new wording.

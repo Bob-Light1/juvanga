@@ -98,7 +98,7 @@ test('unpublished, missing, malformed or unknown version routes give helpful noi
     const page = getPage(url, [], readers);
     assert.equal(page.kind, 'missing-lesson');
     assert.equal(page.indexable, false);
-    assert.ok(page.description.includes('Vérifiez le lien'));
+    assert.ok(page.description.includes('Retrouvez le parcours dans le catalogue'));
   }
   assert.equal(getPage('/learn/premiers-pas-ia/missing', [], []).kind, 'missing-lesson');
 });

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { ContentBlock } from '../content/schema.ts';
 import { Icon } from '../components/icons';
 import { haptic, haptics } from '../components/haptic';
-import { messages } from '../i18n/index.ts';
+import { messages, plural } from '../i18n/index.ts';
 
 type QuizBlock = Extract<ContentBlock, { type: 'quiz' }>;
 const copy = messages.reader;
@@ -38,7 +38,7 @@ export function Quiz({ block }: { block: QuizBlock }) {
     })}
     {block.items.length > 1 && answered > 0 && <p className="quiz-score" data-complete={complete || undefined}>
       {complete && <Icon name="solution" className="icon-inline quiz-score-icon" />}
-      {(complete ? copy.quizComplete : copy.quizScore).replace('{found}', String(found)).replace('{total}', String(block.items.length))}
+      {(complete ? copy.quizComplete.replace('{found}', String(found)) : plural(copy.quizScore, found)).replace('{total}', String(block.items.length))}
     </p>}
     <details className="quiz-answers"><summary>{copy.quizAnswers}</summary><ul>{block.items.map(item =>
       <li key={item.id}><strong>{item.text}</strong> — {block.options[item.answer]}. {item.explanation}</li>)}</ul></details>

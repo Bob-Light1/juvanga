@@ -46,7 +46,7 @@ test('waiting release offers explicit reload and preserves consented reading sto
     await page.goto('/progress');
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
     await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
-    await page.getByRole('button', { name: 'Enregistrer ma lecture sur cet appareil' }).click();
+    await page.getByRole('button', { name: 'Enregistrer ma progression sur cet appareil' }).click();
     const record = JSON.stringify({ schemaVersion: 1, consent: true, reading: { courseId: 'fixture-course', courseVersion: 1, lessonId: 'fixture-lesson', position: 635, updatedAt: '2026-11-07T12:00:00.000Z' } });
     await page.evaluate(record => { localStorage.setItem('juvanga.reading-progress', record); localStorage.setItem('unrelated', 'preserve'); Object.assign(window, { releaseMarker: 'old-page' }); }, record);
     await page.evaluate(async () => (await caches.open('unrelated-cache')).put('/unrelated', new Response('keep')));

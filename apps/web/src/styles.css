@@ -91,8 +91,6 @@ input.field-input:read-only { background: var(--color-sand); }
 .public-hero .symbol-card p { font-weight: 600; }
 .overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: var(--space-8); }
 .overview-grid > * { min-width: 0; }
-.approach-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8); padding-left: var(--space-6); }
-.approach-list li { padding-left: var(--space-2); }
 .page-intro { padding-block: var(--space-12) var(--space-16); }
 .page-intro h1 { max-width: 20ch; font-size: clamp(2.4rem, 5vw, 4.4rem); }
 .page-intro .intro { max-width: 65ch; }
@@ -101,11 +99,11 @@ input.field-input:read-only { background: var(--color-sand); }
 .course-details ul, .lesson-outline { padding-left: var(--space-6); }
 .course-details li, .lesson-outline li { padding-block: var(--space-2); }
 @media (max-width: 800px) {
-  .approach-list, .course-details { grid-template-columns: 1fr; }
+  .course-details { grid-template-columns: 1fr; }
   .course-details { gap: 0; }
 }
 
-.hero > *, .behavior > *, .header > *, .footer > *, .approach-list > *, .course-details > * { min-width: 0; }
+.hero > *, .behavior > *, .header > *, .footer > *, .course-details > * { min-width: 0; }
 
 .reader-layout { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 3fr); gap: var(--space-12); padding-block: var(--space-8); }
 .reader-outline { min-width: 0; border-right: 1px solid var(--color-border); padding-right: var(--space-6); }
@@ -182,7 +180,6 @@ input.field-input:read-only { background: var(--color-sand); }
 .course-card-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
 .course-card { transition: transform var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard); }
 .course-card:hover, .course-card:focus-within { transform: translateY(-2px); box-shadow: var(--card-hover-shadow); }
-.approach-icon { display: block; margin-bottom: var(--space-2); }
 .worked-solution summary .icon { width: 28px; height: 28px; }
 .worked-solution[open] summary .icon-detail { stroke-dasharray: 1; animation: juv-draw var(--duration-slow) var(--ease-standard) both; }
 
@@ -439,6 +436,10 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .demo[data-playing] .demo-body { margin-top: 0; }
 .demo-eyebrow { display: block; margin-bottom: var(--space-1); font-family: var(--font-body); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--color-action); }
 .demo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+/* JUV-126: every label sits in the same grid cell; the hidden ones only reserve the widest width. */
+.stable-label { display: inline-grid; justify-items: start; }
+.stable-label > * { grid-area: 1 / 1; }
+.stable-label-spare { visibility: hidden; }
 .demo-button { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: var(--space-2) var(--space-4); border: 2px solid var(--color-night); border-radius: 999px; background: var(--color-white); color: var(--color-night); font: inherit; font-weight: 700; cursor: pointer; }
 .demo-button svg { fill: currentColor; }
 .demo-button-play { background: var(--color-gold); color: var(--color-on-gold); }

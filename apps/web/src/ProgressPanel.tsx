@@ -23,9 +23,10 @@ export function ProgressControls({ compact = false }: { compact?: boolean }) {
     <h2 id="progress-controls-title">{compact ? copy.compactTitle : copy.controlsTitle}</h2>
     {compact ? <More><p>{copy.privacy}</p></More> : <p>{copy.privacy}</p>}
     {state.status === 'loading' ? <p>{copy.noScript}</p> : state.status === 'disabled' ? <>
-      <p role="status">{state.notice === 'cleared' ? copy.cleared : state.declined ? copy.declined : copy.disabled}</p>
-      <div className="progress-actions"><Button key="enable" onClick={() => act(progressStore.enable)}>{copy.enable}</Button>
-        {!state.declined && <Button key="decline" variant="secondary" onClick={() => act(progressStore.decline)}>{copy.decline}</Button>}</div>
+      {/* JUV-126: before any choice, the lesson prompt shows no status; "not saved" read like an error there. */}
+      <p role="status">{state.notice === 'cleared' ? copy.cleared : state.declined ? copy.declined : compact ? '' : copy.disabled}</p>
+      <div className="progress-actions"><Button key="enable" onClick={() => act(progressStore.enable)}>{compact ? copy.enableShort : copy.enable}</Button>
+        {!state.declined && <Button key="decline" variant="secondary" onClick={() => act(progressStore.decline)}>{compact ? copy.declineShort : copy.decline}</Button>}</div>
     </> : <>
       <p role="status">{state.notice === 'erase-failed' ? copy.eraseFailed : state.notice === 'save-failed' ? copy.saveFailed : copy.states[state.status]}</p>
       <div className="progress-actions"><Button key="clear" variant="secondary" onClick={() => act(progressStore.clear)}>{copy.clear}</Button>
@@ -45,7 +46,7 @@ export function ProgressPage({ courses }: { courses: ReadingCourse[] }) {
     <ProgressControls />
     {state.status === 'enabled' && <section aria-labelledby="saved-reading-title"><h2 id="saved-reading-title">{copy.savedTitle}</h2>
       {!saved ? <div className="state-scene state-scene-inline"><LearnerScene pose="notebook" size={128} /><p>{copy.empty}</p></div> : found ? <>
-        <p>{found.course.title}</p><h3>{found.lesson.title}</h3><p>{copy.savedAt} <time dateTime={saved.updatedAt}>{formatDateTime(saved.updatedAt)}</time></p>
+        <p>{found.course.title}</p><h3>{found.lesson.title}</h3><p>{copy.savedAt.split('{date}').map((part, index) => index ? [<time key="date" dateTime={saved.updatedAt}>{formatDateTime(saved.updatedAt)}</time>, part] : part)}</p>
         <ActionLink internal href={lessonPath(found.course, found.lesson)}>{copy.resume}</ActionLink>
       </> : <p role="status">{copy.missingVersion}</p>}
     </section>}

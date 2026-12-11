@@ -13,7 +13,7 @@ import { LessonReader, MissingLesson } from './LessonReader';
 import { lessonPath, readingLessons } from './content/reader.ts';
 import { BrandWorkshop } from './BrandWorkshop';
 import { ActionLink, CourseCard } from './components/ui';
-import { Icon, type IconName } from './components/icons';
+import { Icon } from './components/icons';
 import { LearningLoop } from './components/LearningLoop';
 import { LearnerScene } from './components/illustrations';
 import { ThemeSwitch } from './components/ThemeSwitch';
@@ -28,7 +28,6 @@ import { messages } from './i18n/index.ts';
 import { getPage } from './routing';
 
 const copy = messages.pages;
-const approachIcons: IconName[] = ['lesson', 'exercise', 'solution'];
 
 function OverviewCards() {
   if (!courses.length) return <div className="empty-catalogue state-scene"><LearnerScene pose="search" /><h3>{copy.emptyTitle}</h3><p>{copy.emptyDescription}</p><ActionLink internal href="/">{copy.backHome}</ActionLink></div>;
@@ -51,8 +50,8 @@ function Home() {
     <CompareSection course={featured} />
     <DemoSection course={featured} />
     <ChallengeSection course={featured} />
-    <section className="section" aria-labelledby="featured-title"><p className="eyebrow">{copy.free}</p><h2 id="featured-title">{copy.featured}</h2><OverviewCards /></section>
-    <section className="section" aria-labelledby="approach-title"><h2 id="approach-title">{copy.approachTitle}</h2><ol className="approach-list">{copy.approach.map((step, index) => <li key={step.title}><Icon name={approachIcons[index] ?? 'lesson'} size={40} className="approach-icon" /><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol></section>
+    {/* DEC-21: the card badge already says "Gratuit"; the former "Apprendre en faisant" section repeated the loop. */}
+    <section className="section" aria-labelledby="featured-title"><p className="eyebrow">{copy.featuredEyebrow}</p><h2 id="featured-title">{copy.featured}</h2><OverviewCards /></section>
   </>;
 }
 
@@ -69,7 +68,7 @@ function CoursePage({ course }: { course: CourseOverview }) {
   const target = reading?.readCount ? reading.firstUnread : undefined;
   const action = !reading?.readCount ? copy.start : target ? messages.progress.continue.replace('{number}', String(reading.lessons.indexOf(target) + 1)) : messages.progress.reread;
   return <>
-    <div className="page-intro course-intro"><Link className="text-link" to="/courses">{copy.backToCatalogue}</Link><p className="eyebrow eyebrow-icon"><Icon name="course" />{copy.level}</p><h1>{course.title}</h1><p className="intro">{course.summary}</p><span className="pill">{copy.free}</span><p>{copy.noPaidTool}</p></div>
+    <div className="page-intro course-intro"><Link className="text-link" to="/courses">{copy.backToCatalogue}</Link><p className="eyebrow eyebrow-icon"><Icon name="course" />{copy.level}</p><h1>{course.title}</h1><p className="intro">{course.summary}</p><span className="pill">{copy.free}</span></div>
     <aside className="notice">{reader && first ? <><CourseProgress course={reader} state={state} /><ActionLink internal href={lessonPath(reader, target ?? first)} variant="secondary">{action}</ActionLink></> : <><strong>{copy.comingSoon}</strong><p>{course.availability === 'coming-soon' ? copy.comingSoonDetail : copy.readerPending}</p></>}</aside>
     <div className="course-details"><section className="section" aria-labelledby="objectives-title"><h2 id="objectives-title">{copy.objectives}</h2><ul>{course.objectives.map(objective => <li key={objective}>{objective}</li>)}</ul></section>
     <section className="section" aria-labelledby="prerequisites-title"><h2 id="prerequisites-title">{copy.prerequisites}</h2>{course.prerequisites.length ? <ul>{course.prerequisites.map(item => <li key={item}>{item}</li>)}</ul> : <p>{copy.noPrerequisites}</p>}</section></div>

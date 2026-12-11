@@ -118,6 +118,9 @@ export function Demo({ block, autoplay = false }: { block: DemoBlock; autoplay?:
   const autoTop = useRef(0);
   const frames = useMemo(() => demoFrames(block.steps, reduced), [block.steps, reduced]);
   const seconds = useMemo(() => Math.round(demoFrames(block.steps, false).reduce((sum, frame) => sum + frame.delay, 0) / 1000), [block.steps]);
+  const playLabel = copy.demoPlay.replace('{seconds}', String(seconds));
+  // On the home page the film starts by itself, not under a pointer, and a wider button would wrap the row on phones.
+  const labels = autoplay ? [] : [playLabel, copy.demoReplay, copy.demoPause, copy.demoResume];
   const frame = index === null ? null : frames[index];
 
   useEffect(() => {
@@ -274,10 +277,10 @@ export function Demo({ block, autoplay = false }: { block: DemoBlock; autoplay?:
         {frame
           ? <button type="button" className="demo-button" onClick={() => setPaused(!paused)}>
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">{paused ? <path d="M8 5.5v13l10.5-6.5z" /> : <path d="M7 6h3v12H7zM14 6h3v12h-3z" />}</svg>
-            {paused ? copy.demoResume : copy.demoPause}</button>
+            <StableLabel current={paused ? copy.demoResume : copy.demoPause} all={labels} /></button>
           : <button type="button" className="demo-button demo-button-play" onClick={play}>
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" /></svg>
-            {played ? copy.demoReplay : copy.demoPlay.replace('{seconds}', String(seconds))}</button>}
+            <StableLabel current={played ? copy.demoReplay : playLabel} all={labels} /></button>}
         {frame && <button type="button" className="link-button" onClick={stop}>{copy.demoShowAll}</button>}
       </>}</div>}
       {/* Closing the transcript during the film stops it, so "Masquer la démo" always hides the phone. */}
@@ -291,6 +294,13 @@ export function Demo({ block, autoplay = false }: { block: DemoBlock; autoplay?:
       </details>}
     </div>
   </figure>;
+}
+
+// JUV-126: the play button keeps the width of its longest label. "Lancer la démo (21 s)" turning into "Pause"
+// shrank it, so the pointer that had just clicked it was left outside the button.
+function StableLabel({ current, all }: { current: string; all: string[] }) {
+  return <span className="stable-label"><span>{current}</span>
+    {all.filter(label => label !== current).map(label => <span key={label} className="stable-label-spare" aria-hidden="true">{label}</span>)}</span>;
 }
 
 function FileIcon() {

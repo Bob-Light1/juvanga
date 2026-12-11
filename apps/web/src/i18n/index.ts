@@ -64,10 +64,12 @@ export function plural(forms: { one: string; other: string }, count: number): st
   return (new Intl.PluralRules(locale).select(count) === 'one' ? forms.one : forms.other).replaceAll('{count}', String(count));
 }
 
+// JUV-126: from one hour up, durations round to the nearest quarter hour ("environ 2 h", not "environ 1 h 54").
 export function formatDuration(minutes: number): string {
   const copy = messages.progress.duration;
   if (minutes < 60) return copy.minutes.replace('{minutes}', String(minutes));
-  const hours = Math.floor(minutes / 60), rest = minutes % 60;
+  const rounded = Math.round(minutes / 15) * 15;
+  const hours = Math.floor(rounded / 60), rest = rounded % 60;
   return rest ? copy.hoursMinutes.replace('{hours}', String(hours)).replace('{minutes}', String(rest).padStart(2, '0')) : copy.hours.replace('{hours}', String(hours));
 }
 

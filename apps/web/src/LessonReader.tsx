@@ -37,6 +37,7 @@ function useRetryWhenOnline(failed: boolean, retry: () => void) {
 function LessonImage({ block }: { block: Extract<ContentBlock, { type: 'image' }> }) {
   const [state, setState] = useState<'idle' | 'loading' | 'loaded' | 'error'>('idle');
   const zoom = useImageZoom(block);
+  const hydrated = useHydrated();
   useRetryWhenOnline(state === 'error', () => setState('loading'));
   // JUV-123: the button comes first and the description sits where the image will appear. When the description
   // was above the button, it vanished on load and the button jumped up under the pointer.
@@ -46,7 +47,9 @@ function LessonImage({ block }: { block: Extract<ContentBlock, { type: 'image' }
       {state === 'loading' ? copy.imageLoading : state === 'error' ? copy.imageRetry : state === 'loaded' ? copy.imageHide : copy.imageShow}
     </Button>
     <div id={`media-${block.id}`} aria-busy={state === 'loading'}>
-      {state !== 'loaded' && <p>{block.alt}</p>}
+      {/* JUV-126: the lesson text already gives the instruction; the description stays visible only without
+          JavaScript or after a failed load, and screen readers always get it. */}
+      {state !== 'loaded' && <p className={hydrated && state !== 'error' ? 'visually-hidden' : undefined}>{block.alt}</p>}
       {(state === 'loading' || state === 'loaded') && <img src={block.src} alt={block.alt} width={block.width} height={block.height} decoding="async" referrerPolicy="no-referrer"
         className={state === 'loaded' ? 'is-zoomable' : undefined} onClick={state === 'loaded' ? zoom.show : undefined}
         onLoad={() => setState('loaded')} onError={() => setState('error')} />}

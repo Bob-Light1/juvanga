@@ -9,9 +9,9 @@ test('step, compact progress, inline diagram, quiz feedback and up-next hook at 
   page.on('request', request => { if (!['GET', 'HEAD'].includes(request.method())) writes.push(request.url()); });
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto(lesson(1));
-  await expect(page.getByText('Étape 1 sur 3', { exact: false })).toBeVisible();
+  await expect(page.locator('.lesson-step').getByText('Leçon 1 sur 3', { exact: false })).toBeVisible();
   await expect(page.getByText('Environ 10 min')).toBeVisible();
-  const privacy = page.getByText('Sur un appareil personnel, vous pouvez enregistrer', { exact: false });
+  const privacy = page.getByText('Sur un appareil personnel, Juvanga peut retenir', { exact: false });
   await expect(privacy).not.toBeVisible();
   const more = page.locator('.progress-controls summary');
   await expect(more.getByText('En savoir plus')).toBeVisible();
@@ -36,7 +36,7 @@ test('step, compact progress, inline diagram, quiz feedback and up-next hook at 
   await second.getByLabel('Oui').focus();
   await page.keyboard.press('Space');
   await expect(second.getByText('Pas tout à fait : la réponse attendue est « Non ».')).toBeVisible();
-  await expect(quiz.getByText('1 bonne(s) réponse(s) sur 2', { exact: false })).toBeVisible();
+  await expect(quiz.getByText('1 bonne réponse sur 2', { exact: false })).toBeVisible();
   await page.keyboard.press('ArrowRight');
   await expect(quiz.getByText('Tout est juste : 2 sur 2.')).toBeVisible();
 
@@ -60,7 +60,7 @@ test('diagram and quiz answers stay readable without JavaScript', async ({ brows
     const demo = page.locator('#block-reader-demo');
     await expect(demo.locator('button')).toHaveCount(0);
     await expect(demo.getByText('Heure fausse.')).toBeHidden();
-    await demo.getByText('Afficher la démo').click();
+    await demo.getByText('Lire la démo en entier').click();
     await expect(demo.getByText('Heure fausse.')).toBeVisible();
     await page.locator('#block-reader-quiz .quiz-answers summary').click();
     await expect(page.locator('#block-reader-quiz .quiz-answers')).toContainText('Une date inconnue reste explicite.');
@@ -130,7 +130,7 @@ test('N1 page presents the offer honestly at 360px, with a waitlist e-mail and n
   await expect(page.getByText('Rien n’est encore en vente', { exact: false })).toBeVisible();
   await expect(page.getByText('Dix personnes au maximum par session.')).toBeVisible();
   await expect(page.locator('.offer-prices dd').first()).toContainText('HT');
-  const action = page.getByRole('link', { name: 'Être prévenu(e) de la prochaine session' });
+  const action = page.getByRole('link', { name: 'Me prévenir de la prochaine session' });
   await expect(action).toHaveAttribute('href', /^mailto:juvangasupport@gmail\.com\?subject=/);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
   expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
@@ -161,17 +161,17 @@ test('a demo plays like a short film, pauses, shows everything on request and en
   await expect(demo.locator('.demo-phone')).toBeHidden();
   const folded = await demo.boundingBox();
   expect(folded && folded.height < 220).toBe(true);
-  // "Afficher la démo" unfolds the complete transcript, with its marks and notes, and folds it back.
+  // "Lire la démo en entier" unfolds the complete transcript, with its marks and notes, and folds it back.
   const read = demo.locator('.demo-transcript > summary');
   await read.click();
   await expect(demo.getByText('Heure fausse.')).toBeVisible();
   await expect(demo.getByText('Second assistant')).toBeVisible();
-  await expect(read.getByText('Masquer la démo')).toBeVisible();
+  await expect(read.getByText('Masquer le texte de la démo')).toBeVisible();
   await read.click();
   await expect(demo.getByText('Heure fausse.')).toBeHidden();
-  await demo.getByRole('button', { name: /^Voir la démo \(\d+ s\)$/ }).click();
-  // JUV-123 (owner request, 2026-12-11): "Masquer la démo" stays available while the film plays.
-  await expect(read.getByText('Masquer la démo')).toBeVisible();
+  await demo.getByRole('button', { name: /^Lancer la démo \(\d+ s\)$/ }).click();
+  // JUV-123 (owner request, 2026-12-11): "Masquer le texte de la démo" stays available while the film plays.
+  await expect(read.getByText('Masquer le texte de la démo')).toBeVisible();
   await expect(demo).toHaveAttribute('data-playing', 'on');
   await expect(demo.getByText('Heure fausse.')).toHaveCount(0);
   await page.clock.runFor(1500);
@@ -188,7 +188,7 @@ test('a demo plays like a short film, pauses, shows everything on request and en
   await expect(demo).not.toHaveAttribute('data-playing');
   await expect(demo.getByRole('button', { name: 'Revoir la démo' })).toBeVisible();
   await expect(demo.getByText('Heure fausse.')).toBeVisible();
-  await expect(read.getByText('Masquer la démo')).toBeVisible();
+  await expect(read.getByText('Masquer le texte de la démo')).toBeVisible();
   await demo.getByRole('button', { name: 'Revoir la démo' }).click();
   await demo.getByRole('button', { name: 'Tout afficher' }).click();
   await expect(demo).not.toHaveAttribute('data-playing');

@@ -1,0 +1,34 @@
+# Handoff — 2026-12-11 — Claude
+
+- **Ticket(s), branch and commit:** JUV-123, `feat/JUV-123-buttons-demo-phone`, from `main` at `939f82f`. The first batch is in `596aadd`.
+- **Session objective:**
+  - Ship JUV-120 and check it live.
+  - Apply the owner's corrections before JUV-121, in two batches:
+    - first batch: audit every button, keep demo phones at a fixed height, improve the demo phones;
+    - second batch, after a phone review: remove the blue tap flash, answer the dark/light question, zoom course images.
+- **Completed / evidence:**
+  - **JUV-120:** merged into `main` (`939f82f`) and pushed. CI passed, and all 73 live files match its build ([deployment evidence](../operations/M0-RELEASE.md#juv-120-deployment-evidence--2026-12-11)).
+  - **JUV-123, first batch:**
+    - The control audit of 26 pages found no dead, unnamed, undersized or clipped control.
+    - Demo phones keep one height and scroll inside, with reread hold, auto-pause and "Masquer la démo" during films.
+  - **JUV-123, second batch:**
+    - The browser tap highlight is off site-wide, and controls keep their own pressed feedback.
+    - The desktop mouse check found and fixed three controls that moved or could be double-triggered: the demo toggle, the image button and the progress actions.
+    - Course images open in a full-screen zoom viewer.
+  - See the [evidence](../delivery/VALIDATION-JUV-123.md).
+- **Commands actually run and results:** listed in the evidence.
+- **Not verified:**
+  - physical devices, Safari/iOS and Firefox, screen readers, Android overlay scrollbars;
+  - the tap flash on a real phone;
+  - the Android back gesture in the viewer;
+  - owner review on a phone.
+- **New decisions:** [ADR-016](../architecture/decisions/016-living-lessons.md#decision) point 12, the fixed demo phone (owner request).
+- **Blockers / owner / next action:**
+  - Owner review of JUV-123, then authorization to merge and push.
+  - Owner decision: whether to add an in-app dark/light switch. It would store a new preference, outside DEC-19.
+  - JUV-122 still needs a `.riv` file (owner action).
+  - Follow-up: Android and Linux lack the metric-matched fallback fonts.
+- **Files in progress and conflict risks:**
+  - JUV-121 adds sharing at the lesson end.
+  - Lesson images, demo and progress components changed here.
+- **Next task and first command:** JUV-121, `npm run --silent task -- JUV-121`. Record the JUV-123 deployment there once it is merged.

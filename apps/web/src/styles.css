@@ -1,5 +1,5 @@
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
 body { overflow-wrap: anywhere; margin: 0; background: var(--color-sand); color: var(--color-night); font-family: var(--font-body); line-height: 1.65; }
 a { color: inherit; }
 button { font: inherit; cursor: pointer; }
@@ -222,6 +222,7 @@ input.field-input:read-only { background: var(--color-sand); }
   .public-header .main-nav { position: fixed; inset: auto 0 0; z-index: 20; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-1); padding: var(--space-1) max(var(--space-2), env(safe-area-inset-right, 0px)) calc(var(--space-2) + env(safe-area-inset-bottom, 0px)) max(var(--space-2), env(safe-area-inset-left, 0px)); background: var(--color-white); border-top: 1px solid var(--color-border); box-shadow: 0 -6px 20px rgb(20 33 61 / 0.08); }
   .public-header .main-nav a { flex-direction: column; justify-content: center; gap: 2px; min-height: 56px; border-radius: var(--radius-md); font-size: .78rem; font-weight: 600; line-height: 1.2; text-decoration: none; text-align: center; }
   .public-header .main-nav a[aria-current] { background: var(--color-sand); font-weight: 700; }
+  .public-header .main-nav a:active { background: var(--color-sand); opacity: 1; }
   .main-nav a:focus-visible { outline-offset: -3px; }
   .main-nav .icon { display: block; }
   .main-nav a:not([aria-current]) .icon-sun { display: none; }
@@ -419,12 +420,12 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 /* Folded at rest (owner review, 2026-12-04): the reader chooses to watch or to read; nothing is shown before. */
 .demo-title { margin: 0 0 var(--space-4); font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1.25; }
 .demo-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-3); }
-.demo-transcript { flex: 0 1 auto; }
-.demo-transcript[open] { flex-basis: 100%; }
+/* JUV-123: the transcript always starts its own row, so "Afficher / Masquer la démo" stays under the pointer
+   when it opens; it used to jump from beside "Voir la démo" to the next row on wide screens. */
+.demo-transcript { flex: 1 1 100%; }
 .demo-transcript > summary { list-style: none; width: fit-content; }
 .demo-transcript > summary::-webkit-details-marker { display: none; }
 .demo-button-read svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
-.demo[data-playing] .demo-transcript > summary { display: none; }
 .demo-body { margin-top: var(--space-4); }
 .demo[data-playing] .demo-body { margin-top: 0; }
 .demo-eyebrow { display: block; margin-bottom: var(--space-1); font-family: var(--font-body); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--color-action); }
@@ -437,8 +438,16 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .demo-source-label { margin: 0 0 var(--space-1); font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-muted); }
 .demo-source .demo-text { margin: 0; }
 .demo-phone { max-width: 34rem; margin-inline: auto; border: 3px solid var(--color-night); border-radius: 28px; background: var(--color-sand); overflow: hidden; }
-.demo-screen { padding: var(--space-4); }
-.demo[data-playing] .demo-screen { height: min(60vh, 30rem); overflow-y: auto; overscroll-behavior: contain; }
+.demo-viewport { position: relative; }
+/* JUV-123: one fixed height whether the transcript is shown, playing or finished; the text scrolls inside.
+   The local/scroll gradient pairs draw a soft shadow at an edge only while more text lies beyond it. */
+.demo-screen { height: clamp(16rem, 60vh, 30rem); padding: var(--space-4); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--color-night) 40%, transparent) transparent;
+  background: linear-gradient(var(--color-sand) 30%, transparent) top / 100% 2.5rem no-repeat local, linear-gradient(transparent, var(--color-sand) 70%) bottom / 100% 2.5rem no-repeat local,
+    radial-gradient(farthest-side at 50% 0, color-mix(in srgb, var(--color-night) 22%, transparent), transparent) top / 100% .75rem no-repeat scroll,
+    radial-gradient(farthest-side at 50% 100%, color-mix(in srgb, var(--color-night) 22%, transparent), transparent) bottom / 100% .75rem no-repeat scroll, var(--color-sand); }
+.demo-screen:focus-visible { outline-offset: -3px; }
+.demo-jump { position: absolute; left: 50%; bottom: var(--space-3); transform: translateX(-50%); display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; padding: 0 var(--space-4); border: 2px solid var(--color-night); border-radius: 999px; background: var(--color-night); color: var(--color-sand); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgb(20 33 61 / .25); }
+.demo-jump svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .demo-chat { display: grid; gap: var(--space-4); list-style: none; margin: 0; padding: 0; }
 .demo-chat > li { padding: 0; }
 .demo-text { white-space: pre-line; overflow-wrap: anywhere; }
@@ -471,9 +480,12 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .demo-new-chat::before, .demo-new-chat::after { content: ''; flex: 1; height: 2px; background: var(--color-border); opacity: .5; }
 .demo-thinking { display: inline-flex; gap: 5px; align-items: center; min-height: 2.6em; }
 .demo-thinking span[aria-hidden] { width: 8px; height: 8px; border-radius: 50%; background: var(--color-muted); }
-.demo-composer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0 var(--space-3) var(--space-3); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); border: 2px solid var(--color-border); border-radius: 22px; background: var(--color-white); }
+/* Fixed composer: two typed lines, plus a reserved row in demos that attach a file, so typing never grows the phone. */
+.demo-composer { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-end; gap: var(--space-2); height: 3.9rem; overflow: hidden; margin: 0 var(--space-3) var(--space-3); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); border: 2px solid var(--color-border); border-radius: 22px; background: var(--color-white); }
+.demo-composer-files { height: 6.5rem; }
 .demo-composer .demo-attachments { flex-basis: 100%; }
-.demo-input { flex: 1; min-height: 1.5em; color: var(--color-muted); font-size: .92rem; overflow-wrap: anywhere; }
+.demo-input { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; min-height: 1.5em; max-height: 2.9em; overflow: hidden; color: var(--color-muted); font-size: .92rem; overflow-wrap: anywhere; }
+.demo-source .demo-mark { padding-inline: 0; }
 .demo-input.is-typing { color: var(--color-night); }
 .demo-input.is-typing .demo-typed::after { content: ''; display: inline-block; width: 2px; height: 1.1em; margin-left: 1px; vertical-align: text-bottom; background: var(--color-night); animation: juv-caret 900ms steps(1) infinite; }
 .demo-send { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--color-night); }
@@ -496,7 +508,8 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
   .demo-message { max-width: 94%; }
 }
 @media print {
-  .demo-controls, .demo-composer, .demo-transcript > summary { display: none; }
+  .demo-controls, .demo-composer, .demo-jump, .demo-transcript > summary { display: none; }
+  .demo-screen { height: auto; overflow: visible; background: none; }
   /* A folded demo still prints in full where the browser supports ::details-content. */
   .demo-transcript::details-content { content-visibility: visible; }
 }
@@ -513,7 +526,45 @@ h3 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.65rem); }
 .button { transition: box-shadow var(--duration-fast), transform var(--duration-fast) var(--ease-standard); }
 .demo-button { transition: transform var(--duration-fast) var(--ease-standard); }
 .quiz-option { transition: border-color var(--duration-fast), background-color var(--duration-fast), transform var(--duration-fast) var(--ease-standard); }
-.button:active:not(:disabled, [aria-disabled="true"]), .demo-button:active, .quiz-option:active { transform: scale(.97); }
+.button:active:not(:disabled, [aria-disabled="true"]), .demo-button:active, .quiz-option:active, .compare-switch label:active { transform: scale(.97); }
+/* JUV-123 (owner phone review, 2026-12-11): mobile browsers flashed a sky-blue box behind every tapped control.
+   That highlight is off for the whole site (html rule above). Every control gets its own feedback instead:
+   buttons shrink slightly, the tab bar fills like the current tab, text controls dim while pressed.
+   Control labels are not selectable, so a quick double click or long press does not paint them blue either. */
+.demo-jump { transition: transform var(--duration-fast) var(--ease-standard); }
+.demo-jump:active { transform: translateX(-50%) scale(.97); }
+.main-nav a:active, .text-link:active, .brand-link:active, summary:not(.demo-button):active, .criterion-choice:active { opacity: .7; }
+.button, .demo-button, .demo-jump, summary, .main-nav a, .compare-switch label, .image-zoom, .viewer-button { -webkit-user-select: none; user-select: none; }
+
+/* JUV-123 image viewer (owner request, 2026-12-11): a displayed image can be enlarged to full screen.
+   The page stays still behind the dialog; the image is fitted first, then zoomed and dragged inside the stage. */
+.lesson-image .image-zoom { margin-top: var(--space-3); }
+.lesson-image img.is-zoomable { cursor: zoom-in; }
+html.viewer-open { overflow: hidden; }
+.viewer { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--color-sand); color: var(--color-night); overscroll-behavior: contain; }
+.viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: juv-fade var(--duration-normal) var(--ease-standard); }
+.viewer::backdrop { background: var(--color-sand); }
+.viewer-bar { display: flex; align-items: center; gap: var(--space-2) var(--space-3); padding: var(--space-2) max(var(--space-4), env(safe-area-inset-right, 0px)) var(--space-2) max(var(--space-4), env(safe-area-inset-left, 0px)); background: var(--color-white); }
+.viewer-top { padding-top: max(var(--space-2), env(safe-area-inset-top, 0px)); border-bottom: 1px solid var(--color-border); }
+.viewer-title { flex: 1; min-width: 0; max-width: none; margin: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: .9rem; font-weight: 600; line-height: 1.4; }
+.viewer-stage { position: relative; overflow: hidden; touch-action: none; cursor: zoom-in; background: color-mix(in srgb, var(--color-border) 14%, var(--color-sand)); }
+.viewer-stage.is-zoomed { cursor: grab; }
+.viewer-stage.is-dragging { cursor: grabbing; }
+.viewer-image { position: absolute; top: 0; left: 0; max-width: none; transform-origin: 0 0; box-shadow: 0 6px 24px rgb(20 33 61 / .18); -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+.viewer-image.is-animating { transition: transform var(--duration-normal) var(--ease-standard); }
+.viewer-tools { flex-wrap: wrap; justify-content: center; gap: var(--space-2); padding-bottom: max(var(--space-2), env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--color-border); }
+.viewer-button { display: inline-flex; align-items: center; gap: var(--space-1); min-width: 44px; min-height: 44px; padding: 0 var(--space-3) 0 var(--space-2); border: 2px solid var(--color-night); border-radius: 999px; background: var(--color-white); color: var(--color-night); font: inherit; font-size: .9rem; font-weight: 700; transition: transform var(--duration-fast) var(--ease-standard); }
+.viewer-button .icon { width: 22px; height: 22px; }
+.viewer-button[aria-disabled="true"] { opacity: .45; cursor: default; }
+.viewer-button:active:not([aria-disabled="true"]) { transform: scale(.97); }
+.viewer-hint { flex-basis: 100%; max-width: none; margin: 0; color: var(--color-muted); font-size: .8rem; line-height: 1.4; text-align: center; }
+@media (max-width: 400px) {
+  .viewer-button { gap: 2px; padding: 0 10px 0 6px; font-size: .85rem; }
+  .viewer-button .icon { width: 20px; height: 20px; }
+}
+@media (pointer: coarse) { .viewer-hint-mouse { display: none; } }
+@media not (pointer: coarse) { .viewer-hint-touch { display: none; } }
+@media print { .image-zoom { display: none; } }
 
 /* Page changes (revised after the owner's phone review, 2026-12-11): only the new page body fades in.
    The frame (header, footer, background) and the old body switch at once. The old body is hidden, not
@@ -562,12 +613,14 @@ h3 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.65rem); }
   /* Night blocks would turn into glaring sand panels: they become raised surfaces with a gold edge. */
   .notice, .lesson-practice, .course-end { background: var(--color-white); color: var(--color-night); box-shadow: inset 0 4px 0 var(--color-gold); }
   .lesson-practice .icon-line { stroke: currentColor; }
-  .lesson-image img { filter: brightness(.9); }
+  .lesson-image img, .viewer-image { filter: brightness(.9); }
   .course-card:hover, .course-card:focus-within { box-shadow: 0 10px 28px rgb(0 0 0 / .35); }
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-  .button:active:not(:disabled, [aria-disabled="true"]), .demo-button:active, .quiz-option:active { transform: none; }
+  .button:active:not(:disabled, [aria-disabled="true"]), .demo-button:active, .quiz-option:active, .compare-switch label:active { transform: none; }
+  .demo-jump:active { transform: translateX(-50%); }
+  .viewer-button:active:not([aria-disabled="true"]) { transform: none; }
 }
 
 /* JUV-119 local reading history (DEC-19): a sun with one ray per lesson, gold once read on this device.
@@ -620,10 +673,6 @@ h3 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.65rem); }
 .home-demo .demo, .home-challenge .quiz { margin-top: 0; }
 .demo[data-autoplay] .demo-body { flex-basis: 100%; margin-top: 0; }
 .demo[data-autoplay] .demo-controls { flex-basis: 100%; min-height: 44px; }
-.demo[data-autoplay] .demo-screen { height: min(50vh, 30rem); overflow-y: auto; overscroll-behavior: contain; }
-.demo[data-autoplay] .demo-composer { height: 6.5rem; overflow: hidden; align-content: flex-end; }
-.demo[data-autoplay] .demo-input { display: flex; flex-direction: column; justify-content: flex-end; max-height: 2.9em; overflow: hidden; }
-.demo[data-autoplay] .demo-source .demo-mark { padding-inline: 0; }
 .home-challenge .button { margin-top: var(--space-6); }
 @media (min-width: 900px) {
   .compare-panels { grid-template-columns: 1fr 1fr; }

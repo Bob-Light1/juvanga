@@ -1,6 +1,6 @@
 # Current status — Juvanga
 
-Updated on 2026-12-11. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course published (DEC-18); frontend plan JUV-118–122 approved, JUV-118–120 done; JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
+Updated on 2026-12-11. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course published (DEC-18); frontend plan JUV-118–122 approved, JUV-118–120 done; owner corrections JUV-123 in review; JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
 
 ## Stable decisions
 
@@ -8,13 +8,13 @@ Juvanga; symbol B (J + sun); night/sand/gold; React/TypeScript/Vite/Motion. M0 i
 
 ## Repository
 
-PR #9 (JUV-117, N0 publication) is merged; `22d97b5` passed CI and was verified live ([evidence](operations/M0-RELEASE.md#n0-course-deployment-evidence--2026-12-04)). On 2026-12-11 JUV-118, then JUV-119, were merged into `main` and pushed; `3aea029` passed CI and all 73 live files match its build ([evidence](operations/M0-RELEASE.md#juv-119-deployment-evidence--2026-12-11)). Use isolated Node 24/npm 11. Account email verification and active TOTP are recorded. Pages serves `main` with automatic deployments, so every merge to `main` republishes the public nonindexable technical site.
+PR #9 (JUV-117, N0 publication) is merged; `22d97b5` passed CI and was verified live ([evidence](operations/M0-RELEASE.md#n0-course-deployment-evidence--2026-12-04)). On 2026-12-11 JUV-118–120 were merged into `main` and pushed; `939f82f` passed CI and all 73 live files match its build ([evidence](operations/M0-RELEASE.md#juv-120-deployment-evidence--2026-12-11)). Use isolated Node 24/npm 11. Account email verification and active TOTP are recorded. Pages serves `main` with automatic deployments, so every merge to `main` republishes the public nonindexable technical site.
 
 ## Current work and evidence
 
-**JUV-120** — owner: Claude; branch: `feat/JUV-120-home-page`; date: 2026-12-11; status: `done`. Home page: hero facts computed from the course, consented resume row, lesson 3 before/after, lesson 6 demo playing in view, lesson 6 quiz as a challenge. Verify, 38 default and 33 reader scenarios passed. Owner-approved and merged into `main`; the live check is recorded with JUV-121. [Evidence](delivery/VALIDATION-JUV-120.md).
+**JUV-123** — owner: Claude; branch: `feat/JUV-123-buttons-demo-phone`; date: 2026-12-11; status: `in_review`. Owner request: no dead, unnamed, undersized or clipped control was found on 26 public pages; demo phones keep one height and scroll inside, with reread hold, auto-pause off-screen and "Masquer la démo" during films ([ADR-016](architecture/decisions/016-living-lessons.md#decision) point 12). Verify, 47 default and 33 reader scenarios passed. [Evidence](delivery/VALIDATION-JUV-123.md).
 
-**JUV-118/119** (Claude, 2026-12-11, `done`, merged): dark scheme, transitions, learner scenes; consented lessons read and study days ([DEC-19](product/DECISIONS.md#dec-19-consented-local-reading-history--2026-12-10)). Evidence: [JUV-118](delivery/VALIDATION-JUV-118.md), [JUV-119](delivery/VALIDATION-JUV-119.md).
+**JUV-118–120** (Claude, 2026-12-11, `done`, live): dark scheme, transitions, learner scenes; consented lessons read and study days ([DEC-19](product/DECISIONS.md#dec-19-consented-local-reading-history--2026-12-10)); home page with facts, resume, before/after, demo and challenge. Evidence: [JUV-118](delivery/VALIDATION-JUV-118.md), [JUV-119](delivery/VALIDATION-JUV-119.md), [JUV-120](delivery/VALIDATION-JUV-120.md).
 
 **JUV-201** (Codex, `done`): local PostgreSQL 17 with forced RLS and fictional seed; [ADR-014](architecture/decisions/014-local-database.md), [evidence](delivery/VALIDATION-JUV-201.md). No hosted service or real account configured.
 
@@ -36,4 +36,4 @@ Commands: `npm run context`, `npm run task -- JUV-121`, `npm run verify`, `node 
 
 JUV-202 still depends on JUV-114. Custom-domain DNS/HTTPS, rollback and human acceptance remain unverified.
 
-Latest handoff: [home page](sessions/2026-12-11-home-page.md). Prior: [local progress v2](sessions/2026-12-11-local-progress-v2.md).
+Latest handoff: [controls and demo phones](sessions/2026-12-11-buttons-demo-phone.md). Prior: [home page](sessions/2026-12-11-home-page.md).

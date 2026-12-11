@@ -1,0 +1,25 @@
+# Handoff — 2026-12-11 — Claude
+
+- **Ticket(s), branch and commit:** JUV-123, `feat/JUV-123-buttons-demo-phone`, from `main` at `939f82f`.
+- **Session objective:**
+  - Ship JUV-120 and check it live.
+  - Apply the owner's three corrections before JUV-121: audit every button, keep demo phones at a fixed height, improve the demo phones.
+- **Completed / evidence:**
+  - **JUV-120:** merged into `main` (`939f82f`) and pushed. CI passed, and all 73 live files match its build ([deployment evidence](../operations/M0-RELEASE.md#juv-120-deployment-evidence--2026-12-11)).
+  - **JUV-123:**
+    - A control audit of 26 public pages found no dead, unnamed, undersized or clipped control.
+    - Demo phones keep one height and scroll inside. "Masquer la démo" stays available and stops the film.
+    - Added: reread hold with "Voir la suite", auto-pause off-screen, scroll shadows and a keyboard-scrollable screen.
+    - See the [evidence](../delivery/VALIDATION-JUV-123.md).
+- **Commands actually run and results:**
+  - `npm run verify` passed with 115 unit tests; JavaScript grew by 370 bytes.
+  - `test:e2e` passed 47 scenarios, then `test:reader` passed 33 (one assertion updated to the new behavior).
+  - Scripted audits covered all 7 demos, including reduced motion, and the home demo.
+- **Not verified:** physical devices, non-Chromium browsers, screen readers, Android overlay scrollbars, and owner review on a phone.
+- **New decisions:** [ADR-016](../architecture/decisions/016-living-lessons.md#decision) point 12, the fixed demo phone (owner request).
+- **Blockers / owner / next action:**
+  - Owner review of JUV-123, then authorization to merge and push.
+  - JUV-122 still needs a `.riv` file (owner action).
+  - Follow-up: Android and Linux lack the metric-matched fallback fonts.
+- **Files in progress and conflict risks:** JUV-121 adds sharing at the lesson end, next to the demo and quiz components changed here.
+- **Next task and first command:** JUV-121, `npm run --silent task -- JUV-121`. Record the JUV-123 deployment there once it is merged.

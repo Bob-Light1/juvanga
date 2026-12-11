@@ -170,7 +170,8 @@ test('a demo plays like a short film, pauses, shows everything on request and en
   await read.click();
   await expect(demo.getByText('Heure fausse.')).toBeHidden();
   await demo.getByRole('button', { name: /^Voir la démo \(\d+ s\)$/ }).click();
-  await expect(read).toBeHidden();
+  // JUV-123 (owner request, 2026-12-11): "Masquer la démo" stays available while the film plays.
+  await expect(read.getByText('Masquer la démo')).toBeVisible();
   await expect(demo).toHaveAttribute('data-playing', 'on');
   await expect(demo.getByText('Heure fausse.')).toHaveCount(0);
   await page.clock.runFor(1500);

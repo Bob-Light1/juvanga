@@ -89,6 +89,7 @@ export const fr = {
     demoResume: 'Reprendre',
     demoReplay: 'Revoir la démo',
     demoShowAll: 'Tout afficher',
+    demoJump: 'Voir la suite',
     demoYou: 'Vous',
     demoAssistant: 'Assistant',
     demoSecond: 'Second assistant',

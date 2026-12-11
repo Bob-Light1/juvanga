@@ -46,6 +46,13 @@ ADR-010 excludes SVG from content because an SVG file or markup string can carry
    - In the N0 draft, demos replace the textual examples of lessons 1 to 7 instead of repeating them, and the diagram guided play is removed.
 10. **Return to the reading position (owner's third pass).** Links to the N1 page carry the page they came from; its back link is a real Back. Scroll positions are kept in memory per history entry, never stored, so Back and Forward return to the same place in a lesson.
 11. **Folded demos (owner's fourth pass, 2026-12-04).** Long transcripts shown at rest made scrolling feel saturated and gave away the outcome. At rest a demo now shows only its title and two choices: "Voir la démo (n s)" plays it, and "Afficher la démo" unfolds the complete transcript. The fold is a native `<details>`, so without JavaScript the transcript is one tap away. Playing or "Tout afficher" opens it, and it stays open at the end. Print unfolds it where the browser supports `::details-content` (Chromium); other browsers print the title only.
+12. **Fixed demo phone (owner request, 2026-12-11, JUV-123).** The phone no longer grows when the transcript is shown or when a film ends: its screen keeps one height (`clamp(16rem, 60vh, 30rem)`) and longer conversations scroll inside it, with a visible thin scrollbar and soft edge shadows while more text lies beyond.
+    - The screen is keyboard-focusable.
+    - The composer keeps a fixed height and shows the last two typed lines, with a reserved row in demos that attach a file.
+    - While a film plays, the screen follows the newest line until the reader scrolls up. It then holds their position and offers "Voir la suite" to return to the end.
+    - "Masquer la démo" stays available during a film; it hides the phone and stops the film.
+    - A film pauses when its demo leaves the screen or the tab is hidden.
+    - Print still shows the whole transcript.
 
 ## Alternatives and reasons for choosing
 

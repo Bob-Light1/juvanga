@@ -765,3 +765,38 @@ References: [docs/design/MOTION.md](../../../docs/design/MOTION.md) ; [docs/arch
 Owner: Claude ; branch: —.
 
 Evidence: none — task not delivered.
+
+---
+
+<a id="juv-123"></a>
+
+## JUV-123 — Audit every control and keep demo phones at a fixed height
+
+Milestone **M0** · Frontend/design · 1–2 person-days · status **in_review**
+
+Dependencies: JUV-120.
+
+### Work
+
+- Inventory every button, link-button, disclosure and form control on the public pages and check each one works as expected
+- Give every demo phone one fixed height with an inner scrollbar, while shown, playing and finished
+- Let the reader scroll inside a playing demo without being pulled back, and keep "Masquer la démo" available
+- Audit every published demo phone and improve its behavior where it falls short
+
+### Acceptance criteria
+
+- [ ] No public control is dead, unnamed, too small or clipped at 360 and 1280 px; every internal link resolves
+- [ ] A demo phone never grows while it is shown, plays or finishes; overflowing text scrolls inside it and stays keyboard reachable
+- [ ] Reduced motion and pages without JavaScript keep a readable, complete transcript
+
+### Verification
+
+- npm run verify; both browser suites sequentially; control sweep at 360 and 1280 px; every published demo played to the end; owner review on a phone
+
+Requirements: USR-04, USR-07.
+
+References: [docs/design/MOTION.md](../../../docs/design/MOTION.md) ; [docs/design/COMPONENTS.md](../../../docs/design/COMPONENTS.md) ; [docs/architecture/decisions/016-living-lessons.md](../../../docs/architecture/decisions/016-living-lessons.md).
+
+Owner: Claude ; branch: feat/JUV-123-buttons-demo-phone.
+
+Evidence: docs/delivery/VALIDATION-JUV-123.md ; docs/sessions/2026-12-11-buttons-demo-phone.md.

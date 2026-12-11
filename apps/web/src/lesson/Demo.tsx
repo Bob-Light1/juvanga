@@ -97,9 +97,10 @@ function highlightSource(text: string, quotes: { quote: string; tone: string; ac
   return parts;
 }
 
+// The phone keeps one fixed height whether the transcript is shown, playing or finished (JUV-123, owner
+// request of 2026-12-11): longer conversations scroll inside its screen, never by growing the page.
 // `autoplay` (home page only, JUV-120): the transcript is shown open, the film starts once when the demo
-// comes into view, and never with reduced motion. Its controls, screen and composer keep a fixed size,
-// so playing never moves the page.
+// comes into view, and never with reduced motion.
 export function Demo({ block, autoplay = false }: { block: DemoBlock; autoplay?: boolean }) {
   const hydrated = useHydrated();
   const figure = useRef<HTMLElement>(null);
@@ -110,6 +111,11 @@ export function Demo({ block, autoplay = false }: { block: DemoBlock; autoplay?:
   const [index, setIndex] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
   const [played, setPlayed] = useState(false);
+  // True while the screen shows its last line; scrolling up to reread stops the automatic follow.
+  // The ref answers at once; the state, set from scroll events, shows "Voir la suite".
+  const [following, setFollowing] = useState(true);
+  const follow = useRef(true);
+  const autoTop = useRef(0);
   const frames = useMemo(() => demoFrames(block.steps, reduced), [block.steps, reduced]);
   const seconds = useMemo(() => Math.round(demoFrames(block.steps, false).reduce((sum, frame) => sum + frame.delay, 0) / 1000), [block.steps]);
   const frame = index === null ? null : frames[index];
@@ -122,8 +128,30 @@ export function Demo({ block, autoplay = false }: { block: DemoBlock; autoplay?:
     }, frames[index].delay);
     return () => window.clearTimeout(timer);
   }, [index, paused, frames]);
-  // Follow the conversation inside the demo's own screen; the page itself never scrolls.
-  useEffect(() => { if (frame && screen.current) screen.current.scrollTop = screen.current.scrollHeight; }, [frame]);
+  // Follow the conversation inside the demo's own screen, unless the reader scrolled up; the page never scrolls.
+  // A position above the last automatic scroll, away from the end, means the reader moved, even before
+  // their scroll event arrives; a cleared chat only shortens the text and keeps the screen at its end.
+  useEffect(() => {
+    const element = screen.current;
+    if (!frame || !element) return;
+    const fromEnd = element.scrollHeight - element.scrollTop - element.clientHeight;
+    if (element.scrollTop < autoTop.current - 2 && fromEnd > 24) follow.current = false;
+    if (!follow.current) return;
+    element.scrollTop = element.scrollHeight;
+    autoTop.current = element.scrollTop;
+  }, [frame]);
+  // A film nobody can see waits: it pauses when the demo leaves the screen or the tab is hidden.
+  const running = index !== null && !paused;
+  useEffect(() => {
+    const target = figure.current;
+    if (!running || !target) return;
+    const hide = () => { if (document.hidden) setPaused(true); };
+    document.addEventListener('visibilitychange', hide);
+    const observer = typeof IntersectionObserver === 'undefined' ? undefined
+      : new IntersectionObserver(entries => { if (entries.every(entry => !entry.isIntersecting)) setPaused(true); });
+    observer?.observe(target);
+    return () => { document.removeEventListener('visibilitychange', hide); observer?.disconnect(); };
+  }, [running]);
   useEffect(() => {
     const target = figure.current;
     if (!autoplay || !target || typeof IntersectionObserver === 'undefined') return;
@@ -132,7 +160,8 @@ export function Demo({ block, autoplay = false }: { block: DemoBlock; autoplay?:
       if (!entries.some(entry => entry.isIntersecting)) return;
       observer.disconnect();
       if (touched.current) return;
-      setReduced(false); setPaused(false); setIndex(0);
+      follow.current = true; autoTop.current = 0;
+      setReduced(false); setPaused(false); setFollowing(true); setIndex(0);
     }, { threshold: 0.4 });
     observer.observe(target);
     return () => observer.disconnect();
@@ -142,9 +171,23 @@ export function Demo({ block, autoplay = false }: { block: DemoBlock; autoplay?:
     touched.current = true;
     setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     setPaused(false);
+    follow.current = true; autoTop.current = 0;
+    setFollowing(true);
     setIndex(0);
     if (transcript.current) transcript.current.open = true;
     figure.current?.scrollIntoView({ block: 'nearest' });
+  }
+  function onScroll(element: HTMLDivElement) {
+    const atEnd = element.scrollHeight - element.scrollTop - element.clientHeight < 24;
+    follow.current = atEnd;
+    if (atEnd !== following) setFollowing(atEnd);
+  }
+  function jump() {
+    follow.current = true;
+    setFollowing(true);
+    if (!screen.current) return;
+    screen.current.scrollTop = screen.current.scrollHeight;
+    autoTop.current = screen.current.scrollTop;
   }
   function stop() {
     touched.current = true;
@@ -175,14 +218,17 @@ export function Demo({ block, autoplay = false }: { block: DemoBlock; autoplay?:
 
   const typing = frame && block.steps[frame.step].kind === 'user' && (frame.phase === 'attach' || frame.phase === 'type') ? block.steps[frame.step] as Extract<DemoStep, { kind: 'user' }> : null;
 
+  // The composer keeps room for attachments only in demos that attach a file, so it never grows while typing.
+  const withFiles = block.steps.some(step => step.kind === 'user' && step.attachments?.length);
   const body = <div className="demo-body">
     {sources.length > 0 && <div className="demo-sources">{sources.map(({ step, i }) => step.kind === 'source' && <div key={i} className="demo-source">
       <p className="demo-source-label">{step.label}</p><p className="demo-text">{highlightSource(step.text, sourceQuotes)}</p>
     </div>)}</div>}
     <div className="demo-phone">
-      {/* On the home page the screen scrolls inside a fixed height, so keyboard users can focus it. */}
-      <div ref={screen} className="demo-screen" aria-busy={frame ? true : undefined}
-        {...(autoplay ? { tabIndex: 0, role: 'region', 'aria-labelledby': `block-${block.id}-title` } : {})}>
+      <div className="demo-viewport">
+      {/* The screen scrolls inside a fixed height, so keyboard users can focus it to scroll. */}
+      <div ref={screen} className="demo-screen" aria-busy={frame ? true : undefined} tabIndex={0} role="region"
+        aria-labelledby={`block-${block.id}-title`} onScroll={event => onScroll(event.currentTarget)}>
         <ol className="demo-chat">{block.steps.map((step, i) => {
           const current = state(i);
           if (!current.visible || step.kind === 'source') return null;
@@ -209,7 +255,10 @@ export function Demo({ block, autoplay = false }: { block: DemoBlock; autoplay?:
           </li>;
         })}</ol>
       </div>
-      <div className="demo-composer" aria-hidden="true">
+      {frame && !following && <button type="button" className="demo-jump" onClick={jump}>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6" /></svg>{copy.demoJump}</button>}
+      </div>
+      <div className={`demo-composer${withFiles ? ' demo-composer-files' : ''}`} aria-hidden="true">
         {typing?.attachments && <span className="demo-attachments">{typing.attachments.map(name => <span key={name} className="demo-file"><FileIcon />{name}</span>)}</span>}
         <span className={`demo-input${typing && frame?.phase === 'type' ? ' is-typing' : ''}`}><span className="demo-typed">{typing && frame?.phase === 'type' ? typing.text.slice(0, frame.n) : copy.demoComposer}</span></span>
         <span className="demo-send" />
@@ -231,7 +280,9 @@ export function Demo({ block, autoplay = false }: { block: DemoBlock; autoplay?:
             {played ? copy.demoReplay : copy.demoPlay.replace('{seconds}', String(seconds))}</button>}
         {frame && <button type="button" className="link-button" onClick={stop}>{copy.demoShowAll}</button>}
       </>}</div>}
-      {autoplay ? body : <details ref={transcript} className="demo-transcript">
+      {/* Closing the transcript during the film stops it, so "Masquer la démo" always hides the phone. */}
+      {autoplay ? body : <details ref={transcript} className="demo-transcript"
+        onToggle={event => { if (!event.currentTarget.open && index !== null) { setIndex(null); setPaused(false); } }}>
         <summary className="demo-button demo-button-read">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 7h14M5 12h14M5 17h9" /></svg>
           <span className="more-closed">{copy.demoShow}</span><span className="more-opened">{copy.demoHide}</span>

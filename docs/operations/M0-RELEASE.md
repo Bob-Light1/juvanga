@@ -142,6 +142,17 @@ Read-only checks from this workstation at 2026-12-11T05:44Z, against a local Nod
 
 Not verified: provider deployment ID, real devices after deployment, screen readers and real testers. Any later merge to `main` replaces this artifact.
 
+## JUV-120 deployment evidence — 2026-12-11
+
+This supersedes the `3aea029` artifact above. On 2026-12-11, at the owner's request, `feat/JUV-120-home-page` was merged locally into `main` and pushed. `main` is now `939f82f`, whose tree equals `373a451`. GitHub reported Cloudflare Pages, `database` and `verify` as successful between 06:24Z and 06:27Z; this was read through the public API, without account access.
+
+Read-only checks from this workstation at 2026-12-11T06:27Z, against the local Node 24 build of `373a451`:
+
+- All 73 served public files matched by SHA-256. HTML pages were fetched by their extensionless route, and `_headers` was excluded.
+- PWA cache `juvanga-public-a897d8d9244e78afd0e0` is live.
+
+Not verified: provider deployment ID, real devices after deployment, screen readers and real testers. Any later merge to `main` replaces this artifact.
+
 ## Official-release entry checklist (not executed)
 
 1. Complete JUV-111 and JUV-113; record the five real consenting tester sessions, resolved defects and named acceptance review. Select the actual accepted course and code versions. Do not use synthetic reader fixtures in a deployment.

@@ -38,8 +38,14 @@ Local reading history (JUV-119, 2026-12-11): when a lesson becomes read on this 
 Home page (JUV-120, 2026-12-11):
 - The home demo is the one exception to folded demos. Its transcript is open at rest and the film starts once, by itself, when 40% of the demo is in view. Pause, "Tout afficher" and "Revoir la démo" stay available, and the film never starts again by itself.
 - With reduced motion, or without JavaScript, the home demo never starts by itself and shows the complete transcript.
-- The home demo's control row, screen and composer have fixed sizes, so playing never moves the page. The composer shows the last two typed lines.
+- The home demo's control row has a fixed height, and, as in every demo since JUV-123, its screen and composer keep one size, so playing never moves the page.
 - The before/after switch fades the chosen version in (240 ms); reduced motion makes it instant.
 - The hero row keeps one fixed height whether it shows the course facts or a returning learner's resume.
+
+Demo phones (JUV-123, owner request of 2026-12-11; [ADR-016 point 12](../architecture/decisions/016-living-lessons.md#decision)):
+- The phone keeps one height when shown, while playing and after the film; text scrolls inside it.
+- The screen follows new lines until the reader scrolls up; "Voir la suite" returns to the end.
+- A film pauses when its demo leaves the screen or the tab is hidden. "Masquer la démo" stops it.
+- Nothing here animates: reduced motion changes nothing in this behavior.
 
 Tests: normal and reduced modes; keyboard and focus changes; 360 px width; throttled CPU; interruption/resume; no unexpected content shift. Reference: https://motion.dev/docs/react-accessibility (consulted on 2026-11-06).

@@ -24,9 +24,14 @@ export function CourseProgress({ course, state, current, size, studyDays = true 
   const summary = courseReading(course, state);
   const count = summary.lessons.length;
   const position = summary.lessons.findIndex(lesson => lesson.id === current);
+  // JUV-126: at the end of a lesson without saved progress, the time left counts the lessons after this one,
+  // so the course total is not read as the length of the lesson just finished.
+  const after = position >= 0 && summary.total !== undefined
+    ? summary.lessons.slice(position + 1).reduce((sum, lesson) => sum + (lesson.minutes ?? 0), 0) : undefined;
+  const remaining = (minutes: number) => copy.remainingTime.replace('{duration}', formatDuration(minutes));
   const time = !summary.enabled
-    ? summary.total !== undefined && copy.totalTime.replace('{duration}', formatDuration(summary.total))
-    : summary.remaining ? copy.remainingTime.replace('{duration}', formatDuration(summary.remaining)) : summary.firstUnread ? '' : copy.allRead;
+    ? after !== undefined ? after > 0 && remaining(after) : summary.total !== undefined && copy.totalTime.replace('{duration}', formatDuration(summary.total))
+    : summary.remaining ? remaining(summary.remaining) : summary.firstUnread ? '' : copy.allRead;
   const days = studyDays && summary.enabled ? state.record?.study?.days : undefined;
   return <div className="course-progress">
     <CourseSun rays={summary.lessons.map(lesson => ({ id: lesson.id, read: summary.read.has(lesson.id) }))} current={current} size={size} />

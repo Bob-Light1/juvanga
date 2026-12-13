@@ -24,11 +24,12 @@ for (const width of [360, 1280]) test(`attempt, compare, self-assess and retry a
   await page.keyboard.press('Tab');
   await expect(page.getByRole('checkbox').first()).toBeFocused();
   await page.keyboard.press('Space');
-  await expect(page.locator('.assessment-feedback')).toContainText('encore des critères à vérifier');
+  await expect(page.locator('.assessment-feedback')).toContainText('Certains critères ne sont pas encore cochés.');
   await page.keyboard.press('Tab');
   await page.keyboard.press('Space');
   await expect(page.locator('.assessment-feedback')).toContainText('Bravo, exercice terminé.');
-  await expect(page.locator('.assessment-feedback')).toContainText('ne certifie aucune compétence');
+  // JUV-126 (DEC-21, D5): the end of the exercise no longer repeats the certification warning.
+  await expect(page.locator('.assessment-feedback')).toHaveText('Bravo, exercice terminé. Tous les critères sont cochés.');
   await page.keyboard.press('Tab');
   await expect(page.locator('.worked-solution summary')).toBeFocused();
   await page.keyboard.press('Enter');
@@ -63,7 +64,7 @@ test('exercise is usable without JavaScript; short and retained-version routes w
     const page = await context.newPage();
     for (const url of [exercise, '/learn/fixture-course/fixture-lesson-1/exercise', '/learn/fixture-course/v/1/fixture-lesson-1/exercise']) {
       expect((await page.goto(url))?.status()).toBe(200);
-      await expect(page.getByRole('heading', { name: 'À vous d’essayer' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Consignes' })).toBeVisible();
       await page.getByRole('textbox').fill('Essai fictif sur la page');
       await page.getByRole('checkbox').first().check();
       await page.locator('.worked-solution summary').click();

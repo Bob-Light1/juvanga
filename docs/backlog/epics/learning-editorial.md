@@ -6,7 +6,7 @@ Generated view. Source: ../backlog.json. Indicative estimates; verify criteria b
 
 ## JUV-125 — Audit every product text for clarity, length and repetition
 
-Milestone **M0** · Editorial/UX · 1–2 person-days · status **in_review**
+Milestone **M0** · Editorial/UX · 1–2 person-days · status **done**
 
 Dependencies: JUV-117.
 
@@ -33,7 +33,79 @@ References: [apps/web/src/i18n/fr.ts](../../../apps/web/src/i18n/fr.ts) ; [docs/
 
 Owner: Claude ; branch: docs/JUV-125-copy-audit.
 
-Evidence: docs/reviews/COPY-AUDIT.md ; docs/sessions/2026-12-11-copy-audit.md.
+Evidence: docs/reviews/COPY-AUDIT.md ; docs/sessions/2026-12-11-copy-audit.md ; docs/product/DECISIONS.md#dec-21-copy-audit-decisions--2026-12-11.
+
+---
+
+<a id="juv-126"></a>
+
+## JUV-126 — Apply the copy audit to the interface
+
+Milestone **M0** · Frontend/editorial · 1–2 person-days · status **in_review**
+
+Dependencies: JUV-125.
+
+### Work
+
+- Owner request, 2026-12-11: apply every interface finding of the copy audit (T, I and S) with decisions D1 to D5 (DEC-21)
+- Rewrite the French catalogue, remove dead keys and the home approach section, and rename the progress page and the N1 offer
+- Make the small code changes: duration rounding, real quiz plurals, essential label only when criteria are mixed, a save prompt without a status line before any choice, one-placeholder saved date, the privacy link inside its sentence, image descriptions hidden before loading
+- Add the missing DEC-19 data and an « En bref » summary to the privacy notice, for the owner's validation
+- Update browser tests that quote the old text
+
+### Acceptance criteria
+
+- [ ] Every T, I and S finding is applied or explicitly left out with a reason in the validation note
+- [ ] The privacy notice lists every value that local progress stores (DEC-19)
+- [ ] The certification warning appears on the exercise page and the help page only
+- [ ] No published course file changes
+
+### Verification
+
+- npm run verify; PLAYWRIGHT_CHANNEL=chrome npm run test:e2e then test:reader; owner review of captures
+
+Requirements: USR-04.
+
+References: [docs/reviews/COPY-AUDIT.md](../../../docs/reviews/COPY-AUDIT.md) ; [apps/web/src/i18n/fr.ts](../../../apps/web/src/i18n/fr.ts) ; [docs/product/DECISIONS.md](../../../docs/product/DECISIONS.md).
+
+Owner: Claude ; branch: feat/JUV-126-interface-copy.
+
+Evidence: docs/delivery/VALIDATION-JUV-126.md.
+
+---
+
+<a id="juv-127"></a>
+
+## JUV-127 — Prepare version 2 of the N0 course from the copy audit
+
+Milestone **M0** · Education/editorial · 1–2 person-days · status **todo**
+
+Dependencies: JUV-126.
+
+### Work
+
+- Owner decision D6, 2026-12-11: prepare course version 2 now (DEC-21)
+- Author content/drafts/premiers-pas-ia/v2.json from version 1 with findings C1 to C11, keeping IDs of unchanged entities and version 1 untouched
+- Generate the review copy and list the differences from version 1 for the owner
+- Publish only after the owner's editorial approval and publication decision, then point the home excerpts and offer bridges at version 2
+
+### Acceptance criteria
+
+- [ ] Version 1 files are byte-identical to their published state
+- [ ] The version 2 draft passes check:course and its review copy is current
+- [ ] Owner approval and publication decision are recorded before version 2 enters the public catalogue
+
+### Verification
+
+- npm run verify; check:course; owner review of the version 2 review copy
+
+Requirements: COUR-04, LEARN-01.
+
+References: [docs/reviews/COPY-AUDIT.md](../../../docs/reviews/COPY-AUDIT.md) ; [docs/architecture/PUBLIC-CONTENT.md](../../../docs/architecture/PUBLIC-CONTENT.md) ; [content/drafts/premiers-pas-ia/README.md](../../../content/drafts/premiers-pas-ia/README.md).
+
+Owner: Claude ; branch: feat/JUV-127-course-v2.
+
+Evidence: none — task not delivered.
 
 ---
 

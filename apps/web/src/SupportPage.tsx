@@ -9,13 +9,14 @@ export function SupportPage({ kind }: { kind: 'help' | 'privacy' | 'feedback' })
   const sections = kind === 'help' ? copy.helpSections : kind === 'privacy' ? copy.privacySections : [];
   return <article className="page-intro support-page">
     <h1>{copy[`${kind}Title`]}</h1><p className="intro">{copy[`${kind}Description`]}</p>
+    {kind === 'privacy' && <aside className="notice"><p><strong>{copy.privacySummaryLabel}</strong> {copy.privacySummary}</p></aside>}
     {sections.map(section => <section key={section.title}><h2>{section.title}</h2><p>{section.text}</p></section>)}
     {kind === 'feedback' ? <>
       <p>{copy.feedbackInstructions}</p>
       <p><ActionLink href={`mailto:${supportEmail}`}>{copy.emailAction}</ActionLink></p>
       <p>{copy.emailDelivery}</p>
       <p>{copy.emailFallback} <span translate="no">{supportEmail}</span></p>
-      <p>{copy.emailRetention}</p>
+      <p>{copy.feedbackRetention}</p>
       <p>{copy.sensitiveWarning}</p>
     </> : <>
       {kind === 'privacy' && <>

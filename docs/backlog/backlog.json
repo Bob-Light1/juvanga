@@ -1570,7 +1570,7 @@
       "title": "Audit every product text for clarity, length and repetition",
       "role": "Editorial/UX",
       "priority": "P1",
-      "status": "in_review",
+      "status": "done",
       "updated_at": "2026-12-11",
       "owner": "Claude",
       "branch": "docs/JUV-125-copy-audit",
@@ -1602,8 +1602,100 @@
       ],
       "evidence": [
         "docs/reviews/COPY-AUDIT.md",
-        "docs/sessions/2026-12-11-copy-audit.md"
+        "docs/sessions/2026-12-11-copy-audit.md",
+        "docs/product/DECISIONS.md#dec-21-copy-audit-decisions--2026-12-11"
       ],
+      "estimate_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "JUV-126",
+      "milestone": "M0",
+      "epic": "learning-editorial",
+      "title": "Apply the copy audit to the interface",
+      "role": "Frontend/editorial",
+      "priority": "P1",
+      "status": "in_review",
+      "updated_at": "2026-12-11",
+      "owner": "Claude",
+      "branch": "feat/JUV-126-interface-copy",
+      "blocker": null,
+      "depends_on": [
+        "JUV-125"
+      ],
+      "steps": [
+        "Owner request, 2026-12-11: apply every interface finding of the copy audit (T, I and S) with decisions D1 to D5 (DEC-21)",
+        "Rewrite the French catalogue, remove dead keys and the home approach section, and rename the progress page and the N1 offer",
+        "Make the small code changes: duration rounding, real quiz plurals, essential label only when criteria are mixed, a save prompt without a status line before any choice, one-placeholder saved date, the privacy link inside its sentence, image descriptions hidden before loading",
+        "Add the missing DEC-19 data and an « En bref » summary to the privacy notice, for the owner's validation",
+        "Update browser tests that quote the old text"
+      ],
+      "acceptance": [
+        "Every T, I and S finding is applied or explicitly left out with a reason in the validation note",
+        "The privacy notice lists every value that local progress stores (DEC-19)",
+        "The certification warning appears on the exercise page and the help page only",
+        "No published course file changes"
+      ],
+      "verification": [
+        "npm run verify; PLAYWRIGHT_CHANNEL=chrome npm run test:e2e then test:reader; owner review of captures"
+      ],
+      "requirements": [
+        "USR-04"
+      ],
+      "references": [
+        "docs/reviews/COPY-AUDIT.md",
+        "apps/web/src/i18n/fr.ts",
+        "docs/product/DECISIONS.md"
+      ],
+      "evidence": [
+        "docs/delivery/VALIDATION-JUV-126.md"
+      ],
+      "estimate_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "JUV-127",
+      "milestone": "M0",
+      "epic": "learning-editorial",
+      "title": "Prepare version 2 of the N0 course from the copy audit",
+      "role": "Education/editorial",
+      "priority": "P1",
+      "status": "todo",
+      "updated_at": "2026-12-11",
+      "owner": "Claude",
+      "branch": "feat/JUV-127-course-v2",
+      "blocker": null,
+      "depends_on": [
+        "JUV-126"
+      ],
+      "steps": [
+        "Owner decision D6, 2026-12-11: prepare course version 2 now (DEC-21)",
+        "Author content/drafts/premiers-pas-ia/v2.json from version 1 with findings C1 to C11, keeping IDs of unchanged entities and version 1 untouched",
+        "Generate the review copy and list the differences from version 1 for the owner",
+        "Publish only after the owner's editorial approval and publication decision, then point the home excerpts and offer bridges at version 2"
+      ],
+      "acceptance": [
+        "Version 1 files are byte-identical to their published state",
+        "The version 2 draft passes check:course and its review copy is current",
+        "Owner approval and publication decision are recorded before version 2 enters the public catalogue"
+      ],
+      "verification": [
+        "npm run verify; check:course; owner review of the version 2 review copy"
+      ],
+      "requirements": [
+        "COUR-04",
+        "LEARN-01"
+      ],
+      "references": [
+        "docs/reviews/COPY-AUDIT.md",
+        "docs/architecture/PUBLIC-CONTENT.md",
+        "content/drafts/premiers-pas-ia/README.md"
+      ],
+      "evidence": [],
       "estimate_days": [
         1,
         2

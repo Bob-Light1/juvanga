@@ -52,6 +52,8 @@ export function ExercisePage({ course, lesson, exercise }: { course: ReadingCour
     setCopyState(copied ? 'copied' : 'failed');
   }
 
+  // JUV-126: "Point essentiel" carries information only when some criteria are not essential.
+  const mixed = exercise.rubric.criteria.some(criterion => criterion.critical) && exercise.rubric.criteria.some(criterion => !criterion.critical);
   return <article className="exercise-page lesson-body" aria-labelledby="exercise-title">
     <Link className="text-link" to={lessonPath(course, lesson)}>{copy.backToLesson}</Link>
     <header><p className="eyebrow eyebrow-icon"><Icon name="exercise" />{copy.eyebrow}</p><h1 id="exercise-title">{lesson.title}</h1>
@@ -77,7 +79,7 @@ export function ExercisePage({ course, lesson, exercise }: { course: ReadingCour
           setChecked(next); setReset(false);
           if (feedback !== 'declared' && selfAssessmentState(exercise.rubric.criteria, next) === 'declared') haptic(haptics.complete);
         }} />
-        <span>{criterion.description}{criterion.critical && <strong className="criterion-critical">{copy.critical}</strong>}</span>
+        <span>{criterion.description}{criterion.critical && mixed && <strong className="criterion-critical">{copy.critical}</strong>}</span>
       </label>)}
     </fieldset>
     <p role="status" className="assessment-feedback" data-state={feedback}>

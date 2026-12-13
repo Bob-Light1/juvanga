@@ -143,7 +143,10 @@ test('progress wording is plural-aware and shows durations, never percentages', 
   assert.equal(plural(messages.progress.read, 3).replace('{total}', '8'), '3 leçons lues sur 8');
   assert.equal(plural(messages.progress.studyDays, 1), '1 jour d’étude');
   assert.equal(plural(messages.progress.studyDaysDevice, 12), '12 jours d’étude sur cet appareil');
-  assert.deepEqual([45, 60, 100, 125].map(formatDuration), ['45 min', '1 h', '1 h 40', '2 h 05']);
+  // JUV-126: from one hour up, durations round to the nearest quarter hour.
+  assert.deepEqual([45, 60, 67, 100, 114, 128].map(formatDuration), ['45 min', '1 h', '1 h', '1 h 45', '2 h', '2 h 15']);
+  assert.equal(plural(messages.reader.quizScore, 1).replace('{total}', '3'), '1 bonne réponse sur 3. Vous pouvez changer vos choix.');
+  assert.equal(plural(messages.reader.quizScore, 2).replace('{total}', '3'), '2 bonnes réponses sur 3. Vous pouvez changer vos choix.');
   assert.doesNotMatch(JSON.stringify(messages.progress), /%|série|streak|maîtris|certifi/i);
 });
 

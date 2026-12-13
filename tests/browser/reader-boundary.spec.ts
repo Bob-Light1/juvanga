@@ -14,7 +14,7 @@ test('unpublished lesson stays inaccessible with helpful static and client recov
       expect((await staticPage.goto(url))?.status()).toBe(404);
       await expect(staticPage.getByRole('heading', { level: 1 })).toHaveText('Cette leçon est introuvable.');
     }
-    await staticPage.getByRole('link', { name: 'Revenir aux parcours' }).click();
+    await staticPage.getByRole('link', { name: 'Voir tous les parcours' }).click();
     await expect(staticPage).toHaveURL('/courses');
   } finally { await context.close(); }
   const html = await (await request.get(unpublished)).text();
@@ -30,7 +30,7 @@ test('unpublished lesson stays inaccessible with helpful static and client recov
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'Revenir aux parcours' })).toBeFocused();
+  await expect(page.getByRole('link', { name: 'Voir tous les parcours' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL('/courses');
 });

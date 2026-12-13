@@ -6,7 +6,7 @@ test('published exact lessons and exercises reload offline without persisting a 
   await page.goto(lesson);
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
-  await page.getByRole('button', { name: 'Enregistrer ma lecture sur cet appareil' }).click();
+  await page.getByRole('button', { name: 'Oui, sur cet appareil' }).click();
   await page.evaluate(() => window.scrollTo({ top: (document.documentElement.scrollHeight - innerHeight) * 0.6, behavior: 'instant' }));
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('juvanga.reading-progress')!).reading?.position)).toBeGreaterThan(450);
   // Apply failure to worker-originated fetches as well as the page's network target.

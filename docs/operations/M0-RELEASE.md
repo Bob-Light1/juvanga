@@ -153,6 +153,17 @@ Read-only checks from this workstation at 2026-12-11T06:27Z, against the local N
 
 Not verified: provider deployment ID, real devices after deployment, screen readers and real testers. Any later merge to `main` replaces this artifact.
 
+## JUV-123 and JUV-124 deployment evidence — 2026-12-11
+
+This supersedes the `939f82f` artifact above. On 2026-12-11, at the owner's request, `feat/JUV-123-buttons-demo-phone` then `feat/JUV-124-theme-switch` were merged locally into `main` and pushed. `main` is now `bf204e2`, whose tree equals `4e3138c`. GitHub reported Cloudflare Pages, `database` and `verify` as successful between 13:33Z and 13:40Z; this was read through the public API, without account access. The CI `verify` job includes `test:e2e`, so `fonts.spec` passed there although it fails locally at 360 px ([VALIDATION-JUV-124](../delivery/VALIDATION-JUV-124.md#evidence)).
+
+Read-only checks from this workstation at about 2026-12-11T13:42Z, against the local Node 24 build of `bf204e2`:
+
+- All 74 served public files matched by SHA-256. HTML pages were fetched by their extensionless route, and `_headers` was excluded.
+- PWA cache `juvanga-public-abc8d43fec6a815767eb` is live.
+
+Not verified: provider deployment ID, real devices after deployment, screen readers and real testers. Any later merge to `main` replaces this artifact.
+
 ## Official-release entry checklist (not executed)
 
 1. Complete JUV-111 and JUV-113; record the five real consenting tester sessions, resolved defects and named acceptance review. Select the actual accepted course and code versions. Do not use synthetic reader fixtures in a deployment.

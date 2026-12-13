@@ -18,7 +18,7 @@ const fast = (page: Page) => page.addInitScript(() => {
 async function open(page: Page, lesson: string, id: string) {
   await page.goto(lessonPath(lesson));
   const figure = page.locator(`#block-${id}`);
-  await expect(figure.getByRole('button', { name: /Voir la démo/ })).toBeVisible();
+  await expect(figure.getByRole('button', { name: /Lancer la démo/ })).toBeVisible();
   await figure.scrollIntoViewIfNeeded();
   return figure;
 }
@@ -53,13 +53,13 @@ test('every published demo keeps one phone height from "Afficher" to the end of 
   for (const demo of demos) {
     const figure = await open(page, demo.lesson, demo.id);
     await expect(figure.locator('.demo-phone')).toBeHidden();
-    await figure.getByText('Afficher la démo').click();
+    await figure.getByText('Lire la démo en entier').click();
     await expect(figure.locator('.demo-phone')).toBeVisible();
     const height = await phoneHeight(figure);
     const screen = figure.locator('.demo-screen');
     expect(await screen.evaluate(element => element.scrollWidth <= element.clientWidth), `${demo.id} has no sideways scroll`).toBe(true);
     const heights = await sampleHeights(figure);
-    await figure.getByRole('button', { name: /Voir la démo/ }).click();
+    await figure.getByRole('button', { name: /Lancer la démo/ }).click();
     await expect(figure.getByRole('button', { name: 'Revoir la démo' })).toBeVisible({ timeout: 20_000 });
     expect(await heights(), demo.id).toEqual([height]);
     await page.goto('about:blank');
@@ -72,7 +72,7 @@ for (const width of [360, 1280]) {
     await fast(page);
     const figure = await open(page, 'write-a-clear-request', 'demo-vague-clear');
     const screen = figure.locator('.demo-screen');
-    await figure.getByText('Afficher la démo').click();
+    await figure.getByText('Lire la démo en entier').click();
     const height = await phoneHeight(figure);
     expect(await screen.evaluate(element => element.scrollHeight > element.clientHeight)).toBe(true);
     await screen.focus();
@@ -80,7 +80,7 @@ for (const width of [360, 1280]) {
     await expect.poll(() => screen.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
 
     // While the film plays, scrolling up holds the position and "Voir la suite" returns to the end.
-    await figure.getByRole('button', { name: /Voir la démo/ }).click();
+    await figure.getByRole('button', { name: /Lancer la démo/ }).click();
     await waitForOverflow(screen);
     await figure.getByRole('button', { name: 'Pause' }).click();
     await screen.evaluate(element => { element.scrollTop = 0; });
@@ -92,11 +92,11 @@ for (const width of [360, 1280]) {
     await expect(figure.getByRole('button', { name: 'Voir la suite' })).toHaveCount(0);
     expect(await phoneHeight(figure)).toBe(height);
 
-    // "Masquer la démo" stays available during the film, hides the phone and stops the film.
-    await figure.getByText('Masquer la démo').click();
+    // "Masquer le texte de la démo" stays available during the film, hides the phone and stops the film.
+    await figure.getByText('Masquer le texte de la démo').click();
     await expect(figure.locator('.demo-phone')).toBeHidden();
     await expect(figure).not.toHaveAttribute('data-playing');
-    await expect(figure.getByRole('button', { name: /Voir la démo/ })).toBeVisible();
+    await expect(figure.getByRole('button', { name: /Lancer la démo/ })).toBeVisible();
   });
 }
 
@@ -104,7 +104,7 @@ test('a film pauses when its demo leaves the screen', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await fast(page);
   const figure = await open(page, 'write-a-clear-request', 'demo-vague-clear');
-  await figure.getByRole('button', { name: /Voir la démo/ }).click();
+  await figure.getByRole('button', { name: /Lancer la démo/ }).click();
   await expect(figure).toHaveAttribute('data-playing', 'on');
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(figure.getByRole('button', { name: 'Reprendre' })).toBeVisible();
@@ -115,7 +115,7 @@ test('without JavaScript the transcript opens in the same fixed phone and scroll
   const page = await context.newPage();
   await page.goto(lessonPath('write-a-clear-request'));
   const figure = page.locator('#block-demo-vague-clear');
-  await figure.getByText('Afficher la démo').click();
+  await figure.getByText('Lire la démo en entier').click();
   const screen = figure.locator('.demo-screen');
   await expect(screen).toBeVisible();
   expect(await screen.evaluate(element => element.scrollHeight > element.clientHeight && getComputedStyle(element).overflowY === 'auto')).toBe(true);

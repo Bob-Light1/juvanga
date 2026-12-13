@@ -65,7 +65,7 @@ test('initial HTML and deep links work without JavaScript, including a real HTTP
     await expect(page.getByText(course.summary, { exact: true })).toBeVisible();
     await page.reload();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(course.title);
-    await page.getByRole('link', { name: 'Revenir aux parcours' }).click();
+    await page.getByRole('link', { name: 'Voir tous les parcours' }).click();
     await expect(page).toHaveURL('/courses');
     await page.getByRole('link', { name: 'Voir le parcours' }).click();
     await expect(page).toHaveURL(detail);
@@ -87,7 +87,7 @@ test('client missing-page metadata, release policy, sitemap and publication boun
   await expect(page).toHaveTitle('Page introuvable — Juvanga');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
-  await page.getByRole('link', { name: 'Revenir aux parcours' }).click();
+  await page.getByRole('link', { name: 'Voir tous les parcours' }).click();
   await expect(page).toHaveURL('/courses');
   const robots = await (await request.get('/robots.txt')).text();
   const sitemap = await (await request.get('/sitemap.xml')).text();

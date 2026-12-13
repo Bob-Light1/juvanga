@@ -7,8 +7,10 @@ type Lesson = { id: string; minutes: number };
 const course = JSON.parse(fs.readFileSync(new URL('../../content/public/premiers-pas-ia/v1.json', import.meta.url), 'utf8'));
 const lessons: Lesson[] = course.modules.flatMap((module: { lessons: Lesson[] }) => module.lessons);
 const minutes = lessons.reduce((sum, lesson) => sum + lesson.minutes, 0);
-const rest = minutes % 60;
-const duration = minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h${rest ? ` ${String(rest).padStart(2, '0')}` : ''}`;
+// JUV-126: from one hour up, the duration rounds to the nearest quarter hour.
+const rounded = minutes < 60 ? minutes : Math.round(minutes / 15) * 15;
+const rest = rounded % 60;
+const duration = minutes < 60 ? `${minutes} min` : `${Math.floor(rounded / 60)} h${rest ? ` ${String(rest).padStart(2, '0')}` : ''}`;
 const lessonPath = (id: string) => `/learn/${course.id}/v/${course.version}/${id}`;
 const ref = (id: string) => ({ courseId: course.id, courseVersion: course.version, lessonId: id });
 const reading = (id: string) => ({ ...ref(id), position: 400, updatedAt: '2026-12-10T08:00:00.000Z' });
@@ -24,7 +26,7 @@ function recordShifts() {
   }).observe({ type: 'layout-shift', buffered: true });
 }
 const shifts = (page: Page) => page.evaluate(() => (window as unknown as ShiftWindow).shifts);
-const hydrated = (page: Page) => expect(page.locator('.home-demo').getByRole('button', { name: /Voir la démo/ })).toBeVisible();
+const hydrated = (page: Page) => expect(page.locator('.home-demo').getByRole('button', { name: /Lancer la démo/ })).toBeVisible();
 const showDemo = (page: Page) => page.locator('.home-demo .demo').evaluate(element => window.scrollTo(0, element.getBoundingClientRect().top + window.scrollY - 60));
 async function store(page: Page, record: object | null) {
   await page.evaluate(value => value ? localStorage.setItem('juvanga.reading-progress', value) : localStorage.removeItem('juvanga.reading-progress'), record && JSON.stringify(record));

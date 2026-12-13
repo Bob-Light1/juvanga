@@ -31,7 +31,7 @@ export function OfferPage({ backTo }: { backTo?: string }) {
     </section>
     <p><ActionLink href={mail}>{copy.action}</ActionLink></p>
     <p>{copy.emailFallback} <span translate="no">{supportEmail}</span></p>
-    <p className="field-hint">{copy.privacy} <Link className="text-link" to="/privacy">{messages.support.privacyLabel}</Link></p>
+    <p className="field-hint">{copy.privacy.split('{link}').map((part, index) => index ? [<Link key="link" className="text-link" to="/privacy">{copy.privacyLink}</Link>, part] : part)}</p>
     <p className="field-hint">{copy.independence}</p>
   </article>;
 }

@@ -99,7 +99,7 @@ test('every button and disclosure on every public page responds at 360px', async
 
 // Owner request, 2026-12-11: computers must not show a blue flash either. A mouse click draws no focus ring, a
 // control that stays on the page stays under the pointer, and a double click does not select the control's label.
-// A control that the first click replaces (such as "Enregistrer ma lecture") is left out of the selection check.
+// A control that the first click replaces (such as "Oui, sur cet appareil") is left out of the selection check.
 test('mouse clicks leave no focus ring, move no control and select no control label at 1280px', async ({ page }) => {
   test.setTimeout(240_000);
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -160,11 +160,11 @@ test('choice controls keep the learner\'s choice and the storage retry reads sto
   await page.evaluate(key => localStorage.setItem(key, '{broken'), key);
   await page.goto('/progress');
   await settled(page);
-  const retry = page.getByRole('button', { name: 'Vérifier de nouveau le stockage' });
+  const retry = page.getByRole('button', { name: 'Réessayer', exact: true });
   await retry.click();
-  await expect(page.getByText('Les données de reprise sont illisibles', { exact: false })).toBeVisible();
+  await expect(page.getByText('Votre progression enregistrée ne peut pas être lue', { exact: false })).toBeVisible();
   await page.evaluate(key => localStorage.setItem(key, JSON.stringify({ schemaVersion: 2, consent: true, reading: null, completed: [], study: null })), key);
   await retry.click();
-  await expect(page.getByText('La reprise est activée dans ce navigateur.', { exact: false })).toBeVisible();
+  await expect(page.getByText('Votre progression est enregistrée sur cet appareil.', { exact: true })).toBeVisible();
   await expect(retry).toHaveCount(0);
 });

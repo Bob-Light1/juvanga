@@ -72,6 +72,14 @@ The owner asked for an audit of the animated learner, with improvements where ne
 - **New browser tests:** in `learner-motion.spec.ts`, 9 scenarios now, one for each fix above.
 - **Size:** 196,465 bytes gzip initial JavaScript after the fixes, 165 more.
 
+## CI failure after the merge — 2026-12-13
+
+- **Symptom:** after `main` was pushed at `01f5ff8`, GitHub's `verify` job failed in `npm run test:e2e`; `npm run verify` itself passed. The job log needs admin rights, so it was not read.
+- **Reproduced locally** with Playwright's own Chromium 158 (build 1254), the browser CI uses; local runs had used the installed Chrome 148. "the recap title keeps two lines at most…" failed at 320 px with three lines.
+- **Cause:** at 320 px the recap title has 230 px. "Ce que vous venez" measures about 227 px in Chrome 148 and 231 px in Chromium 158, so the title wraps once more.
+- **Fix:** below 360 px the recap card keeps 16 px side padding instead of 24 px, which leaves 246 px. The learner-motion tests then passed in both browsers.
+- **Checks on the fix:** the full `test:e2e` passed 82 tests in Chromium 158 without `PLAYWRIGHT_CHANNEL`, as CI runs it. `npm run verify` passed (144 unit tests), `test:reader` passed 33 with Chrome, then `npm run build` restored the public build.
+
 ## Not verified
 
 - Real phones, Safari/iOS, Firefox, screen readers, throttled CPU. System Firefox is a snap package: in headless mode it timed out without producing a capture, so finding 6 was not reproduced there.

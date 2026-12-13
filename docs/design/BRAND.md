@@ -13,7 +13,12 @@ Symbol B is canonical; accompany it with the name in the header and at first con
 - `juvanga-symbol.svg`: circular symbol, minimum 24 px, 32 px recommended.
 - `juvanga-lockup.svg`: symbol + name, minimum width 140 px.
 - `juvanga-lockup-dark.svg`: sand lettering on night background; contrast preserved.
-- `juvanga-app-icon.svg` and PNG 192/512: full square icon; the system applies its corners.
+- App icons (JUV-131, [DEC-28](../product/DECISIONS.md#dec-28-rounded-and-maskable-app-icons--2026-12-13)), all drawn from symbol B without changing it. `npm run brand:icons` (with `PLAYWRIGHT_CHANNEL=chrome`) writes the SVG sources, rasterizes every PNG and the ICO, and refreshes the hashes in `brand/manifest.json`; `tests/brand-icons.test.mjs` checks sizes, opacity, margins and hashes.
+  - `juvanga-app-icon.svg`, `icon-192.png`, `icon-512.png` ("any", computers and browsers): a night superellipse tile with a 6% margin and transparent corners; the symbol is 45% of the canvas high.
+  - `juvanga-app-icon-maskable.svg`, `icon-maskable-192.png`, `icon-maskable-512.png` (Android): full-bleed night square; the symbol stays inside the safe zone, a centred circle whose radius is 40% of the width, so each launcher crops its own shape.
+  - `juvanga-apple-touch-icon.svg`, `apple-touch-icon.png` (iPhone, iPad): opaque 180 px square; iOS rounds the corners.
+  - `juvanga-favicon.svg` and `favicon.ico` (16, 32, 48 px): a rounded tile that fills the canvas; the 16 px image uses `juvanga-favicon-16.svg`, with a heavier stroke.
+  - The symbol sits 2 units right of its box centre, so that the stem and the sun look centred.
 - Clear space: at least one small-sun diameter around the artwork.
 - Preserve proportions and colors; no stretching, added shadows, rotation, gradients or looping animation.
 - At 16 px, use the supplied favicon and check legibility; do not shrink a full lockup.

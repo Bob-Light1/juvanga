@@ -49,8 +49,9 @@ test('brand assets remain legible at their minimum sizes', async ({ page }, test
     <p>ICO 16 / 32 px</p><img src="/favicon.ico" width="16" height="16" alt="Favicon 16"><img src="/favicon.ico" width="32" height="32" alt="Favicon 32">
     <p>Lockup 140 px</p><img src="/brand/juvanga-lockup.svg" width="140" alt="Lockup">
     <p>Dark lockup 140 px</p><div style="background:#14213D;padding:16px"><img src="/brand/juvanga-lockup-dark.svg" width="140" alt="Dark lockup"></div>
+    <p>App icons (JUV-131): computer 64 px, Android 64 px, Apple 60 px, SVG favicon 16 px</p><img src="/brand/icon-192.png" width="64" height="64" alt="Computer icon"><img src="/brand/icon-maskable-192.png" width="64" height="64" alt="Android icon"><img src="/brand/apple-touch-icon.png" width="60" height="60" alt="Apple icon"><img src="/brand/juvanga-favicon.svg" width="16" height="16" alt="SVG favicon">
   </body></html>`);
-  await expect(page.locator('img')).toHaveCount(6);
+  await expect(page.locator('img')).toHaveCount(10);
   await expect.poll(() => page.locator('img').evaluateAll(images => images.every(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0))).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('small-assets.png') });
 });

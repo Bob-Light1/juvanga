@@ -275,3 +275,12 @@ After Claude's audit of JUV-121, the owner asked: "Oui, corrige ces points de JU
 - **Not verified:** no real Android phone or iPhone was used, and no official Google page describing the prefilled link was read.
 
 Effect: JUV-130.
+
+## DEC-28 Rounded and maskable app icons — 2026-12-13
+
+The owner asked: "Ameliore les icones de Presentation de l'application Juvanga, sur telephone et sur Desktop... Je les trouve trop carrees... Propose des icones plus professionnelles." In the same message the owner asked Claude to commit, merge the branches into `main`, push, then delete the secondary branches that are no longer needed.
+
+- **Finding:** the only app icon was a full-bleed square. Android shows such an icon shrunk on a white background ([facts](../SOURCES.md#juv-131-app-icon-facts--2026-12-13)). The site declared no Apple touch icon, and computers showed hard square corners.
+- **Effect (JUV-131):** rounded "any" icons for computers and browsers, separate maskable icons for Android, an Apple touch icon and a rounded favicon ([BRAND](../design/BRAND.md#selected-logo)). Symbol B, its proportions and its colours are unchanged.
+- **Not chosen:** a sand tile. The gold sun loses contrast on sand, and the night tile matches the app's theme colour.
+- **Owner review:** not done before deployment; the owner reviews the icons once they are live.

@@ -4,23 +4,45 @@
   "primary": "B J monogram + sun",
   "lockup": "Symbol B at 75% and vectorized lettering from A, translation -25; sources retained",
   "files": {
-    "icon-512.png": {
-      "sha256": "a6de083ea4d6de6aac1f89f3494f89339735d670ac1c4000a0637aa65998a496"
-    },
-    "juvanga-symbol.svg": {
-      "sha256": "0a20c36b8ccdf7fda5c0388fdc6be3cc5e04c84c36a7036f309bdd83e8417704"
+    "apple-touch-icon.png": {
+      "sha256": "5d98e4c2a9e2ba4ecd10eebffc20b51b2ba19e863a37ea3d8eb02f270885bccf"
     },
     "icon-192.png": {
-      "sha256": "5fc82cd2479c1c08904639a65acd91c55eae3115261b5decfdcd7a18f310f590"
+      "sha256": "5aaa4746edca6e004b130c78fadaeb58d0b9b12a669c37e4b714523f31993d4c"
+    },
+    "icon-512.png": {
+      "sha256": "c8da3b65f0799ec389e3e03d9f7f264cd618ea8223a22937d468d26eb87dab78"
+    },
+    "icon-maskable-192.png": {
+      "sha256": "165cd8697f77f46de02beb330584c6e6cbfa2c77c3f24471e45f15b7e13a3cbc"
+    },
+    "icon-maskable-512.png": {
+      "sha256": "409f54b259d31f2b6ce76246783d39431da1f0f1bf87187444592f3a0ae145d0"
+    },
+    "juvanga-app-icon-maskable.svg": {
+      "sha256": "425a2df611bec0ccef335805a027924e962e040ef710cf9fd328ba6a83607a6d"
     },
     "juvanga-app-icon.svg": {
-      "sha256": "491d52c9de4227b5f41808c19c5e664c962c7b20a80bdbf30926a73abd0f3e93"
+      "sha256": "2a16640ad8dd7db70559f1016a442b0a6b48c09684ebc8d3a93fc6d7956674eb"
+    },
+    "juvanga-apple-touch-icon.svg": {
+      "sha256": "49e06860648bb07af267fbdccb0512c2bde0a5244b92b70429cbd456e8daee9d"
+    },
+    "juvanga-favicon-16.svg": {
+      "sha256": "bab1a04db4d36953d8fa0c163e7e236687fc25e45a4821aba9f70257333b91dc"
+    },
+    "juvanga-favicon.svg": {
+      "sha256": "2af77254fd340cb8bcd7ec4bb2d61c8a20ead9ca562ec91f3378f39a21133ee2"
+    },
+    "juvanga-lockup-dark.svg": {
+      "sha256": "6f8c2e62cdb53338d374614d86b0b57027c41476a5f3d6504d0aca96e8fc3c3b"
     },
     "juvanga-lockup.svg": {
       "sha256": "85f69dff81c8e237485260de2a3120611f72bebc1c644e86aa608457c87c12d5"
     },
-    "juvanga-lockup-dark.svg": {
-      "sha256": "6f8c2e62cdb53338d374614d86b0b57027c41476a5f3d6504d0aca96e8fc3c3b"
+    "juvanga-symbol.svg": {
+      "sha256": "0a20c36b8ccdf7fda5c0388fdc6be3cc5e04c84c36a7036f309bdd83e8417704"
     }
-  }
+  },
+  "icons": "JUV-131 (2026-12-13): app icons, favicon and Apple touch icon derived from symbol B by scripts/brand-icons.mjs, unchanged in drawing and colours; replaces the full-square app icon of 2026-11-06."
 }

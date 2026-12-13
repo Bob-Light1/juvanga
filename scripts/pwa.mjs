@@ -14,9 +14,15 @@ function files(root, prefix) {
   });
 }
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+// JUV-131: rounded "any" icons for computers and browsers, full-bleed "maskable" icons that Android crops to the
+// launcher's shape. A maskable icon is declared apart: one icon with both purposes would suit neither.
+export const appIcons = [192, 512].flatMap(size => [
+  { src: `/brand/icon-${size}.png`, sizes: `${size}x${size}`, type: 'image/png', purpose: 'any' },
+  { src: `/brand/icon-maskable-${size}.png`, sizes: `${size}x${size}`, type: 'image/png', purpose: 'maskable' },
+]);
 export function writePwa(out, routes) {
   const copy = fr.pwa;
-  const manifest = { id: '/', name: 'Juvanga', short_name: 'Juvanga', lang: 'fr', start_url: '/', scope: '/', display: 'standalone', background_color: '#FBF3E4', theme_color: '#14213D', icons: [192, 512].map(size => ({ src: `/brand/icon-${size}.png`, sizes: `${size}x${size}`, type: 'image/png', purpose: 'any' })) };
+  const manifest = { id: '/', name: 'Juvanga', short_name: 'Juvanga', lang: 'fr', start_url: '/', scope: '/', display: 'standalone', background_color: '#FBF3E4', theme_color: '#14213D', icons: appIcons };
   fs.writeFileSync(path.join(out, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2) + '\n');
   const styles = files(out, 'assets').filter(file => file.endsWith('.css'));
   const offline = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark"><title>${escape(copy.offlineTitle)} — Juvanga</title>${styles.map(file => `<link rel="stylesheet" href="/${file}">`).join('')}</head><body><main class="shell page-intro support-page state-scene">${routes.offlineArt ?? ''}<h1>${escape(copy.offlineTitle)}</h1><p>${escape(copy.offlineDetail)}</p><p><a class="text-link" href="/courses">${escape(copy.catalogue)}</a></p><p><a class="text-link" href="/">${escape(copy.home)}</a></p></main></body></html>`;

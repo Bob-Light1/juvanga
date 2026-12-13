@@ -164,6 +164,18 @@ Read-only checks from this workstation at about 2026-12-11T13:42Z, against the l
 
 Not verified: provider deployment ID, real devices after deployment, screen readers and real testers. Any later merge to `main` replaces this artifact.
 
+## JUV-125 to JUV-128 deployment evidence — 2026-12-13
+
+This supersedes the `bf204e2` artifact above. On 2026-12-13, after the owner answered "Oui, fusionne et pousse vers main", `docs/JUV-125-copy-audit`, `feat/JUV-126-interface-copy`, `feat/JUV-127-course-v2` and `feat/JUV-128-remove-home-compare` were merged locally into `main` in that order and pushed. `main` is now `5e9c1a7`, whose tree equals `b6deeb5`, the branch tested in [VALIDATION-JUV-128](../delivery/VALIDATION-JUV-128.md#evidence). GitHub reported Cloudflare Pages, `database` and `verify` as successful between 10:02Z and 10:09Z; this was read through the public API, without account access.
+
+Read-only checks from this workstation at about 2026-12-13T10:11Z, against the local Node 24 build of `5e9c1a7`:
+
+- All 90 served public files matched by SHA-256. HTML pages were fetched by their extensionless route, and `_headers` was excluded.
+- PWA cache `juvanga-public-85dfb9ca58fddf006275` is live.
+- The live home page has the title « Utilisez l’IA au bureau, sans vous tromper. » and no before/after section. Lesson 3 answers with status 200 at its version 1 and version 2 addresses.
+
+Not verified: provider deployment ID, real devices after deployment, screen readers and real testers. Any later merge to `main` replaces this artifact.
+
 ## Official-release entry checklist (not executed)
 
 1. Complete JUV-111 and JUV-113; record the five real consenting tester sessions, resolved defects and named acceptance review. Select the actual accepted course and code versions. Do not use synthetic reader fixtures in a deployment.

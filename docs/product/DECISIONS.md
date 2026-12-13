@@ -236,3 +236,12 @@ On 2026-12-13, while rechecking the version 2 preview on a phone, the project ow
 - **Owner approval, 2026-12-13:** after the preview was restarted with this change, the owner answered "Oui, fusionne et pousse vers main".
 
 Effect: supersedes the before/after part of the JUV-120 home page. Affects JUV-128.
+
+## DEC-24 Sharing images postponed; install refusal remembered — 2026-12-13
+
+On 2026-12-13, during JUV-121, Claude asked the project owner two questions. The owner chose the recommended answer to each.
+
+- **Open Graph images:** "Reporter au domaine officiel". Installing a font conversion tool from npm had been refused by the session's permission check, and link previews in practice need the full site address, which stays unset until the official domain is attached. JUV-121 closes without these images; JUV-129 adds them once the official origin is configured.
+- **Install invitation:** "Oui, comme prévu". With consent only, the device remembers that the learner answered "Non merci", so the invitation does not come back. This confirms the [ADR-012 amendment](../architecture/decisions/012-local-progress.md#amendment--2026-12-13-juv-121) and adds this one value to the data listed in [DEC-19](#dec-19-consented-local-reading-history--2026-12-10).
+
+Effect: affects JUV-121 and JUV-129. No build-only dependency was added.

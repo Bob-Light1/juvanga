@@ -28,7 +28,7 @@ export function resumeTarget(courses: ReadingCourse[], state: ProgressState) {
   const lessons = savedCourse ? readingLessons(savedCourse) : [];
   const lesson = lessons.find(candidate => candidate.id === saved?.lessonId);
   if (!savedCourse || !lesson) return undefined;
-  return { course: savedCourse, lesson, label: messages.progress.continue.replace('{number}', String(lessons.indexOf(lesson) + 1)) };
+  return { course: savedCourse, lesson, label: messages.progress.continue.replace('{number}', String(lessons.indexOf(lesson) + 1)), byPosition: true };
 }
 
 // The hero's last row. Static HTML shows the course facts; a returning learner who opted in sees their
@@ -43,7 +43,7 @@ export function HeroNext({ courses, featured }: { courses: ReadingCourse[]; feat
       : <ActionLink internal href="/courses" className="hero-action">{messages.pages.discover}</ActionLink>}
     {resume
       ? <div className="hero-resume" role="group" aria-label={copy.resumeLabel.replace('{course}', resume.course.title)}>
-        <CourseProgress course={resume.course} state={state} size={52} studyDays={false} />
+        <CourseProgress course={resume.course} state={state} size={52} studyDays={false} current={resume.byPosition ? resume.lesson.id : undefined} />
       </div>
       : facts && <ul className="hero-facts" aria-label={copy.factsLabel}>
         <li>{plural(messages.progress.lessons, facts.lessons.length)}</li>

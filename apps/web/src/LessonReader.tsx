@@ -19,6 +19,7 @@ import { Demo } from './lesson/Demo';
 import { Quiz } from './lesson/Quiz';
 import { useImageZoom } from './lesson/ImageViewer';
 import { useHydrated } from './lesson/use-hydrated.ts';
+import { InstallInvite, LessonReturn } from './sharing/Sharing';
 
 const copy = messages.reader;
 
@@ -174,6 +175,9 @@ export function LessonReader({ course, lesson }: { course: ReadingCourse; lesson
         <ul className="lesson-recap-list">{lesson.objectives.map(item => <li key={item}><Icon name="solution" size={22} sun={false} className="icon-inline" />{item}</li>)}</ul>
         <CourseProgress course={course} state={state} current={lesson.id} size={64} />
         <p role="status" className="visually-hidden">{marked ? messages.progress.markedRead : ''}</p>
+        {/* JUV-121: share the course, plan the next lesson and, after two lessons read, offer installation. */}
+        <LessonReturn course={course} next={next} number={index + 2} />
+        <InstallInvite />
       </section>
       <aside className="lesson-practice" aria-labelledby="lesson-practice-title">
         <p className="lesson-practice-title" id="lesson-practice-title"><Icon name="exercise" size={28} />{copy.practiceTitle}</p>

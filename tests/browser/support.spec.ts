@@ -31,6 +31,9 @@ for (const width of [360, 1280]) test(`help, privacy and email feedback at ${wid
   await expect(page.locator('main .notice').first()).toContainText('En bref : pas de compte Juvanga, pas de publicité, pas de mesure d’audience.');
   await expect(page.getByText('la liste des leçons lues et le nombre de jours où vous avez étudié, avec le dernier', { exact: false })).toBeVisible();
   await expect(page.getByText('Rien n’est synchronisé avec un autre appareil', { exact: false })).toBeVisible();
+  // JUV-121: the install choice joins the consented record; the attestation name never does.
+  await expect(page.getByText('et si vous avez refusé l’invitation à installer Juvanga', { exact: false })).toBeVisible();
+  await expect(page.getByText('Le nom saisi pour l’attestation n’est ni enregistré ni envoyé.', { exact: false })).toBeVisible();
   await expect(page.getByText('Effacer votre progression ne supprime pas ces échanges', { exact: false })).toBeVisible();
   await expect(page.getByText('l’efface et suit de nouveau le réglage de votre appareil', { exact: false })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Consulter les règles de confidentialité de Google' })).toHaveAttribute('href', 'https://policies.google.com/privacy?hl=fr');

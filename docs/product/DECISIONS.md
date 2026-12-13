@@ -225,3 +225,14 @@ On 2026-12-11 the project owner reviewed version 2 of `premiers-pas-ia` in the l
 - **Effect for learners:** lessons read are matched by exact course version ([ADR-012](../architecture/decisions/012-local-progress.md)), so lessons read in version 1 do not count in version 2.
 
 Effect: once merged to `main`, version 2 is readable on the public nonindexable `pages.dev` technical site. This is not the official launch. Version 2 is now immutable; any correction requires version 3. Affects JUV-127 and JUV-113.
+
+## DEC-23 Home before/after section removed — 2026-12-13
+
+On 2026-12-13, while rechecking the version 2 preview on a phone, the project owner sent a screenshot of the home section « Avant · après — La même demande, une meilleure réponse. » and asked: "Peux-tu retirer uniquement cette partie ( sur le screenshot ) de la version 2 ?"
+
+- **Scope, as Claude understood it:** only that home section is removed (JUV-128). It was added in JUV-120 and is not part of the course. Lesson 3 keeps its demo of the vague and the clear request, and the published version 2 content is unchanged, so no version 3 is needed.
+- **Unchanged on the home page:** the hero, the demo and the one-question challenge from lesson 6, and the course card.
+- **Confirmation:** the owner reviews the result in the phone preview before the merge to `main`.
+- **Owner approval, 2026-12-13:** after the preview was restarted with this change, the owner answered "Oui, fusionne et pousse vers main".
+
+Effect: supersedes the before/after part of the JUV-120 home page. Affects JUV-128.

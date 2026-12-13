@@ -20,7 +20,7 @@ import { ThemeSwitch } from './components/ThemeSwitch';
 import { CourseProgress, courseReading } from './CourseProgress';
 import { useProgress } from './progress/use-progress.ts';
 import { showcaseCourse } from './content/showcase.ts';
-import { ChallengeSection, CompareSection, DemoSection, HeroNext } from './home/HomeSections';
+import { ChallengeSection, DemoSection, HeroNext } from './home/HomeSections';
 import type { CourseOverview } from './content/overview.ts';
 import { coursePath } from './content/overview.ts';
 import courses from 'virtual:public-overviews';
@@ -37,7 +37,7 @@ function OverviewCards() {
 }
 
 // JUV-120: the hero says what the free course is in figures taken from its content, then three excerpts
-// let a visitor see the method work: a before/after, a demo that plays in view and a one-question challenge.
+// let a visitor see the method work: a demo that plays in view and a one-question challenge.
 function Home() {
   const featured = showcaseCourse(readers);
   return <>
@@ -47,10 +47,9 @@ function Home() {
       <LearningLoop caption={copy.loopCaption} labels={copy.loop} />
       <p className="intro">{copy.homeDescription}</p><HeroNext courses={readers} featured={featured} />
     </section>
-    <CompareSection course={featured} />
     <DemoSection course={featured} />
     <ChallengeSection course={featured} />
-    {/* DEC-21: the card badge already says "Gratuit"; the former "Apprendre en faisant" section repeated the loop. */}
+    {/* DEC-23 removed the before/after section; lesson 3 keeps that demo. DEC-21: the card badge already says "Gratuit"; the former "Apprendre en faisant" section repeated the loop. */}
     <section className="section" aria-labelledby="featured-title"><p className="eyebrow">{copy.featuredEyebrow}</p><h2 id="featured-title">{copy.featured}</h2><OverviewCards /></section>
   </>;
 }

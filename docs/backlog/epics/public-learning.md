@@ -841,3 +841,37 @@ References: [docs/product/DECISIONS.md](../../../docs/product/DECISIONS.md) ; [d
 Owner: Claude ; branch: feat/JUV-124-theme-switch.
 
 Evidence: docs/delivery/VALIDATION-JUV-124.md ; docs/sessions/2026-12-11-theme-switch.md.
+
+---
+
+<a id="juv-128"></a>
+
+## JUV-128 — Remove the before/after section from the home page
+
+Milestone **M0** · Frontend/design · 0.5–0.5 person-days · status **done**
+
+Dependencies: JUV-127.
+
+### Work
+
+- Owner request on 2026-12-13 with a screenshot of the home section « Avant · après » (DEC-23)
+- Remove the section, its copy, styles and the unused comparison helper; keep lesson 3 and its demo unchanged
+- Update home tests and design docs, then let the owner recheck the phone preview before merging
+
+### Acceptance criteria
+
+- [ ] The home page no longer shows the before/after section, with or without JavaScript
+- [ ] Lesson 3, its demo and the published course files are unchanged
+- [ ] Home accessibility, layout shift and route budget checks still pass
+
+### Verification
+
+- npm run verify; both browser suites sequentially; owner phone preview
+
+Requirements: USR-04.
+
+References: [docs/product/DECISIONS.md](../../../docs/product/DECISIONS.md) ; [docs/design/COMPONENTS.md](../../../docs/design/COMPONENTS.md).
+
+Owner: Claude ; branch: feat/JUV-128-remove-home-compare.
+
+Evidence: docs/delivery/VALIDATION-JUV-128.md ; docs/sessions/2026-12-13-copy-and-course-v2.md.

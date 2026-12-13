@@ -1,6 +1,6 @@
 # Current status — Juvanga
 
-Updated on 2026-12-13. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course v1 published (DEC-18), v2 published beside it (DEC-22); frontend plan JUV-118–122 approved, JUV-118–121 done, JUV-122 (learner animated with Motion, Rive dropped) in review; owner corrections JUV-123 and appearance choice JUV-124 done; copy audit JUV-125, interface copy JUV-126 and course v2 JUV-127 and home fix JUV-128 done; JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
+Updated on 2026-12-13. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course v1 published (DEC-18), v2 published beside it (DEC-22); frontend plan JUV-118–122 approved, JUV-118–121 done, JUV-122 (learner animated with Motion, Rive dropped) and JUV-130 (JUV-121 audit fixes) in review; JUV-123–128 (owner corrections, appearance, copy audit, interface copy, course v2, home fix) done; JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
 
 ## Stable decisions
 
@@ -8,13 +8,15 @@ Juvanga; symbol B (J + sun); night/sand/gold; React/TypeScript/Vite/Motion. M0 i
 
 ## Repository
 
-Latest deployment: JUV-121 merged and pushed on 2026-12-13; `02b11af` passed CI and all 90 live files match its build ([evidence](operations/M0-RELEASE.md#juv-121-deployment-evidence--2026-12-13)); that evidence sits on unpushed `docs/JUV-121-deployment-evidence`, with JUV-122 stacked on it. Use isolated Node 24/npm 11. Account email verification and active TOTP are recorded. Pages serves `main` with automatic deployments, so every merge to `main` republishes the public nonindexable technical site.
+Latest deployment: JUV-121 merged and pushed on 2026-12-13; `02b11af` passed CI and all 90 live files match its build ([evidence](operations/M0-RELEASE.md#juv-121-deployment-evidence--2026-12-13)); that evidence sits on unpushed `docs/JUV-121-deployment-evidence`, with JUV-122 and JUV-130 stacked on it. Use isolated Node 24/npm 11. Account email verification and active TOTP are recorded. Pages serves `main` with automatic deployments, so every merge to `main` republishes the public nonindexable technical site.
 
 ## Current work and evidence
 
 **JUV-123–124** (Claude, 2026-12-11, `done`, live): control audit, fixed-height demo phones, no tap highlight, image zoom; icon appearance switch ([DEC-20](product/DECISIONS.md#dec-20-appearance-choice-stored-on-the-device--2026-12-11), [ADR-018](architecture/decisions/018-appearance-choice.md)). Evidence: [JUV-123](delivery/VALIDATION-JUV-123.md), [JUV-124](delivery/VALIDATION-JUV-124.md).
 
 **JUV-122** (Claude, `feat/JUV-122-living-learner`, 2026-12-13, `in_review`): Rive dropped over its Free-plan splash screen ([DEC-26](product/DECISIONS.md#dec-26-rive-dropped-the-learner-is-animated-with-motion--2026-12-13)); the learner now greets and cheers with Motion ([evidence](delivery/VALIDATION-JUV-122.md)).
+
+**JUV-130** (Claude, `feat/JUV-130-sharing-fixes`, 2026-12-13, `in_review`): nine JUV-121 audit fixes, including a Google Calendar reminder ([DEC-27](product/DECISIONS.md#dec-27-google-calendar-option-for-the-lesson-reminder--2026-12-13), [evidence](delivery/VALIDATION-JUV-130.md)).
 
 **JUV-121** (Claude, `feat/JUV-121-share-and-return`, 2026-12-13, `done`, live): sharing, calendar reminder, install invitation and course attestation; Open Graph images moved to JUV-129 ([DEC-24](product/DECISIONS.md#dec-24-sharing-images-postponed-install-refusal-remembered--2026-12-13), [evidence](delivery/VALIDATION-JUV-121.md)).
 
@@ -26,9 +28,7 @@ Latest deployment: JUV-121 merged and pushed on 2026-12-13; `02b11af` passed CI 
 
 **JUV-111** (Claude, `done`): support contact, retention rule, operator and owner-validated Cloudflare notice live on `260ddbf` ([remote checks](operations/M0-RELEASE.md#corrected-notice-deployment-evidence--2026-11-21), [evidence](delivery/VALIDATION-JUV-111.md)). Not legal review.
 
-**JUV-112** (Codex, `done`): public snapshot, offline fallback and explicit update; [ADR-013](architecture/decisions/013-public-offline.md), [evidence](delivery/VALIDATION-JUV-112.md).
-
-Earlier: [reader](delivery/VALIDATION-JUV-108.md), [practice](delivery/VALIDATION-JUV-109.md), [local resume](delivery/VALIDATION-JUV-110.md); exercises stay ephemeral.
+Earlier: [reader](delivery/VALIDATION-JUV-108.md), [practice](delivery/VALIDATION-JUV-109.md), [local resume](delivery/VALIDATION-JUV-110.md), [offline snapshot](delivery/VALIDATION-JUV-112.md) ([ADR-013](architecture/decisions/013-public-offline.md)); exercises stay ephemeral.
 
 ## Release gates and next work
 
@@ -42,4 +42,4 @@ Commands: `npm run context`, `npm run next`, `npm run verify`, `node scripts/pre
 
 JUV-202 still depends on JUV-114.
 
-Latest handoff: [living learner](sessions/2026-12-13-living-learner.md). Prior: [Rive preparation](sessions/2026-12-13-rive-preparation.md).
+Latest handoff: [sharing fixes](sessions/2026-12-13-sharing-fixes.md). Prior: [living learner](sessions/2026-12-13-living-learner.md).

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ActionLink, Button, TextField } from '../components/ui';
 import { courseReading } from '../CourseProgress';
 import { coursePath } from '../content/overview.ts';
@@ -7,13 +7,25 @@ import { formatDate, locale, messages, plural, timeZone } from '../i18n/index.ts
 import { useHydrated } from '../lesson/use-hydrated.ts';
 import { progressStore, useProgress } from '../progress/use-progress.ts';
 import { attestationSize, drawAttestation } from './attestation.ts';
-import { reminderFile, reminderStart } from './calendar.ts';
+import { googleCalendarHref, reminderFile, reminderStart, reminderUid } from './calendar.ts';
 import { promptInstall, useInstallOption } from './install.ts';
 import { nativeShare, saveFile, whatsappHref } from './share.ts';
 
 const copy = messages.sharing;
 const fill = (text: string, values: Record<string, string | number>) =>
   Object.entries(values).reduce((result, [key, value]) => result.replaceAll(`{${key}}`, String(value)), text);
+
+const whatsappLink = (text: string, url: string) =>
+  <ActionLink variant="secondary" href={whatsappHref(text, url)} target="_blank" rel="noopener noreferrer">{copy.whatsapp}</ActionLink>;
+
+// JUV-130: when native sharing fails (closing the sheet is not a failure), WhatsApp still carries the link. The
+// status stays in the page from the start, so screen readers announce the failure when its text arrives.
+function ShareFailure({ failed, text, url }: { failed: boolean; text: string; url: string }) {
+  return <>
+    <p role="status" className={failed ? undefined : 'visually-hidden'}>{failed ? copy.shareFailed : ''}</p>
+    {failed && whatsappLink(text, url)}
+  </>;
+}
 
 // Links need the page origin, and the reminder needs the current time: these controls exist only in the
 // browser, so the prerendered page never shows a control that cannot work.
@@ -22,34 +34,46 @@ export function ShareAction({ text, path }: { text: string; path: string }) {
   const [failed, setFailed] = useState(false);
   if (!hydrated) return null;
   const url = new URL(path, window.location.origin).href;
-  if (typeof navigator.share !== 'function') {
-    return <ActionLink variant="secondary" href={whatsappHref(text, url)} target="_blank" rel="noopener noreferrer">{copy.whatsapp}</ActionLink>;
-  }
+  if (typeof navigator.share !== 'function') return whatsappLink(text, url);
   return <>
     <Button variant="secondary" onClick={async () => setFailed(!(await nativeShare({ title: 'Juvanga', text, url })))}>{copy.share}</Button>
-    {failed && <p role="status">{copy.shareFailed}</p>}
+    <ShareFailure failed={failed} text={text} url={url} />
   </>;
 }
 
+// JUV-130 (DEC-27): the reminder opens on two choices. Google Calendar gets a prefilled event page, because its
+// Android app may not open a downloaded calendar file; the file serves every other calendar.
 function ReminderAction({ course, lesson, number }: { course: ReadingCourse; lesson: ReadingLesson; number: number }) {
   const hydrated = useHydrated();
-  const [start] = useState(() => reminderStart(new Date()));
+  const [start, setStart] = useState(() => reminderStart(new Date()).getTime());
   const [done, setDone] = useState(false);
+  // The time follows the clock while the page stays open, so "demain à …" stays true hours later or past midnight.
+  useEffect(() => {
+    const refresh = () => setStart(reminderStart(new Date()).getTime());
+    const timer = window.setInterval(refresh, 60_000);
+    document.addEventListener('visibilitychange', refresh);
+    return () => { window.clearInterval(timer); document.removeEventListener('visibilitychange', refresh); };
+  }, []);
   if (!hydrated) return null;
-  const time = new Intl.DateTimeFormat(locale, { timeZone, timeStyle: 'short' }).format(start);
-  const create = () => {
-    const now = new Date();
-    const file = reminderFile({
-      uid: `${crypto.randomUUID()}@juvanga`, now, start,
-      summary: fill(copy.reminderSummary, { number, title: lesson.title }),
-      description: fill(copy.reminderDescription, { number, course: course.title }),
-      url: new URL(lessonPath(course, lesson), window.location.origin).href,
-    });
-    saveFile(new Blob([file], { type: 'text/calendar;charset=utf-8' }), `juvanga-lecon-${number}.ics`);
+  const event = {
+    start: new Date(start),
+    summary: fill(copy.reminderSummary, { number, title: lesson.title }),
+    description: fill(copy.reminderDescription, { number, course: course.title }),
+    url: new URL(lessonPath(course, lesson), window.location.origin).href,
+  };
+  const time = new Intl.DateTimeFormat(locale, { timeZone, timeStyle: 'short' }).format(event.start);
+  const download = () => {
+    saveFile(new Blob([reminderFile({ ...event, uid: reminderUid(), now: new Date() })], { type: 'text/calendar;charset=utf-8' }), `juvanga-lecon-${number}.ics`);
     setDone(true);
   };
   return <>
-    <Button variant="secondary" onClick={create}>{fill(copy.reminder, { time })}</Button>
+    <details className="reminder">
+      <summary className="button button-secondary">{fill(copy.reminder, { time })}</summary>
+      <div className="reminder-choices">
+        <ActionLink variant="secondary" href={googleCalendarHref(event)} target="_blank" rel="noopener noreferrer">{copy.reminderGoogle}</ActionLink>
+        <Button variant="secondary" onClick={download}>{copy.reminderOther}</Button>
+      </div>
+    </details>
     <p role="status" className={done ? undefined : 'visually-hidden'}>{done ? copy.reminderDone : ''}</p>
   </>;
 }
@@ -101,6 +125,7 @@ export function CourseAttestation({ course }: { course: ReadingCourse }) {
   const [status, setStatus] = useState('');
   const [image, setImage] = useState<Image>();
   const [shareFailed, setShareFailed] = useState(false);
+  const field = useRef<HTMLInputElement>(null);
   const hydrated = useHydrated();
   const count = summary.lessons.length;
   if (!hydrated || !count || !['enabled', 'disabled'].includes(state.status)) return null;
@@ -108,7 +133,8 @@ export function CourseAttestation({ course }: { course: ReadingCourse }) {
   if (summary.readCount < count) return <p className="attestation-hint">{plural(copy.attestationPending, count - summary.readCount)}</p>;
   const create = async () => {
     const typed = name.trim().replace(/\s+/g, ' ');
-    if (!typed) { setError(copy.nameMissing); return; }
+    // JUV-130: focus goes to the field, so a screen reader announces the error with it.
+    if (!typed) { setError(copy.nameMissing); field.current?.focus(); return; }
     setError(''); setBusy(true); setStatus(copy.creating);
     try {
       const date = formatDate(new Date().toISOString());
@@ -126,12 +152,13 @@ export function CourseAttestation({ course }: { course: ReadingCourse }) {
     finally { setBusy(false); }
   };
   const file = image && new File([image.blob], copy.fileName, { type: 'image/png' });
+  const courseText = fill(copy.courseText, { count, course: course.title });
   const canShareFile = Boolean(file && typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] }));
   return <section className="section attestation" aria-labelledby="attestation-title">
     <h2 id="attestation-title">{copy.attestationTitle}</h2>
     <p>{fill(copy.attestationIntro, { count })}</p>
     {/* No form: nothing is submitted, and browsers do not offer to remember the name. */}
-    <TextField label={copy.nameLabel} hint={copy.nameHint} error={error || undefined} value={name} maxLength={60}
+    <TextField ref={field} label={copy.nameLabel} hint={copy.nameHint} error={error || undefined} value={name} maxLength={60}
       autoComplete="off" spellCheck={false} onChange={event => setName(event.target.value)} />
     <Button busy={busy} onClick={create}>{busy ? copy.creating : copy.create}</Button>
     <p role="status" className="visually-hidden">{status}</p>
@@ -141,10 +168,12 @@ export function CourseAttestation({ course }: { course: ReadingCourse }) {
         <Button variant="secondary" onClick={() => saveFile(image.blob, copy.fileName)}>{copy.download}</Button>
         {/* Where files cannot be shared, the course link is shared instead of the image. */}
         {canShareFile && file
-          ? <Button variant="secondary" onClick={async () => setShareFailed(!(await nativeShare({ files: [file], text: fill(copy.courseText, { count, course: course.title }) })))}>{copy.shareImage}</Button>
-          : <ShareAction text={fill(copy.courseText, { count, course: course.title })} path={coursePath(course)} />}
+          ? <>
+            <Button variant="secondary" onClick={async () => setShareFailed(!(await nativeShare({ files: [file], text: courseText })))}>{copy.shareImage}</Button>
+            <ShareFailure failed={shareFailed} text={courseText} url={new URL(coursePath(course), window.location.origin).href} />
+          </>
+          : <ShareAction text={courseText} path={coursePath(course)} />}
       </div>
-      {shareFailed && <p role="status">{copy.shareFailed}</p>}
     </figure>}
   </section>;
 }

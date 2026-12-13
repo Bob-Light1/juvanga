@@ -66,22 +66,75 @@ test('the lesson end shares through WhatsApp without Web Share, and natively wit
   ]);
 });
 
-test('the reminder downloads a calendar file for the next lesson tomorrow in Douala time', async ({ page }) => {
+const googleEvent = async (page: Page) => new URL((await page.getByRole('link', { name: 'Google Agenda' }).getAttribute('href'))!);
+
+// JUV-130 (DEC-27): the reminder opens on two choices, Google Calendar's event page or a calendar file.
+test('the reminder offers Google Calendar or a calendar file for the next lesson tomorrow in Douala time', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-13T17:07:00Z'));
   await page.goto(lessonPath(lessons[0].id));
   await ready(page);
-  const button = page.getByRole('button', { name: 'Bloquer 15 min demain à 18:15' });
-  const [download] = await Promise.all([page.waitForEvent('download'), button.click()]);
+  const reminder = page.locator('.reminder > summary');
+  const google = page.getByRole('link', { name: 'Google Agenda' });
+  await expect(reminder).toHaveText('Bloquer 15 min demain à 18:15');
+  await expect(google).toBeHidden();
+  await reminder.click();
+  await expect(google).toBeVisible();
+  const next = `http://127.0.0.1:4173${lessonPath(lessons[1].id)}`;
+  const event = await googleEvent(page);
+  expect(`${event.origin}${event.pathname}`).toBe('https://calendar.google.com/calendar/render');
+  expect([...event.searchParams.keys()]).toEqual(['action', 'text', 'dates', 'details']);
+  expect(event.searchParams.get('dates')).toBe('20261214T171500Z/20261214T173000Z');
+  expect(event.searchParams.get('text')).toContain(`leçon 2, ${lessons[1].title}`);
+  expect(event.searchParams.get('details')).toMatch(new RegExp(`^15 minutes pour lire la leçon 2 du parcours .+\n${next}$`, 'u'));
+  await expect(google).toHaveAttribute('target', '_blank');
+  await expect(google).toHaveAttribute('rel', 'noopener noreferrer');
+
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Autre agenda (fichier)' }).click()]);
   expect(download.suggestedFilename()).toBe('juvanga-lecon-2.ics');
   const file = fs.readFileSync((await download.path())!, 'utf8').replace(/\r\n /g, '');
   expect(file).toContain('DTSTART;TZID=Africa/Douala:20261214T181500\r\n');
   expect(file).toContain(`SUMMARY:Juvanga : leçon 2\\, ${lessons[1].title.replaceAll(',', '\\,')}`);
-  expect(file).toContain(`URL:http://127.0.0.1:4173${lessonPath(lessons[1].id)}\r\n`);
+  expect(file).toContain(`URL:${next}\r\n`);
+  // Calendars that hide the URL property still show the address at the end of the description.
+  expect(file).toMatch(new RegExp(`\r\nDESCRIPTION:[^\r]*\\\\n${next}\r\n`, 'u'));
   await expect(page.getByText('Fichier d’agenda créé.')).toBeVisible();
+  expect((await axe(page)).violations).toEqual([]);
   // The last lesson has no next lesson to plan.
   await page.goto(lessonPath(lessons[lessons.length - 1].id));
   await ready(page);
-  await expect(page.getByRole('button', { name: /Bloquer 15 min/ })).toHaveCount(0);
+  await expect(page.locator('.reminder')).toHaveCount(0);
+});
+
+test('the reminder time follows the clock while the page stays open, past midnight too (JUV-130)', async ({ page }) => {
+  // 22:50 in Douala; the clock keeps running, so the time is rounded up to the next quarter hour.
+  await page.clock.install({ time: new Date('2026-12-13T21:50:00Z') });
+  await page.goto(lessonPath(lessons[0].id));
+  await ready(page);
+  const reminder = page.locator('.reminder > summary');
+  await expect(reminder).toHaveText('Bloquer 15 min demain à 23:00');
+  // The page stays open until 00:30: the next minute's refresh moves the reminder to the new "tomorrow".
+  await page.clock.fastForward('01:30:00');
+  await expect(reminder).toHaveText('Bloquer 15 min demain à 00:30');
+  await reminder.click();
+  expect((await googleEvent(page)).searchParams.get('dates')).toBe('20261214T233000Z/20261214T234500Z');
+  // A phone asleep runs no timer: coming back to the page refreshes the time at once.
+  await page.clock.setSystemTime(new Date('2026-12-14T06:52:00Z'));
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await expect(reminder).toHaveText('Bloquer 15 min demain à 08:00');
+});
+
+test('when native sharing fails, the lesson end offers WhatsApp instead (JUV-130)', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', { configurable: true, value: async () => { throw new DOMException('Share refused', 'NotAllowedError'); } });
+  });
+  await page.goto(lessonPath(lessons[0].id));
+  await ready(page);
+  await expect(page.getByRole('link', { name: 'Partager sur WhatsApp' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Partager', exact: true }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Le partage n’a pas abouti. Vous pouvez envoyer le lien par WhatsApp.' })).toBeVisible();
+  const whatsapp = page.getByRole('link', { name: 'Partager sur WhatsApp' });
+  expect(new URL((await whatsapp.getAttribute('href'))!).searchParams.get('text'))
+    .toBe(`Je suis le parcours gratuit « ${course.title} » sur Juvanga. http://127.0.0.1:4173${coursePath}`);
 });
 
 test('the install invitation needs consent and two lessons read, and "Non merci" is remembered', async ({ page }) => {
@@ -113,6 +166,19 @@ test('the install invitation needs consent and two lessons read, and "Non merci"
   await page.reload();
   await offerInstall(page);
   await expect(page.locator('.install-invite')).toHaveCount(0);
+});
+
+// JUV-130: since iPadOS 13, Safari on iPad presents itself as a Mac; its touch screen gives it away.
+test('on an iPad presenting itself as a Mac the invitation explains the Share menu', async ({ browser }) => {
+  const context = await browser.newContext({ userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15', viewport: { width: 820, height: 1180 }, hasTouch: true });
+  await context.addInitScript(() => Object.defineProperty(Navigator.prototype, 'maxTouchPoints', { configurable: true, get: () => 5 }));
+  const page = await context.newPage();
+  await page.goto(lessonPath(lessons[2].id));
+  await store(page, record(lessons.slice(0, 2)));
+  const invite = page.getByRole('complementary', { name: 'Garder Juvanga sous la main' });
+  await expect(invite).toContainText('touchez le bouton Partager, puis « Sur l’écran d’accueil »');
+  await expect(invite.getByRole('button')).toHaveText(['Non merci']);
+  await context.close();
 });
 
 test('on iPhone the invitation explains the Share menu instead of a button', async ({ browser }) => {
@@ -194,5 +260,49 @@ for (const width of [360, 1280]) {
     expect(JSON.parse((await stored(page))!)).toEqual(record(lessons));
   });
 }
+
+test('the attestation focuses an empty name, fits a long name and offers WhatsApp when sharing fails (JUV-130)', async ({ page }) => {
+  // Native file sharing that fails, and a record of the text lines drawn on the image with their measured width.
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', { configurable: true, value: async () => { throw new DOMException('Share refused', 'NotAllowedError'); } });
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
+    const drawn: { text: string; x: number; width: number }[] = [];
+    Object.assign(window, { drawn });
+    const fillText = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (text: string, x: number, y: number) {
+      drawn.push({ text, x, width: this.measureText(text).width });
+      fillText.call(this, text, x, y);
+    };
+  });
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto(coursePath);
+  await store(page, record(lessons));
+  const section = page.getByRole('region', { name: 'Votre attestation de parcours' });
+  const field = section.getByLabel('Votre nom, tel qu’il apparaîtra');
+  await section.getByRole('button', { name: 'Créer l’image' }).click();
+  await expect(field).toBeFocused();
+  await expect(field).toHaveAccessibleDescription(/Écrivez le nom à faire figurer sur l’attestation\./u);
+
+  const name = `${'Ngonoabessolombargaatangana'.repeat(2)}Ebogo`;
+  await field.fill(name);
+  await section.getByRole('button', { name: 'Créer l’image' }).click();
+  const image = section.getByRole('img', { name: new RegExp(`^Attestation de parcours : ${name} `, 'u') });
+  await expect(image).toBeVisible();
+  fs.writeFileSync(test.info().outputPath('attestation-long-name.png'), Buffer.from((await image.getAttribute('src'))!.split(',')[1], 'base64'));
+  const lines = (await page.evaluate(() => (window as unknown as { drawn: { text: string; x: number; width: number }[] }).drawn)).filter(line => name.includes(line.text));
+  expect(lines.map(line => line.text).join('')).toBe(name);
+  expect(lines.length).toBeLessThanOrEqual(2);
+  // The text column ends 96 px before the right edge of the 1080 px image.
+  for (const line of lines) expect(line.x + line.width).toBeLessThanOrEqual(1080 - 96);
+
+  await section.getByRole('button', { name: 'Partager l’image' }).click();
+  await expect(section.getByRole('status').filter({ hasText: 'Le partage n’a pas abouti. Vous pouvez envoyer le lien par WhatsApp.' })).toBeVisible();
+  const whatsapp = section.getByRole('link', { name: 'Partager sur WhatsApp' });
+  expect(new URL((await whatsapp.getAttribute('href'))!).searchParams.get('text'))
+    .toBe(`J’ai lu les ${lessons.length} leçons du parcours gratuit « ${course.title} » sur Juvanga. http://127.0.0.1:4173${coursePath}`);
+  expect((await axe(page)).violations).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: test.info().outputPath('attestation-share-failed-360.png'), fullPage: true });
+});
 
 const axe = (page: Page) => new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();

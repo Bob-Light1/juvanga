@@ -264,3 +264,14 @@ Supersedes [DEC-25](#dec-25-rive-integration-waits-for-the-animation-file--2026-
 - **Owner decision:** "Nous ne pouvons pas utiliser RIVE dans ce cas." Asked for a free alternative with no third-party branding, the owner chose Claude's recommendation: "Oui, abandonne Rive et anime l'apprenante avec Motion".
 - **Effect:** JUV-122 animates the existing SVG learner with Motion, already part of the site. No runtime, file, licence or CSP change is needed, and the owner action for a `.riv` file is withdrawn. [ADR-017](../architecture/decisions/017-rive-animation.md) is rejected. Its initial/deferred JavaScript report stays.
 - **Not chosen:** Lottie, made with the free Glaxnimate editor. It would need an animator, a new player and, depending on the player, a CSP change ([alternatives checked](../SOURCES.md#juv-122-free-animation-alternatives--2026-12-13)).
+
+## DEC-27 Google Calendar option for the lesson reminder — 2026-12-13
+
+After Claude's audit of JUV-121, the owner asked: "Oui, corrige ces points de JUV-121". Claude then asked what to do with the reminder button, because Google Calendar on Android may not open a downloaded calendar file ([facts](../SOURCES.md#juv-130-calendar-facts--2026-12-13)). The owner chose the recommended answer: "Ajouter Google Agenda (Recommandé)".
+
+- **Effect:** "Bloquer 15 min demain à …" opens two choices. « Google Agenda » opens Google Calendar's prefilled event page, and « Autre agenda (fichier) » downloads the calendar file as before.
+- **Data:** choosing Google Calendar sends the lesson title, its address and the time to Google, as a WhatsApp share hands its text to WhatsApp. Nothing leaves the device unless the learner chooses it, and the privacy page says what Google receives.
+- **Not chosen:** keeping the file alone. Nothing would reach Google, but the reminder might not open on some Android phones.
+- **Not verified:** no real Android phone or iPhone was used, and no official Google page describing the prefilled link was read.
+
+Effect: JUV-130.

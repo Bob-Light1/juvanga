@@ -909,3 +909,40 @@ References: [docs/product/DECISIONS.md](../../../docs/product/DECISIONS.md) ; [s
 Owner: unassigned ; branch: —.
 
 Evidence: none — task not delivered.
+
+---
+
+<a id="juv-130"></a>
+
+## JUV-130 — Fix the sharing, reminder, install and attestation gaps found in the JUV-121 audit
+
+Milestone **M0** · Frontend/design · 1–2 person-days · status **in_review**
+
+Dependencies: JUV-121.
+
+### Work
+
+- Owner request, 2026-12-13: fix the points found in Claude's JUV-121 audit
+- Offer Google Calendar's prefilled event page next to the calendar file (owner decision DEC-27) and end the file's description with the lesson address
+- Keep the reminder time true while the page stays open, past midnight and after sleep
+- Show the iPhone install instructions on iPads that present themselves as Macs
+- Attestation: keep long names inside the image, focus the empty name field, draw without roundRect, create event identifiers without randomUUID
+- Offer WhatsApp when native sharing fails
+
+### Acceptance criteria
+
+- [ ] Nothing is sent anywhere unless the learner chooses it; the privacy page names what Google receives
+- [ ] A name of 60 characters without spaces stays inside the image
+- [ ] No layout shift when the reminder opens; keyboard, reduced motion and 360px width keep working
+
+### Verification
+
+- npm run verify; browser scenarios for the reminder choices and clock, share failure, iPad invitation and attestation edge cases
+
+Requirements: USR-04, USR-08, DATA-07.
+
+References: [docs/product/DECISIONS.md](../../../docs/product/DECISIONS.md) ; [docs/delivery/VALIDATION-JUV-121.md](../../../docs/delivery/VALIDATION-JUV-121.md).
+
+Owner: Claude ; branch: feat/JUV-130-sharing-fixes.
+
+Evidence: docs/delivery/VALIDATION-JUV-130.md ; docs/sessions/2026-12-13-sharing-fixes.md.

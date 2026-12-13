@@ -18,6 +18,15 @@ function isWhatsappShare(href: string, origin: string) {
   return url.pathname === '/' && [...url.searchParams.keys()].join() === 'text' && /^Je suis le parcours gratuit « .+ » sur Juvanga\. /u.test(url.searchParams.get('text')!)
     && url.searchParams.get('text')!.endsWith(` ${origin}/courses/premiers-pas-ia`);
 }
+// JUV-130 (DEC-27): the lesson reminder offers Google Calendar's event page, with only the prepared event for the next lesson.
+function isGoogleCalendarReminder(href: string, origin: string) {
+  if (!href.startsWith('https://calendar.google.com/calendar/render?')) return false;
+  const url = new URL(href);
+  const details = url.searchParams.get('details') ?? '';
+  return [...url.searchParams.keys()].join() === 'action,text,dates,details' && url.searchParams.get('action') === 'TEMPLATE'
+    && /^Juvanga\s:\sleçon \d+, /u.test(url.searchParams.get('text')!) && /^\d{8}T\d{6}Z\/\d{8}T\d{6}Z$/u.test(url.searchParams.get('dates')!)
+    && details.split('\n').at(-1)!.startsWith(`${origin}/learn/premiers-pas-ia/v/`);
+}
 const settled = async (page: Page) => { await page.waitForLoadState('networkidle'); await page.waitForTimeout(150); };
 
 type Control = { tag: string; text: string; cls: string; top: number; left: number; right: number; width: number; height: number; inline: boolean; tap: string };
@@ -59,7 +68,8 @@ for (const width of [360, 1280]) {
       for (const href of await page.locator('a[href]').evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute('href') ?? ''))) {
         if (href.startsWith('/')) links.add(href.split('#')[0]);
         else if (href.startsWith('mailto:')) expect(href, `${path} mail link`).toMatch(/^mailto:[^@\s]+@[^@\s]+\.[a-z]{2,}(\?.*)?$/u);
-        else if (!href.startsWith('#') && !externalLinks.has(href) && !isWhatsappShare(href, new URL(page.url()).origin)) problems.push(`${path}: unexpected link ${href}`);
+        else if (!href.startsWith('#') && !externalLinks.has(href) && !isWhatsappShare(href, new URL(page.url()).origin)
+          && !isGoogleCalendarReminder(href, new URL(page.url()).origin)) problems.push(`${path}: unexpected link ${href}`);
       }
       const names = await new AxeBuilder({ page }).withRules(['button-name', 'link-name', 'label', 'summary-name', 'nested-interactive', 'target-size', 'scrollable-region-focusable']).analyze();
       for (const violation of names.violations) problems.push(`${path}: ${violation.id} on ${violation.nodes.map(node => node.target.join(' ')).join(', ')}`);

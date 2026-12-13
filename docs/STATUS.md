@@ -8,13 +8,13 @@ Juvanga; symbol B (J + sun); night/sand/gold; React/TypeScript/Vite/Motion. M0 i
 
 ## Repository
 
-Latest deployment: JUV-121 merged and pushed on 2026-12-13; `02b11af` passed CI and all 90 live files match its build ([evidence](operations/M0-RELEASE.md#juv-121-deployment-evidence--2026-12-13)); that evidence sits on unpushed `docs/JUV-121-deployment-evidence`, with JUV-122, JUV-130 and JUV-131 stacked on it. Use isolated Node 24/npm 11. Account email verification and active TOTP are recorded. Pages serves `main` with automatic deployments, so every merge to `main` republishes the public nonindexable technical site.
+Latest deployment: JUV-122, JUV-130 and JUV-131 merged and pushed on 2026-12-13; `e5f186c` passed CI and all 97 live files match its build ([evidence](operations/M0-RELEASE.md#juv-122-juv-130-and-juv-131-deployment-evidence--2026-12-13)). Use isolated Node 24/npm 11. Account email verification and active TOTP are recorded. Pages serves `main` with automatic deployments, so every merge to `main` republishes the public nonindexable technical site.
 
 ## Current work and evidence
 
 **JUV-123–124** (Claude, 2026-12-11, `done`, live): control audit, fixed-height demo phones, no tap highlight, image zoom; icon appearance switch ([DEC-20](product/DECISIONS.md#dec-20-appearance-choice-stored-on-the-device--2026-12-11), [ADR-018](architecture/decisions/018-appearance-choice.md)). Evidence: [JUV-123](delivery/VALIDATION-JUV-123.md), [JUV-124](delivery/VALIDATION-JUV-124.md).
 
-**JUV-122, JUV-130, JUV-131** (Claude, 2026-12-13, `in_review`): learner animated with Motion, Rive dropped ([DEC-26](product/DECISIONS.md#dec-26-rive-dropped-the-learner-is-animated-with-motion--2026-12-13)); nine JUV-121 audit fixes with a Google Calendar reminder ([DEC-27](product/DECISIONS.md#dec-27-google-calendar-option-for-the-lesson-reminder--2026-12-13)); rounded and maskable app icons ([DEC-28](product/DECISIONS.md#dec-28-rounded-and-maskable-app-icons--2026-12-13)). Evidence: [JUV-122](delivery/VALIDATION-JUV-122.md), [JUV-130](delivery/VALIDATION-JUV-130.md), [JUV-131](delivery/VALIDATION-JUV-131.md).
+**JUV-122, JUV-130, JUV-131** (Claude, 2026-12-13, `in_review`, live; owner review pending): learner animated with Motion, Rive dropped ([DEC-26](product/DECISIONS.md#dec-26-rive-dropped-the-learner-is-animated-with-motion--2026-12-13)); nine JUV-121 audit fixes with a Google Calendar reminder ([DEC-27](product/DECISIONS.md#dec-27-google-calendar-option-for-the-lesson-reminder--2026-12-13)); rounded and maskable app icons ([DEC-28](product/DECISIONS.md#dec-28-rounded-and-maskable-app-icons--2026-12-13)). Evidence: [JUV-122](delivery/VALIDATION-JUV-122.md), [JUV-130](delivery/VALIDATION-JUV-130.md), [JUV-131](delivery/VALIDATION-JUV-131.md).
 
 **JUV-121** (Claude, `feat/JUV-121-share-and-return`, 2026-12-13, `done`, live): sharing, calendar reminder, install invitation and course attestation; Open Graph images moved to JUV-129 ([DEC-24](product/DECISIONS.md#dec-24-sharing-images-postponed-install-refusal-remembered--2026-12-13), [evidence](delivery/VALIDATION-JUV-121.md)).
 
@@ -38,6 +38,6 @@ No business backend, hosted database, real accounts, SMTP, synchronization or co
 
 Commands: `npm run context`, `npm run next`, `npm run verify`, `node scripts/preview-draft.mjs content/drafts/premiers-pas-ia 4180 v2.json` (phone preview), `npm run db:start`, `npm run test:db`, `npm run db:stop`, `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`, `PLAYWRIGHT_CHANNEL=chrome npm run test:reader`. Run browser suites sequentially.
 
-JUV-202 still depends on JUV-114.
+JUV-202 still depends on JUV-114. JUV-409 (P1, `todo`) plans notifications for new courses and promotions only ([DEC-29](product/DECISIONS.md#dec-29-notifications-limited-to-new-courses-and-course-promotions--2026-12-13)).
 
 Latest handoff: [app icons](sessions/2026-12-13-app-icons.md). Prior: [sharing fixes](sessions/2026-12-13-sharing-fixes.md).

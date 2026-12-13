@@ -188,6 +188,21 @@ Read-only checks from this workstation at about 2026-12-13T11:55Z, against the l
 
 Not verified: provider deployment ID, real devices after deployment, Web Share and installation on the live HTTPS site, screen readers and real testers. Any later merge to `main` replaces this artifact.
 
+## JUV-122, JUV-130 and JUV-131 deployment evidence — 2026-12-13
+
+This supersedes the `02b11af` artifact above. On 2026-12-13 the owner asked: "A la fin, fais les commit adequats, fusionne les branches dans main, puis pousse. Suprime en suite les branches secondaires inutiles."
+
+- `docs/JUV-121-deployment-evidence`, `feat/JUV-122-rive-preparation`, `feat/JUV-122-living-learner`, `feat/JUV-130-sharing-fixes`, `feat/JUV-131-app-icons` and `docs/JUV-409-notifications-ticket` were merged locally into `main`, one merge commit each, and pushed as `01f5ff8` at about 15:45Z.
+- On `01f5ff8`, GitHub reported Cloudflare Pages and `database` as successful, and `verify` as failed in `test:e2e`. CI's Chromium wrapped the recap title to three lines at 320 px ([cause and fix](../delivery/VALIDATION-JUV-122.md#ci-failure-after-the-merge--2026-12-13)). Pages deployed that commit in the meantime.
+- `fix/JUV-122-recap-narrow-screens` was merged and pushed as `e5f186c` at about 16:17Z. GitHub reported Cloudflare Pages, `database` and `verify` as successful between 16:17Z and 16:25Z, read through the public API without account access.
+
+Read-only checks from this workstation at about 2026-12-13T16:27Z, against the local Node 24 build of `e5f186c`:
+
+- All 97 served public files matched by SHA-256. HTML pages were fetched by their extensionless route, and `_headers` was excluded.
+- PWA cache `juvanga-public-f2afbec4e339733ec4a0` is live. The live manifest declares `any` and `maskable` icons at 192 and 512 px, and the home page links the ICO, the SVG favicon and the Apple touch icon.
+
+This record's own merge changes no served file. Not verified: provider deployment ID, installed icons on real phones and computers, screen readers and real testers. Any later merge to `main` replaces this artifact.
+
 ## Official-release entry checklist (not executed)
 
 1. Complete JUV-111 and JUV-113; record the five real consenting tester sessions, resolved defects and named acceptance review. Select the actual accepted course and code versions. Do not use synthetic reader fixtures in a deployment.

@@ -647,6 +647,16 @@ html.viewer-open { overflow: hidden; }
 .lesson-recap-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
 .lesson-recap-list li { display: flex; gap: var(--space-2); align-items: flex-start; padding: 0; }
 .lesson-recap-list .icon { flex: none; margin-top: 2px; }
+/* JUV-121: sharing, reminder and install invitation close the recap; the attestation sits on the course page. */
+.return-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-6); }
+.return-actions [role="status"] { flex-basis: 100%; margin: 0; }
+.install-slot:focus:not(:focus-visible) { outline: none; }
+.install-invite { margin-top: var(--space-6); padding: var(--space-4) var(--space-6); border-radius: var(--radius-md); background: var(--panel-background); color: var(--panel-text); box-shadow: var(--panel-edge); }
+.install-invite p { margin: 0 0 var(--space-3); }
+.install-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.attestation .field { max-width: 32rem; }
+.attestation-preview { margin: var(--space-6) 0 0; }
+.attestation-preview img { display: block; width: min(100%, 27rem); height: auto; border-radius: var(--radius-md); box-shadow: var(--panel-edge); }
 .lesson-recap-list .icon-line { stroke: var(--color-leaf); }
 .lesson-recap .course-progress { margin-bottom: 0; padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
 .progress-overview { margin-top: var(--space-12); }

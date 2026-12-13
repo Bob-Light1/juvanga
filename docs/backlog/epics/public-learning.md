@@ -699,7 +699,7 @@ Evidence: docs/delivery/VALIDATION-JUV-120.md ; docs/sessions/2026-12-11-home-pa
 
 ## JUV-121 — Help learners share their progress and come back
 
-Milestone **M0** · Frontend/design · 2–4 person-days · status **todo**
+Milestone **M0** · Frontend/design · 2–4 person-days · status **in_progress**
 
 Dependencies: JUV-119.
 
@@ -726,9 +726,9 @@ Requirements: USR-04, USR-08, DATA-07.
 
 References: [docs/design/BRAND.md](../../../docs/design/BRAND.md) ; [docs/architecture/decisions/013-public-offline.md](../../../docs/architecture/decisions/013-public-offline.md).
 
-Owner: Claude ; branch: —.
+Owner: Claude ; branch: feat/JUV-121-share-and-return.
 
-Evidence: none — task not delivered.
+Evidence: docs/delivery/VALIDATION-JUV-121.md.
 
 ---
 

@@ -1,0 +1,31 @@
+# JUV-121 — Help learners share their progress and come back
+
+Owner: Claude · Branch: `feat/JUV-121-share-and-return` (stacked on `docs/JUV-128-deployment-evidence`) · Date: 2026-12-13 · Status: in progress. Open Graph images and the owner's confirmations are pending.
+
+## What changed
+
+- **Share** (`sharing/Sharing.tsx`, `share.ts`): at the end of each lesson, "Partager" opens the native share sheet with the course page address and a short text. Where Web Share is missing, a "Partager sur WhatsApp" link opens `wa.me` with the same text in a new tab. Juvanga sends nothing itself.
+- **Reminder** (`calendar.ts`): when a lesson follows, "Bloquer 15 min demain à HH:MM" downloads a calendar file. It holds one 15-minute event, tomorrow at the same Douala time rounded up to the quarter hour, with a fixed `Africa/Douala` time zone block, escaped text, lines folded at 75 octets, the next lesson's address and no alarm.
+- **Install invitation** (`install.ts`): `beforeinstallprompt` is captured from the first script run and only shown when the learner presses "Installer Juvanga". On iPhone and iPad, the card explains the Share menu instead. It appears after two lessons read with consent; "Non merci" is remembered in the consented record (schema 3, [ADR-012 amendment](../architecture/decisions/012-local-progress.md#amendment--2026-12-13-juv-121)).
+- **Attestation** (`attestation.ts`): on the course page, once every lesson of that version is read with consent. The learner types a name; a 1080 × 1350 PNG is drawn on a canvas with the brand fonts, logo and a lit course sun. It can be downloaded, or shared as a file where the browser allows it. The image states « a lu les 8 leçons du parcours gratuit » and « Elle atteste la lecture du parcours, pas une compétence ». The name field has no form and `autocomplete="off"`.
+- **Privacy copy:** the lesson prompt and the privacy page now list the install choice; a new privacy section explains sharing, the reminder file and the attestation.
+- All controls render only after hydration; pages without JavaScript are unchanged.
+
+## Not yet delivered
+
+- **Open Graph images at build time.** The plan used `@resvg/resvg-js` (a build-only dependency) and TTF copies of the site fonts. Installing a font conversion tool from npm was refused by the session's permission check, so this part waits for the owner's decision.
+
+## Evidence
+
+Run on 2026-12-13 with Node 24 and the Chrome channel, one after the other:
+
+- `npm run verify`: passed. 132 unit tests, including `tests/sharing.test.mjs` (calendar file, folding, WhatsApp address, text fitting, honest copy) and the schema 3 cases in `tests/progress.test.mjs`. 194,278 bytes gzip JS (budget 250,000), 68 public resources, cache `juvanga-public-f67e0d03b042b5784c44`.
+- `npm run test:e2e`: 66 passed, 2 failed. Both failures were in `controls.spec.ts`: its list of allowed outside links did not include the new WhatsApp link. The test now accepts a `wa.me` link only when it carries the prepared text and this site's course address. A rerun of `controls.spec.ts`, `sharing.spec.ts` and `support.spec.ts` on the same build: 15 passed.
+- `tests/browser/sharing.spec.ts` (7 scenarios) covers: no control without JavaScript; the WhatsApp link and native sharing; the `.ics` download at a fixed clock (`DTSTART;TZID=Africa/Douala:20261214T181500`); the install invitation's conditions, prompt and remembered refusal; the iPhone variant; and the attestation at 360 and 1280 px. The attestation checks cover the missing-name error, a 1080 × 1350 image and download, file sharing, axe and no horizontal overflow. The typed name was absent from local and session storage, cookies, the address, the Cache Storage entries and every request.
+- `npm run test:reader`: 32 passed, 1 failed. A test looked for the lesson recap's status and now found three; it now targets the lesson-read status directly. Rerun: 33 passed. `npm run build` afterwards restored the public output.
+- Claude looked at the generated attestation image and the course page at 360 px. Two fixes followed: the closing « » » no longer sits alone on a line, and the top band follows the card's rounded corners.
+
+## Not verified
+
+- Real phones: the Android share sheet, WhatsApp, opening the `.ics` file in a calendar app, the install dialog, and iPhone "Sur l'écran d'accueil".
+- Safari, Firefox and screen readers.

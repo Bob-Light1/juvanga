@@ -1,0 +1,147 @@
+import { useRef, useState } from 'react';
+import { ActionLink, Button, TextField } from '../components/ui';
+import { courseReading } from '../CourseProgress';
+import { coursePath } from '../content/overview.ts';
+import { lessonPath, type ReadingCourse, type ReadingLesson } from '../content/reader.ts';
+import { formatDate, locale, messages, timeZone } from '../i18n/index.ts';
+import { useHydrated } from '../lesson/use-hydrated.ts';
+import { progressStore, useProgress } from '../progress/use-progress.ts';
+import { attestationSize, drawAttestation } from './attestation.ts';
+import { reminderFile, reminderStart } from './calendar.ts';
+import { promptInstall, useInstallOption } from './install.ts';
+import { nativeShare, saveFile, whatsappHref } from './share.ts';
+
+const copy = messages.sharing;
+const fill = (text: string, values: Record<string, string | number>) =>
+  Object.entries(values).reduce((result, [key, value]) => result.replaceAll(`{${key}}`, String(value)), text);
+
+// Links need the page origin, and the reminder needs the current time: these controls exist only in the
+// browser, so the prerendered page never shows a control that cannot work.
+export function ShareAction({ text, path }: { text: string; path: string }) {
+  const hydrated = useHydrated();
+  const [failed, setFailed] = useState(false);
+  if (!hydrated) return null;
+  const url = new URL(path, window.location.origin).href;
+  if (typeof navigator.share !== 'function') {
+    return <ActionLink variant="secondary" href={whatsappHref(text, url)} target="_blank" rel="noopener noreferrer">{copy.whatsapp}</ActionLink>;
+  }
+  return <>
+    <Button variant="secondary" onClick={async () => setFailed(!(await nativeShare({ title: 'Juvanga', text, url })))}>{copy.share}</Button>
+    {failed && <p role="status">{copy.shareFailed}</p>}
+  </>;
+}
+
+function ReminderAction({ course, lesson, number }: { course: ReadingCourse; lesson: ReadingLesson; number: number }) {
+  const hydrated = useHydrated();
+  const [start] = useState(() => reminderStart(new Date()));
+  const [done, setDone] = useState(false);
+  if (!hydrated) return null;
+  const time = new Intl.DateTimeFormat(locale, { timeZone, timeStyle: 'short' }).format(start);
+  const create = () => {
+    const now = new Date();
+    const file = reminderFile({
+      uid: `${crypto.randomUUID()}@juvanga`, now, start,
+      summary: fill(copy.reminderSummary, { number, title: lesson.title }),
+      description: fill(copy.reminderDescription, { number, course: course.title }),
+      url: new URL(lessonPath(course, lesson), window.location.origin).href,
+    });
+    saveFile(new Blob([file], { type: 'text/calendar;charset=utf-8' }), `juvanga-lecon-${number}.ics`);
+    setDone(true);
+  };
+  return <>
+    <Button variant="secondary" onClick={create}>{fill(copy.reminder, { time })}</Button>
+    <p role="status" className={done ? undefined : 'visually-hidden'}>{done ? copy.reminderDone : ''}</p>
+  </>;
+}
+
+/** End of a lesson: share the course and, when a lesson follows, block time for it tomorrow. */
+export function LessonReturn({ course, next, number }: { course: ReadingCourse; next?: ReadingLesson; number: number }) {
+  const hydrated = useHydrated();
+  if (!hydrated) return null;
+  return <div className="return-actions" role="group" aria-label={copy.label}>
+    <ShareAction text={fill(copy.lessonText, { course: course.title })} path={coursePath(course)} />
+    {next && <ReminderAction course={course} lesson={next} number={number} />}
+  </div>;
+}
+
+// Shown after two lessons read, only with consent; "Non merci" is remembered in the consented record.
+export function InstallInvite() {
+  const state = useProgress();
+  const option = useInstallOption();
+  const slot = useRef<HTMLDivElement>(null);
+  const [status, setStatus] = useState('');
+  const record = state.status === 'enabled' ? state.record : undefined;
+  const visible = record && !record.installDismissed && record.completed.length >= 2 && option !== 'none';
+  const dismiss = () => {
+    if (progressStore.dismissInstall()) setStatus(copy.installDismissed);
+    slot.current?.focus();
+  };
+  return <div ref={slot} tabIndex={-1} className="install-slot">
+    {visible && <aside className="install-invite" aria-labelledby="install-title">
+      <p className="install-title" id="install-title"><strong>{copy.installTitle}</strong></p>
+      <p>{option === 'apple' ? copy.installApple : copy.installText}</p>
+      <div className="install-actions">
+        {option === 'prompt' && <Button onClick={async () => { if (await promptInstall()) setStatus(copy.installDone); slot.current?.focus(); }}>{copy.install}</Button>}
+        <Button variant="secondary" onClick={dismiss}>{copy.installDismiss}</Button>
+      </div>
+    </aside>}
+    <p role="status" className="visually-hidden">{status}</p>
+  </div>;
+}
+
+type Image = { url: string; blob: Blob; alt: string };
+
+/** Course page, once every lesson of this version is read with consent (DEC-19). */
+export function CourseAttestation({ course }: { course: ReadingCourse }) {
+  const state = useProgress();
+  const summary = courseReading(course, state);
+  const [name, setName] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState('');
+  const [image, setImage] = useState<Image>();
+  const [shareFailed, setShareFailed] = useState(false);
+  const count = summary.lessons.length;
+  if (!summary.enabled || !count || summary.readCount < count) return null;
+  const create = async () => {
+    const typed = name.trim().replace(/\s+/g, ' ');
+    if (!typed) { setError(copy.nameMissing); return; }
+    setError(''); setBusy(true); setStatus(copy.creating);
+    try {
+      const date = formatDate(new Date().toISOString());
+      const canvas = document.createElement('canvas');
+      await drawAttestation(canvas, {
+        eyebrow: copy.eyebrow, name: typed, statement: fill(copy.statement, { count }), course: `«\u00a0${course.title}\u00a0»`,
+        date: fill(copy.dated, { date }), notice: copy.notice,
+      }, count);
+      const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
+      if (!blob) throw new Error('No image');
+      setImage({ url: canvas.toDataURL('image/png'), blob, alt: fill(copy.imageAlt, { name: typed, count, course: course.title, date }) });
+      setShareFailed(false);
+      setStatus(copy.created);
+    } catch { setImage(undefined); setStatus(copy.createFailed); }
+    finally { setBusy(false); }
+  };
+  const file = image && new File([image.blob], copy.fileName, { type: 'image/png' });
+  const canShareFile = Boolean(file && typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] }));
+  return <section className="section attestation" aria-labelledby="attestation-title">
+    <h2 id="attestation-title">{copy.attestationTitle}</h2>
+    <p>{fill(copy.attestationIntro, { count })}</p>
+    {/* No form: nothing is submitted, and browsers do not offer to remember the name. */}
+    <TextField label={copy.nameLabel} hint={copy.nameHint} error={error || undefined} value={name} maxLength={60}
+      autoComplete="off" spellCheck={false} onChange={event => setName(event.target.value)} />
+    <Button busy={busy} onClick={create}>{busy ? copy.creating : copy.create}</Button>
+    <p role="status" className="visually-hidden">{status}</p>
+    {image && <figure className="attestation-preview">
+      <img src={image.url} alt={image.alt} width={attestationSize.width} height={attestationSize.height} />
+      <div className="return-actions">
+        <Button variant="secondary" onClick={() => saveFile(image.blob, copy.fileName)}>{copy.download}</Button>
+        {/* Where files cannot be shared, the course link is shared instead of the image. */}
+        {canShareFile && file
+          ? <Button variant="secondary" onClick={async () => setShareFailed(!(await nativeShare({ files: [file], text: fill(copy.courseText, { count, course: course.title }) })))}>{copy.shareImage}</Button>
+          : <ShareAction text={fill(copy.courseText, { count, course: course.title })} path={coursePath(course)} />}
+      </div>
+      {shareFailed && <p role="status">{copy.shareFailed}</p>}
+    </figure>}
+  </section>;
+}

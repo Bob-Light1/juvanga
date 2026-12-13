@@ -111,7 +111,7 @@ test('lessons read after opt-in light the course sun, with text, reduced-motion 
   await page.goto(lesson);
   await page.getByRole('button', { name: 'Oui, sur cet appareil' }).click();
   await page.locator('.lesson-pagination').scrollIntoViewIfNeeded();
-  await expect(page.locator('.lesson-recap [role="status"]')).toHaveText('Leçon marquée comme lue sur cet appareil.');
+  await expect(page.locator('.lesson-recap > [role="status"]')).toHaveText('Leçon marquée comme lue sur cet appareil.');
   await expect(page.locator('.lesson-recap .course-progress-facts')).toContainText('1 leçon lue sur 3');
   await page.getByRole('link', { name: /Leçon suivante/ }).click();
   await expect(page).toHaveURL(lessonPage(2));
@@ -119,7 +119,7 @@ test('lessons read after opt-in light the course sun, with text, reduced-motion 
   await page.getByRole('link', { name: /Leçon suivante/ }).click();
   await expect(page).toHaveURL(lessonPage(3));
   const record = JSON.parse((await stored(page))!);
-  expect(Object.keys(record).sort()).toEqual(['completed', 'consent', 'reading', 'schemaVersion', 'study']);
+  expect(Object.keys(record).sort()).toEqual(['completed', 'consent', 'installDismissed', 'reading', 'schemaVersion', 'study']);
   expect(record.completed).toEqual([1, 2].map(number => ({ courseId: 'fixture-course', courseVersion: 2, lessonId: `fixture-lesson-${number}` })));
   expect(record.study).toEqual({ days: 1, last: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/) });
   await expect(page.locator('.lesson-steps [data-state="done"]')).toHaveCount(2);
@@ -168,14 +168,14 @@ test('without consent, finishing or leaving a lesson stores nothing and shows po
   expect(await page.evaluate(() => localStorage.length)).toBe(0);
 });
 
-test('a version-1 record resumes at once and becomes version 2 at the next lesson write', async ({ page }) => {
+test('a version-1 record resumes at once and becomes version 3 at the next lesson write', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(([key, value]) => localStorage.setItem(key, value), [key, JSON.stringify(saved)]);
   await page.goto('/progress');
   await expect(page.getByRole('link', { name: 'Reprendre la lecture', exact: true })).toBeVisible();
   expect(await stored(page)).toBe(JSON.stringify(saved));
   await page.getByRole('link', { name: 'Reprendre la lecture', exact: true }).click();
-  await expect.poll(async () => JSON.parse((await stored(page))!).schemaVersion).toBe(2);
+  await expect.poll(async () => JSON.parse((await stored(page))!).schemaVersion).toBe(3);
   const record = JSON.parse((await stored(page))!);
   expect(record.reading.lessonId).toBe('fixture-lesson-1');
   expect(record.study.days).toBe(1);

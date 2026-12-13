@@ -1,6 +1,6 @@
 # Current status — Juvanga
 
-Updated on 2026-12-13. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course v1 published (DEC-18), v2 published beside it (DEC-22); frontend plan JUV-118–122 approved, JUV-118–120 done; owner corrections JUV-123 and appearance choice JUV-124 done with owner approval; copy audit JUV-125, interface copy JUV-126 and course v2 JUV-127 and home fix JUV-128 done; JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
+Updated on 2026-12-13. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course v1 published (DEC-18), v2 published beside it (DEC-22); frontend plan JUV-118–122 approved, JUV-118–120 done, JUV-121 in progress; owner corrections JUV-123 and appearance choice JUV-124 done; copy audit JUV-125, interface copy JUV-126 and course v2 JUV-127 and home fix JUV-128 done; JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
 
 ## Stable decisions
 
@@ -8,15 +8,17 @@ Juvanga; symbol B (J + sun); night/sand/gold; React/TypeScript/Vite/Motion. M0 i
 
 ## Repository
 
-PR #9 (JUV-117, N0 publication) is merged; `22d97b5` passed CI and was verified live ([evidence](operations/M0-RELEASE.md#n0-course-deployment-evidence--2026-12-04)). On 2026-12-11 JUV-118–120 were merged into `main` and pushed; `939f82f` passed CI and all 73 live files match its build ([evidence](operations/M0-RELEASE.md#juv-120-deployment-evidence--2026-12-11)). Use isolated Node 24/npm 11. Account email verification and active TOTP are recorded. Pages serves `main` with automatic deployments, so every merge to `main` republishes the public nonindexable technical site.
+Latest deployment: JUV-125–128 merged and pushed on 2026-12-13; `5e9c1a7` passed CI and all 90 live files match its build ([evidence](operations/M0-RELEASE.md#juv-125-to-juv-128-deployment-evidence--2026-12-13)); that evidence sits on unpushed `docs/JUV-128-deployment-evidence`. Use isolated Node 24/npm 11. Account email verification and active TOTP are recorded. Pages serves `main` with automatic deployments, so every merge to `main` republishes the public nonindexable technical site.
 
 ## Current work and evidence
 
-**JUV-123–124** (Claude, 2026-12-11, `done`, merged to `main` with owner approval): control audit, fixed-height demo phones, no tap highlight, image zoom; icon appearance switch ([DEC-20](product/DECISIONS.md#dec-20-appearance-choice-stored-on-the-device--2026-12-11), [ADR-018](architecture/decisions/018-appearance-choice.md)). Deployed `bf204e2` verified ([evidence](operations/M0-RELEASE.md#juv-123-and-juv-124-deployment-evidence--2026-12-11)). Evidence: [JUV-123](delivery/VALIDATION-JUV-123.md), [JUV-124](delivery/VALIDATION-JUV-124.md).
+**JUV-123–124** (Claude, 2026-12-11, `done`, live): control audit, fixed-height demo phones, no tap highlight, image zoom; icon appearance switch ([DEC-20](product/DECISIONS.md#dec-20-appearance-choice-stored-on-the-device--2026-12-11), [ADR-018](architecture/decisions/018-appearance-choice.md)). Evidence: [JUV-123](delivery/VALIDATION-JUV-123.md), [JUV-124](delivery/VALIDATION-JUV-124.md).
 
-**JUV-125–127** (Claude, 2026-12-11 to 2026-12-13, `done`, live): [copy audit](reviews/COPY-AUDIT.md) with owner decisions [DEC-21](product/DECISIONS.md#dec-21-copy-audit-decisions--2026-12-11). JUV-126 applies every interface finding except S9 (`/workshop`) and I55 ([evidence](delivery/VALIDATION-JUV-126.md)). JUV-127 publishes course v2 after the owner's phone preview ([DEC-22](product/DECISIONS.md#dec-22-n0-version-2-approval-and-publication--2026-12-11), [evidence](delivery/VALIDATION-JUV-127.md)); v1 stays listed, and v1 read marks do not count in v2. JUV-128 removes the home before/after section at the owner's request ([DEC-23](product/DECISIONS.md#dec-23-home-beforeafter-section-removed--2026-12-13)).
+**JUV-121** (Claude, `feat/JUV-121-share-and-return`, 2026-12-13, `in_progress`): sharing, calendar reminder, install invitation and course attestation built; Open Graph images await an owner decision ([evidence](delivery/VALIDATION-JUV-121.md)).
 
-**JUV-118–120** (Claude, 2026-12-11, `done`, live): dark scheme, transitions, learner scenes; consented lessons read and study days ([DEC-19](product/DECISIONS.md#dec-19-consented-local-reading-history--2026-12-10)); home page with facts, resume, before/after, demo and challenge. Evidence: [JUV-118](delivery/VALIDATION-JUV-118.md), [JUV-119](delivery/VALIDATION-JUV-119.md), [JUV-120](delivery/VALIDATION-JUV-120.md).
+**JUV-125–127** (Claude, 2026-12-11 to 2026-12-13, `done`, live): [copy audit](reviews/COPY-AUDIT.md) with owner decisions [DEC-21](product/DECISIONS.md#dec-21-copy-audit-decisions--2026-12-11). JUV-126 applies every interface finding except S9 (`/workshop`) and I55 ([evidence](delivery/VALIDATION-JUV-126.md)). JUV-127 publishes course v2 after the owner's phone preview ([DEC-22](product/DECISIONS.md#dec-22-n0-version-2-approval-and-publication--2026-12-11), [evidence](delivery/VALIDATION-JUV-127.md)); v1 stays listed, and v1 read marks do not count in v2. JUV-128 removes the home before/after section ([DEC-23](product/DECISIONS.md#dec-23-home-beforeafter-section-removed--2026-12-13)).
+
+**JUV-118–120** (Claude, 2026-12-11, `done`, live): dark scheme, transitions, learner scenes; consented lessons read and study days ([DEC-19](product/DECISIONS.md#dec-19-consented-local-reading-history--2026-12-10)); home page with facts, resume, demo and challenge. Evidence: [JUV-118](delivery/VALIDATION-JUV-118.md), [JUV-119](delivery/VALIDATION-JUV-119.md), [JUV-120](delivery/VALIDATION-JUV-120.md).
 
 **JUV-201** (Codex, `done`): local PostgreSQL 17 with forced RLS and fictional seed; [ADR-014](architecture/decisions/014-local-database.md), [evidence](delivery/VALIDATION-JUV-201.md). No hosted service or real account configured.
 
@@ -38,4 +40,4 @@ Commands: `npm run context`, `npm run task -- JUV-121`, `npm run verify`, `node 
 
 JUV-202 still depends on JUV-114.
 
-Latest handoff: [copy and course v2](sessions/2026-12-13-copy-and-course-v2.md). Prior: [copy audit](sessions/2026-12-11-copy-audit.md).
+Latest handoff: [share and return](sessions/2026-12-13-share-and-return.md). Prior: [copy and course v2](sessions/2026-12-13-copy-and-course-v2.md).

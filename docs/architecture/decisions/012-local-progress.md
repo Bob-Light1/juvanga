@@ -56,3 +56,18 @@ Unit tests cover allowlist serialization, refusal, denied reads/writes/removal, 
 - Unit tests cover the version-2 allowlist, the caps, the migration, Douala dates and consent rechecks.
 - Browser tests cover completion, display, migration and erasure.
 - [Validation](../../delivery/VALIDATION-JUV-119.md).
+
+## Amendment — 2026-12-13 (JUV-121)
+
+**Source:** the frontend plan the owner approved on 2026-12-10 says the install invitation can be closed for good and that this choice is remembered only when progress is enabled. DEC-19 did not list it; the owner is asked to confirm it before JUV-121 is closed.
+
+**Format:** schema 3 adds one boolean, `installDismissed`. Every other key and check is unchanged.
+- A version-1 or version-2 record is read as version 3 with `installDismissed: false`. It is written as version 3 only by the next consented write.
+- A record with an unknown version, including 4 and later, is `incompatible`; a version-2 record with the new key is `corrupt`. Both fail closed as before.
+- Code from before this amendment reads a version-3 record as `incompatible`. The learner sees the existing message and can erase it.
+
+**Writes:** "Non merci" on the install invitation writes `installDismissed: true` once, after the usual consent recheck. Without consent nothing is written; the invitation needs two lessons read, so it only appears with consent.
+
+**Never stored:** the name typed for the course attestation, the share text, the reminder file and the attestation image. They exist only in the page's memory or in files the learner downloads.
+
+**Verification:** unit tests cover the version-2 migration, the dismissal write and its consent check. Browser tests cover the invitation and the attestation's absence from storage, URLs, caches and requests ([validation](../../delivery/VALIDATION-JUV-121.md)).

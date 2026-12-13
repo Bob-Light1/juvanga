@@ -12,10 +12,12 @@ export type ReadingPosition = {
 };
 export type LessonRef = { courseId: string; courseVersion: number; lessonId: string };
 export type StudyDays = { days: number; last: string };
-// ADR-012 amendment (2026-12-11): schema 2 adds lessons read and a study-day count, nothing personal.
+// ADR-012 amendments: schema 2 (2026-12-11) adds lessons read and a study-day count; schema 3 (JUV-121) adds
+// whether the learner turned down the install invitation. Nothing personal.
 export type ProgressRecord = {
-  schemaVersion: 2; consent: true; reading: ReadingPosition | null; completed: LessonRef[]; study: StudyDays | null;
+  schemaVersion: 3; consent: true; reading: ReadingPosition | null; completed: LessonRef[]; study: StudyDays | null; installDismissed: boolean;
 };
+type ProgressRecordV2 = Omit<ProgressRecord, 'schemaVersion' | 'installDismissed'> & { schemaVersion: 2 };
 type ProgressRecordV1 = { schemaVersion: 1; consent: true; reading: ReadingPosition | null };
 
 function hasExactKeys(value: unknown, keys: string[]): value is Record<string, unknown> {
@@ -47,7 +49,16 @@ export function isCalendarDay(value: unknown): value is string {
 const sameLesson = (a: LessonRef, b: LessonRef) => a.courseId === b.courseId && a.courseVersion === b.courseVersion && a.lessonId === b.lessonId;
 
 export function isProgressRecord(value: unknown): value is ProgressRecord {
-  if (!hasExactKeys(value, ['schemaVersion', 'consent', 'reading', 'completed', 'study']) || value.schemaVersion !== 2 || value.consent !== true) return false;
+  return hasExactKeys(value, ['schemaVersion', 'consent', 'reading', 'completed', 'study', 'installDismissed']) && value.schemaVersion === 3
+    && typeof value.installDismissed === 'boolean' && hasValidHistory(value);
+}
+
+function isProgressRecordV2(value: unknown): value is ProgressRecordV2 {
+  return hasExactKeys(value, ['schemaVersion', 'consent', 'reading', 'completed', 'study']) && value.schemaVersion === 2 && hasValidHistory(value);
+}
+
+function hasValidHistory(value: Record<string, unknown>) {
+  if (value.consent !== true) return false;
   if (value.reading !== null && !isReading(value.reading)) return false;
   const completed = value.completed;
   if (!Array.isArray(completed) || completed.length > readLessonsCap || !completed.every(isLessonRef)) return false;
@@ -82,6 +93,7 @@ export type ProgressState = {
   notice?: 'cleared' | 'erase-failed' | 'save-failed';
 };
 export const initialProgress: ProgressState = { status: 'loading' };
+const emptyRecord: ProgressRecord = { schemaVersion: 3, consent: true, reading: null, completed: [], study: null, installDismissed: false };
 
 export function readProgress(storage: ProgressStorage): ProgressState {
   let raw: string | null;
@@ -92,10 +104,11 @@ export function readProgress(storage: ProgressStorage): ProgressState {
   let value: unknown;
   try { value = JSON.parse(raw); } catch { return { status: 'corrupt' }; }
   if (value && typeof value === 'object' && 'schemaVersion' in value && typeof value.schemaVersion === 'number'
-    && value.schemaVersion !== 1 && value.schemaVersion !== 2) return { status: 'incompatible' };
+    && ![1, 2, 3].includes(value.schemaVersion)) return { status: 'incompatible' };
   if (isProgressRecord(value)) return { status: 'enabled', record: value };
-  // A known version-1 record is read as version 2 and only written as such by the next consented write.
-  if (isProgressRecordV1(value)) return { status: 'enabled', record: { schemaVersion: 2, consent: true, reading: value.reading, completed: [], study: null } };
+  // Known older records are read as version 3 and only written as such by the next consented write.
+  if (isProgressRecordV2(value)) return { status: 'enabled', record: { ...value, schemaVersion: 3, installDismissed: false } };
+  if (isProgressRecordV1(value)) return { status: 'enabled', record: { ...emptyRecord, reading: value.reading } };
   return { status: 'corrupt' };
 }
 
@@ -141,7 +154,7 @@ export function createProgressStore(getStorage: () => ProgressStorage, listen?: 
     enable() {
       const existing = read();
       if (existing.status === 'enabled') { publish(existing); return true; }
-      return write({ schemaVersion: 2, consent: true, reading: null, completed: [], study: null });
+      return write(emptyRecord);
     },
     decline: () => publish({ status: 'disabled', declined: true }),
     save(reading: ReadingPosition) {
@@ -157,6 +170,11 @@ export function createProgressStore(getStorage: () => ProgressStorage, listen?: 
       if (record.completed.some(other => sameLesson(other, lesson)) && study === record.study) return true;
       const completed = [...record.completed.filter(other => !sameLesson(other, lesson)), lesson].slice(-readLessonsCap);
       return write({ ...record, completed, study });
+    },
+    /** Remembers, with consent only, that the install invitation was turned down (JUV-121). */
+    dismissInstall() {
+      const record = consented();
+      return record ? record.installDismissed || write({ ...record, installDismissed: true }) : false;
     },
     clear() {
       try {

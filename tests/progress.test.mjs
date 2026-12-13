@@ -5,9 +5,12 @@ import { calendarDay, formatDuration, messages, plural } from '../apps/web/src/i
 
 const reading = { courseId: 'fixture-course', courseVersion: 2, lessonId: 'fixture-lesson-1', position: 400, updatedAt: '2026-11-07T12:00:00.000Z' };
 const lesson = { courseId: 'fixture-course', courseVersion: 2, lessonId: 'fixture-lesson-1' };
-const empty = { schemaVersion: 2, consent: true, reading: null, completed: [], study: null };
+const empty = { schemaVersion: 3, consent: true, reading: null, completed: [], study: null, installDismissed: false };
 const record = { ...empty, reading, completed: [lesson], study: { days: 3, last: '2026-12-10' } };
 const legacy = { schemaVersion: 1, consent: true, reading };
+const { installDismissed, ...unversioned } = record;
+const version2 = { ...unversioned, schemaVersion: 2 };
+assert.equal(installDismissed, false);
 function storage() {
   const values = new Map(); const writes = [];
   return { values, writes, getItem: key => values.get(key) ?? null, setItem(key, value) { writes.push([key, value]); values.set(key, value); }, removeItem: key => values.delete(key) };
@@ -26,7 +29,7 @@ test('refusal and attempted saves before opt-in never persist anything', () => {
   assert.equal(memory.values.size, 0);
 });
 
-test('explicit consent saves a minimal version-2 record, reloads exactly and preserves unrelated keys on erase', () => {
+test('explicit consent saves a minimal version-3 record, reloads exactly and preserves unrelated keys on erase', () => {
   const memory = storage(); memory.values.set('unrelated', 'keep');
   const store = createProgressStore(() => memory, undefined, clock());
   assert.ok(store.enable()); assert.deepEqual(store.getSnapshot().record, empty);
@@ -48,7 +51,8 @@ test('explicit consent saves a minimal version-2 record, reloads exactly and pre
 test('strict progress schema rejects responses, unknown fields, invalid lists, days and dates', () => {
   assert.equal(isProgressRecord(record), true);
   for (const candidate of [
-    { ...record, answer: 'deliverable' }, { ...record, consent: false }, { ...record, schemaVersion: 1 },
+    { ...record, answer: 'deliverable' }, { ...record, consent: false }, { ...record, schemaVersion: 1 }, { ...record, schemaVersion: 2 },
+    { ...record, installDismissed: 'yes' }, { ...record, installDismissed: null },
     { ...record, reading: { ...reading, answer: 'deliverable' } },
     ...[-1, 1001, 0.5].map(position => ({ ...record, reading: { ...reading, position } })),
     ...['2026-02-30T12:00:00Z', '2026-11-07', '2026-11-07T12:00:00+01:00', '2026-11-07T12:00:00.1234Z'].map(updatedAt => ({ ...record, reading: { ...reading, updatedAt } })),
@@ -74,9 +78,9 @@ test('strict progress schema rejects responses, unknown fields, invalid lists, d
 
 test('malformed and unknown-format envelopes fail closed without writes or automatic erasure', () => {
   for (const [raw, status] of [
-    ['{broken', 'corrupt'], [JSON.stringify({ ...record, schemaVersion: 99 }), 'incompatible'], [JSON.stringify({ ...record, schemaVersion: 3 }), 'incompatible'],
+    ['{broken', 'corrupt'], [JSON.stringify({ ...record, schemaVersion: 99 }), 'incompatible'], [JSON.stringify({ ...record, schemaVersion: 4 }), 'incompatible'],
     ['null', 'corrupt'], ['x'.repeat(5000), 'corrupt'], [JSON.stringify({ ...record, padding: 'x'.repeat(60000) }), 'corrupt'],
-    [JSON.stringify({ ...legacy, completed: [] }), 'corrupt'],
+    [JSON.stringify({ ...legacy, completed: [] }), 'corrupt'], [JSON.stringify({ ...version2, installDismissed: false }), 'corrupt'],
   ]) {
     const memory = storage(); memory.values.set(progressKey, raw); const store = createProgressStore(() => memory, undefined, clock());
     store.subscribe(() => {});
@@ -88,7 +92,7 @@ test('malformed and unknown-format envelopes fail closed without writes or autom
   }
 });
 
-test('a version-1 record is read as version 2 and only rewritten by the next consented write', () => {
+test('a version-1 record is read as version 3 and only rewritten by the next consented write', () => {
   const memory = storage(); memory.values.set(progressKey, JSON.stringify(legacy));
   const store = createProgressStore(() => memory, undefined, clock()); store.subscribe(() => {});
   assert.deepEqual(store.getSnapshot(), { status: 'enabled', record: { ...empty, reading } });
@@ -96,6 +100,28 @@ test('a version-1 record is read as version 2 and only rewritten by the next con
   assert.equal(memory.writes.length, 0);
   assert.ok(store.complete(lesson));
   assert.deepEqual(JSON.parse(memory.getItem(progressKey)), { ...empty, reading, completed: [lesson], study: { days: 1, last: '2026-12-11' } });
+});
+
+test('a version-2 record keeps its history, is read as version 3 and only rewritten by the next consented write', () => {
+  const memory = storage(); memory.values.set(progressKey, JSON.stringify(version2));
+  const store = createProgressStore(() => memory, undefined, clock()); store.subscribe(() => {});
+  assert.deepEqual(store.getSnapshot(), { status: 'enabled', record });
+  assert.equal(memory.writes.length, 0);
+  assert.ok(store.dismissInstall());
+  assert.deepEqual(JSON.parse(memory.getItem(progressKey)), { ...record, installDismissed: true });
+});
+
+test('turning down the install invitation is remembered only with consent and written once', () => {
+  const memory = storage(); const store = createProgressStore(() => memory, undefined, clock());
+  assert.equal(store.dismissInstall(), false);
+  assert.equal(memory.writes.length, 0);
+  assert.ok(store.enable());
+  assert.ok(store.dismissInstall()); assert.ok(store.dismissInstall());
+  assert.equal(memory.writes.length, 2, 'consent, then one dismissal');
+  assert.equal(JSON.parse(memory.getItem(progressKey)).installDismissed, true);
+  assert.ok(store.clear());
+  assert.equal(store.dismissInstall(), false);
+  assert.equal(memory.getItem(progressKey), null);
 });
 
 test('lessons read are exact, deduplicated, capped oldest-first and only stored with consent', () => {

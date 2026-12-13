@@ -15,12 +15,17 @@ export function listenForInstall() {
   window.addEventListener('appinstalled', () => { deferred = undefined; installed = true; publish(); });
 }
 
+/** iPhone, iPod and iPad. Since iPadOS 13, Safari on iPad presents itself as a Mac; only a touch screen tells them apart. */
+export function isAppleTouch(userAgent: string, maxTouchPoints: number) {
+  return /iPhone|iPad|iPod/.test(userAgent) || (/Macintosh/.test(userAgent) && maxTouchPoints > 1);
+}
+
 function current(): InstallOption {
   const standalone = window.matchMedia?.('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
   if (installed || standalone) return 'none';
   if (deferred) return 'prompt';
   // iPhone and iPad have no install prompt: the invitation explains the Share menu instead.
-  return /iPhone|iPad|iPod/.test(navigator.userAgent) ? 'apple' : 'none';
+  return isAppleTouch(navigator.userAgent, navigator.maxTouchPoints ?? 0) ? 'apple' : 'none';
 }
 
 export function useInstallOption(): InstallOption {

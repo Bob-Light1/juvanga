@@ -545,7 +545,7 @@ h3 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.65rem); }
    Control labels are not selectable, so a quick double click or long press does not paint them blue either. */
 .demo-jump { transition: transform var(--duration-fast) var(--ease-standard); }
 .demo-jump:active { transform: translateX(-50%) scale(.97); }
-.main-nav a:active, .text-link:active, .brand-link:active, summary:not(.demo-button):active, .criterion-choice:active { opacity: .7; }
+.main-nav a:active, .text-link:active, .brand-link:active, summary:not(.demo-button, .button):active, .criterion-choice:active { opacity: .7; }
 .button, .demo-button, .demo-jump, summary, .main-nav a, .theme-options label, .image-zoom, .viewer-button { -webkit-user-select: none; user-select: none; }
 
 /* JUV-123 image viewer (owner request, 2026-12-11): a displayed image can be enlarged to full screen.
@@ -658,7 +658,12 @@ html.viewer-open { overflow: hidden; }
 .lesson-recap-list li { display: flex; gap: var(--space-2); align-items: flex-start; padding: 0; }
 .lesson-recap-list .icon { flex: none; margin-top: 2px; }
 /* JUV-121: sharing, reminder and install invitation close the recap; the attestation sits on the course page. */
-.return-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-6); }
+.return-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-3); margin-top: var(--space-6); }
+/* JUV-130: the reminder is a disclosure drawn as a secondary button. Its two choices stack under it at its own
+   width (width 0, min-width 100%), so opening it neither widens it nor moves the share button. */
+.reminder > summary { list-style: none; width: fit-content; cursor: pointer; }
+.reminder > summary::-webkit-details-marker { display: none; }
+.reminder-choices { display: grid; gap: var(--space-2); width: 0; min-width: 100%; margin-top: var(--space-2); }
 .return-actions [role="status"] { flex-basis: 100%; margin: 0; }
 .install-slot:focus:not(:focus-visible) { outline: none; }
 .install-invite { margin-top: var(--space-6); padding: var(--space-4) var(--space-6); border-radius: var(--radius-md); background: var(--panel-background); color: var(--panel-text); box-shadow: var(--panel-edge); }

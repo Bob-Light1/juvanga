@@ -140,6 +140,16 @@ Checked for the owner's question about a free option without third-party brandin
 - dotlottie-web's [CSP and WebAssembly guide](https://github.com/LottieFiles/dotlottie-web/wiki/CSP-and-WASM-Self%E2%80%90Hosting-Guide) covers its WebAssembly renderer and a `blob:` worker. This was seen only in a search summary, not read in full.
 - [Glaxnimate](https://apps.kde.org/glaxnimate) is a free GPL-3.0 vector animation editor that exports Lottie and animated SVG.
 
+## JUV-130 calendar facts — 2026-12-13
+
+Read on 2026-12-13 for [DEC-27](product/DECISIONS.md#dec-27-google-calendar-option-for-the-lesson-reminder--2026-12-13).
+
+- Google Calendar Help, [Import events to Google Calendar – Computer](https://support.google.com/calendar/answer/37118): "You can import with ICS and CSV files on a computer." Its steps are for a computer only. The page's Android tab was not read.
+- A [Jetstream blog post](https://jetstream.blog/en/android-google-calendar-icalendar-import/) dated 2025/10/22 says Google Calendar for Android v2025.41.1-820176971-release shows an "Add events?" dialog when an `.ics` file is opened from a file manager. The claim rests on the author's reading of the app's code, not on a Google announcement. The post does not say how widely the update was rolled out, and it does not mention files downloaded by a browser.
+- A web search summary on the same day said the Google Calendar mobile apps have no import option. It was not checked against Google's Android help.
+- The prefilled event link (`calendar.google.com/calendar/render?action=TEMPLATE` with `text`, `dates` and `details`) is widely used. No official Google page describing it was read, and it was not opened on a phone.
+- MDN's [browser-compat-data](https://github.com/mdn/browser-compat-data), `main` branch: `CanvasRenderingContext2D.roundRect` from Safari 16, Chrome 99 and Firefox 112; `Crypto.randomUUID` from Safari 15.4, Chrome 92 and Firefox 95. Safari on iOS mirrors Safari. These drove two attestation fixes in JUV-130.
+
 ## Order of authority
 
 Current user instruction → explicit project decisions → source requirements not superseded → documented assumptions. Resolve and trace significant contradictions; ADRs do not cancel financial requirements for technical convenience.

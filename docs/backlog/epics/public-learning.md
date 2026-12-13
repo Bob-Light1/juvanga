@@ -946,3 +946,37 @@ References: [docs/product/DECISIONS.md](../../../docs/product/DECISIONS.md) ; [d
 Owner: Claude ; branch: feat/JUV-130-sharing-fixes.
 
 Evidence: docs/delivery/VALIDATION-JUV-130.md ; docs/sessions/2026-12-13-sharing-fixes.md.
+
+---
+
+<a id="juv-131"></a>
+
+## JUV-131 — Give the app rounded and maskable icons for phones and computers
+
+Milestone **M0** · Frontend/design · 0.5–1 person-days · status **in_review**
+
+Dependencies: JUV-112.
+
+### Work
+
+- Owner request, 2026-12-13: the app icons look too square on phones and computers (DEC-28)
+- Derive rounded any icons, maskable Android icons, an Apple touch icon and a rounded favicon from symbol B with a reproducible script
+- Declare them in the web app manifest and every page head; record hashes in the brand provenance file
+
+### Acceptance criteria
+
+- [ ] Symbol B, its proportions and colours are unchanged
+- [ ] The symbol stays inside the maskable safe zone; Android and Apple icons are opaque
+- [ ] Every page links the favicon, the SVG icon and the Apple touch icon
+
+### Verification
+
+- npm run verify; tests/brand-icons.test.mjs; brand asset browser check; a before/after sheet of the icons in context
+
+Requirements: USR-08.
+
+References: [docs/design/BRAND.md](../../../docs/design/BRAND.md) ; [docs/architecture/decisions/003-brand.md](../../../docs/architecture/decisions/003-brand.md).
+
+Owner: Claude ; branch: feat/JUV-131-app-icons.
+
+Evidence: docs/delivery/VALIDATION-JUV-131.md ; docs/sessions/2026-12-13-app-icons.md.

@@ -23,6 +23,7 @@
     "next": "node scripts/project.mjs next",
     "task": "node scripts/project.mjs task",
     "backlog:generate": "node scripts/project.mjs generate",
+    "brand:icons": "node scripts/brand-icons.mjs",
     "check:docs": "node scripts/project.mjs check",
     "check:contrast": "node scripts/contrast.mjs",
     "check:content": "node scripts/content.mjs",

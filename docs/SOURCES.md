@@ -150,6 +150,14 @@ Read on 2026-12-13 for [DEC-27](product/DECISIONS.md#dec-27-google-calendar-opti
 - The prefilled event link (`calendar.google.com/calendar/render?action=TEMPLATE` with `text`, `dates` and `details`) is widely used. No official Google page describing it was read, and it was not opened on a phone.
 - MDN's [browser-compat-data](https://github.com/mdn/browser-compat-data), `main` branch: `CanvasRenderingContext2D.roundRect` from Safari 16, Chrome 99 and Firefox 112; `Crypto.randomUUID` from Safari 15.4, Chrome 92 and Firefox 95. Safari on iOS mirrors Safari. These drove two attestation fixes in JUV-130.
 
+## JUV-131 app icon facts — 2026-12-13
+
+Read on 2026-12-13 for [DEC-28](product/DECISIONS.md#dec-28-rounded-and-maskable-app-icons--2026-12-13).
+
+- [web.dev, Maskable icons](https://web.dev/articles/maskable-icon): the important part of a maskable icon "must be within a circular area in the center of the icon with a radius equal to 40% of the icon width". Icons default to the purpose `"any"`, and "In Android, these icons are resized on a white background". The page advises against declaring one icon with both purposes.
+- [Apple, Configuring Web Applications](https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html), an archived guide updated 2016-12-12: `<link rel="apple-touch-icon" href="…">` names the icon; without a link, Safari looks for `apple-touch-icon…` files at the site root. The page lists 180 × 180 among its sizes.
+- The W3C manifest draft of 4 December 2026 was fetched, but its section on the safe zone was only seen in a summary, not read word for word.
+
 ## Order of authority
 
 Current user instruction → explicit project decisions → source requirements not superseded → documented assumptions. Resolve and trace significant contradictions; ADRs do not cancel financial requirements for technical convenience.

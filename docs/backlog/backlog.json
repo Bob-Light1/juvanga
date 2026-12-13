@@ -1846,6 +1846,50 @@
       ]
     },
     {
+      "id": "JUV-131",
+      "milestone": "M0",
+      "epic": "public-learning",
+      "title": "Give the app rounded and maskable icons for phones and computers",
+      "role": "Frontend/design",
+      "priority": "P1",
+      "status": "in_review",
+      "updated_at": "2026-12-13",
+      "owner": "Claude",
+      "branch": "feat/JUV-131-app-icons",
+      "blocker": null,
+      "depends_on": [
+        "JUV-112"
+      ],
+      "steps": [
+        "Owner request, 2026-12-13: the app icons look too square on phones and computers (DEC-28)",
+        "Derive rounded any icons, maskable Android icons, an Apple touch icon and a rounded favicon from symbol B with a reproducible script",
+        "Declare them in the web app manifest and every page head; record hashes in the brand provenance file"
+      ],
+      "acceptance": [
+        "Symbol B, its proportions and colours are unchanged",
+        "The symbol stays inside the maskable safe zone; Android and Apple icons are opaque",
+        "Every page links the favicon, the SVG icon and the Apple touch icon"
+      ],
+      "verification": [
+        "npm run verify; tests/brand-icons.test.mjs; brand asset browser check; a before/after sheet of the icons in context"
+      ],
+      "requirements": [
+        "USR-08"
+      ],
+      "references": [
+        "docs/design/BRAND.md",
+        "docs/architecture/decisions/003-brand.md"
+      ],
+      "evidence": [
+        "docs/delivery/VALIDATION-JUV-131.md",
+        "docs/sessions/2026-12-13-app-icons.md"
+      ],
+      "estimate_days": [
+        0.5,
+        1
+      ]
+    },
+    {
       "id": "JUV-201",
       "milestone": "M1",
       "epic": "identity-platform",

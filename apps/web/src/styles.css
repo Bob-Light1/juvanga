@@ -653,6 +653,9 @@ html.viewer-open { overflow: hidden; }
 .read-mark { display: inline-flex; vertical-align: -3px; margin-left: var(--space-1); color: var(--color-leaf); }
 .read-mark .icon-line { stroke: currentColor; }
 .lesson-recap { margin-block: var(--space-8); padding: var(--space-6); border-radius: var(--radius-lg); background: var(--color-white); border: 1px solid var(--color-border); }
+/* Below 360 px the recap keeps 16 px side padding: its title then stays on two lines, with room to spare in every
+   Chromium measured (2026-12-13: 231 px needed in Chromium 158, 230 px available with 24 px padding). */
+@media (max-width: 359px) { .lesson-recap { padding-inline: var(--space-4); } }
 .lesson-recap h2 { margin-top: 0; }
 .lesson-recap-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
 .lesson-recap-list li { display: flex; gap: var(--space-2); align-items: flex-start; padding: 0; }

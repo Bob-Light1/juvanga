@@ -1424,31 +1424,30 @@
       "id": "JUV-122",
       "milestone": "M0",
       "epic": "public-learning",
-      "title": "Add a lazily loaded Rive brand animation with an SVG fallback",
+      "title": "Animate the learner with Motion (Rive dropped, DEC-26)",
       "role": "Frontend/design",
       "priority": "P1",
-      "status": "blocked",
+      "status": "in_review",
       "updated_at": "2026-12-13",
       "owner": "Claude",
-      "branch": "feat/JUV-122-rive-preparation",
-      "blocker": "Owner to supply the .riv animation file and its licence (DEC-25, OWNER-ACTIONS section 5)",
+      "branch": "feat/JUV-122-living-learner",
       "depends_on": [
         "JUV-118"
       ],
       "steps": [
-        "Write ADR-017 covering alternatives, the wasm-unsafe-eval CSP change, budget, offline and rollback",
-        "Self-host a pinned Rive runtime and load it after idle only when motion, data and network allow",
-        "Keep the prerendered SVG learner as the fallback and report initial and deferred JavaScript separately",
-        "Specify the animation asset for the owner, who authors or commissions it in the Rive editor"
+        "Report initial and deferred JavaScript separately in the PWA build (kept from the Rive preparation)",
+        "Record the Rive rejection: Free-plan exports play a Rive splash screen (DEC-26, ADR-017 rejected)",
+        "Animate the existing SVG learner with Motion: a greeting on the home loop and a cheer in the lesson recap",
+        "Keep prerendered, no-JavaScript and reduced-motion pages at rest"
       ],
       "acceptance": [
-        "Initial-route JavaScript stays within budget; Rive never loads in reduced motion or Save-Data mode",
-        "Any load failure keeps the SVG without a visible error",
-        "The logo symbol is never animated in a loop; the asset licence is recorded",
-        "CSP change is documented in SECURITY.md and covered by tests"
+        "Initial-route JavaScript stays within budget and is reported apart from deferred chunks",
+        "The learner greets on the home loop and cheers in the lesson recap; nothing repeats by itself",
+        "Reduced motion, no JavaScript and prerendered pages show her at rest; the logo symbol never moves",
+        "No CSP change, no inline style attribute and no violation under the production CSP"
       ],
       "verification": [
-        "npm run verify; browser scenarios with the runtime blocked and allowed; budget report"
+        "npm run verify; browser scenarios in normal and reduced motion, without JavaScript and under the production CSP; budget report; owner review of the motion"
       ],
       "requirements": [
         "USR-04",
@@ -1462,8 +1461,7 @@
       ],
       "evidence": [
         "docs/delivery/VALIDATION-JUV-122.md",
-        "docs/architecture/decisions/017-rive-animation.md",
-        "docs/design/RIVE-ASSET.md"
+        "tests/browser/learner-motion.spec.ts"
       ],
       "estimate_days": [
         2,

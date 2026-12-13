@@ -8,6 +8,7 @@ import { Link } from 'react-router';
 import { ActionLink, Button } from './components/ui';
 import { Icon, type IconName } from './components/icons';
 import { LearnerScene } from './components/illustrations';
+import { useLearnerCheer } from './components/learner-motion';
 import { coursePath } from './content/overview.ts';
 import { lessonLinkPath, lessonPath, readingLessons, type ReadingCourse, type ReadingLesson } from './content/reader.ts';
 import type { ContentBlock } from './content/schema.ts';
@@ -171,7 +172,8 @@ export function LessonReader({ course, lesson }: { course: ReadingCourse; lesson
       <LessonBlocks blocks={lesson.blocks} />
       <section aria-labelledby="lesson-example"><h2 id="lesson-example">{copy.example}</h2><LessonBlocks blocks={lesson.example} /></section>
       <section className="lesson-recap" aria-labelledby="lesson-recap-title">
-        <h2 id="lesson-recap-title">{copy.recapTitle}</h2>
+        {/* JUV-122: the learner cheers once the recap is in view; the last lesson leaves that to the course end. */}
+        <div className="lesson-recap-head"><h2 id="lesson-recap-title">{copy.recapTitle}</h2>{!(!next && offer) && <RecapLearner />}</div>
         <ul className="lesson-recap-list">{lesson.objectives.map(item => <li key={item}><Icon name="solution" size={22} sun={false} className="icon-inline" />{item}</li>)}</ul>
         <CourseProgress course={course} state={state} current={lesson.id} size={64} />
         <p role="status" className="visually-hidden">{marked ? messages.progress.markedRead : ''}</p>
@@ -200,6 +202,11 @@ export function LessonReader({ course, lesson }: { course: ReadingCourse; lesson
       </nav>
     </article>
   </div>;
+}
+
+function RecapLearner() {
+  const { scope, pose } = useLearnerCheer();
+  return <LearnerScene ref={scope} pose={pose} size={88} className="lesson-recap-learner" />;
 }
 
 // DEC-16: the end of a free course presents the next offer honestly, with no countdown or invented scarcity.

@@ -1,6 +1,6 @@
 # Current status — Juvanga
 
-Updated on 2026-12-13. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course v1 published (DEC-18), v2 published beside it (DEC-22); frontend plan JUV-118–122 approved, JUV-118–121 done, JUV-122 prepared and blocked on the owner's Rive file; owner corrections JUV-123 and appearance choice JUV-124 done; copy audit JUV-125, interface copy JUV-126 and course v2 JUV-127 and home fix JUV-128 done; JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
+Updated on 2026-12-13. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course v1 published (DEC-18), v2 published beside it (DEC-22); frontend plan JUV-118–122 approved, JUV-118–121 done, JUV-122 (learner animated with Motion, Rive dropped) in review; owner corrections JUV-123 and appearance choice JUV-124 done; copy audit JUV-125, interface copy JUV-126 and course v2 JUV-127 and home fix JUV-128 done; JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
 
 ## Stable decisions
 
@@ -14,7 +14,7 @@ Latest deployment: JUV-121 merged and pushed on 2026-12-13; `02b11af` passed CI 
 
 **JUV-123–124** (Claude, 2026-12-11, `done`, live): control audit, fixed-height demo phones, no tap highlight, image zoom; icon appearance switch ([DEC-20](product/DECISIONS.md#dec-20-appearance-choice-stored-on-the-device--2026-12-11), [ADR-018](architecture/decisions/018-appearance-choice.md)). Evidence: [JUV-123](delivery/VALIDATION-JUV-123.md), [JUV-124](delivery/VALIDATION-JUV-124.md).
 
-**JUV-122** (Claude, `feat/JUV-122-rive-preparation`, 2026-12-13, `blocked`): [ADR-017](architecture/decisions/017-rive-animation.md) proposed, [asset brief](design/RIVE-ASSET.md), initial/deferred JavaScript budget; runtime and CSP wait for the owner's `.riv` file ([DEC-25](product/DECISIONS.md#dec-25-rive-integration-waits-for-the-animation-file--2026-12-13), [evidence](delivery/VALIDATION-JUV-122.md)).
+**JUV-122** (Claude, `feat/JUV-122-living-learner`, 2026-12-13, `in_review`): Rive dropped over its Free-plan splash screen ([DEC-26](product/DECISIONS.md#dec-26-rive-dropped-the-learner-is-animated-with-motion--2026-12-13)); the learner now greets and cheers with Motion ([evidence](delivery/VALIDATION-JUV-122.md)).
 
 **JUV-121** (Claude, `feat/JUV-121-share-and-return`, 2026-12-13, `done`, live): sharing, calendar reminder, install invitation and course attestation; Open Graph images moved to JUV-129 ([DEC-24](product/DECISIONS.md#dec-24-sharing-images-postponed-install-refusal-remembered--2026-12-13), [evidence](delivery/VALIDATION-JUV-121.md)).
 
@@ -42,4 +42,4 @@ Commands: `npm run context`, `npm run next`, `npm run verify`, `node scripts/pre
 
 JUV-202 still depends on JUV-114.
 
-Latest handoff: [Rive preparation](sessions/2026-12-13-rive-preparation.md). Prior: [share and return](sessions/2026-12-13-share-and-return.md).
+Latest handoff: [living learner](sessions/2026-12-13-living-learner.md). Prior: [Rive preparation](sessions/2026-12-13-rive-preparation.md).

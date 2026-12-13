@@ -1,7 +1,7 @@
 # ADR-017 — Rive learner animation, loaded late, with the SVG learner as fallback
 
 - Date: 2026-12-13
-- Status: proposed. Preparation adopted for JUV-122; integration waits for the animation file ([DEC-25](../../product/DECISIONS.md#dec-25-rive-integration-waits-for-the-animation-file--2026-12-13)).
+- Status: rejected on 2026-12-13 ([DEC-26](../../product/DECISIONS.md#dec-26-rive-dropped-the-learner-is-animated-with-motion--2026-12-13)); see the [rejection note](#rejection--2026-12-13). It was proposed on the same day, with preparation adopted and integration waiting for the animation file ([DEC-25](../../product/DECISIONS.md#dec-25-rive-integration-waits-for-the-animation-file--2026-12-13)).
 - Owner: Claude, for the project owner's frontend plan approved on 2026-12-10 ("Rive retenu").
 - Related tickets: JUV-118 (learner poses), JUV-120 (home hero), JUV-122.
 
@@ -61,3 +61,11 @@ The animation file does not exist yet. Only the owner can author or commission i
 ## Migration and rollback
 
 Integration adds the package, the component, the CSP keyword and the cache entries in one change. Rollback removes the component and the CSP keyword and rebuilds; the SVG learner never left the prerendered HTML.
+
+## Rejection — 2026-12-13
+
+Rive's Free plan exports play a Rive splash screen; only a paid plan removes it ([plan facts](../../SOURCES.md#juv-122-rive-plan-facts--2026-12-13)). The owner would not show another brand on the home page, and chose to animate the existing SVG learner with Motion ([DEC-26](../../product/DECISIONS.md#dec-26-rive-dropped-the-learner-is-animated-with-motion--2026-12-13)).
+
+- Kept: the initial/deferred JavaScript report in `scripts/pwa.mjs` and its tests.
+- Dropped: the Rive runtime, the `'wasm-unsafe-eval'` CSP change, the asset brief and the owner action. None of them had reached the shipped site.
+- Motion is already in the stack ([MOTION.md](../../design/MOTION.md)). Animating an SVG that is already shipped is not a structural change, so no new ADR is needed. The behaviour is recorded in MOTION.md under "Living learner".

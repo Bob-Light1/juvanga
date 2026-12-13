@@ -54,6 +54,15 @@ Tap feedback and image viewer (JUV-123, owner phone review of 2026-12-11):
 
 Tests: normal and reduced modes; keyboard and focus changes; 360 px width; throttled CPU; interruption/resume; no unexpected content shift. Reference: https://motion.dev/docs/react-accessibility (consulted on 2026-11-06).
 
-## Rive learner (planned)
+## Living learner (JUV-122, 2026-12-13)
 
-[ADR-017](../architecture/decisions/017-rive-animation.md) plans a Rive learner in the home hero, loaded after idle and only without reduced motion or Save-Data. It waits for the owner's animation file ([brief](RIVE-ASSET.md), [DEC-25](../product/DECISIONS.md#dec-25-rive-integration-waits-for-the-animation-file--2026-12-13)). Until then, the SVG learner stays as it is.
+The learner is animated with Motion's small WAAPI animator (`useAnimateMini`), not Rive ([DEC-26](../product/DECISIONS.md#dec-26-rive-dropped-the-learner-is-animated-with-motion--2026-12-13)). A Rive plan from earlier that day ([ADR-017](../architecture/decisions/017-rive-animation.md)) was rejected.
+
+- **Home loop:** she waves 0.7 s after 60% of the loop is in view with the tab visible. Her right hand leaves the notebook, the arm swings up (300 ms) and the forearm waves twice (1 s). She blinks once (200 ms), then the arm drops back; the whole greeting lasts 1.6 s.
+- **When she greets by herself:** once per page load, not on each return to the home page during the visit. A page opened in a background tab greets when it is shown. Leaving the loop before the greeting starts postpones it.
+- **Replays:** a click or a tap replays the wave; a mouse hover does so at most once every 5 s after the last wave. Nothing restarts while a wave plays. A scroll gesture that starts on her does not count as a tap. The movement is decorative, so the learner is not a focusable control.
+- **Lesson recap:** a small learner sits beside "Ce que vous venez d’apprendre", or above it where the title would otherwise wrap to three lines (phones). When she is fully in view, above the bottom fifth of the screen, she takes the celebrate pose: arms and sparkles as at the course end, and the scene bounces once (600 ms). The last lesson leaves this to the course-end scene.
+- Nothing repeats by itself, and nothing moves for more than about 2 s.
+- **Reduced motion:** nothing moves; the recap learner takes the celebrate pose without movement. The preference is read when each movement starts, so switching it on during a visit takes effect at once.
+- **No JavaScript and prerendered HTML:** she is at rest. The raised arm is hidden by a class, not an inline style.
+- **Cost:** about 2 KB gzip of initial JavaScript.

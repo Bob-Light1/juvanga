@@ -36,13 +36,21 @@ export function writePwa(out, routes) {
   }
   const cacheName = `juvanga-public-${hash.digest('hex').slice(0, 20)}`;
   fs.writeFileSync(path.join(out, 'sw.js'), source.replace('__PUBLIC_CONFIG__', JSON.stringify({ cacheName, precache, optional })));
-  const js = [...assets.filter(file => file.endsWith('.js')), 'theme.js'];
-  const javascriptGzipBytes = js.reduce((sum, file) => sum + gzipSync(fs.readFileSync(path.join(out, file))).length, 0);
+  // JUV-122 (ADR-017): the budget covers the scripts a prerendered page loads at first. Chunks loaded later,
+  // such as a future animation runtime, are reported apart and never count as initial.
+  const pageFiles = routes.pages.map(route => route === '/' ? 'index.html' : `${route.slice(1)}.html`).filter(file => fs.existsSync(path.join(out, file)));
+  const initialJs = new Set(['theme.js']);
+  for (const file of pageFiles) {
+    for (const match of fs.readFileSync(path.join(out, file), 'utf8').matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)="\/(assets\/[^"?#]+\.js)"/g)) initialJs.add(match[1]);
+  }
+  const gzipBytes = files => files.reduce((sum, file) => sum + gzipSync(fs.readFileSync(path.join(out, file))).length, 0);
+  const javascriptGzipBytes = gzipBytes([...initialJs]);
+  const deferredJavascriptGzipBytes = gzipBytes(assets.filter(file => file.endsWith('.js') && !initialJs.has(file)));
   const homeHtml = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
   const homeImages = [...new Set([...homeHtml.matchAll(/<(?:img|link)[^>]+(?:src|href)="(\/[^\"]+\.(?:svg|png|ico))"/g)].map(match => match[1]))];
   const initialImageBytes = homeImages.reduce((sum, file) => sum + fs.statSync(path.join(out, file)).size, 0);
   if (javascriptGzipBytes > 250 * 1024 || initialImageBytes > 300 * 1024) throw new Error('Public build exceeds the JavaScript or initial-image budget');
-  const report = { cacheName, javascriptGzipBytes, javascriptBudgetBytes: 250 * 1024, initialImageBytes, initialImageBudgetBytes: 300 * 1024, precacheCount: precache.length, optionalMediaCount: optional.length };
-  console.log(`Public PWA: ${cacheName}; ${javascriptGzipBytes} bytes gzip JS; ${initialImageBytes} bytes initial images; ${precache.length} public resources.`);
+  const report = { cacheName, javascriptGzipBytes, deferredJavascriptGzipBytes, javascriptBudgetBytes: 250 * 1024, initialImageBytes, initialImageBudgetBytes: 300 * 1024, precacheCount: precache.length, optionalMediaCount: optional.length };
+  console.log(`Public PWA: ${cacheName}; ${javascriptGzipBytes} bytes gzip initial JS; ${deferredJavascriptGzipBytes} bytes gzip deferred JS; ${initialImageBytes} bytes initial images; ${precache.length} public resources.`);
   return { cacheName, precache, optional, report };
 }

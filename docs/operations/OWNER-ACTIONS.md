@@ -33,6 +33,16 @@ Appoint the facilitator/reviewer and recruit five consenting real testers, inclu
 
 Once JUV-113 is done, select the accepted commit, configure the verified HTTPS origin and execute preview smoke, production promotion and the rollback/restoration drill in [M0-RELEASE](M0-RELEASE.md). Supply only nonsensitive evidence such as public URLs and deployment IDs. Building locally does not publish.
 
+## 5. Supply the Rive learner animation (JUV-122)
+
+Decided on 2026-12-13 ([DEC-25](../product/DECISIONS.md#dec-25-rive-integration-waits-for-the-animation-file--2026-12-13)): the Rive runtime and its CSP change are added only once this file exists.
+
+1. Create a Rive account, then author the animation or commission an animator. Follow the [asset brief](../design/RIVE-ASSET.md). Free-plan exports play a Rive splash screen, so the final file must come from a paid plan ([plan facts](../SOURCES.md#juv-122-rive-plan-facts--2026-12-13)).
+2. Obtain a written licence or transfer that allows Juvanga to modify, publish and use the animation commercially, without time limit.
+3. Give Claude the `.riv` file, the licence text, the author's name and the Rive editor version. Do not send account passwords.
+
+Claude then integrates it as [ADR-017](../architecture/decisions/017-rive-animation.md) describes, records the licence, and asks for review before any merge.
+
 ## Later M1 gates
 
 JUV-201 needs only the local runtime, Docker and fictional fixtures. A hosted Supabase account, SMTP delivery, a sender domain and acceptance of the managed-auth password deviation are later ticket gates. They are not prerequisites for this local database work and remain unconfigured. No real accounts should be accepted from local SQL test success.

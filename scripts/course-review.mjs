@@ -8,6 +8,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const drafts = [
   { source: 'content/drafts/meeting-notes-action-plan/v1.json', output: 'docs/reviews/meeting-notes-action-plan-v1.md', record: '../delivery/VALIDATION-JUV-103.md' },
   { source: 'content/drafts/premiers-pas-ia/v1.json', output: 'docs/reviews/premiers-pas-ia-v1.md', record: '../product/N0-COURSE.md', media: 'content/drafts/premiers-pas-ia/media' },
+  { source: 'content/drafts/premiers-pas-ia/v2.json', output: 'docs/reviews/premiers-pas-ia-v2.md', record: '../delivery/VALIDATION-JUV-127.md', media: 'content/drafts/premiers-pas-ia/media' },
 ];
 const escapeText = value => value.replace(/[\\`*_{}[\]()#+.!|]/g, '\\$&');
 const quote = value => value.split('\n').map(line => `> ${line}`).join('\n');

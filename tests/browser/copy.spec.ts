@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 // JUV-126 (DEC-21): the copy audit applied to the interface. Wording is checked where code decides what shows.
 type Criterion = { critical: boolean };
 type Lesson = { id: string; exercise: { rubric: { criteria: Criterion[] } } };
-const course = JSON.parse(fs.readFileSync(new URL('../../content/public/premiers-pas-ia/v1.json', import.meta.url), 'utf8'));
+const course = JSON.parse(fs.readFileSync(new URL('../../content/public/premiers-pas-ia/v2.json', import.meta.url), 'utf8'));
 const lessons: Lesson[] = course.modules.flatMap((module: { lessons: Lesson[] }) => module.lessons);
 const lessonPath = (lesson: Lesson) => `/learn/${course.id}/v/${course.version}/${lesson.id}`;
 const allEssential = lessons.find(lesson => lesson.exercise.rubric.criteria.every(criterion => criterion.critical))!;

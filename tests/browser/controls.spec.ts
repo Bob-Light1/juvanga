@@ -4,7 +4,7 @@ import fs from 'node:fs';
 
 // JUV-123 control audit (owner request, 2026-12-11): every control on every public page is named, large
 // enough, inside the screen and alive, and every internal link leads to a page.
-const course = JSON.parse(fs.readFileSync(new URL('../../content/public/premiers-pas-ia/v1.json', import.meta.url), 'utf8'));
+const course = JSON.parse(fs.readFileSync(new URL('../../content/public/premiers-pas-ia/v2.json', import.meta.url), 'utf8'));
 const lessons: { id: string }[] = course.modules.flatMap((module: { lessons: { id: string }[] }) => module.lessons);
 const lessonPath = (id: string) => `/learn/${course.id}/v/${course.version}/${id}`;
 const pages = ['/', '/courses', `/courses/${course.id}`, ...lessons.flatMap(lesson => [lessonPath(lesson.id), `${lessonPath(lesson.id)}/exercise`]),

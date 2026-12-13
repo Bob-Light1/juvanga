@@ -1,5 +1,5 @@
 // Local, unindexed preview of a course draft in the real reader, for owner review on a phone.
-// Usage: node scripts/preview-draft.mjs <draft-folder> [port]
+// Usage: node scripts/preview-draft.mjs <draft-folder> [port] [draft-file, v1.json by default]
 // The draft is marked published only inside a temporary inventory; the repository and the
 // default build artifact are restored before serving. Nothing is deployed.
 import fs from 'node:fs';
@@ -10,10 +10,10 @@ import { preview } from 'vite';
 import { buildWeb } from './build-web.mjs';
 import { staticPreviewPlugin } from './static-preview.mjs';
 
-const [folder, portArgument = '4180'] = process.argv.slice(2);
-if (!folder) throw new Error('Usage: node scripts/preview-draft.mjs <draft-folder> [port]');
+const [folder, portArgument = '4180', file = 'v1.json'] = process.argv.slice(2);
+if (!folder) throw new Error('Usage: node scripts/preview-draft.mjs <draft-folder> [port] [draft-file]');
 const root = fileURLToPath(new URL('../', import.meta.url));
-const draft = JSON.parse(fs.readFileSync(path.join(folder, 'v1.json'), 'utf8'));
+const draft = JSON.parse(fs.readFileSync(path.join(folder, file), 'utf8'));
 const now = new Date().toISOString();
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'juvanga-draft-preview-'));
 const content = path.join(temporary, 'content');

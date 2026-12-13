@@ -12,7 +12,8 @@ export type Excerpt<T extends BlockType> = { lesson: ReadingLesson; number: numb
 // Published versions are immutable, so these references stay valid; a missing excerpt hides its section.
 export const showcase = {
   courseId: 'premiers-pas-ia',
-  courseVersion: 1,
+  // DEC-22: version 2 is the current course; the excerpt blocks are identical in both versions.
+  courseVersion: 2,
   compare: { lessonId: 'write-a-clear-request', blockId: 'demo-vague-clear' },
   demo: { lessonId: 'give-context', blockId: 'demo-attach' },
   challenge: { lessonId: 'give-context', blockId: 'best-context-request' },

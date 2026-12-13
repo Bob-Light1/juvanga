@@ -59,3 +59,8 @@ npm run build   # test:reader leaves a fixture build behind
 - The owner's review of the new wording, captures included, and of the privacy notice changes.
 - Real phones, Safari, Firefox and screen readers. Chrome only.
 - No legal review of the notice.
+
+## Owner approval
+
+On 2026-12-11 the owner asked: "Applique tous les autres constats de l'interface. Fusionne et pousse vers main." The owner then saw the new wording in the local phone preview of course version 2, which runs the same interface, and answered "la v2 me convient, publie-la" (owner statements in the working session). The owner made no separate comment on the interface or on the privacy notice. JUV-126 is merged with JUV-127.
+

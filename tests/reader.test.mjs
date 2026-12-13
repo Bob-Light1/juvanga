@@ -67,7 +67,8 @@ test('reader accepts only published French courses and never loads discovery dra
   const english = structuredClone(older);
   english.locale = 'en';
   assert.deepEqual(loadReadingCourses(library(t, [english])), []);
-  assert.deepEqual(loadReadingCourses().map(({ id, version }) => [id, version]), [['premiers-pas-ia', 1]]);
+  // DEC-22: version 2 is published beside version 1, which stays readable.
+  assert.deepEqual(loadReadingCourses().map(({ id, version }) => [id, version]), [['premiers-pas-ia', 1], ['premiers-pas-ia', 2]]);
 });
 
 test('canonical routes retain exact versions; latest aliases resolve consistently', () => {

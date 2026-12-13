@@ -33,21 +33,16 @@ async function store(page: Page, record: object | null) {
   await page.reload();
 }
 
-test('static home states the course facts and shows both versions, the demo and the challenge without JavaScript', async ({ browser }) => {
+test('static home states the course facts and shows the demo and the challenge without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } });
   const page = await context.newPage();
   await page.goto('/');
   await expect(page.getByRole('list', { name: 'Le parcours gratuit en bref' }).getByRole('listitem'))
     .toHaveText([`${lessons.length} leçons`, `environ ${duration}`, 'gratuit', 'sans compte Juvanga']);
-  const compare = page.locator('.home-compare');
-  const before = compare.getByRole('heading', { name: 'Avant : une demande vague' });
-  const after = compare.getByRole('heading', { name: 'Après : une demande claire' });
-  await expect(before).toBeVisible();
-  await expect(after).toBeHidden();
-  await compare.getByRole('radio', { name: 'Demande claire' }).check();
-  await expect(after).toBeVisible();
-  await expect(before).toBeHidden();
-  await expect(compare.getByText('[DATE À CONFIRMER]').first()).toBeVisible();
+  // DEC-23: the owner removed the before/after section; the home goes from the hero to the demo.
+  await expect(page.getByRole('main').getByRole('heading', { level: 2 }))
+    .toHaveText(['Une réponse que vous pouvez vérifier.', 'À vous de choisir.', 'Un premier pas concret.']);
+  await expect(page.getByText('[DATE À CONFIRMER]')).toHaveCount(0);
   const demo = page.locator('.home-demo');
   await expect(demo.getByText(/réceptionner la livraison/u)).toBeVisible();
   await expect(demo.getByRole('button')).toHaveCount(0);
@@ -84,7 +79,7 @@ test('the demo plays once in view, pauses, shows everything and replays without 
   await expect(demo).toHaveAttribute('data-playing', 'on');
 });
 
-test('with reduced motion the demo never starts by itself and nothing animates', async ({ page }) => {
+test('with reduced motion the demo never starts by itself', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/');
@@ -94,8 +89,6 @@ test('with reduced motion the demo never starts by itself and nothing animates',
   const demo = page.locator('.home-demo .demo');
   await expect(demo).not.toHaveAttribute('data-playing');
   await expect(demo.getByText(/réceptionner la livraison/u)).toBeVisible();
-  await page.locator('.home-compare').getByRole('radio', { name: 'Demande claire' }).check();
-  expect(await page.locator('.compare-after').evaluate(element => parseFloat(getComputedStyle(element).animationDuration))).toBeLessThan(0.001);
 });
 
 test('the hero row becomes a resume only with consented progress, in the same box', async ({ page }) => {
@@ -152,15 +145,6 @@ for (const width of [360, 1280]) {
     await hydrated(page);
     expect((await axe(page)).violations).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    const compare = page.locator('.home-compare');
-    if (width < 900) {
-      await compare.getByRole('radio', { name: 'Demande claire' }).check();
-      await expect(compare.getByRole('heading', { name: 'Avant : une demande vague' })).toBeHidden();
-      expect((await axe(page)).violations).toEqual([]);
-    } else {
-      await expect(compare.locator('.compare-switch')).toBeHidden();
-      await expect(compare.getByRole('heading', { level: 3 })).toHaveText(['Avant : une demande vague', 'Après : une demande claire']);
-    }
     await page.locator('.home-demo .demo-screen').focus();
     await expect(page.locator('.home-demo .demo-screen')).toBeFocused();
     expect(errors).toEqual([]);

@@ -39,7 +39,6 @@ Home page (JUV-120, 2026-12-11):
 - The home demo is the one exception to folded demos. Its transcript is open at rest and the film starts once, by itself, when 40% of the demo is in view. Pause, "Tout afficher" and "Revoir la démo" stay available, and the film never starts again by itself.
 - With reduced motion, or without JavaScript, the home demo never starts by itself and shows the complete transcript.
 - The home demo's control row has a fixed height, and, as in every demo since JUV-123, its screen and composer keep one size, so playing never moves the page.
-- The before/after switch fades the chosen version in (240 ms); reduced motion makes it instant.
 - The hero row keeps one fixed height whether it shows the course facts or a returning learner's resume.
 
 Demo phones (JUV-123, owner request of 2026-12-11; [ADR-016 point 12](../architecture/decisions/016-living-lessons.md#decision)):
@@ -49,7 +48,7 @@ Demo phones (JUV-123, owner request of 2026-12-11; [ADR-016 point 12](../archite
 - Nothing here animates: reduced motion changes nothing in this behavior.
 
 Tap feedback and image viewer (JUV-123, owner phone review of 2026-12-11):
-- Mobile browsers painted a sky-blue box behind every tapped control. That highlight is off site-wide. Instead, buttons, the "Voir la suite" pill, the before/after switch and viewer buttons scale to 0.97 while pressed, the phone tab bar fills like the current tab, and text links, disclosures and checklist rows dim to 70%. Control labels are not selectable, so a quick double click or long press does not paint them blue either.
+- Mobile browsers painted a sky-blue box behind every tapped control. That highlight is off site-wide. Instead, buttons, the "Voir la suite" pill, the appearance switch and viewer buttons scale to 0.97 while pressed, the phone tab bar fills like the current tab, and text links, disclosures and checklist rows dim to 70%. Control labels are not selectable, so a quick double click or long press does not paint them blue either.
 - A shown course image opens in a full-screen viewer. It fades in over 200 ms, and button, key and double-tap zooms glide over 200 ms. Pinch, drag and wheel follow the pointer with no easing.
 - Reduced motion keeps the dimming and removes the scale, the fade and the zoom glide.
 

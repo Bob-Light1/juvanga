@@ -57,7 +57,7 @@ export function demoFrames(steps: DemoStep[], reduced: boolean): Frame[] {
 }
 
 // Splits a message into plain runs and marked quotes; `shown` marks are highlighted, `active` pulses.
-export function Marked({ text, marks = [], shown, active }: { text: string; marks?: Mark[]; shown: number; active: number }) {
+function Marked({ text, marks = [], shown, active }: { text: string; marks?: Mark[]; shown: number; active: number }) {
   const spans = marks.map((mark, index) => ({ index, start: text.indexOf(mark.quote), mark }))
     .filter(span => span.start >= 0).sort((a, b) => a.start - b.start);
   const parts: ReactNode[] = [];
@@ -76,7 +76,7 @@ export function Marked({ text, marks = [], shown, active }: { text: string; mark
   return <>{parts}</>;
 }
 
-export function Notes({ marks = [], shown, active }: { marks?: Mark[]; shown: number; active: number }) {
+function Notes({ marks = [], shown, active }: { marks?: Mark[]; shown: number; active: number }) {
   if (!shown) return null;
   return <ol className="demo-notes">{marks.slice(0, shown).map((mark, index) => <li key={index} className={`demo-note demo-note-${mark.tone}${index === active ? ' is-active' : ''}`}>
     <span className="demo-note-n" aria-hidden="true">{index + 1}</span><span>{mark.note}</span>

@@ -2,15 +2,14 @@ import { Link } from 'react-router';
 import { ActionLink } from '../components/ui';
 import { CourseProgress, courseReading } from '../CourseProgress';
 import { readingLessons, lessonPath, type ReadingCourse } from '../content/reader.ts';
-import { comparison, findExcerpt, showcase, type ComparePair } from '../content/showcase.ts';
-import { Demo, Marked, Notes } from '../lesson/Demo';
+import { findExcerpt, showcase } from '../content/showcase.ts';
+import { Demo } from '../lesson/Demo';
 import { Quiz } from '../lesson/Quiz';
 import { formatDuration, messages, plural } from '../i18n/index.ts';
 import type { ProgressState } from '../progress/progress.ts';
 import { useProgress } from '../progress/use-progress.ts';
 
 const copy = messages.home;
-const reader = messages.reader;
 
 /** Where a returning learner who opted in should go next; nothing without consent or history (DEC-19). */
 export function resumeTarget(courses: ReadingCourse[], state: ProgressState) {
@@ -53,49 +52,6 @@ export function HeroNext({ courses, featured }: { courses: ReadingCourse[]; feat
         <li>{copy.factNoAccount}</li>
       </ul>}
   </div>;
-}
-
-function Exchange({ pair }: { pair: ComparePair }) {
-  const requestMarks = pair.request.marks?.length ?? 0;
-  const replyMarks = pair.reply.marks?.length ?? 0;
-  return <ol className="demo-chat">
-    <li className="demo-message demo-user"><p className="demo-speaker">{reader.demoYou}</p>
-      <p className="demo-bubble demo-text"><Marked text={pair.request.text} marks={pair.request.marks} shown={requestMarks} active={-1} /></p>
-      <Notes marks={pair.request.marks} shown={requestMarks} active={-1} /></li>
-    <li className="demo-message demo-assistant"><p className="demo-speaker">{reader.demoAssistant}</p>
-      <p className="demo-bubble demo-text"><Marked text={pair.reply.text} marks={pair.reply.marks} shown={replyMarks} active={-1} /></p>
-      <Notes marks={pair.reply.marks} shown={replyMarks} active={-1} /></li>
-  </ol>;
-}
-
-// Before/after from the published lesson. A radio pair switches the versions with CSS only, so the
-// control works without JavaScript; browsers without :has() and wide screens show both versions.
-export function CompareSection({ course }: { course?: ReadingCourse }) {
-  const excerpt = findExcerpt(course, showcase.compare, 'demo');
-  const parts = excerpt && comparison(excerpt.block);
-  if (!course || !excerpt || !parts) return null;
-  return <section className="section home-compare" aria-labelledby="compare-title">
-    <p className="eyebrow">{copy.compareEyebrow}</p>
-    <h2 id="compare-title">{copy.compareTitle}</h2>
-    <p className="intro">{copy.compareIntro.replace('{number}', String(excerpt.number))}</p>
-    <fieldset className="compare-switch">
-      <legend className="visually-hidden">{copy.compareLegend}</legend>
-      <label><input type="radio" name="compare-version" value="before" defaultChecked />{copy.compareBeforeShort}</label>
-      <label><input type="radio" name="compare-version" value="after" />{copy.compareAfterShort}</label>
-    </fieldset>
-    <div className="compare-panels">
-      <article className="compare-panel compare-before" aria-labelledby="compare-before-title">
-        <h3 id="compare-before-title">{copy.compareBefore}</h3>
-        <Exchange pair={parts.before} />
-        {parts.note && <p className="demo-callout compare-note">{parts.note}</p>}
-      </article>
-      <article className="compare-panel compare-after" aria-labelledby="compare-after-title">
-        <h3 id="compare-after-title">{copy.compareAfter}</h3>
-        <Exchange pair={parts.after} />
-      </article>
-    </div>
-    <p><Link className="text-link" to={lessonPath(course, excerpt.lesson)}>{copy.lessonLink.replace('{number}', String(excerpt.number)).replace('{title}', excerpt.lesson.title)}</Link></p>
-  </section>;
 }
 
 export function DemoSection({ course }: { course?: ReadingCourse }) {

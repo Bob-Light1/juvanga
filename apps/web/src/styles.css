@@ -156,8 +156,8 @@ input.field-input:read-only { background: var(--color-sand); }
 .support-page { max-width: 75ch; margin: auto; }
 .support-page h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin-top: var(--space-8); }
 .footer nav { display: flex; flex-wrap: wrap; gap: var(--space-4); }
-/* JUV-124 appearance choice (DEC-20): its own row at the end of the footer, the same pill as the home
-   before/after switch. Hidden but in place until React runs, so the footer never moves after load. */
+/* JUV-124 appearance choice (DEC-20): its own row at the end of the footer, drawn as a pill of
+   options. Hidden but in place until React runs, so the footer never moves after load. */
 .footer { flex-wrap: wrap; }
 .theme-switch { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); min-inline-size: 0; margin: 0; padding: 0; border: 0; }
 .theme-switch:not([data-ready]) { visibility: hidden; }
@@ -538,7 +538,7 @@ h3 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.65rem); }
 .button { transition: box-shadow var(--duration-fast), transform var(--duration-fast) var(--ease-standard); }
 .demo-button { transition: transform var(--duration-fast) var(--ease-standard); }
 .quiz-option { transition: border-color var(--duration-fast), background-color var(--duration-fast), transform var(--duration-fast) var(--ease-standard); }
-.button:active:not(:disabled, [aria-disabled="true"]), .demo-button:active, .quiz-option:active, :is(.compare-switch, .theme-options) label:active { transform: scale(.97); }
+.button:active:not(:disabled, [aria-disabled="true"]), .demo-button:active, .quiz-option:active, .theme-options label:active { transform: scale(.97); }
 /* JUV-123 (owner phone review, 2026-12-11): mobile browsers flashed a sky-blue box behind every tapped control.
    That highlight is off for the whole site (html rule above). Every control gets its own feedback instead:
    buttons shrink slightly, the tab bar fills like the current tab, text controls dim while pressed.
@@ -546,7 +546,7 @@ h3 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.65rem); }
 .demo-jump { transition: transform var(--duration-fast) var(--ease-standard); }
 .demo-jump:active { transform: translateX(-50%) scale(.97); }
 .main-nav a:active, .text-link:active, .brand-link:active, summary:not(.demo-button):active, .criterion-choice:active { opacity: .7; }
-.button, .demo-button, .demo-jump, summary, .main-nav a, .compare-switch label, .theme-options label, .image-zoom, .viewer-button { -webkit-user-select: none; user-select: none; }
+.button, .demo-button, .demo-jump, summary, .main-nav a, .theme-options label, .image-zoom, .viewer-button { -webkit-user-select: none; user-select: none; }
 
 /* JUV-123 image viewer (owner request, 2026-12-11): a displayed image can be enlarged to full screen.
    The page stays still behind the dialog; the image is fitted first, then zoomed and dragged inside the stage. */
@@ -623,7 +623,7 @@ html.viewer-open { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-  .button:active:not(:disabled, [aria-disabled="true"]), .demo-button:active, .quiz-option:active, :is(.compare-switch, .theme-options) label:active { transform: none; }
+  .button:active:not(:disabled, [aria-disabled="true"]), .demo-button:active, .quiz-option:active, .theme-options label:active { transform: none; }
   .demo-jump:active { transform: translateX(-50%); }
   .viewer-button:active:not([aria-disabled="true"]) { transform: none; }
 }
@@ -654,8 +654,8 @@ html.viewer-open { overflow: hidden; }
 .progress-course { margin-block: var(--space-6); }
 .progress-course h3 { margin-bottom: 0; }
 
-/* JUV-120 home page: facts and resume in one fixed-height row, a before/after, a demo that plays in view
-   and a one-question challenge. Nothing here moves the page after load. */
+/* JUV-120 home page: facts and resume in one fixed-height row, a demo that plays in view and a
+   one-question challenge (DEC-23 removed the before/after). Nothing here moves the page after load. */
 .hero-next { display: grid; justify-items: start; gap: var(--space-4); }
 .hero-facts, .hero-resume { block-size: 3.5rem; }
 .hero-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 var(--space-2); color: var(--color-muted); font-variant-numeric: tabular-nums; }
@@ -663,25 +663,15 @@ html.viewer-open { overflow: hidden; }
 .hero-facts li + li::before { content: '·'; margin-right: var(--space-2); }
 .hero-resume { display: flex; align-items: center; }
 .hero-resume .course-progress { margin: 0; }
-.home-compare .intro, .home-demo .intro, .home-challenge .intro { margin-bottom: var(--space-6); }
-.compare-switch { display: none; margin: 0 0 var(--space-4); padding: 4px; min-inline-size: 0; border: 2px solid var(--color-night); border-radius: 999px; gap: 4px; }
-:is(.compare-switch, .theme-options) label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); white-space: nowrap; border-radius: 999px; font-weight: 700; cursor: pointer; }
-:is(.compare-switch, .theme-options) input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-:is(.compare-switch, .theme-options) label:has(input:checked) { background: var(--color-night); color: var(--color-sand); }
-:is(.compare-switch, .theme-options) label:has(input:focus-visible) { outline: 3px solid var(--color-action); outline-offset: 2px; }
-.compare-panels { display: grid; gap: var(--space-6); align-items: start; }
-.compare-panel { padding: var(--space-6); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-white); box-shadow: inset 0 4px 0 var(--color-danger); }
-.compare-after { box-shadow: inset 0 4px 0 var(--color-leaf); }
-.compare-panel h3 { margin: 0 0 var(--space-4); font-size: 1.15rem; }
-.compare-panel .demo-assistant .demo-bubble { background: var(--color-sand); }
-.compare-note { margin: var(--space-4) 0 0; }
+.home-demo .intro, .home-challenge .intro { margin-bottom: var(--space-6); }
+.theme-options label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); white-space: nowrap; border-radius: 999px; font-weight: 700; cursor: pointer; }
+.theme-options input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.theme-options label:has(input:checked) { background: var(--color-night); color: var(--color-sand); }
+.theme-options label:has(input:focus-visible) { outline: 3px solid var(--color-action); outline-offset: 2px; }
 .home-demo .demo, .home-challenge .quiz { margin-top: 0; }
 .demo[data-autoplay] .demo-body { flex-basis: 100%; margin-top: 0; }
 .demo[data-autoplay] .demo-controls { flex-basis: 100%; min-height: 44px; }
 .home-challenge .button { margin-top: var(--space-6); }
-@media (min-width: 900px) {
-  .compare-panels { grid-template-columns: 1fr 1fr; }
-}
 /* Wide screens: the row sits beside the action at the button's height, so the hero keeps its previous size
    and a late display-font swap cannot push the next section. */
 @media (min-width: 1024px) {
@@ -689,12 +679,4 @@ html.viewer-open { overflow: hidden; }
   .hero-facts, .hero-resume { block-size: 3.25rem; }
   .hero-facts { display: grid; grid-template-rows: auto auto; grid-auto-flow: column; justify-content: start; align-content: center; column-gap: var(--space-6); font-size: .95rem; line-height: 1.5; }
   .hero-facts li::before, .hero-facts li + li::before { content: '•'; margin-right: var(--space-2); color: var(--color-gold); }
-}
-@supports selector(:has(*)) {
-  @media (max-width: 899px) {
-    .compare-switch { display: inline-flex; }
-    .compare-panel { animation: juv-fade var(--duration-normal) var(--ease-standard); }
-    .home-compare:has(input[value="before"]:checked) .compare-after,
-    .home-compare:has(input[value="after"]:checked) .compare-before { display: none; }
-  }
 }

@@ -1,7 +1,7 @@
 {
   "$schema": "./backlog.schema.json",
   "schema_version": 1,
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-13",
   "estimate_unit": "indicative person-days, excluding waiting time and provider costs",
   "milestones": [
     "F0",
@@ -1703,6 +1703,50 @@
       "estimate_days": [
         1,
         2
+      ]
+    },
+    {
+      "id": "JUV-128",
+      "milestone": "M0",
+      "epic": "public-learning",
+      "title": "Remove the before/after section from the home page",
+      "role": "Frontend/design",
+      "priority": "P1",
+      "status": "in_review",
+      "updated_at": "2026-12-13",
+      "owner": "Claude",
+      "branch": "feat/JUV-128-remove-home-compare",
+      "blocker": null,
+      "depends_on": [
+        "JUV-127"
+      ],
+      "steps": [
+        "Owner request on 2026-12-13 with a screenshot of the home section « Avant · après » (DEC-23)",
+        "Remove the section, its copy, styles and the unused comparison helper; keep lesson 3 and its demo unchanged",
+        "Update home tests and design docs, then let the owner recheck the phone preview before merging"
+      ],
+      "acceptance": [
+        "The home page no longer shows the before/after section, with or without JavaScript",
+        "Lesson 3, its demo and the published course files are unchanged",
+        "Home accessibility, layout shift and route budget checks still pass"
+      ],
+      "verification": [
+        "npm run verify; both browser suites sequentially; owner phone preview"
+      ],
+      "requirements": [
+        "USR-04"
+      ],
+      "references": [
+        "docs/product/DECISIONS.md",
+        "docs/design/COMPONENTS.md"
+      ],
+      "evidence": [
+        "docs/delivery/VALIDATION-JUV-128.md",
+        "docs/sessions/2026-12-13-copy-and-course-v2.md"
+      ],
+      "estimate_days": [
+        0.5,
+        0.5
       ]
     },
     {

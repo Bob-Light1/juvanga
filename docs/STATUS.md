@@ -1,6 +1,6 @@
 # Current status — Juvanga
 
-Updated on 2026-12-13. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course v1 published (DEC-18), v2 published beside it (DEC-22); frontend plan JUV-118–122 approved, JUV-118–120 done; owner corrections JUV-123 and appearance choice JUV-124 done with owner approval; copy audit JUV-125, interface copy JUV-126 and course v2 JUV-127 done; JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
+Updated on 2026-12-13. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course v1 published (DEC-18), v2 published beside it (DEC-22); frontend plan JUV-118–122 approved, JUV-118–120 done; owner corrections JUV-123 and appearance choice JUV-124 done with owner approval; copy audit JUV-125, interface copy JUV-126 and course v2 JUV-127 done; JUV-128 in review; JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
 
 ## Stable decisions
 
@@ -14,7 +14,7 @@ PR #9 (JUV-117, N0 publication) is merged; `22d97b5` passed CI and was verified 
 
 **JUV-123–124** (Claude, 2026-12-11, `done`, merged to `main` with owner approval): control audit, fixed-height demo phones, no tap highlight, image zoom; icon appearance switch ([DEC-20](product/DECISIONS.md#dec-20-appearance-choice-stored-on-the-device--2026-12-11), [ADR-018](architecture/decisions/018-appearance-choice.md)). Deployed `bf204e2` verified ([evidence](operations/M0-RELEASE.md#juv-123-and-juv-124-deployment-evidence--2026-12-11)). Evidence: [JUV-123](delivery/VALIDATION-JUV-123.md), [JUV-124](delivery/VALIDATION-JUV-124.md).
 
-**JUV-125–127** (Claude, 2026-12-11 to 2026-12-13, `done`): [copy audit](reviews/COPY-AUDIT.md) with owner decisions [DEC-21](product/DECISIONS.md#dec-21-copy-audit-decisions--2026-12-11). JUV-126 applies every interface finding except S9 (`/workshop`) and I55 ([evidence](delivery/VALIDATION-JUV-126.md)). JUV-127 publishes course v2 after the owner's phone preview ([DEC-22](product/DECISIONS.md#dec-22-n0-version-2-approval-and-publication--2026-12-11), [evidence](delivery/VALIDATION-JUV-127.md)); v1 stays listed, and v1 read marks do not count in v2.
+**JUV-125–127** (Claude, 2026-12-11 to 2026-12-13, `done`): [copy audit](reviews/COPY-AUDIT.md) with owner decisions [DEC-21](product/DECISIONS.md#dec-21-copy-audit-decisions--2026-12-11). JUV-126 applies every interface finding except S9 (`/workshop`) and I55 ([evidence](delivery/VALIDATION-JUV-126.md)). JUV-127 publishes course v2 after the owner's phone preview ([DEC-22](product/DECISIONS.md#dec-22-n0-version-2-approval-and-publication--2026-12-11), [evidence](delivery/VALIDATION-JUV-127.md)); v1 stays listed, and v1 read marks do not count in v2. JUV-128 removes the home before/after section at the owner's request ([DEC-23](product/DECISIONS.md#dec-23-home-beforeafter-section-removed--2026-12-13)).
 
 **JUV-118–120** (Claude, 2026-12-11, `done`, live): dark scheme, transitions, learner scenes; consented lessons read and study days ([DEC-19](product/DECISIONS.md#dec-19-consented-local-reading-history--2026-12-10)); home page with facts, resume, before/after, demo and challenge. Evidence: [JUV-118](delivery/VALIDATION-JUV-118.md), [JUV-119](delivery/VALIDATION-JUV-119.md), [JUV-120](delivery/VALIDATION-JUV-120.md).
 
@@ -34,8 +34,8 @@ JUV-113: owner Claude (reassigned from Codex by the owner, 2026-11-26); branch `
 
 No business backend, hosted database, real accounts, SMTP, synchronization or configured English translation. JUV-201 uses fictional local data only. ADR-005 requires review before real accounts. M0 course accountable owner/reviewer: project owner, self-appointed on 2026-11-07. Maintainer/C1 roles remain unassigned; the M0 hosting/support operator is confirmed; [decisions](product/DECISIONS.md).
 
-Commands: `npm run context`, `npm run task -- JUV-121`, `npm run verify`, `node scripts/preview-draft.mjs content/drafts/premiers-pas-ia 4180 v2.json` (phone preview), `npm run db:start`, `npm run test:db`, `npm run db:stop`, `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`, `PLAYWRIGHT_CHANNEL=chrome npm run test:reader`. Run browser suites sequentially; they share the output artifact.
+Commands: `npm run context`, `npm run task -- JUV-121`, `npm run verify`, `node scripts/preview-draft.mjs content/drafts/premiers-pas-ia 4180 v2.json` (phone preview), `npm run db:start`, `npm run test:db`, `npm run db:stop`, `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`, `PLAYWRIGHT_CHANNEL=chrome npm run test:reader`. Run browser suites sequentially.
 
-JUV-202 still depends on JUV-114. Custom-domain DNS/HTTPS, rollback and human acceptance remain unverified.
+JUV-202 still depends on JUV-114.
 
 Latest handoff: [copy and course v2](sessions/2026-12-13-copy-and-course-v2.md). Prior: [copy audit](sessions/2026-12-11-copy-audit.md).

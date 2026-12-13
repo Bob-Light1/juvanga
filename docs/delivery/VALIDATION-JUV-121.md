@@ -1,6 +1,6 @@
 # JUV-121 — Help learners share their progress and come back
 
-Owner: Claude · Branch: `feat/JUV-121-share-and-return` (stacked on `docs/JUV-128-deployment-evidence`) · Date: 2026-12-13 · Status: in progress. Open Graph images and the owner's confirmations are pending.
+Owner: Claude · Branch: `feat/JUV-121-share-and-return` (stacked on `docs/JUV-128-deployment-evidence`) · Date: 2026-12-13 · Status: in review, awaiting the owner's look at the features.
 
 ## What changed
 
@@ -11,9 +11,10 @@ Owner: Claude · Branch: `feat/JUV-121-share-and-return` (stacked on `docs/JUV-1
 - **Privacy copy:** the lesson prompt and the privacy page now list the install choice; a new privacy section explains sharing, the reminder file and the attestation.
 - All controls render only after hydration; pages without JavaScript are unchanged.
 
-## Not yet delivered
+## Owner decisions
 
-- **Open Graph images at build time.** The plan used `@resvg/resvg-js` (a build-only dependency) and TTF copies of the site fonts. Installing a font conversion tool from npm was refused by the session's permission check, so this part waits for the owner's decision.
+- **Open Graph images:** moved to JUV-129. The plan used `@resvg/resvg-js` (a build-only dependency) and TTF copies of the site fonts. Installing a font conversion tool from npm was refused by the session's permission check. The owner then chose "Reporter au domaine officiel" ([DEC-24](../product/DECISIONS.md#dec-24-sharing-images-postponed-install-refusal-remembered--2026-12-13)). No build-only dependency was added, so the criterion on build-only dependencies has nothing to check here.
+- **Install refusal:** the owner chose "Oui, comme prévu" (DEC-24), confirming the ADR-012 amendment.
 
 ## Evidence
 

@@ -71,3 +71,5 @@ Unit tests cover allowlist serialization, refusal, denied reads/writes/removal, 
 **Never stored:** the name typed for the course attestation, the share text, the reminder file and the attestation image. They exist only in the page's memory or in files the learner downloads.
 
 **Verification:** unit tests cover the version-2 migration, the dismissal write and its consent check. Browser tests cover the invitation and the attestation's absence from storage, URLs, caches and requests ([validation](../../delivery/VALIDATION-JUV-121.md)).
+
+**Owner confirmation, 2026-12-13:** the owner confirmed remembering the refusal ([DEC-24](../../product/DECISIONS.md#dec-24-sharing-images-postponed-install-refusal-remembered--2026-12-13)).

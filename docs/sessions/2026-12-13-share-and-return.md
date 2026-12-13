@@ -5,7 +5,7 @@
 - Completed / evidence: sharing, calendar reminder, install invitation and course attestation ([VALIDATION-JUV-121](../delivery/VALIDATION-JUV-121.md)); progress schema 3 ([ADR-012 amendment](../architecture/decisions/012-local-progress.md#amendment--2026-12-13-juv-121)); privacy copy updated.
 - Commands actually run and results: see the validation note.
 - Not verified: real phones, WhatsApp, calendar apps, install dialogs, iPhone, Safari, Firefox, screen readers.
-- New decisions (ADR/DEC links): ADR-012 amendment, which rests on the approved plan and awaits the owner's confirmation.
-- Blockers / owner / next action: the owner decides how to produce Open Graph images. Installing a font conversion tool from npm was refused by the session's permission check.
+- New decisions (ADR/DEC links): ADR-012 amendment; [DEC-24](../product/DECISIONS.md#dec-24-sharing-images-postponed-install-refusal-remembered--2026-12-13) confirms it and moves Open Graph images to JUV-129.
+- Blockers / owner / next action: the owner looks at the features; then close JUV-121 and merge with the JUV-128 evidence branch.
 - Files in progress and conflict risks: `apps/web/src/sharing/`, `progress/progress.ts`, `i18n/fr.ts`.
 - Next task and first command: `npm run --silent task -- JUV-121`.

@@ -699,7 +699,7 @@ Evidence: docs/delivery/VALIDATION-JUV-120.md ; docs/sessions/2026-12-11-home-pa
 
 ## JUV-121 — Help learners share their progress and come back
 
-Milestone **M0** · Frontend/design · 2–4 person-days · status **in_progress**
+Milestone **M0** · Frontend/design · 2–4 person-days · status **in_review**
 
 Dependencies: JUV-119.
 
@@ -709,7 +709,7 @@ Dependencies: JUV-119.
 - Offer native or WhatsApp sharing at lesson end, course end and on the attestation
 - Offer a local calendar reminder for the next lesson in Africa/Douala
 - Offer a dismissible install invitation after the second completed lesson
-- Generate Open Graph images at build time
+- Open Graph images moved to JUV-129 by owner decision DEC-24 (2026-12-13)
 
 ### Acceptance criteria
 
@@ -728,7 +728,7 @@ References: [docs/design/BRAND.md](../../../docs/design/BRAND.md) ; [docs/archit
 
 Owner: Claude ; branch: feat/JUV-121-share-and-return.
 
-Evidence: docs/delivery/VALIDATION-JUV-121.md.
+Evidence: docs/delivery/VALIDATION-JUV-121.md ; docs/sessions/2026-12-13-share-and-return.md.
 
 ---
 
@@ -875,3 +875,37 @@ References: [docs/product/DECISIONS.md](../../../docs/product/DECISIONS.md) ; [d
 Owner: Claude ; branch: feat/JUV-128-remove-home-compare.
 
 Evidence: docs/delivery/VALIDATION-JUV-128.md ; docs/sessions/2026-12-13-copy-and-course-v2.md.
+
+---
+
+<a id="juv-129"></a>
+
+## JUV-129 — Add Open Graph share images once the official origin is configured
+
+Milestone **M0** · Frontend/design · 0.5–1 person-days · status **todo**
+
+Dependencies: JUV-114, JUV-121.
+
+### Work
+
+- Owner decision DEC-24 (2026-12-13): postponed from JUV-121 until the official domain is attached
+- Choose and record how images are rendered: a build-time renderer whose installation the owner approves, or images prepared ahead of time
+- Emit og:image and its size and alt text with absolute URLs from SITE_URL only
+
+### Acceptance criteria
+
+- [ ] og:image uses the configured official origin and never a pages.dev address
+- [ ] Any build-only dependency is recorded in an ADR and stays out of the shipped bundle
+- [ ] Share images stay out of the offline cache and the initial image budget
+
+### Verification
+
+- npm run verify; a link-preview check once the official domain is live
+
+Requirements: USR-08.
+
+References: [docs/product/DECISIONS.md](../../../docs/product/DECISIONS.md) ; [scripts/site-output.mjs](../../../scripts/site-output.mjs).
+
+Owner: unassigned ; branch: —.
+
+Evidence: none — task not delivered.

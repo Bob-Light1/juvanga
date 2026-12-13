@@ -1378,7 +1378,7 @@
       "title": "Help learners share their progress and come back",
       "role": "Frontend/design",
       "priority": "P1",
-      "status": "in_progress",
+      "status": "in_review",
       "updated_at": "2026-12-13",
       "owner": "Claude",
       "branch": "feat/JUV-121-share-and-return",
@@ -1391,7 +1391,7 @@
         "Offer native or WhatsApp sharing at lesson end, course end and on the attestation",
         "Offer a local calendar reminder for the next lesson in Africa/Douala",
         "Offer a dismissible install invitation after the second completed lesson",
-        "Generate Open Graph images at build time"
+        "Open Graph images moved to JUV-129 by owner decision DEC-24 (2026-12-13)"
       ],
       "acceptance": [
         "The attestation states course completion, never mastery or certification",
@@ -1412,7 +1412,8 @@
         "docs/architecture/decisions/013-public-offline.md"
       ],
       "evidence": [
-        "docs/delivery/VALIDATION-JUV-121.md"
+        "docs/delivery/VALIDATION-JUV-121.md",
+        "docs/sessions/2026-12-13-share-and-return.md"
       ],
       "estimate_days": [
         2,
@@ -1749,6 +1750,48 @@
       "estimate_days": [
         0.5,
         0.5
+      ]
+    },
+    {
+      "id": "JUV-129",
+      "milestone": "M0",
+      "epic": "public-learning",
+      "title": "Add Open Graph share images once the official origin is configured",
+      "role": "Frontend/design",
+      "priority": "P2",
+      "status": "todo",
+      "updated_at": "2026-12-13",
+      "owner": null,
+      "branch": null,
+      "blocker": null,
+      "depends_on": [
+        "JUV-114",
+        "JUV-121"
+      ],
+      "steps": [
+        "Owner decision DEC-24 (2026-12-13): postponed from JUV-121 until the official domain is attached",
+        "Choose and record how images are rendered: a build-time renderer whose installation the owner approves, or images prepared ahead of time",
+        "Emit og:image and its size and alt text with absolute URLs from SITE_URL only"
+      ],
+      "acceptance": [
+        "og:image uses the configured official origin and never a pages.dev address",
+        "Any build-only dependency is recorded in an ADR and stays out of the shipped bundle",
+        "Share images stay out of the offline cache and the initial image budget"
+      ],
+      "verification": [
+        "npm run verify; a link-preview check once the official domain is live"
+      ],
+      "requirements": [
+        "USR-08"
+      ],
+      "references": [
+        "docs/product/DECISIONS.md",
+        "scripts/site-output.mjs"
+      ],
+      "evidence": [],
+      "estimate_days": [
+        0.5,
+        1
       ]
     },
     {

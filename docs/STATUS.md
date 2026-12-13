@@ -8,13 +8,13 @@ Juvanga; symbol B (J + sun); night/sand/gold; React/TypeScript/Vite/Motion. M0 i
 
 ## Repository
 
-Latest deployment: JUV-125–128 merged and pushed on 2026-12-13; `5e9c1a7` passed CI and all 90 live files match its build ([evidence](operations/M0-RELEASE.md#juv-125-to-juv-128-deployment-evidence--2026-12-13)); that evidence sits on unpushed `docs/JUV-128-deployment-evidence`. Use isolated Node 24/npm 11. Account email verification and active TOTP are recorded. Pages serves `main` with automatic deployments, so every merge to `main` republishes the public nonindexable technical site.
+Latest deployment: JUV-121 merged and pushed on 2026-12-13; `02b11af` passed CI and all 90 live files match its build ([evidence](operations/M0-RELEASE.md#juv-121-deployment-evidence--2026-12-13)); that evidence sits on unpushed `docs/JUV-121-deployment-evidence`. Use isolated Node 24/npm 11. Account email verification and active TOTP are recorded. Pages serves `main` with automatic deployments, so every merge to `main` republishes the public nonindexable technical site.
 
 ## Current work and evidence
 
 **JUV-123–124** (Claude, 2026-12-11, `done`, live): control audit, fixed-height demo phones, no tap highlight, image zoom; icon appearance switch ([DEC-20](product/DECISIONS.md#dec-20-appearance-choice-stored-on-the-device--2026-12-11), [ADR-018](architecture/decisions/018-appearance-choice.md)). Evidence: [JUV-123](delivery/VALIDATION-JUV-123.md), [JUV-124](delivery/VALIDATION-JUV-124.md).
 
-**JUV-121** (Claude, `feat/JUV-121-share-and-return`, 2026-12-13, `done`, owner-approved): sharing, calendar reminder, install invitation and course attestation; Open Graph images moved to JUV-129 ([DEC-24](product/DECISIONS.md#dec-24-sharing-images-postponed-install-refusal-remembered--2026-12-13), [evidence](delivery/VALIDATION-JUV-121.md)).
+**JUV-121** (Claude, `feat/JUV-121-share-and-return`, 2026-12-13, `done`, live): sharing, calendar reminder, install invitation and course attestation; Open Graph images moved to JUV-129 ([DEC-24](product/DECISIONS.md#dec-24-sharing-images-postponed-install-refusal-remembered--2026-12-13), [evidence](delivery/VALIDATION-JUV-121.md)).
 
 **JUV-125–127** (Claude, 2026-12-11 to 2026-12-13, `done`, live): [copy audit](reviews/COPY-AUDIT.md) with owner decisions [DEC-21](product/DECISIONS.md#dec-21-copy-audit-decisions--2026-12-11). JUV-126 applies every interface finding except S9 (`/workshop`) and I55 ([evidence](delivery/VALIDATION-JUV-126.md)). JUV-127 publishes course v2 after the owner's phone preview ([DEC-22](product/DECISIONS.md#dec-22-n0-version-2-approval-and-publication--2026-12-11), [evidence](delivery/VALIDATION-JUV-127.md)); v1 stays listed, and v1 read marks do not count in v2. JUV-128 removes the home before/after section ([DEC-23](product/DECISIONS.md#dec-23-home-beforeafter-section-removed--2026-12-13)).
 

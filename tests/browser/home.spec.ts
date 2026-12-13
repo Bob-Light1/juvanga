@@ -11,6 +11,12 @@ const minutes = lessons.reduce((sum, lesson) => sum + lesson.minutes, 0);
 const rounded = minutes < 60 ? minutes : Math.round(minutes / 15) * 15;
 const rest = rounded % 60;
 const duration = minutes < 60 ? `${minutes} min` : `${Math.floor(rounded / 60)} h${rest ? ` ${String(rest).padStart(2, '0')}` : ''}`;
+// Time left after lesson `index`, rounded like the page (JUV-126).
+function laterDuration(index: number) {
+  const later = lessons.slice(index + 1).reduce((sum, lesson) => sum + lesson.minutes, 0);
+  const value = later < 60 ? later : Math.round(later / 15) * 15;
+  return later < 60 ? `${later} min` : `${Math.floor(value / 60)} h${value % 60 ? ` ${String(value % 60).padStart(2, '0')}` : ''}`;
+}
 const lessonPath = (id: string) => `/learn/${course.id}/v/${course.version}/${id}`;
 const ref = (id: string) => ({ courseId: course.id, courseVersion: course.version, lessonId: id });
 const reading = (id: string) => ({ ...ref(id), position: 400, updatedAt: '2026-12-10T08:00:00.000Z' });
@@ -116,6 +122,8 @@ test('the hero row becomes a resume only with consented progress, in the same bo
   // A version-1 record has a position but no lesson read: the hero offers that lesson.
   await store(page, { schemaVersion: 1, consent: true, reading: reading(lessons[4].id) });
   await expect(page.getByRole('link', { name: 'Continuer avec la leçon 5' })).toHaveAttribute('href', lessonPath(lessons[4].id));
+  // Owner review, 2026-12-13: nothing read yet, so the row gives the position, not "0 leçon lue".
+  await expect(page.locator('.hero-resume .course-progress-facts li')).toHaveText([`Leçon 5 sur ${lessons.length}`, `Encore environ ${laterDuration(4)}`]);
   expect(JSON.parse((await page.evaluate(() => localStorage.getItem('juvanga.reading-progress')))!).schemaVersion).toBe(1);
 
   await store(page, null);

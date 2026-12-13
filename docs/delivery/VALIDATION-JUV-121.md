@@ -32,6 +32,7 @@ On the computer, in the LAN preview, the owner reported three things with screen
 
 - **Counts and attestation:** Claude's reading of the screenshots, not confirmed on the owner's browser: lessons 1 to 3 were read before consent, so they were not recorded (DEC-19), and erasing the progress removed the lessons read. A new browser scenario reads the eight lessons as a learner does, after consenting on lesson 1. Each lesson counts once its end is on screen, the course page then shows the attestation, and the home page offers "Relire le parcours".
 - **Change:** before the attestation is available, the course page now says how it is earned. Without progress, it says that only lessons read after consent count. With progress, it says how many lessons are left.
+- **Position instead of zero:** the owner then asked: "Oui, affiche « Leçon 8 sur 8 » dans ce cas". With consent, no lesson of that course read and a known position, the progress line now gives "Leçon N sur M" and the time left after that lesson, as without consent. This applies to the home resume row and to a lesson recap before its end is reached. The home browser test checks "Leçon 5 sur 8" for a version-1 record.
 - **Install invitation:** the LAN preview is served over plain HTTP on a network address, which browsers do not treat as secure. They then offer no installation and no Web Share. This is a limit of the preview, not of the feature; on the same computer, `http://localhost:4180` is treated as secure.
 
 ## Not verified

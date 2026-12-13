@@ -109,6 +109,44 @@ Evidence: docs/delivery/VALIDATION-JUV-127.md ; docs/reviews/premiers-pas-ia-v2.
 
 ---
 
+<a id="juv-132"></a>
+
+## JUV-132 — Write the Juvanga course design guide and create the /juv-course skill
+
+Milestone **M0** · Education/editorial · 1–2 person-days · status **todo**
+
+Dependencies: JUV-127.
+
+### Work
+
+- Owner request, 2026-12-13: courses for the next levels must follow the same design logic as N0; to be worked on as early as possible, and the skill must be created
+- Extract the design method proven by N0 into one canonical guide, docs/product/COURSE-DESIGN.md: learner outcome, lesson rhythm, demos, diagrams, quizzes, notes and recaps, exercise with criteria, worked solution and self-assessment, tone and honest persuasion. Sources: course v2, FREE-COURSE.md, PUBLIC-CONTENT.md, ADR-016, DEC-16, DEC-21, the copy audit and the owner review passes
+- Separate what every course shares from what depends on the format: the free self-paced online course (N0) and the paid in-person levels N1 and N2 with follow-up (session plans, trainer notes, follow-up work)
+- Create the Claude Code skill .claude/skills/juv-course/SKILL.md, invoked as /juv-course: brief, outline, drafts in content/drafts, npm run check:content and check:course, phone preview, owner review, and publication only on an explicit owner decision. The skill links to the guide and the authoring contract instead of copying them
+- Point to the guide from CLAUDE.md's reading table and .claude/rules/content.md; propose to the owner a pointer in AGENTS.md so that Codex finds it too
+- Try /juv-course on the outline of the first N1 module, then adjust the guide from what the trial shows; the outline stays a draft
+
+### Acceptance criteria
+
+- [ ] The /juv-course skill exists in .claude/skills/juv-course/ and runs the whole workflow (owner requirement)
+- [ ] The guide is the single canonical source of the method; the skill and the rules only point to it
+- [ ] The guide keeps the fixed rules: published versions and rubrics are immutable, no publication without an owner decision, self-assessment is never certified competence, product copy in French
+- [ ] The trial N1 outline follows the guide, or the guide is amended where the trial found a gap
+
+### Verification
+
+- npm run verify; a dry run of /juv-course on the first N1 module, reviewed by the owner
+
+Requirements: COUR-04, LEARN-01.
+
+References: [docs/architecture/PUBLIC-CONTENT.md](../../../docs/architecture/PUBLIC-CONTENT.md) ; [docs/product/FREE-COURSE.md](../../../docs/product/FREE-COURSE.md) ; [docs/architecture/decisions/016-living-lessons.md](../../../docs/architecture/decisions/016-living-lessons.md) ; [docs/product/OFFERS.md](../../../docs/product/OFFERS.md) ; [docs/reviews/COPY-AUDIT.md](../../../docs/reviews/COPY-AUDIT.md).
+
+Owner: unassigned ; branch: —.
+
+Evidence: none — task not delivered.
+
+---
+
 <a id="juv-208"></a>
 
 ## JUV-208 — Import catalogue and public versions into the database

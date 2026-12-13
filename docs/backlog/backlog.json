@@ -1712,7 +1712,7 @@
       "title": "Remove the before/after section from the home page",
       "role": "Frontend/design",
       "priority": "P1",
-      "status": "in_review",
+      "status": "done",
       "updated_at": "2026-12-13",
       "owner": "Claude",
       "branch": "feat/JUV-128-remove-home-compare",

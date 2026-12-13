@@ -1,6 +1,6 @@
 # JUV-128 — Remove the before/after section from the home page
 
-Owner: Claude · Branch: `feat/JUV-128-remove-home-compare` (stacked on JUV-127) · Date: 2026-12-13 · Status: in review, awaiting the owner's phone recheck.
+Owner: Claude · Branch: `feat/JUV-128-remove-home-compare` (stacked on JUV-127) · Date: 2026-12-13 · Status: done with owner approval.
 
 ## Request
 
@@ -15,6 +15,10 @@ On 2026-12-13 the owner sent a screenshot of the home section « Avant · après
 - Tests: the static home test checks the section headings in order (demo, challenge, course card) and that no before/after text remains; the compare checks are removed from the reduced-motion and accessibility tests; the unit test for `comparison()` is removed.
 - Docs: DEC-23, COMPONENTS.md and MOTION.md.
 
+## Owner approval
+
+On 2026-12-13, after Claude restarted the phone preview with this build and asked whether to merge, the owner answered: "Oui, fusionne et pousse vers main". The owner did not describe what was checked in the preview; this record rests on that statement.
+
 ## Evidence
 
 Run on 2026-12-13 with Node 24 and the Chrome channel, one after the other:
@@ -28,5 +32,5 @@ Run on 2026-12-13 with Node 24 and the Chrome channel, one after the other:
 
 ## Not verified
 
-- The owner's recheck in the phone preview.
+- What the owner looked at in the phone preview.
 - Real phones, Safari, Firefox and screen readers.

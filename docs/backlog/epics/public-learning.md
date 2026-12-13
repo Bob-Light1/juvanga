@@ -848,7 +848,7 @@ Evidence: docs/delivery/VALIDATION-JUV-124.md ; docs/sessions/2026-12-11-theme-s
 
 ## JUV-128 — Remove the before/after section from the home page
 
-Milestone **M0** · Frontend/design · 0.5–0.5 person-days · status **in_review**
+Milestone **M0** · Frontend/design · 0.5–0.5 person-days · status **done**
 
 Dependencies: JUV-127.
 

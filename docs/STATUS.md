@@ -1,6 +1,6 @@
 # Current status — Juvanga
 
-Updated on 2026-12-13. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course v1 published (DEC-18), v2 published beside it (DEC-22); frontend plan JUV-118–122 approved, JUV-118–120 done; owner corrections JUV-123 and appearance choice JUV-124 done with owner approval; copy audit JUV-125, interface copy JUV-126 and course v2 JUV-127 done; JUV-128 in review; JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
+Updated on 2026-12-13. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course v1 published (DEC-18), v2 published beside it (DEC-22); frontend plan JUV-118–122 approved, JUV-118–120 done; owner corrections JUV-123 and appearance choice JUV-124 done with owner approval; copy audit JUV-125, interface copy JUV-126 and course v2 JUV-127 and home fix JUV-128 done; JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
 
 ## Stable decisions
 

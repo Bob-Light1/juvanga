@@ -10,6 +10,6 @@
 - Commands actually run and results: see the three validation notes.
 - Not verified: real phones, Safari, Firefox, screen readers; legal review of the privacy notice; a separate walkthrough of version 2.
 - New decisions: DEC-21, DEC-22, DEC-23.
-- Blockers / owner / next action: JUV-128 awaits the owner's phone recheck; then merge the four branches into `main` and record the deployment evidence. S9 (`/workshop` in the public build) needs its own ticket if the owner wants it.
+- Blockers / owner / next action: the owner approved the merge on 2026-12-13 ("Oui, fusionne et pousse vers main"); record the deployment evidence after the push. S9 (`/workshop` in the public build) needs its own ticket if the owner wants it.
 - Files in progress and conflict risks: the four stacked branches until they are merged.
 - Next task and first command: `npm run --silent task -- JUV-121`.

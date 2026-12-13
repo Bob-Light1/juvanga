@@ -67,7 +67,7 @@ Usage: `npm run next` for ready tasks; `npm run task -- JUV-101` for a ticket. S
 | [JUV-125](epics/learning-editorial.md#juv-125) | M0 | Audit every product text for clarity, length and repetition | JUV-117 | done |
 | [JUV-126](epics/learning-editorial.md#juv-126) | M0 | Apply the copy audit to the interface | JUV-125 | done |
 | [JUV-127](epics/learning-editorial.md#juv-127) | M0 | Prepare version 2 of the N0 course from the copy audit | JUV-126 | done |
-| [JUV-128](epics/public-learning.md#juv-128) | M0 | Remove the before/after section from the home page | JUV-127 | in_review |
+| [JUV-128](epics/public-learning.md#juv-128) | M0 | Remove the before/after section from the home page | JUV-127 | done |
 | [JUV-201](epics/identity-platform.md#juv-201) | M1 | Initialize PostgreSQL, migrations and local environment | JUV-006 | done |
 | [JUV-202](epics/identity-platform.md#juv-202) | M1 | Create Hono API, OpenAPI and same-origin routing | JUV-201, JUV-114 | todo |
 | [JUV-203](epics/identity-platform.md#juv-203) | M1 | Configure provider email, identity and MFA | JUV-202 | todo |

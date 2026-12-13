@@ -233,5 +233,6 @@ On 2026-12-13, while rechecking the version 2 preview on a phone, the project ow
 - **Scope, as Claude understood it:** only that home section is removed (JUV-128). It was added in JUV-120 and is not part of the course. Lesson 3 keeps its demo of the vague and the clear request, and the published version 2 content is unchanged, so no version 3 is needed.
 - **Unchanged on the home page:** the hero, the demo and the one-question challenge from lesson 6, and the course card.
 - **Confirmation:** the owner reviews the result in the phone preview before the merge to `main`.
+- **Owner approval, 2026-12-13:** after the preview was restarted with this change, the owner answered "Oui, fusionne et pousse vers main".
 
 Effect: supersedes the before/after part of the JUV-120 home page. Affects JUV-128.

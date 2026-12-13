@@ -699,7 +699,7 @@ Evidence: docs/delivery/VALIDATION-JUV-120.md ; docs/sessions/2026-12-11-home-pa
 
 ## JUV-121 — Help learners share their progress and come back
 
-Milestone **M0** · Frontend/design · 2–4 person-days · status **in_review**
+Milestone **M0** · Frontend/design · 2–4 person-days · status **done**
 
 Dependencies: JUV-119.
 

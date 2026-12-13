@@ -1,6 +1,6 @@
 # JUV-121 — Help learners share their progress and come back
 
-Owner: Claude · Branch: `feat/JUV-121-share-and-return` (stacked on `docs/JUV-128-deployment-evidence`) · Date: 2026-12-13 · Status: in review, awaiting the owner's look at the features.
+Owner: Claude · Branch: `feat/JUV-121-share-and-return` (stacked on `docs/JUV-128-deployment-evidence`) · Date: 2026-12-13 · Status: done with owner approval.
 
 ## What changed
 
@@ -26,6 +26,12 @@ Run on 2026-12-13 with Node 24 and the Chrome channel, one after the other:
 - `npm run test:reader`: 32 passed, 1 failed. A test looked for the lesson recap's status and now found three; it now targets the lesson-read status directly. Rerun: 33 passed. `npm run build` afterwards restored the public output.
 - Claude looked at the generated attestation image and the course page at 360 px. Two fixes followed: the closing « » » no longer sits alone on a line, and the top band follows the card's rounded corners.
 
+Final run on commit `9156029`, 2026-12-13, one after the other, all in one pass:
+
+- `npm run verify`: passed. 132 unit tests, 194,485 bytes gzip JS (budget 250,000), 68 public resources, cache `juvanga-public-899d81eccbb660b640b3`.
+- `npm run test:e2e`: 69 passed, including the reading flow through the eight lessons and the position line on the home page.
+- `npm run test:reader`: 33 passed; `npm run build` afterwards restored the public output with the same cache name.
+
 ## Owner review — 2026-12-13
 
 On the computer, in the LAN preview, the owner reported three things with screenshots: no install invitation, no attestation after reading the eight lessons, and lesson counts that looked wrong. The screenshots showed "2 leçons lues sur 8" at the end of lesson 5, with only bars 4 and 5 marked, and later, on the home page, "Continuer avec la leçon 8" with "0 leçon lue sur 8". The owner also wrote that they had used "Effacer ma progression".
@@ -35,7 +41,12 @@ On the computer, in the LAN preview, the owner reported three things with screen
 - **Position instead of zero:** the owner then asked: "Oui, affiche « Leçon 8 sur 8 » dans ce cas". With consent, no lesson of that course read and a known position, the progress line now gives "Leçon N sur M" and the time left after that lesson, as without consent. This applies to the home resume row and to a lesson recap before its end is reached. The home browser test checks "Leçon 5 sur 8" for a version-1 record.
 - **Install invitation:** the LAN preview is served over plain HTTP on a network address, which browsers do not treat as secure. They then offer no installation and no Web Share. This is a limit of the preview, not of the feature; on the same computer, `http://localhost:4180` is treated as secure.
 
+## Owner approval
+
+- **Installation:** on 2026-12-13 the owner sent a screenshot of an Ubuntu desktop. It shows a Chrome shortcut with the Juvanga icon, created from the preview at `http://localhost:4180`, and Ubuntu's "Untrusted Desktop File" message. That message is Ubuntu's rule for new shortcuts, not a Juvanga error. Claude explained "Allow Launching" and the Activities search.
+- **Approval:** the owner then answered: "Ça marche, clôture JUV-121 puis fusionne et pousse vers main".
+
 ## Not verified
 
-- Real phones: the Android share sheet, WhatsApp, opening the `.ics` file in a calendar app, the install dialog, and iPhone "Sur l'écran d'accueil".
+- Real phones: the Android share sheet, WhatsApp, opening the `.ics` file in a calendar app, the Android install dialog, and iPhone "Sur l'écran d'accueil". Installation was only seen in the owner's desktop Chrome on Ubuntu.
 - Safari, Firefox and screen readers.

@@ -1378,7 +1378,7 @@
       "title": "Help learners share their progress and come back",
       "role": "Frontend/design",
       "priority": "P1",
-      "status": "in_review",
+      "status": "done",
       "updated_at": "2026-12-13",
       "owner": "Claude",
       "branch": "feat/JUV-121-share-and-return",

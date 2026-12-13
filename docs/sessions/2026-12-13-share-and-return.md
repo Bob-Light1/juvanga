@@ -6,6 +6,6 @@
 - Commands actually run and results: see the validation note.
 - Not verified: real phones, WhatsApp, calendar apps, install dialogs, iPhone, Safari, Firefox, screen readers.
 - New decisions (ADR/DEC links): ADR-012 amendment; [DEC-24](../product/DECISIONS.md#dec-24-sharing-images-postponed-install-refusal-remembered--2026-12-13) confirms it and moves Open Graph images to JUV-129.
-- Blockers / owner / next action: the owner looks at the features; then close JUV-121 and merge with the JUV-128 evidence branch.
+- Blockers / owner / next action: the owner approved closing and merging ("Ça marche, clôture JUV-121 puis fusionne et pousse vers main"); record the deployment evidence after the push.
 - Files in progress and conflict risks: `apps/web/src/sharing/`, `progress/progress.ts`, `i18n/fr.ts`.
-- Next task and first command: `npm run --silent task -- JUV-121`.
+- Next task and first command: `npm run --silent next`; JUV-122 (Rive animation) needs an owner-supplied `.riv` file, per the approved plan.

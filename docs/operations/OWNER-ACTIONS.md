@@ -37,7 +37,7 @@ Once JUV-113 is done, select the accepted commit, configure the verified HTTPS o
 
 Decided on 2026-12-13 ([DEC-25](../product/DECISIONS.md#dec-25-rive-integration-waits-for-the-animation-file--2026-12-13)): the Rive runtime and its CSP change are added only once this file exists.
 
-1. Create a Rive account, then author the animation or commission an animator. Follow the [asset brief](../design/RIVE-ASSET.md).
+1. Create a Rive account, then author the animation or commission an animator. Follow the [asset brief](../design/RIVE-ASSET.md). Free-plan exports play a Rive splash screen, so the final file must come from a paid plan ([plan facts](../SOURCES.md#juv-122-rive-plan-facts--2026-12-13)).
 2. Obtain a written licence or transfer that allows Juvanga to modify, publish and use the animation commercially, without time limit.
 3. Give Claude the `.riv` file, the licence text, the author's name and the Rive editor version. Do not send account passwords.
 

@@ -118,6 +118,16 @@ For JUV-117 (owner feedback). These are search-engine summaries only, read on 20
 - `npm view @rive-app/canvas-lite` on 2026-12-13: version 2.59.0, published 2026-12-09, MIT licence, 3,450,048 bytes unpacked.
 - The package README, read through `npm view … readme` on the same day: the lite runtime uses `CanvasRenderingContext2D`, requests its WebAssembly dependency itself, does not render Rive Text and does not play Rive Audio. The README does not describe self-hosting the WebAssembly file; ADR-017 leaves that to be checked at integration.
 
+## JUV-122 Rive plan facts — 2026-12-13
+
+Official pages read on 2026-12-13: [pricing](https://rive.app/pricing), [account pricing docs](https://rive.app/docs/account-admin/pricing), [exporting for runtime](https://rive.app/docs/editor/exporting/exporting-for-runtime).
+
+- Every plan can export `.riv` files for runtime, and the pricing FAQ says Free users can ship what they make. Free exports play a Rive splash screen; any paid plan exports without it. The pages do not describe the splash screen's content or duration, or say whether it can be skipped at runtime.
+- None of these pages forbids commercial use on Free; the docs label Free "Best for: Learning Rive, personal projects". The Student plan alone excludes commercial use.
+- Cheapest plan without the splash screen: Cadet, priced per seat, 3 seats at most. The pricing page shows $9/seat/mo; the docs show $17/seat/mo monthly or $108/seat/year. The two pages disagree on the monthly price.
+- Cancelling moves the Workspace to Free at the end of the billing period. No page says whether a file exported on a paid plan stays free of the splash screen after cancellation.
+- Runtimes: MIT, with no royalties, revenue share or runtime fees. No page read here states who owns animations made in the editor; Rive's terms were not read.
+
 ## Order of authority
 
 Current user instruction → explicit project decisions → source requirements not superseded → documented assumptions. Resolve and trace significant contradictions; ADRs do not cancel financial requirements for technical convenience.

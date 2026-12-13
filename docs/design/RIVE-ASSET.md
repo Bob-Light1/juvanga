@@ -49,6 +49,7 @@ The first frame of idle must look like the still SVG learner. The page swaps the
 - **File size:** at most 60 KB for the `.riv` file.
 - **No text, no audio, no raster images.** The site uses Rive's light runtime, which does not render Rive Text or play audio. Draw everything as vector shapes.
 - **No external assets or fonts** referenced by the file.
+- **No Rive splash screen.** Files exported from Rive's Free plan play a Rive splash screen ([plan facts](../SOURCES.md#juv-122-rive-plan-facts--2026-12-13)). Export from a paid plan, or have the animator do so.
 
 ## Delivery
 

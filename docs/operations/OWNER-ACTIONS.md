@@ -35,6 +35,8 @@ Once JUV-113 is done, select the accepted commit, configure the verified HTTPS o
 
 ## 5. Supply the Rive learner animation (JUV-122)
 
+**Withdrawn on 2026-12-13.** Rive was dropped, and the learner is animated with Motion instead ([DEC-26](../product/DECISIONS.md#dec-26-rive-dropped-the-learner-is-animated-with-motion--2026-12-13)). Nothing is needed from the owner. The record below is kept.
+
 Decided on 2026-12-13 ([DEC-25](../product/DECISIONS.md#dec-25-rive-integration-waits-for-the-animation-file--2026-12-13)): the Rive runtime and its CSP change are added only once this file exists.
 
 1. Create a Rive account, then author the animation or commission an animator. Follow the [asset brief](../design/RIVE-ASSET.md). Free-plan exports play a Rive splash screen, so the final file must come from a paid plan ([plan facts](../SOURCES.md#juv-122-rive-plan-facts--2026-12-13)).

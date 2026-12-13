@@ -30,7 +30,12 @@ for (const width of [360, 1280]) test(`entire course by keyboard, exact versions
     if (width > 800) await expect(page.locator('.outline-wide [aria-current="page"]')).toBeVisible();
     else await expect(page.getByText('Voir les 3 leçons')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    // Notes fade in as they enter from the bottom edge (a scroll-driven animation that never "finishes").
+    // Depending on font timing, one can sit half-transparent at that edge, so axe measures contrast at rest,
+    // as in visual-polish.spec.ts; the rest of the journey keeps normal motion.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
     await expect(page.locator('audio, video, iframe')).toHaveCount(0);
     await expect(page.getByText('Lire ne suffit pas : faites l’exercice dans votre assistant', { exact: false })).toBeVisible();
     await page.screenshot({ path: testInfo.outputPath(`lesson-${number}.png`), fullPage: true });

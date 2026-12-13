@@ -1,5 +1,7 @@
 # Rive learner animation — asset brief (JUV-122)
 
+> **Superseded on 2026-12-13.** Rive was dropped ([DEC-26](../product/DECISIONS.md#dec-26-rive-dropped-the-learner-is-animated-with-motion--2026-12-13)); this brief is kept as a record and is not to be sent.
+
 For the project owner, or an animator the owner commissions. The file replaces the still learner in the home hero ([ADR-017](../architecture/decisions/017-rive-animation.md)). Until it exists, the site keeps the current SVG learner.
 
 ## Character and scene

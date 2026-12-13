@@ -255,3 +255,12 @@ On 2026-12-13, starting JUV-122, Claude asked the project owner whether to add t
 - This keeps the 2026-12-10 choice of Rive; it only orders the work.
 
 Effect: JUV-122 is blocked on the owner's file ([OWNER-ACTIONS](../operations/OWNER-ACTIONS.md#5-supply-the-rive-learner-animation-juv-122)).
+
+## DEC-26 Rive dropped; the learner is animated with Motion — 2026-12-13
+
+Supersedes [DEC-25](#dec-25-rive-integration-waits-for-the-animation-file--2026-12-13) and the 2026-12-10 choice of Rive.
+
+- **Facts:** Claude read Rive's official plan pages on 2026-12-13 ([plan facts](../SOURCES.md#juv-122-rive-plan-facts--2026-12-13)). Free-plan exports play a Rive splash screen; removing it needs a paid plan.
+- **Owner decision:** "Nous ne pouvons pas utiliser RIVE dans ce cas." Asked for a free alternative with no third-party branding, the owner chose Claude's recommendation: "Oui, abandonne Rive et anime l'apprenante avec Motion".
+- **Effect:** JUV-122 animates the existing SVG learner with Motion, already part of the site. No runtime, file, licence or CSP change is needed, and the owner action for a `.riv` file is withdrawn. [ADR-017](../architecture/decisions/017-rive-animation.md) is rejected. Its initial/deferred JavaScript report stays.
+- **Not chosen:** Lottie, made with the free Glaxnimate editor. It would need an animator, a new player and, depending on the player, a CSP change ([alternatives checked](../SOURCES.md#juv-122-free-animation-alternatives--2026-12-13)).

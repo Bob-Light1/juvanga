@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, type Ref, type SVGProps } from 'react';
 
 // Original learner illustration (JUV-115 character A, owner-selected on 2026-11-26), reused in poses by JUV-118.
 // Every drawing is decorative and contains no text: the surrounding heading and paragraph carry the meaning.
@@ -10,9 +10,13 @@ export function useSvgId(prefix: string) {
   return `${prefix}-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
 }
 
-export function Learner({ clipId, pose = 'notebook' }: { clipId: string; pose?: LearnerPose }) {
+// JUV-122: `wave` adds a raised arm, hidden at rest, that the home greeting shows (see learner-motion.ts).
+// Moving parts sit inside a translated group so that a CSS transform turns them around their joint.
+type LearnerProps = { clipId: string; pose?: LearnerPose; wave?: boolean } & Pick<SVGProps<SVGGElement>, 'onPointerEnter' | 'onPointerDown'>;
+
+export function Learner({ clipId, pose = 'notebook', wave = false, onPointerEnter, onPointerDown }: LearnerProps) {
   const raised = pose === 'celebrate';
-  return <g className="loop-learner">
+  return <g className="loop-learner" onPointerEnter={onPointerEnter} onPointerDown={onPointerDown}>
     <defs><clipPath id={clipId}><circle cx="160" cy="120" r="55" /></clipPath></defs>
     <circle className="loop-sun" cx="160" cy="120" r="55" />
     <g clipPath={`url(#${clipId})`}>
@@ -24,8 +28,10 @@ export function Learner({ clipId, pose = 'notebook' }: { clipId: string; pose?: 
       <path className="learner-hair" d="M141 106C139 86 149 80 160 80C171 80 181 86 179 106C176 95 169 90 160 90C151 90 144 95 141 106Z" />
       <circle className="learner-earring" cx="141.5" cy="113" r="2.6" />
       <circle className="learner-earring" cx="178.5" cy="113" r="2.6" />
-      <circle className="learner-face" cx="153" cy="105" r="2.1" />
-      <circle className="learner-face" cx="167" cy="105" r="2.1" />
+      <g transform="translate(0 105)"><g className="learner-eyes">
+        <circle className="learner-face" cx="153" r="2.1" />
+        <circle className="learner-face" cx="167" r="2.1" />
+      </g></g>
       <path className="learner-smile" d={raised ? 'M153 112Q160 121 167 112' : 'M154 114Q160 119 166 114'} />
       {raised
         ? <g className="learner-arms">
@@ -43,7 +49,14 @@ export function Learner({ clipId, pose = 'notebook' }: { clipId: string; pose?: 
             <path className="learner-check" d="M147 172l3 3 6-6" />
           </g>
           <circle className="learner-skin" cx="137" cy="163" r="6" />
-          <circle className="learner-skin" cx="183" cy="157" r="6" />
+          <circle className="learner-skin learner-hand-right" cx="183" cy="157" r="6" />
+          {wave && <g transform="translate(189 162)"><g className="learner-wave">
+            <path className="learner-sleeve" d="M0 0L12 -34" />
+            <g transform="translate(12 -34)"><g className="learner-forearm">
+              <path className="learner-arm" d="M0 0L-4 -30" />
+              <circle className="learner-skin" cx="-4" cy="-33" r="6.5" />
+            </g></g>
+          </g></g>}
         </>}
     </g>
   </g>;
@@ -69,9 +82,9 @@ function Accent({ pose }: { pose: LearnerPose }) {
   }
 }
 
-export function LearnerScene({ pose = 'notebook', size = 176, className = '' }: { pose?: LearnerPose; size?: number; className?: string }) {
+export function LearnerScene({ pose = 'notebook', size = 176, className = '', ref }: { pose?: LearnerPose; size?: number; className?: string; ref?: Ref<SVGSVGElement> }) {
   const clipId = useSvgId('learner-clip');
-  return <svg className={`learner-scene learner-scene-${pose} ${className}`} viewBox="80 40 160 160" width={size} height={size} aria-hidden="true" focusable="false">
+  return <svg ref={ref} className={`learner-scene learner-scene-${pose} ${className}`} viewBox="80 40 160 160" width={size} height={size} aria-hidden="true" focusable="false">
     <circle className="scene-halo" cx="160" cy="120" r="72" />
     <Learner clipId={clipId} pose={pose} />
     <Accent pose={pose} />

@@ -128,6 +128,18 @@ Official pages read on 2026-12-13: [pricing](https://rive.app/pricing), [account
 - Cancelling moves the Workspace to Free at the end of the billing period. No page says whether a file exported on a paid plan stays free of the splash screen after cancellation.
 - Runtimes: MIT, with no royalties, revenue share or runtime fees. No page read here states who owns animations made in the editor; Rive's terms were not read.
 
+## JUV-122 free animation alternatives — 2026-12-13
+
+Checked for the owner's question about a free option without third-party branding.
+
+- `npm view` on 2026-12-13:
+  - `motion` 15.0.2, MIT; the site pins 14.10.0.
+  - `lottie-web` 5.13.0, MIT, last modified 2025-05-21.
+  - `@lottiefiles/dotlottie-web` 0.83.2, MIT, last modified 2026-12-09.
+- A [lottie-web issue](https://github.com/airbnb/lottie-web/issues/2927) reports `eval` in the full player build. Whether the light build is free of it was not checked.
+- dotlottie-web's [CSP and WebAssembly guide](https://github.com/LottieFiles/dotlottie-web/wiki/CSP-and-WASM-Self%E2%80%90Hosting-Guide) covers its WebAssembly renderer and a `blob:` worker. This was seen only in a search summary, not read in full.
+- [Glaxnimate](https://apps.kde.org/glaxnimate) is a free GPL-3.0 vector animation editor that exports Lottie and animated SVG.
+
 ## Order of authority
 
 Current user instruction → explicit project decisions → source requirements not superseded → documented assumptions. Resolve and trace significant contradictions; ADRs do not cancel financial requirements for technical convenience.

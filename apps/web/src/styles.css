@@ -619,6 +619,14 @@ html.viewer-open { overflow: hidden; }
   .scene-sparkle:nth-child(4) { animation-delay: 540ms; }
 }
 @keyframes juv-cheer { 50% { transform: translateY(-5px); } }
+
+/* JUV-122: parts of the learner that Motion moves. Each sits in a translated group, so turning around the
+   local origin turns it around its joint. The raised arm is hidden at rest and in prerendered pages. */
+.learner-wave, .learner-forearm, .learner-eyes { transform-box: view-box; transform-origin: 0 0; }
+.learner-wave { opacity: 0; }
+.lesson-recap-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-2); }
+.lesson-recap-head h2 { margin: 0; }
+.lesson-recap-learner { flex: none; }
 @keyframes juv-twinkle { 0% { opacity: 0; } 60% { opacity: 1; } 80% { opacity: .55; } 100% { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {

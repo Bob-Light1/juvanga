@@ -284,3 +284,12 @@ The owner asked: "Ameliore les icones de Presentation de l'application Juvanga, 
 - **Effect (JUV-131):** rounded "any" icons for computers and browsers, separate maskable icons for Android, an Apple touch icon and a rounded favicon ([BRAND](../design/BRAND.md#selected-logo)). Symbol B, its proportions and its colours are unchanged.
 - **Not chosen:** a sand tile. The gold sun loses contrast on sand, and the night tile matches the app's theme colour.
 - **Owner review:** not done before deployment; the owner reviews the icons once they are live.
+
+## DEC-29 Notifications limited to new courses and course promotions — 2026-12-13
+
+The owner asked: "Peux-tu mettre en place un ticket pour la fonctionnalite de notifications ? Elle devra permettre a un utilisateur de recevoir des notifications uniquement quand un nouveau cours est disponible, ou alors une promotion sur un cours."
+
+- **Scope:** two announcement types only, each with its own opt-in, off by default. Planned in JUV-409; nothing is built.
+- **Placement, proposed by Claude and not yet confirmed by the owner:** P1, after the push channel (JUV-406), course publication (JUV-211), versioned offers (JUV-302) and the account inbox (JUV-217). The public site has no server to keep subscriptions or send messages, and a promotion needs a priced offer.
+- **Unchanged:** M0 sends no notification. Promotions follow the honest-persuasion rules of [DEC-16](#dec-16-n0-review-feedback-and-honest-persuasion--2026-12-03): real price, conditions and end date, no countdown or invented scarcity.
+- **Open:** which devices can receive web push, to check before building; legal review of commercial messages before the first send.

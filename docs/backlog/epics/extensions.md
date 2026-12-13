@@ -263,3 +263,46 @@ References: [docs/product/BRIEF.md](../../../docs/product/BRIEF.md).
 Owner: unassigned ; branch: —.
 
 Evidence: none — task not delivered.
+
+---
+
+<a id="juv-409"></a>
+
+## JUV-409 — Notify learners of new courses and course promotions only
+
+Milestone **P1** · Fullstack · 2–4 person-days · status **todo**
+
+Dependencies: JUV-406, JUV-211, JUV-302, JUV-217.
+
+### Work
+
+- Owner request, 2026-12-13 (DEC-29): notify only when a new course is available or a course has a promotion
+- Before building, check and record which devices can receive web push (Android browsers, iPhone and iPad home-screen apps, computers)
+- Offer two separate opt-ins, « Nouveaux cours » and « Promotions », both off by default, asked after a learner action and never on a first visit or in a blocking prompt
+- Send « Nouveau cours » on the first publication of a course in the catalogue; a new version of an existing course sends nothing
+- Send « Promotion » when a promotion recorded on a versioned offer starts, with its real price in XAF, its conditions and its end date in Africa/Douala
+- Deliver through the push channel of JUV-406 and the outbox of JUV-308; keep each announcement in the account inbox (JUV-217) when push is missing or refused
+- Show only the course title, a short text and a link: nothing personal on a locked screen
+- Limit sends: no send between 21:00 and 08:00 Africa/Douala, one promotion per learner per week at most, one send per event
+- Let the learner stop each topic from the notification and from the account settings; update the privacy page
+- Owner action: have commercial messages (promotions) reviewed against applicable law before the first send
+
+### Acceptance criteria
+
+- [ ] The server sends only the two allowed types; any other type is rejected
+- [ ] Nothing is sent for a topic without the learner's explicit consent to that topic; refusing or withdrawing never limits use
+- [ ] A withdrawal applies before the next send; expired subscriptions are removed
+- [ ] Promotions state the real price, conditions and end date; no countdown, « dernière chance » or invented scarcity
+- [ ] Quiet hours, the weekly promotion limit and one send per event hold under retries
+
+### Verification
+
+- Consent, refusal and withdrawal per topic; quiet hours; weekly limit; duplicate event; expired subscription; a new course version sends nothing; locked-screen content review
+
+Requirements: DATA-07, USR-08, COUR-03.
+
+References: [docs/product/DECISIONS.md](../../../docs/product/DECISIONS.md) ; [docs/design/UX.md](../../../docs/design/UX.md) ; [docs/design/BRAND.md](../../../docs/design/BRAND.md).
+
+Owner: unassigned ; branch: —.
+
+Evidence: none — task not delivered.

@@ -2,7 +2,7 @@
 
 Generated from `backlog.json`. Edit the source, then run `npm run backlog:generate`. Do not edit this view.
 
-104 tasks. Estimates are indicative person-days, excluding waiting, validation and provider costs. An estimate is not a delivery date.
+105 tasks. Estimates are indicative person-days, excluding waiting, validation and provider costs. An estimate is not a delivery date.
 
 Usage: `npm run next` for ready tasks; `npm run task -- JUV-101` for a ticket. Status and owner are in JSON. `done` requires evidence; an unchecked box in this generated view is a reference criterion, not a second tracker.
 
@@ -12,7 +12,7 @@ Usage: `npm run next` for ready tasks; `npm run task -- JUV-101` for a ticket. S
 | M0 | 31 | 44.5–82 |
 | M1 | 23 | 40–79 |
 | M2 | 29 | 75–146 |
-| P1 | 8 | 25–48 |
+| P1 | 9 | 27–52 |
 | P2 | 6 | 28–55 |
 
 ## Epics
@@ -131,6 +131,7 @@ Usage: `npm run next` for ready tasks; `npm run task -- JUV-101` for a ticket. S
 | [JUV-406](epics/extensions.md#juv-406) | P1 | Add consented push notifications | JUV-329, JUV-308, JUV-112 | todo |
 | [JUV-407](epics/extensions.md#juv-407) | P1 | Improve search and explainable recommendations | JUV-329 | todo |
 | [JUV-408](epics/extensions.md#juv-408) | P1 | Create a portfolio of evidence with controlled sharing | JUV-329, JUV-323 | todo |
+| [JUV-409](epics/extensions.md#juv-409) | P1 | Notify learners of new courses and course promotions only | JUV-406, JUV-211, JUV-302, JUV-217 | todo |
 | [JUV-501](epics/growth.md#juv-501) | P2 | Validate then implement Mode B options | JUV-329 | todo |
 | [JUV-502](epics/growth.md#juv-502) | P2 | Integrate PSP and verified webhooks | JUV-329 | todo |
 | [JUV-503](epics/growth.md#juv-503) | P2 | Define and deliver payment schedules | JUV-502 | todo |

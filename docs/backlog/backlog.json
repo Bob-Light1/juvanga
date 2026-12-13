@@ -1564,6 +1564,52 @@
       ]
     },
     {
+      "id": "JUV-125",
+      "milestone": "M0",
+      "epic": "learning-editorial",
+      "title": "Audit every product text for clarity, length and repetition",
+      "role": "Editorial/UX",
+      "priority": "P1",
+      "status": "in_review",
+      "updated_at": "2026-12-11",
+      "owner": "Claude",
+      "branch": "docs/JUV-125-copy-audit",
+      "blocker": null,
+      "depends_on": [
+        "JUV-117"
+      ],
+      "steps": [
+        "Owner request, 2026-12-11: list every awkward wording, useless repetition, avoidable length, text that a less experienced administrator could misread, and text that can be removed without hiding what Juvanga offers",
+        "Cover the interface catalogue, the published course, the course overview, the N1 offer, the home excerpts and the offline page",
+        "Give each finding a location, the current text, the problem and a proposed French text, and group decisions that need the owner",
+        "Mark findings in the published course as candidates for a new course version, because published versions are immutable"
+      ],
+      "acceptance": [
+        "Every learner-facing text source is listed as covered or explicitly out of scope",
+        "Each finding has a stable ID, location, current text, problem type and proposal or removal",
+        "Nothing is changed in the product until the owner chooses which findings to apply"
+      ],
+      "verification": [
+        "npm run check:docs; owner review of the audit"
+      ],
+      "requirements": [
+        "USR-04"
+      ],
+      "references": [
+        "apps/web/src/i18n/fr.ts",
+        "docs/product/FREE-COURSE.md",
+        "docs/design/BRAND.md"
+      ],
+      "evidence": [
+        "docs/reviews/COPY-AUDIT.md",
+        "docs/sessions/2026-12-11-copy-audit.md"
+      ],
+      "estimate_days": [
+        1,
+        2
+      ]
+    },
+    {
       "id": "JUV-201",
       "milestone": "M1",
       "epic": "identity-platform",

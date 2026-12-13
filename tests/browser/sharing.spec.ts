@@ -42,7 +42,7 @@ test('without JavaScript a lesson and the course page show no share, reminder or
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(lessons[0].title);
   await expect(page.locator('.return-actions, .install-invite')).toHaveCount(0);
   await page.goto(coursePath);
-  await expect(page.locator('.attestation')).toHaveCount(0);
+  await expect(page.locator('.attestation, .attestation-hint')).toHaveCount(0);
   await context.close();
 });
 
@@ -126,6 +126,26 @@ test('on iPhone the invitation explains the Share menu instead of a button', asy
   await context.close();
 });
 
+test('reading every lesson after consent, as a learner does, unlocks the attestation', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(lessonPath(lessons[0].id));
+  await page.getByRole('button', { name: 'Oui, sur cet appareil' }).click();
+  for (const [index, lesson] of lessons.entries()) {
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(lesson.title);
+    await page.locator('.lesson-pagination').scrollIntoViewIfNeeded();
+    await expect(page.locator('.lesson-recap .course-progress-facts')).toContainText(`${index + 1} leçon${index ? 's' : ''} lue${index ? 's' : ''} sur ${lessons.length}`);
+    const pagination = page.getByRole('navigation', { name: 'Passer à une autre leçon' });
+    const next = index < lessons.length - 1 ? pagination.getByRole('link', { name: /Leçon suivante/ }) : pagination.getByRole('link', { name: 'Revenir au parcours' });
+    await next.click();
+  }
+  await expect(page).toHaveURL(coursePath);
+  await expect(page.getByRole('region', { name: 'Votre attestation de parcours' })).toBeVisible();
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: 'Relire le parcours' })).toBeVisible();
+  await expect(page.locator('.hero-resume')).toContainText(`${lessons.length} leçons lues sur ${lessons.length}`);
+});
+
 for (const width of [360, 1280]) {
   test(`the attestation appears once every lesson is read and keeps the name out of storage at ${width}px`, async ({ page }) => {
     const name = 'Awa Ngono Mbarga';
@@ -134,9 +154,12 @@ for (const width of [360, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await page.addInitScript(nativeShare);
     await page.goto(coursePath);
+    // Owner review, 2026-12-13: before it is available, the page says how the attestation is earned.
+    await expect(page.locator('.attestation-hint')).toHaveText(`Une attestation de parcours peut être créée quand les ${lessons.length} leçons sont lues sur cet appareil. Seules les leçons lues après votre accord pour enregistrer la progression comptent.`);
     await store(page, record(lessons.slice(0, -1)));
     await expect(page.getByText(`${lessons.length - 1} leçons lues sur ${lessons.length}`)).toBeVisible();
     await expect(page.locator('.attestation')).toHaveCount(0);
+    await expect(page.locator('.attestation-hint')).toHaveText('Encore 1 leçon à lire jusqu’au bout sur cet appareil pour créer votre attestation de parcours.');
 
     await store(page, record(lessons));
     const section = page.getByRole('region', { name: 'Votre attestation de parcours' });

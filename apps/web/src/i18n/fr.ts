@@ -228,6 +228,9 @@ export const fr = {
     installDismissed: 'Invitation fermée. Elle ne reviendra pas sur cet appareil.',
     installDone: 'Juvanga est installé sur cet appareil.',
     attestationTitle: 'Votre attestation de parcours',
+    // Owner review, 2026-12-13: say how the attestation is earned before it is available.
+    attestationPending: { one: 'Encore {count} leçon à lire jusqu’au bout sur cet appareil pour créer votre attestation de parcours.', other: 'Encore {count} leçons à lire jusqu’au bout sur cet appareil pour créer votre attestation de parcours.' },
+    attestationNeedsProgress: 'Une attestation de parcours peut être créée quand les {total} leçons sont lues sur cet appareil. Seules les leçons lues après votre accord pour enregistrer la progression comptent.',
     attestationIntro: 'Vous avez lu les {count} leçons de ce parcours sur cet appareil. Créez une image à garder ou à partager.',
     nameLabel: 'Votre nom, tel qu’il apparaîtra',
     nameHint: 'Il reste sur cette page : il n’est ni enregistré ni envoyé.',

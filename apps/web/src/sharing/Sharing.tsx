@@ -3,7 +3,7 @@ import { ActionLink, Button, TextField } from '../components/ui';
 import { courseReading } from '../CourseProgress';
 import { coursePath } from '../content/overview.ts';
 import { lessonPath, type ReadingCourse, type ReadingLesson } from '../content/reader.ts';
-import { formatDate, locale, messages, timeZone } from '../i18n/index.ts';
+import { formatDate, locale, messages, plural, timeZone } from '../i18n/index.ts';
 import { useHydrated } from '../lesson/use-hydrated.ts';
 import { progressStore, useProgress } from '../progress/use-progress.ts';
 import { attestationSize, drawAttestation } from './attestation.ts';
@@ -101,8 +101,11 @@ export function CourseAttestation({ course }: { course: ReadingCourse }) {
   const [status, setStatus] = useState('');
   const [image, setImage] = useState<Image>();
   const [shareFailed, setShareFailed] = useState(false);
+  const hydrated = useHydrated();
   const count = summary.lessons.length;
-  if (!summary.enabled || !count || summary.readCount < count) return null;
+  if (!hydrated || !count || !['enabled', 'disabled'].includes(state.status)) return null;
+  if (!summary.enabled) return <p className="attestation-hint">{fill(copy.attestationNeedsProgress, { total: count })}</p>;
+  if (summary.readCount < count) return <p className="attestation-hint">{plural(copy.attestationPending, count - summary.readCount)}</p>;
   const create = async () => {
     const typed = name.trim().replace(/\s+/g, ' ');
     if (!typed) { setError(copy.nameMissing); return; }

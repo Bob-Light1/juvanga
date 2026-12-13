@@ -655,6 +655,7 @@ html.viewer-open { overflow: hidden; }
 .install-invite p { margin: 0 0 var(--space-3); }
 .install-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .attestation .field { max-width: 32rem; }
+.attestation-hint { max-width: 60ch; margin: var(--space-4) 0 0; color: var(--color-muted); }
 .attestation-preview { margin: var(--space-6) 0 0; }
 .attestation-preview img { display: block; width: min(100%, 27rem); height: auto; border-radius: var(--radius-md); box-shadow: var(--panel-edge); }
 .lesson-recap-list .icon-line { stroke: var(--color-leaf); }

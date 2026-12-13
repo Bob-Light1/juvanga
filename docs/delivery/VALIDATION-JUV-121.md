@@ -26,6 +26,14 @@ Run on 2026-12-13 with Node 24 and the Chrome channel, one after the other:
 - `npm run test:reader`: 32 passed, 1 failed. A test looked for the lesson recap's status and now found three; it now targets the lesson-read status directly. Rerun: 33 passed. `npm run build` afterwards restored the public output.
 - Claude looked at the generated attestation image and the course page at 360 px. Two fixes followed: the closing « » » no longer sits alone on a line, and the top band follows the card's rounded corners.
 
+## Owner review — 2026-12-13
+
+On the computer, in the LAN preview, the owner reported three things with screenshots: no install invitation, no attestation after reading the eight lessons, and lesson counts that looked wrong. The screenshots showed "2 leçons lues sur 8" at the end of lesson 5, with only bars 4 and 5 marked, and later, on the home page, "Continuer avec la leçon 8" with "0 leçon lue sur 8". The owner also wrote that they had used "Effacer ma progression".
+
+- **Counts and attestation:** Claude's reading of the screenshots, not confirmed on the owner's browser: lessons 1 to 3 were read before consent, so they were not recorded (DEC-19), and erasing the progress removed the lessons read. A new browser scenario reads the eight lessons as a learner does, after consenting on lesson 1. Each lesson counts once its end is on screen, the course page then shows the attestation, and the home page offers "Relire le parcours".
+- **Change:** before the attestation is available, the course page now says how it is earned. Without progress, it says that only lessons read after consent count. With progress, it says how many lessons are left.
+- **Install invitation:** the LAN preview is served over plain HTTP on a network address, which browsers do not treat as secure. They then offer no installation and no Web Share. This is a limit of the preview, not of the feature; on the same computer, `http://localhost:4180` is treated as secure.
+
 ## Not verified
 
 - Real phones: the Android share sheet, WhatsApp, opening the `.ics` file in a calendar app, the install dialog, and iPhone "Sur l'écran d'accueil".

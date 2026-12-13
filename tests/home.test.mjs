@@ -7,7 +7,7 @@ import { comparison, findExcerpt, showcase, showcaseCourse } from '../apps/web/s
 import { fr } from '../apps/web/src/i18n/fr.ts';
 
 // JUV-120: the home page only shows excerpts and figures taken from the published course.
-const published = CourseSchema.parse(JSON.parse(fs.readFileSync(new URL('../content/public/premiers-pas-ia/v1.json', import.meta.url), 'utf8')));
+const published = CourseSchema.parse(JSON.parse(fs.readFileSync(new URL('../content/public/premiers-pas-ia/v2.json', import.meta.url), 'utf8')));
 const course = toReadingCourse(published);
 const strings = value => typeof value === 'string' ? [value] : Object.values(value).flatMap(strings);
 

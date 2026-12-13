@@ -5,7 +5,7 @@ import fs from 'node:fs';
 // longer conversations scroll inside it. Films run eight times faster here; their timing is not under test.
 type Block = { type: string; id: string };
 type Lesson = { id: string; blocks: Block[]; example: Block[] };
-const course = JSON.parse(fs.readFileSync(new URL('../../content/public/premiers-pas-ia/v1.json', import.meta.url), 'utf8'));
+const course = JSON.parse(fs.readFileSync(new URL('../../content/public/premiers-pas-ia/v2.json', import.meta.url), 'utf8'));
 const lessons: Lesson[] = course.modules.flatMap((module: { lessons: Lesson[] }) => module.lessons);
 const demos = lessons.flatMap(lesson => [...lesson.blocks, ...lesson.example].filter(block => block.type === 'demo').map(block => ({ lesson: lesson.id, id: block.id })));
 const lessonPath = (id: string) => `/learn/${course.id}/v/${course.version}/${id}`;

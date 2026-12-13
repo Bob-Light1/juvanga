@@ -25,7 +25,10 @@
   "authors": [
     "Claude"
   ],
-  "review": null,
+  "review": {
+    "reviewer": "Project owner",
+    "reviewedAt": "2026-12-11T14:24:18Z"
+  },
   "publishedAt": null,
   "modules": [
     {

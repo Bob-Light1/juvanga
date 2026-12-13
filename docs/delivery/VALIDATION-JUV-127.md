@@ -3,7 +3,7 @@
 Owner: Claude. Branch: `feat/JUV-127-course-v2`, stacked on `feat/JUV-126-interface-copy`. Date: 2026-12-11.
 Scope: owner decision D6 of 2026-12-11, "D6 maintenant" ([DEC-21](../product/DECISIONS.md#dec-21-copy-audit-decisions--2026-12-11)), and the owner's message the same day, "continue avec la version 2 du cours". Findings C1 to C11 of the [copy audit](../reviews/COPY-AUDIT.md#published-course-v1-findings-for-a-version-2).
 
-Status: **draft for the owner's review.** Version 2 is not published. Version 1 stays the public course, unchanged.
+Status: **approved and published** ([DEC-22](../product/DECISIONS.md#dec-22-n0-version-2-approval-and-publication--2026-12-11)). Version 1 stays listed, unchanged.
 
 ## What changed
 
@@ -40,24 +40,31 @@ This is new teaching text, written by Claude. It needs the owner's review.
 
 **Unchanged on purpose:** « Créer votre compte en cinq étapes » (lesson 1) and « cette étape est indispensable » (lesson 4 solution) use « étape » in its ordinary sense, not as a name for a lesson.
 
-## Before publication (not done)
+## Publication
 
-1. The owner reviews the review copy, or the phone preview, and approves or asks for changes. The owner also decides whether a new non-author walkthrough is needed, as one was for version 1 ([DEC-17](../product/DECISIONS.md#dec-17-n0-editorial-approval--2026-12-04)).
-2. The owner decides to publish ([DEC-18](../product/DECISIONS.md#dec-18-n0-publication-and-withdrawal--2026-12-04) pattern). Then, on a branch:
-   - copy the approved draft to `content/public/premiers-pas-ia/v2.json`, changing only `status`, `review` and `publishedAt`;
-   - add version 2 to the public catalogue and keep version 1 listed, as [PUBLIC-CONTENT.md](../architecture/PUBLIC-CONTENT.md#validation-and-correction) requires;
-   - point the home excerpts (`apps/web/src/content/showcase.ts`) at version 2;
-   - check the course page, the short lesson addresses and the offer bridges with both versions listed.
-3. **Effect for learners:** lessons read are matched by exact course version ([ADR-012](../architecture/decisions/012-local-progress.md)). Lessons read in version 1 will not count in version 2. Version 1 stays readable at its own addresses.
+1. The owner previewed version 2 on a phone and answered "la v2 me convient, publie-la". No separate walkthrough was requested.
+2. Claude recorded the review in the draft, then copied it to [content/public/premiers-pas-ia/v2.json](../../content/public/premiers-pas-ia/v2.json), changing only `status` and `publishedAt`. A content test checks that equality, as for version 1.
+3. The public catalogue lists version 1 and version 2. The course page, the catalogue card and short lesson addresses take the latest version; versioned addresses of version 1 keep working.
+4. The home excerpts (`apps/web/src/content/showcase.ts`) point at version 2. Their three blocks are identical in both versions.
+5. Unit and browser tests that describe the current course now read version 2. Tests of version 1 addresses (offline cache, image zoom) keep version 1.
+6. **Effect for learners:** lessons read are matched by exact course version ([ADR-012](../architecture/decisions/012-local-progress.md)). Lessons read in version 1 do not count in version 2.
 
 ## Evidence
 
+Draft stage (2026-12-11):
+
 - `npm run course:review`: the three review copies were generated. `npm run check:course`: version 1 and version 2 drafts valid, review copies current.
 - `node --test tests/content.test.mjs`: 52 passed, 0 failed, including the new version 2 test.
-- `git status` showed no change to `content/public/` or to `content/drafts/premiers-pas-ia/v1.json`.
+
+Publication (2026-12-13, Node 24, Chrome channel):
+
+- `npm run verify`: passed. 125 unit tests, 190,455 bytes gzip JS (budget 250,000), 68 public resources, 22 prerendered pages, cache `juvanga-public-69b31d470849ed669fea`.
+- `npm run test:e2e`: 59 passed, 2 failed in `pwa.spec.ts`. The precache expectation accepted only version 1 addresses; the test now accepts both. The update scenario timed out once on `registration.update()`. A rerun of `pwa.spec.ts` alone: 4 passed, update scenario 5.5 s.
+- `npm run test:reader`: 33 passed.
+- A full rerun of `verify` and `test:e2e` was stopped before completion because the owner asked to remove the home before/after section (JUV-128). The full suites are recorded in `VALIDATION-JUV-128.md`, which builds on this branch.
 
 ## Not verified
 
-- The owner's editorial review and any non-author walkthrough.
-- The phone preview of version 2 on a real phone.
-- Publication: nothing in this ticket publishes version 2.
+- A walkthrough by someone other than the author.
+- A full `test:e2e` run in one pass on this commit alone; see JUV-128.
+- Live deployment: recorded in `docs/operations/M0-RELEASE.md` after the merge.

@@ -78,7 +78,7 @@ Evidence: docs/delivery/VALIDATION-JUV-126.md.
 
 ## JUV-127 — Prepare version 2 of the N0 course from the copy audit
 
-Milestone **M0** · Education/editorial · 1–2 person-days · status **in_progress**
+Milestone **M0** · Education/editorial · 1–2 person-days · status **done**
 
 Dependencies: JUV-126.
 
@@ -105,7 +105,7 @@ References: [docs/reviews/COPY-AUDIT.md](../../../docs/reviews/COPY-AUDIT.md) ; 
 
 Owner: Claude ; branch: feat/JUV-127-course-v2.
 
-Evidence: docs/delivery/VALIDATION-JUV-127.md ; docs/reviews/premiers-pas-ia-v2.md.
+Evidence: docs/delivery/VALIDATION-JUV-127.md ; docs/reviews/premiers-pas-ia-v2.md ; docs/sessions/2026-12-13-copy-and-course-v2.md.
 
 ---
 

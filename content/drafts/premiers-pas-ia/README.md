@@ -83,7 +83,7 @@ The 8 planned screens in [N0-COURSE.md](../../../docs/product/N0-COURSE.md#visua
 
 [v2.json](v2.json) is the draft of version 2, prepared on 2026-12-11 at the owner's request ([DEC-21](../../../docs/product/DECISIONS.md#dec-21-copy-audit-decisions--2026-12-11), decision D6). It applies findings C1 to C11 of the [copy audit](../../../docs/reviews/COPY-AUDIT.md#published-course-v1-findings-for-a-version-2). Its review copy is [premiers-pas-ia-v2.md](../../../docs/reviews/premiers-pas-ia-v2.md), and the full list of changes is in [VALIDATION-JUV-127](../../../docs/delivery/VALIDATION-JUV-127.md#changes-from-version-1).
 
-- It has `status: review`, `review: null` and `publishedAt: null`: nobody has reviewed it yet.
+- The owner approved it after a phone preview and decided to publish it ([DEC-22](../../../docs/product/DECISIONS.md#dec-22-n0-version-2-approval-and-publication--2026-12-11)). Published as [public v2](../../public/premiers-pas-ia/v2.json); like version 1, this draft keeps `status: review` and `publishedAt: null` as the editorial source, and version 2 is now immutable.
 - Every lesson, exercise, rubric and criterion keeps its version 1 ID. Exercises are unchanged, so their versions stay at 1. A content test checks both.
 - Screenshots are shared with version 1; none was added or edited.
-- Version 1 above stays the published, immutable source. Phone preview of version 2: `node scripts/preview-draft.mjs content/drafts/premiers-pas-ia 4180 v2.json`.
+- Version 1 above stays published and immutable beside it. Phone preview of a draft file: `node scripts/preview-draft.mjs content/drafts/premiers-pas-ia 4180 v2.json`.

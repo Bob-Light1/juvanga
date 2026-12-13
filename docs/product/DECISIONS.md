@@ -213,3 +213,15 @@ On 2026-12-11 the project owner answered the six questions of the [copy audit](.
 - **D6:** version 2 of `premiers-pas-ia` is prepared now, from findings C1 to C11, instead of after the first tester observations of JUV-113. Version 1 stays published and immutable. Version 2 enters the public catalogue only after its own editorial approval and publication decision ([DEC-18](#dec-18-n0-publication-and-withdrawal--2026-12-04)). Read marks are matched by exact course version ([ADR-012](../architecture/decisions/012-local-progress.md)), so lessons read in version 1 are not counted in version 2.
 
 Effect: JUV-126 applies the interface findings and D1 to D5; JUV-127 prepares version 2. Affects JUV-113, whose testers will see the new wording.
+
+## DEC-22 N0 version 2 approval and publication — 2026-12-11
+
+On 2026-12-11 the project owner reviewed version 2 of `premiers-pas-ia` in the local phone preview, then answered: "la v2 me convient, publie-la". Claude prepared the draft in JUV-127 from the [copy audit](../reviews/COPY-AUDIT.md#published-course-v1-findings-for-a-version-2) ([DEC-21](#dec-21-copy-audit-decisions--2026-12-11), D6). On 2026-12-13, after the working session was interrupted, the owner asked Claude to continue where it had stopped.
+
+- **Editorial approval:** the owner approved the draft as previewed, including the new lesson 8 example written by Claude. The owner, who did not write the course, is the reviewer. No separate walkthrough was requested or recorded; this record rests on the owner's statement.
+- **Recorded times:** `reviewedAt` and `publishedAt` are both 2026-12-11T14:24:18Z, the time Claude recorded the decision, a few minutes after the owner's answer.
+- **Publication:** the public file is the approved draft unchanged. Only `status: published` and `publishedAt` differ, and a content test enforces that equality, as for version 1 ([DEC-18](#dec-18-n0-publication-and-withdrawal--2026-12-04)).
+- **Version 1 stays listed and unchanged.** Its addresses keep working. The course page, the catalogue card, the home excerpts and short lesson addresses now show version 2.
+- **Effect for learners:** lessons read are matched by exact course version ([ADR-012](../architecture/decisions/012-local-progress.md)), so lessons read in version 1 do not count in version 2.
+
+Effect: once merged to `main`, version 2 is readable on the public nonindexable `pages.dev` technical site. This is not the official launch. Version 2 is now immutable; any correction requires version 3. Affects JUV-127 and JUV-113.

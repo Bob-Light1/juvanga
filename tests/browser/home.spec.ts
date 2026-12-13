@@ -4,7 +4,7 @@ import fs from 'node:fs';
 
 // JUV-120: the home page convinces with the free course's own figures and excerpts.
 type Lesson = { id: string; minutes: number };
-const course = JSON.parse(fs.readFileSync(new URL('../../content/public/premiers-pas-ia/v1.json', import.meta.url), 'utf8'));
+const course = JSON.parse(fs.readFileSync(new URL('../../content/public/premiers-pas-ia/v2.json', import.meta.url), 'utf8'));
 const lessons: Lesson[] = course.modules.flatMap((module: { lessons: Lesson[] }) => module.lessons);
 const minutes = lessons.reduce((sum, lesson) => sum + lesson.minutes, 0);
 // JUV-126: from one hour up, the duration rounds to the nearest quarter hour.

@@ -55,7 +55,8 @@ test('practice boundary rejects unpublished content and excludes unadvertised la
   write(); assert.equal(loadPracticeCourses(root).length, 1);
   for (const status of ['draft', 'review', 'archived']) { course.status = status; write(); assert.throws(() => loadPracticeCourses(root)); }
   course.status = 'published'; course.locale = 'en'; write(); assert.deepEqual(loadPracticeCourses(root), []);
-  assert.deepEqual(loadPracticeCourses().map(({ id, version }) => [id, version]), [['premiers-pas-ia', 1]]);
+  // DEC-22: version 2 is published beside version 1, which stays readable.
+  assert.deepEqual(loadPracticeCourses().map(({ id, version }) => [id, version]), [['premiers-pas-ia', 1], ['premiers-pas-ia', 2]]);
 });
 
 test('a lesson ID named exercise remains a reading route with its own exercise child', () => {

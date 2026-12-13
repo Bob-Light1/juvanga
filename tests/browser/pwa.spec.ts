@@ -25,11 +25,12 @@ test('public snapshot works offline; unknown/private documents stay outside cach
   expect(paths).not.toContain('/progress');
   expect(paths).not.toContain('/workshop');
   expect(paths).not.toContain('/account');
-  // Only the published course is precached: its exact version 1 and latest-version aliases.
+  // Only the published course is precached: its exact versions 1 and 2 (DEC-22) and latest-version aliases.
   const lessons = paths.filter(path => path.includes('/learn/'));
   expect(lessons).toContain('/learn/premiers-pas-ia/v/1/check-and-improve');
+  expect(lessons).toContain('/learn/premiers-pas-ia/v/2/check-and-improve');
   expect(lessons).toContain('/learn/premiers-pas-ia/check-and-improve');
-  expect(lessons.every(path => /^\/learn\/premiers-pas-ia\/(v\/1\/)?[a-z0-9-]+(\/exercise)?$/.test(path))).toBe(true);
+  expect(lessons.every(path => /^\/learn\/premiers-pas-ia\/(v\/[12]\/)?[a-z0-9-]+(\/exercise)?$/.test(path))).toBe(true);
   expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
   await page.screenshot({ path: testInfo.outputPath('offline-fallback.png'), fullPage: true });
   await context.setOffline(false);

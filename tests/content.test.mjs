@@ -165,13 +165,14 @@ test('repository public catalogue is valid', () => {
   assert.doesNotThrow(() => validatePublicContent(directory));
 });
 
-test('published N0 course is the exact owner-approved draft and ships its screenshots', () => {
-  const read = folder => JSON.parse(fs.readFileSync(new URL(`../content/${folder}/premiers-pas-ia/v1.json`, import.meta.url), 'utf8'));
+// DEC-18 (version 1) and DEC-22 (version 2): each published file is its owner-approved draft.
+for (const [file, at] of [['v1.json', '2026-12-04T12:17:43Z'], ['v2.json', '2026-12-11T14:24:18Z']]) test(`published N0 course ${file} is the exact owner-approved draft and ships its screenshots`, () => {
+  const read = folder => JSON.parse(fs.readFileSync(new URL(`../content/${folder}/premiers-pas-ia/${file}`, import.meta.url), 'utf8'));
   const { status, publishedAt, ...published } = read('public');
   const { status: draftStatus, publishedAt: draftPublishedAt, ...draft } = read('drafts');
-  // DEC-18: only the publication fields may differ; lesson text, exercises and rubrics stay identical.
+  // Only the publication fields may differ; lesson text, exercises and rubrics stay identical.
   assert.equal(status, 'published');
-  assert.equal(publishedAt, '2026-12-04T12:17:43Z');
+  assert.equal(publishedAt, at);
   assert.equal(draftStatus, 'review');
   assert.equal(draftPublishedAt, null);
   assert.deepEqual(published, draft);
@@ -186,7 +187,7 @@ test('published N0 course is the exact owner-approved draft and ships its screen
 
 test('withdrawn meeting-notes course leaves the public inventory, its draft unchanged', () => {
   const catalogue = JSON.parse(fs.readFileSync(new URL('../content/public/catalogue.json', import.meta.url), 'utf8'));
-  assert.deepEqual(catalogue.courses, [{ id: 'premiers-pas-ia', version: 1 }]);
+  assert.deepEqual(catalogue.courses, [{ id: 'premiers-pas-ia', version: 1 }, { id: 'premiers-pas-ia', version: 2 }]);
   assert.equal(fs.existsSync(new URL('../content/public/meeting-notes-action-plan/', import.meta.url)), false);
   const draft = JSON.parse(fs.readFileSync(new URL('../content/drafts/meeting-notes-action-plan/v1.json', import.meta.url), 'utf8'));
   assert.equal(draft.version, 1);
@@ -312,13 +313,13 @@ test('the N0 draft uses schema 3, eight lessons and no raster diagram', () => {
   assert.ok(images.every(image => image.display !== 'auto'));
 });
 
-// JUV-127 (DEC-21, D6): version 2 is a draft beside version 1; it keeps every identifier and stays unpublished.
-test('the N0 version 2 draft keeps version 1 identifiers and stays out of the public inventory', () => {
+// JUV-127 (DEC-21, D6; DEC-22): version 2 keeps every identifier of version 1, which stays published beside it.
+test('the N0 version 2 keeps version 1 identifiers and both versions stay listed', () => {
   const read = file => CourseSchema.parse(JSON.parse(fs.readFileSync(new URL(`../content/drafts/premiers-pas-ia/${file}`, import.meta.url), 'utf8')));
   const [first, second] = [read('v1.json'), read('v2.json')];
   assert.equal(second.version, 2);
   assert.equal(second.status, 'review');
-  assert.equal(second.review, null);
+  assert.deepEqual(second.review, { reviewer: 'Project owner', reviewedAt: '2026-12-11T14:24:18Z' });
   assert.equal(second.publishedAt, null);
   const ids = course => course.modules.flatMap(module => module.lessons.map(lesson => [lesson.id, lesson.exercise.id, lesson.exercise.version,
     lesson.exercise.rubric.id, lesson.exercise.rubric.version, lesson.exercise.rubric.criteria.map(criterion => criterion.id)]));
@@ -327,8 +328,7 @@ test('the N0 version 2 draft keeps version 1 identifiers and stays out of the pu
   const exercises = course => course.modules.flatMap(module => module.lessons.map(lesson => lesson.exercise));
   assert.deepEqual(exercises(second), exercises(first));
   const catalogue = JSON.parse(fs.readFileSync(new URL('../content/public/catalogue.json', import.meta.url), 'utf8'));
-  assert.equal(catalogue.courses.some(course => course.id === 'premiers-pas-ia' && course.version === 2), false);
-  assert.equal(fs.existsSync(new URL('../content/public/premiers-pas-ia/v2.json', import.meta.url)), false);
+  for (const version of [1, 2]) assert.ok(catalogue.courses.some(course => course.id === 'premiers-pas-ia' && course.version === version));
 });
 
 test('demos accept exact marks only and require schema 3', () => {

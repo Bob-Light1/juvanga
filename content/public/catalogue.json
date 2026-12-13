@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "courses": [
-    { "id": "premiers-pas-ia", "version": 1 }
+    { "id": "premiers-pas-ia", "version": 1 },
+    { "id": "premiers-pas-ia", "version": 2 }
   ]
 }

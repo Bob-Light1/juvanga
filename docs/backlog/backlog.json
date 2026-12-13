@@ -1664,8 +1664,8 @@
       "title": "Prepare version 2 of the N0 course from the copy audit",
       "role": "Education/editorial",
       "priority": "P1",
-      "status": "in_progress",
-      "updated_at": "2026-12-11",
+      "status": "done",
+      "updated_at": "2026-12-13",
       "owner": "Claude",
       "branch": "feat/JUV-127-course-v2",
       "blocker": null,
@@ -1697,7 +1697,8 @@
       ],
       "evidence": [
         "docs/delivery/VALIDATION-JUV-127.md",
-        "docs/reviews/premiers-pas-ia-v2.md"
+        "docs/reviews/premiers-pas-ia-v2.md",
+        "docs/sessions/2026-12-13-copy-and-course-v2.md"
       ],
       "estimate_days": [
         1,

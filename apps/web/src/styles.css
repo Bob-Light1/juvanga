@@ -624,8 +624,10 @@ html.viewer-open { overflow: hidden; }
    local origin turns it around its joint. The raised arm is hidden at rest and in prerendered pages. */
 .learner-wave, .learner-forearm, .learner-eyes { transform-box: view-box; transform-origin: 0 0; }
 .learner-wave { opacity: 0; }
-.lesson-recap-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-2); }
-.lesson-recap-head h2 { margin: 0; }
+/* The learner sits beside the recap title. Where the title would get narrower than its basis (phones),
+   the row wraps and wrap-reverse puts her above the title, like the scenes of the illustrated states. */
+.lesson-recap-head { display: flex; flex-wrap: wrap-reverse; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-2); }
+.lesson-recap-head h2 { margin: 0; flex: 1 1 16rem; }
 .lesson-recap-learner { flex: none; }
 @keyframes juv-twinkle { 0% { opacity: 0; } 60% { opacity: 1; } 80% { opacity: .55; } 100% { opacity: 1; } }
 

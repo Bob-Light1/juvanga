@@ -12,11 +12,11 @@ export function useSvgId(prefix: string) {
 
 // JUV-122: `wave` adds a raised arm, hidden at rest, that the home greeting shows (see learner-motion.ts).
 // Moving parts sit inside a translated group so that a CSS transform turns them around their joint.
-type LearnerProps = { clipId: string; pose?: LearnerPose; wave?: boolean } & Pick<SVGProps<SVGGElement>, 'onPointerEnter' | 'onPointerDown'>;
+type LearnerProps = { clipId: string; pose?: LearnerPose; wave?: boolean } & Pick<SVGProps<SVGGElement>, 'onPointerEnter' | 'onClick'>;
 
-export function Learner({ clipId, pose = 'notebook', wave = false, onPointerEnter, onPointerDown }: LearnerProps) {
+export function Learner({ clipId, pose = 'notebook', wave = false, onPointerEnter, onClick }: LearnerProps) {
   const raised = pose === 'celebrate';
-  return <g className="loop-learner" onPointerEnter={onPointerEnter} onPointerDown={onPointerDown}>
+  return <g className="loop-learner" onPointerEnter={onPointerEnter} onClick={onClick}>
     <defs><clipPath id={clipId}><circle cx="160" cy="120" r="55" /></clipPath></defs>
     <circle className="loop-sun" cx="160" cy="120" r="55" />
     <g clipPath={`url(#${clipId})`}>

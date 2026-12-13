@@ -8,4 +8,5 @@
 - New decisions (ADR/DEC links): [DEC-26](../product/DECISIONS.md#dec-26-rive-dropped-the-learner-is-animated-with-motion--2026-12-13) supersedes DEC-25; ADR-017 rejected.
 - Blockers / owner / next action: the owner reviews the motion; merging to `main` needs explicit approval.
 - Files in progress and conflict risks: `illustrations.tsx` changed its eye markup (wrapped in a translated group), and the lesson recap title now sits in `.lesson-recap-head`.
+- Audit, same day, at the owner's request: seven findings fixed in the learner's motion and recap layout ([audit](../delivery/VALIDATION-JUV-122.md#audit-and-fixes--2026-12-13)).
 - Next task and first command: `npm run --silent next`.

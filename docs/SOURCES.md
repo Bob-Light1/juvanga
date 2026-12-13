@@ -113,6 +113,11 @@ For JUV-117 (owner feedback). These are search-engine summaries only, read on 20
 - React Router's guide `node_modules/react-router/docs/how-to/view-transitions.md`, in the installed version 8.5.1, recommends React's `<ViewTransition>` (React 19.3 or later) and deprecates the router's `viewTransition` prop. It notes that Back/Forward may not animate, and that browsers without support navigate normally.
 - The `ViewTransition` export was checked in the installed `react` 19.3.1 and `@types/react` 19.3.0.
 
+## JUV-122 Rive runtime facts — 2026-12-13
+
+- `npm view @rive-app/canvas-lite` on 2026-12-13: version 2.59.0, published 2026-12-09, MIT licence, 3,450,048 bytes unpacked.
+- The package README, read through `npm view … readme` on the same day: the lite runtime uses `CanvasRenderingContext2D`, requests its WebAssembly dependency itself, does not render Rive Text and does not play Rive Audio. The README does not describe self-hosting the WebAssembly file; ADR-017 leaves that to be checked at integration.
+
 ## Order of authority
 
 Current user instruction → explicit project decisions → source requirements not superseded → documented assumptions. Resolve and trace significant contradictions; ADRs do not cancel financial requirements for technical convenience.

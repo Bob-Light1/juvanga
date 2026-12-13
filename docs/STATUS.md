@@ -1,6 +1,6 @@
 # Current status — Juvanga
 
-Updated on 2026-12-13. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course v1 published (DEC-18), v2 published beside it (DEC-22); frontend plan JUV-118–122 approved, JUV-118–121 done; owner corrections JUV-123 and appearance choice JUV-124 done; copy audit JUV-125, interface copy JUV-126 and course v2 JUV-127 and home fix JUV-128 done; JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
+Updated on 2026-12-13. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course v1 published (DEC-18), v2 published beside it (DEC-22); frontend plan JUV-118–122 approved, JUV-118–121 done, JUV-122 prepared and blocked on the owner's Rive file; owner corrections JUV-123 and appearance choice JUV-124 done; copy audit JUV-125, interface copy JUV-126 and course v2 JUV-127 and home fix JUV-128 done; JUV-113/114 blocked. M1 local database foundation (JUV-201) done.**
 
 ## Stable decisions
 
@@ -8,11 +8,13 @@ Juvanga; symbol B (J + sun); night/sand/gold; React/TypeScript/Vite/Motion. M0 i
 
 ## Repository
 
-Latest deployment: JUV-121 merged and pushed on 2026-12-13; `02b11af` passed CI and all 90 live files match its build ([evidence](operations/M0-RELEASE.md#juv-121-deployment-evidence--2026-12-13)); that evidence sits on unpushed `docs/JUV-121-deployment-evidence`. Use isolated Node 24/npm 11. Account email verification and active TOTP are recorded. Pages serves `main` with automatic deployments, so every merge to `main` republishes the public nonindexable technical site.
+Latest deployment: JUV-121 merged and pushed on 2026-12-13; `02b11af` passed CI and all 90 live files match its build ([evidence](operations/M0-RELEASE.md#juv-121-deployment-evidence--2026-12-13)); that evidence sits on unpushed `docs/JUV-121-deployment-evidence`, with JUV-122 stacked on it. Use isolated Node 24/npm 11. Account email verification and active TOTP are recorded. Pages serves `main` with automatic deployments, so every merge to `main` republishes the public nonindexable technical site.
 
 ## Current work and evidence
 
 **JUV-123–124** (Claude, 2026-12-11, `done`, live): control audit, fixed-height demo phones, no tap highlight, image zoom; icon appearance switch ([DEC-20](product/DECISIONS.md#dec-20-appearance-choice-stored-on-the-device--2026-12-11), [ADR-018](architecture/decisions/018-appearance-choice.md)). Evidence: [JUV-123](delivery/VALIDATION-JUV-123.md), [JUV-124](delivery/VALIDATION-JUV-124.md).
+
+**JUV-122** (Claude, `feat/JUV-122-rive-preparation`, 2026-12-13, `blocked`): [ADR-017](architecture/decisions/017-rive-animation.md) proposed, [asset brief](design/RIVE-ASSET.md), initial/deferred JavaScript budget; runtime and CSP wait for the owner's `.riv` file ([DEC-25](product/DECISIONS.md#dec-25-rive-integration-waits-for-the-animation-file--2026-12-13), [evidence](delivery/VALIDATION-JUV-122.md)).
 
 **JUV-121** (Claude, `feat/JUV-121-share-and-return`, 2026-12-13, `done`, live): sharing, calendar reminder, install invitation and course attestation; Open Graph images moved to JUV-129 ([DEC-24](product/DECISIONS.md#dec-24-sharing-images-postponed-install-refusal-remembered--2026-12-13), [evidence](delivery/VALIDATION-JUV-121.md)).
 
@@ -22,11 +24,11 @@ Latest deployment: JUV-121 merged and pushed on 2026-12-13; `02b11af` passed CI 
 
 **JUV-201** (Codex, `done`): local PostgreSQL 17 with forced RLS and fictional seed; [ADR-014](architecture/decisions/014-local-database.md), [evidence](delivery/VALIDATION-JUV-201.md). No hosted service or real account configured.
 
-**JUV-111** — owner: Claude, at the owner's request; branch: `docs/JUV-111-closure`; date: 2026-11-21; status: `done`. Support contact, retention rule, operator and owner-validated Cloudflare notice are live on `260ddbf`. Main CI and [remote checks](operations/M0-RELEASE.md#corrected-notice-deployment-evidence--2026-11-21) passed. No precise provider log retention was found, and the notice says so. Not legal review. [Evidence](delivery/VALIDATION-JUV-111.md).
+**JUV-111** (Claude, `done`): support contact, retention rule, operator and owner-validated Cloudflare notice live on `260ddbf` ([remote checks](operations/M0-RELEASE.md#corrected-notice-deployment-evidence--2026-11-21), [evidence](delivery/VALIDATION-JUV-111.md)). Not legal review.
 
 **JUV-112** (Codex, `done`): public snapshot, offline fallback and explicit update; [ADR-013](architecture/decisions/013-public-offline.md), [evidence](delivery/VALIDATION-JUV-112.md).
 
-Earlier learning delivery: [reader](delivery/VALIDATION-JUV-108.md), [practice](delivery/VALIDATION-JUV-109.md), [local resume](delivery/VALIDATION-JUV-110.md); exercises stay ephemeral.
+Earlier: [reader](delivery/VALIDATION-JUV-108.md), [practice](delivery/VALIDATION-JUV-109.md), [local resume](delivery/VALIDATION-JUV-110.md); exercises stay ephemeral.
 
 ## Release gates and next work
 
@@ -40,4 +42,4 @@ Commands: `npm run context`, `npm run next`, `npm run verify`, `node scripts/pre
 
 JUV-202 still depends on JUV-114.
 
-Latest handoff: [share and return](sessions/2026-12-13-share-and-return.md). Prior: [copy and course v2](sessions/2026-12-13-copy-and-course-v2.md).
+Latest handoff: [Rive preparation](sessions/2026-12-13-rive-preparation.md). Prior: [share and return](sessions/2026-12-13-share-and-return.md).

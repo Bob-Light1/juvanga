@@ -736,7 +736,7 @@ Evidence: docs/delivery/VALIDATION-JUV-121.md ; docs/sessions/2026-12-13-share-a
 
 ## JUV-122 — Add a lazily loaded Rive brand animation with an SVG fallback
 
-Milestone **M0** · Frontend/design · 2–3 person-days · status **todo**
+Milestone **M0** · Frontend/design · 2–3 person-days · status **blocked**
 
 Dependencies: JUV-118.
 
@@ -762,9 +762,11 @@ Requirements: USR-04, USR-07, SEC-05.
 
 References: [docs/design/MOTION.md](../../../docs/design/MOTION.md) ; [docs/architecture/SECURITY.md](../../../docs/architecture/SECURITY.md) ; [docs/delivery/QUALITY.md](../../../docs/delivery/QUALITY.md).
 
-Owner: Claude ; branch: —.
+Owner: Claude ; branch: feat/JUV-122-rive-preparation.
 
-Evidence: none — task not delivered.
+Evidence: docs/delivery/VALIDATION-JUV-122.md ; docs/architecture/decisions/017-rive-animation.md ; docs/design/RIVE-ASSET.md.
+
+Blocker: Owner to supply the .riv animation file and its licence (DEC-25, OWNER-ACTIONS section 5)
 
 ---
 

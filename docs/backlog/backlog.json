@@ -1427,11 +1427,11 @@
       "title": "Add a lazily loaded Rive brand animation with an SVG fallback",
       "role": "Frontend/design",
       "priority": "P1",
-      "status": "todo",
-      "updated_at": "2026-12-10",
+      "status": "blocked",
+      "updated_at": "2026-12-13",
       "owner": "Claude",
-      "branch": null,
-      "blocker": null,
+      "branch": "feat/JUV-122-rive-preparation",
+      "blocker": "Owner to supply the .riv animation file and its licence (DEC-25, OWNER-ACTIONS section 5)",
       "depends_on": [
         "JUV-118"
       ],
@@ -1460,7 +1460,11 @@
         "docs/architecture/SECURITY.md",
         "docs/delivery/QUALITY.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/delivery/VALIDATION-JUV-122.md",
+        "docs/architecture/decisions/017-rive-animation.md",
+        "docs/design/RIVE-ASSET.md"
+      ],
       "estimate_days": [
         2,
         3

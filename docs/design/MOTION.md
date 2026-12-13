@@ -53,3 +53,7 @@ Tap feedback and image viewer (JUV-123, owner phone review of 2026-12-11):
 - Reduced motion keeps the dimming and removes the scale, the fade and the zoom glide.
 
 Tests: normal and reduced modes; keyboard and focus changes; 360 px width; throttled CPU; interruption/resume; no unexpected content shift. Reference: https://motion.dev/docs/react-accessibility (consulted on 2026-11-06).
+
+## Rive learner (planned)
+
+[ADR-017](../architecture/decisions/017-rive-animation.md) plans a Rive learner in the home hero, loaded after idle and only without reduced motion or Save-Data. It waits for the owner's animation file ([brief](RIVE-ASSET.md), [DEC-25](../product/DECISIONS.md#dec-25-rive-integration-waits-for-the-animation-file--2026-12-13)). Until then, the SVG learner stays as it is.

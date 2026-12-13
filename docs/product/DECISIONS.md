@@ -245,3 +245,13 @@ On 2026-12-13, during JUV-121, Claude asked the project owner two questions. The
 - **Install invitation:** "Oui, comme prévu". With consent only, the device remembers that the learner answered "Non merci", so the invitation does not come back. This confirms the [ADR-012 amendment](../architecture/decisions/012-local-progress.md#amendment--2026-12-13-juv-121) and adds this one value to the data listed in [DEC-19](#dec-19-consented-local-reading-history--2026-12-10).
 
 Effect: affects JUV-121 and JUV-129. No build-only dependency was added.
+
+## DEC-25 Rive integration waits for the animation file — 2026-12-13
+
+On 2026-12-13, starting JUV-122, Claude asked the project owner whether to add the Rive runtime and relax the content security policy (`'wasm-unsafe-eval'`) before the animation file exists. The owner chose the recommended answer: "Préparer, intégrer à l'arrivée du fichier".
+
+- **Now:** [ADR-017](../architecture/decisions/017-rive-animation.md), the [asset brief](../design/RIVE-ASSET.md) and a JavaScript budget that reports deferred chunks apart. The shipped site does not change.
+- **When the owner supplies the `.riv` file and its licence:** the pinned runtime, the CSP change, the loading rules and the tests, in one change.
+- This keeps the 2026-12-10 choice of Rive; it only orders the work.
+
+Effect: JUV-122 is blocked on the owner's file ([OWNER-ACTIONS](../operations/OWNER-ACTIONS.md#5-supply-the-rive-learner-animation-juv-122)).

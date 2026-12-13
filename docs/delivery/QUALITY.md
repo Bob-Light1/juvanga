@@ -12,7 +12,7 @@ Backlog validation (IDs, graph, active dependencies, evidence, coverage), genera
 | Local data | Opt-in/refusal/erase, unavailable/corrupt storage, version change; no persistent deliverable |
 | Accessibility | Axe without serious/critical defects, keyboard, focus, screen readers, 200% zoom, 360 px; not color alone |
 | Network | Slow 4G and offline profiles; explicit media; no automatic submission |
-| Performance | Target initial-route JS ≤250 KiB gzip, initial images ≤300 KiB, CLS <0.1; LCP target ≤2.5 s under documented test conditions |
+| Performance | Target initial-route JS ≤250 KiB gzip (scripts that prerendered pages load at first; deferred chunks are reported apart, [ADR-017](../architecture/decisions/017-rive-animation.md)), initial images ≤300 KiB, CLS <0.1; LCP target ≤2.5 s under documented test conditions |
 | Education | Named author/reviewer; task actually performed; distinguish reading/self-assessment/mastery |
 | Production | Verified HTTPS URL, CSP/headers, deep links, version, support and rollback |
 

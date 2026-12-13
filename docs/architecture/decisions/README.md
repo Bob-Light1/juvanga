@@ -29,6 +29,8 @@
 
 | [ADR-016](016-living-lessons.md) | Inline diagrams, quizzes and lesson rhythm (schema 3) | Adopted for JUV-117; narrows the ADR-010 SVG exclusion and replaces ADR-015 diagrams |
 
+| [ADR-017](017-rive-animation.md) | Rive learner animation, loaded late, with the SVG learner as fallback | Proposed; preparation adopted for JUV-122, integration waits for the asset (DEC-25) |
+
 | [ADR-018](018-appearance-choice.md) | Appearance choice applied before the first paint | Adopted for JUV-124; ADR-017 is reserved for JUV-122 |
 
 Create a new decision to supersede an old one; do not rewrite history. Template: `docs/templates/ADR.md`.

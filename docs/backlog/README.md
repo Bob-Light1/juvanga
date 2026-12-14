@@ -52,7 +52,7 @@ Usage: `npm run next` for ready tasks; `npm run task -- JUV-101` for a ticket. S
 | [JUV-110](epics/public-learning.md#juv-110) | M0 | Save reading progress with local consent | JUV-108 | done |
 | [JUV-111](epics/public-learning.md#juv-111) | M0 | Add help, privacy and real feedback | JUV-106 | done |
 | [JUV-112](epics/public-learning.md#juv-112) | M0 | Optimize slow networks, public PWA and motion | JUV-108, JUV-110, JUV-105 | done |
-| [JUV-113](epics/public-learning.md#juv-113) | M0 | Run acceptance testing with real testers | JUV-106, JUV-109, JUV-110, JUV-111, JUV-112, JUV-107, JUV-115, JUV-117 | blocked |
+| [JUV-113](epics/public-learning.md#juv-113) | M0 | Run acceptance testing with real testers | JUV-106, JUV-109, JUV-110, JUV-111, JUV-112, JUV-107, JUV-115, JUV-117 | in_progress |
 | [JUV-114](epics/public-learning.md#juv-114) | M0 | Publish M0 for free and test rollback | JUV-113, JUV-005 | blocked |
 | [JUV-115](epics/public-learning.md#juv-115) | M0 | Add orientation illustrations, icons and motion before acceptance | JUV-104, JUV-105, JUV-112 | done |
 | [JUV-116](epics/public-learning.md#juv-116) | M0 | Define the launch offer catalogue for AI at work | JUV-101 | done |
@@ -61,7 +61,7 @@ Usage: `npm run next` for ready tasks; `npm run task -- JUV-101` for a ticket. S
 | [JUV-119](epics/public-learning.md#juv-119) | M0 | Extend consented local progress with completed lessons and study days | JUV-110, JUV-118 | done |
 | [JUV-120](epics/public-learning.md#juv-120) | M0 | Make the home page convince within five seconds | JUV-118, JUV-119 | done |
 | [JUV-121](epics/public-learning.md#juv-121) | M0 | Help learners share their progress and come back | JUV-119 | done |
-| [JUV-122](epics/public-learning.md#juv-122) | M0 | Animate the learner with Motion (Rive dropped, DEC-26) | JUV-118 | in_review |
+| [JUV-122](epics/public-learning.md#juv-122) | M0 | Animate the learner with Motion (Rive dropped, DEC-26) | JUV-118 | done |
 | [JUV-123](epics/public-learning.md#juv-123) | M0 | Audit every control, keep demo phones at a fixed height and let learners zoom course images | JUV-120 | done |
 | [JUV-124](epics/public-learning.md#juv-124) | M0 | Let learners choose an automatic, light or dark appearance | JUV-118 | done |
 | [JUV-125](epics/learning-editorial.md#juv-125) | M0 | Audit every product text for clarity, length and repetition | JUV-117 | done |
@@ -69,8 +69,8 @@ Usage: `npm run next` for ready tasks; `npm run task -- JUV-101` for a ticket. S
 | [JUV-127](epics/learning-editorial.md#juv-127) | M0 | Prepare version 2 of the N0 course from the copy audit | JUV-126 | done |
 | [JUV-128](epics/public-learning.md#juv-128) | M0 | Remove the before/after section from the home page | JUV-127 | done |
 | [JUV-129](epics/public-learning.md#juv-129) | M0 | Add Open Graph share images once the official origin is configured | JUV-114, JUV-121 | todo |
-| [JUV-130](epics/public-learning.md#juv-130) | M0 | Fix the sharing, reminder, install and attestation gaps found in the JUV-121 audit | JUV-121 | in_review |
-| [JUV-131](epics/public-learning.md#juv-131) | M0 | Give the app rounded and maskable icons for phones and computers | JUV-112 | in_review |
+| [JUV-130](epics/public-learning.md#juv-130) | M0 | Fix the sharing, reminder, install and attestation gaps found in the JUV-121 audit | JUV-121 | done |
+| [JUV-131](epics/public-learning.md#juv-131) | M0 | Give the app rounded and maskable icons for phones and computers | JUV-112 | done |
 | [JUV-132](epics/learning-editorial.md#juv-132) | M0 | Write the Juvanga course design guide and create the /juv-course skill | JUV-127 | todo |
 | [JUV-201](epics/identity-platform.md#juv-201) | M1 | Initialize PostgreSQL, migrations and local environment | JUV-006 | done |
 | [JUV-202](epics/identity-platform.md#juv-202) | M1 | Create Hono API, OpenAPI and same-origin routing | JUV-201, JUV-114 | todo |

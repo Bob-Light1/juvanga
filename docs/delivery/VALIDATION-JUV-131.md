@@ -1,6 +1,6 @@
 # JUV-131 — Rounded and maskable app icons
 
-Owner: Claude · Branch: `feat/JUV-131-app-icons`, stacked on `feat/JUV-130-sharing-fixes` · Date: 2026-12-13 · Status: `in_review`, the owner reviews the icons once live.
+Owner: Claude · Branch: `feat/JUV-131-app-icons`, stacked on `feat/JUV-130-sharing-fixes` · Date: 2026-12-13 · Status: `done` with owner approval (2026-12-14).
 
 ## Owner request
 
@@ -27,7 +27,7 @@ Owner: Claude · Branch: `feat/JUV-131-app-icons`, stacked on `feat/JUV-130-shar
 - [x] **Symbol B unchanged:** same path, sun, stroke and colours as `juvanga-symbol.svg`. Only its placement and size change per platform.
 - [x] **Maskable safe zone; opaque Android and Apple icons:** `tests/brand-icons.test.mjs` decodes every PNG and checks it.
 - [x] **Every page links the icons:** the unit test reads the page template. The built home and catalogue pages carry the three links.
-- [ ] **Owner review:** pending, once live.
+- [x] **Owner review:** approved by the owner on 2026-12-14 (below).
 
 ## Evidence
 
@@ -39,6 +39,10 @@ All on 2026-12-13 with Node 24.
 - `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`: 82 passed in 10.8 min. The brand asset check now loads the computer, Android, Apple and SVG icons.
 - `PLAYWRIGHT_CHANNEL=chrome npm run test:reader`: 33 passed, then `npm run build` restored the public build (same cache name as in `verify`).
 - Running `npm run brand:icons` a second time produced byte-identical files, provenance record included.
+
+## Owner approval — 2026-12-14
+
+The owner wrote: "JUV-122, 130 et 131 ont ete relu et valides par moi seul." This is owner-reported review by the owner alone; no other person reviewed the ticket. The devices and browsers used for the review were not reported.
 
 ## Not verified
 

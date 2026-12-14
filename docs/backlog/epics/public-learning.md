@@ -409,7 +409,7 @@ Evidence: docs/architecture/decisions/013-public-offline.md ; docs/delivery/VALI
 
 ## JUV-113 — Run acceptance testing with real testers
 
-Milestone **M0** · QA/produit · 1.5–3 person-days · status **blocked**
+Milestone **M0** · QA/produit · 1.5–3 person-days · status **in_progress**
 
 Dependencies: JUV-106, JUV-109, JUV-110, JUV-111, JUV-112, JUV-107, JUV-115, JUV-117.
 
@@ -432,11 +432,9 @@ Requirements: USR-04, USR-08.
 
 References: [docs/delivery/QUALITY.md](../../../docs/delivery/QUALITY.md).
 
-Owner: Claude ; branch: docs/JUV-113-acceptance-artifact.
+Owner: Claude ; branch: docs/JUV-113-testers-and-owner-approvals.
 
-Evidence: docs/reviews/M0-ACCEPTANCE.md ; docs/sessions/2026-11-07-acceptance-preparation.md ; docs/sessions/2026-11-26-course-publication.md ; docs/operations/M0-RELEASE.md#acceptance-candidate-deployment-evidence--2026-11-27 ; docs/sessions/2026-11-27-acceptance-artifact.md.
-
-Blocker: DEC-15 (2026-11-27): acceptance uses the N0 course, live since 2026-12-04 (main 22d97b5, DEC-18). The 5e80fcc candidate evidence is history. Five consenting real testers, a facilitator and participant-record retention are still needed; no observations exist.
+Evidence: docs/reviews/M0-ACCEPTANCE.md ; docs/sessions/2026-11-07-acceptance-preparation.md ; docs/sessions/2026-11-26-course-publication.md ; docs/operations/M0-RELEASE.md#acceptance-candidate-deployment-evidence--2026-11-27 ; docs/sessions/2026-11-27-acceptance-artifact.md ; docs/product/DECISIONS.md#dec-30-m0-acceptance-testers-facilitator-and-participant-records--2026-12-14.
 
 ---
 
@@ -736,7 +734,7 @@ Evidence: docs/delivery/VALIDATION-JUV-121.md ; docs/sessions/2026-12-13-share-a
 
 ## JUV-122 — Animate the learner with Motion (Rive dropped, DEC-26)
 
-Milestone **M0** · Frontend/design · 2–3 person-days · status **in_review**
+Milestone **M0** · Frontend/design · 2–3 person-days · status **done**
 
 Dependencies: JUV-118.
 
@@ -916,7 +914,7 @@ Evidence: none — task not delivered.
 
 ## JUV-130 — Fix the sharing, reminder, install and attestation gaps found in the JUV-121 audit
 
-Milestone **M0** · Frontend/design · 1–2 person-days · status **in_review**
+Milestone **M0** · Frontend/design · 1–2 person-days · status **done**
 
 Dependencies: JUV-121.
 
@@ -953,7 +951,7 @@ Evidence: docs/delivery/VALIDATION-JUV-130.md ; docs/sessions/2026-12-13-sharing
 
 ## JUV-131 — Give the app rounded and maskable icons for phones and computers
 
-Milestone **M0** · Frontend/design · 0.5–1 person-days · status **in_review**
+Milestone **M0** · Frontend/design · 0.5–1 person-days · status **done**
 
 Dependencies: JUV-112.
 

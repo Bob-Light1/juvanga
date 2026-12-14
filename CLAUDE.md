@@ -30,7 +30,7 @@ Stack: React, strict TypeScript, Vite, Motion and CSS tokens on Cloudflare Pages
 | Human decision | `docs/product/DECISIONS.md`, `docs/operations/OWNER-ACTIONS.md` |
 | Architecture | `docs/architecture/ARCHITECTURE.md`, then the one relevant ADR |
 | Data, API, security | `docs/architecture/{DATA-MODEL,API,SECURITY}.md` |
-| Course content | `docs/architecture/PUBLIC-CONTENT.md`, `docs/product/FREE-COURSE.md` |
+| Course design or content | `docs/product/COURSE-DESIGN.md` (method; `/juv-course` runs it), `docs/architecture/PUBLIC-CONTENT.md` (format) |
 | UI and brand | `docs/design/{UX,COMPONENTS,BRAND,MOTION}.md` |
 | Release or hosting | `docs/operations/M0-RELEASE.md` (search the heading first) |
 | Original requirements | `rg '^## ' docs/first_docs/en/functional-technical-design-v1.3.md`, then that section |

@@ -304,3 +304,13 @@ The owner wrote: "Les cinq testeurs sont deja recrutes." Claude then asked four 
 - **Participant records:** names, contact details and consent evidence are kept outside the repository and deleted once the anonymous acceptance report is written.
 - **Planned coverage:** at least one real phone, and a keyboard-only journey on a computer. Told that no Safari or Firefox session was planned, the owner added: "Je vais trouver un testeur pour safari et firefox." Later the same day: "J'ai trouve un testeur pour ordinateur." Which operating system and browsers that tester uses is not yet stated; Safari needs a Mac on a computer. Screen readers are not planned; the report must list them as not covered.
 - **Unchanged:** JUV-113 is done only after five observed sessions, a start-to-finish course journey and no unresolved serious or critical accessibility defect.
+
+## DEC-31 Course prerequisites, learners' own tasks and the course design guide — 2026-12-14
+
+The owner answered the questions of the N1 trial outline written for JUV-132: "Le cours N0 est une preparation recommandee. Aucun cours n'est obligatoire, il faut juste rappeler aux utilisateurs que les connaissances du niveau N +1 dependent des competences acquises au niveau N." Then: "Oui, entreprise fictive validee", "Oui les apprenants peuvent utiliser leurs propres taches de travail" and "Ajoute les ligne importantes dans AGENTS.md".
+
+- **No course is mandatory.** N0 is recommended preparation for N1. Every level reminds learners that level N+1 builds on the skills of level N. This turns N2's "prerequisite N1 or equivalent" in [OFFERS.md](OFFERS.md) into a recommendation.
+- **Fictional settings.** « Exemple Logistique SA » is approved for N1, beside the N0 archive office.
+- **Learners' own tasks.** In paid levels, follow-up work may use a learner's own work tasks. The question asked about tasks with nothing sensitive; the guide's rule stands that nothing personal or confidential is pasted into a public assistant.
+- **N1 content** is to be improved with the owner, starting from Claude's proposals. The [N1 module structure](N1-COURSE.md) stays a proposal until then.
+- **AGENTS.md** now points to the [course design guide](COURSE-DESIGN.md), so that Codex follows the same method.

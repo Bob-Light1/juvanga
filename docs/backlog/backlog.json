@@ -1898,10 +1898,10 @@
       "title": "Write the Juvanga course design guide and create the /juv-course skill",
       "role": "Education/editorial",
       "priority": "P0",
-      "status": "todo",
-      "updated_at": "2026-12-13",
-      "owner": null,
-      "branch": null,
+      "status": "done",
+      "updated_at": "2026-12-14",
+      "owner": "Claude",
+      "branch": "docs/JUV-132-course-design-guide",
       "blocker": null,
       "depends_on": [
         "JUV-127"
@@ -1934,7 +1934,14 @@
         "docs/product/OFFERS.md",
         "docs/reviews/COPY-AUDIT.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/delivery/VALIDATION-JUV-132.md",
+        "docs/product/COURSE-DESIGN.md",
+        ".claude/skills/juv-course/SKILL.md",
+        "docs/product/N1-COURSE.md",
+        "docs/sessions/2026-12-14-course-design-guide.md",
+        "docs/product/DECISIONS.md#dec-31-course-prerequisites-learners-own-tasks-and-the-course-design-guide--2026-12-14"
+      ],
       "estimate_days": [
         1,
         2

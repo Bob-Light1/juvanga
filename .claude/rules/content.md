@@ -7,7 +7,7 @@ paths:
 
 # Course content work
 
-Read as needed: `docs/architecture/PUBLIC-CONTENT.md`, ADR-006, `docs/product/FREE-COURSE.md`.
+Read as needed: `docs/product/COURSE-DESIGN.md` (the course design method; `/juv-course` runs its workflow), `docs/architecture/PUBLIC-CONTENT.md`, ADR-006.
 
 - Published course versions and rubrics are immutable. Publish a new version instead.
 - Editorial approval is not publication. Never add a course to the public inventory or set a publication timestamp without an explicit owner decision.

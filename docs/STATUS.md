@@ -1,6 +1,6 @@
 # Current status — Juvanga
 
-Updated on 2026-12-14. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course v1 published (DEC-18), v2 published beside it (DEC-22); frontend plan JUV-118–122, JUV-130 (audit fixes) and JUV-131 (app icons) done; JUV-123–128 (owner corrections, appearance, copy audit, interface copy, course v2, home fix) done; JUV-113 in progress (testers recruited), JUV-114 blocked. M1 local database foundation (JUV-201) done.**
+Updated on 2026-12-14. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course v1 published (DEC-18), v2 published beside it (DEC-22); frontend plan JUV-118–122, JUV-130 (audit fixes) and JUV-131 (app icons) done; JUV-123–128 (owner corrections, appearance, copy audit, interface copy, course v2, home fix) done; JUV-113 in progress (testers recruited), JUV-132 done, JUV-114 blocked. M1 local database foundation (JUV-201) done.**
 
 ## Stable decisions
 
@@ -38,6 +38,6 @@ No business backend, hosted database, real accounts, SMTP, synchronization or En
 
 Commands: `npm run context`, `npm run next`, `npm run verify`, `node scripts/preview-draft.mjs content/drafts/premiers-pas-ia 4180 v2.json` (phone preview), `npm run db:start`, `npm run test:db`, `npm run db:stop`, `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`, `PLAYWRIGHT_CHANNEL=chrome npm run test:reader`. Run browser suites sequentially.
 
-**Next:** the owner runs the JUV-113 sessions (critical path); JUV-132 (P0, ready): course design guide and `/juv-course` skill. JUV-409 (P1) plans notifications ([DEC-29](product/DECISIONS.md#dec-29-notifications-limited-to-new-courses-and-course-promotions--2026-12-13)). JUV-202 depends on JUV-114.
+**Next:** the owner runs the JUV-113 sessions (critical path); improve the [N1 plan](product/N1-COURSE.md) with the owner, using the [course design guide](product/COURSE-DESIGN.md) ([JUV-132](delivery/VALIDATION-JUV-132.md)). JUV-409 (P1) plans notifications ([DEC-29](product/DECISIONS.md#dec-29-notifications-limited-to-new-courses-and-course-promotions--2026-12-13)). JUV-202 depends on JUV-114.
 
-Latest handoff: [acceptance session tasks](sessions/2026-12-14-acceptance-session-tasks.md). Prior: [testers and owner approvals](sessions/2026-12-14-testers-and-owner-approvals.md).
+Latest handoff: [course design guide](sessions/2026-12-14-course-design-guide.md). Prior: [acceptance session tasks](sessions/2026-12-14-acceptance-session-tasks.md).

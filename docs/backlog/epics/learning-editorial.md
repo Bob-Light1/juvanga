@@ -113,7 +113,7 @@ Evidence: docs/delivery/VALIDATION-JUV-127.md ; docs/reviews/premiers-pas-ia-v2.
 
 ## JUV-132 — Write the Juvanga course design guide and create the /juv-course skill
 
-Milestone **M0** · Education/editorial · 1–2 person-days · status **todo**
+Milestone **M0** · Education/editorial · 1–2 person-days · status **done**
 
 Dependencies: JUV-127.
 
@@ -141,9 +141,9 @@ Requirements: COUR-04, LEARN-01.
 
 References: [docs/architecture/PUBLIC-CONTENT.md](../../../docs/architecture/PUBLIC-CONTENT.md) ; [docs/product/FREE-COURSE.md](../../../docs/product/FREE-COURSE.md) ; [docs/architecture/decisions/016-living-lessons.md](../../../docs/architecture/decisions/016-living-lessons.md) ; [docs/product/OFFERS.md](../../../docs/product/OFFERS.md) ; [docs/reviews/COPY-AUDIT.md](../../../docs/reviews/COPY-AUDIT.md).
 
-Owner: unassigned ; branch: —.
+Owner: Claude ; branch: docs/JUV-132-course-design-guide.
 
-Evidence: none — task not delivered.
+Evidence: docs/delivery/VALIDATION-JUV-132.md ; docs/product/COURSE-DESIGN.md ; .claude/skills/juv-course/SKILL.md ; docs/product/N1-COURSE.md ; docs/sessions/2026-12-14-course-design-guide.md ; docs/product/DECISIONS.md#dec-31-course-prerequisites-learners-own-tasks-and-the-course-design-guide--2026-12-14.
 
 ---
 

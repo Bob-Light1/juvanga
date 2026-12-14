@@ -1,7 +1,7 @@
 {
   "$schema": "./backlog.schema.json",
   "schema_version": 1,
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-14",
   "estimate_unit": "indicative person-days, excluding waiting time and provider costs",
   "milestones": [
     "F0",
@@ -981,10 +981,10 @@
         3
       ],
       "priority": "P0",
-      "status": "blocked",
+      "status": "in_progress",
       "owner": "Claude",
-      "branch": "docs/JUV-113-acceptance-artifact",
-      "updated_at": "2026-12-04",
+      "branch": "docs/JUV-113-testers-and-owner-approvals",
+      "updated_at": "2026-12-14",
       "depends_on": [
         "JUV-106",
         "JUV-109",
@@ -1019,9 +1019,10 @@
         "docs/sessions/2026-11-07-acceptance-preparation.md",
         "docs/sessions/2026-11-26-course-publication.md",
         "docs/operations/M0-RELEASE.md#acceptance-candidate-deployment-evidence--2026-11-27",
-        "docs/sessions/2026-11-27-acceptance-artifact.md"
+        "docs/sessions/2026-11-27-acceptance-artifact.md",
+        "docs/product/DECISIONS.md#dec-30-m0-acceptance-testers-facilitator-and-participant-records--2026-12-14"
       ],
-      "blocker": "DEC-15 (2026-11-27): acceptance uses the N0 course, live since 2026-12-04 (main 22d97b5, DEC-18). The 5e80fcc candidate evidence is history. Five consenting real testers, a facilitator and participant-record retention are still needed; no observations exist."
+      "blocker": null
     },
     {
       "id": "JUV-114",
@@ -1427,8 +1428,8 @@
       "title": "Animate the learner with Motion (Rive dropped, DEC-26)",
       "role": "Frontend/design",
       "priority": "P1",
-      "status": "in_review",
-      "updated_at": "2026-12-13",
+      "status": "done",
+      "updated_at": "2026-12-14",
       "owner": "Claude",
       "branch": "feat/JUV-122-living-learner",
       "depends_on": [
@@ -1803,8 +1804,8 @@
       "title": "Fix the sharing, reminder, install and attestation gaps found in the JUV-121 audit",
       "role": "Frontend/design",
       "priority": "P1",
-      "status": "in_review",
-      "updated_at": "2026-12-13",
+      "status": "done",
+      "updated_at": "2026-12-14",
       "owner": "Claude",
       "branch": "feat/JUV-130-sharing-fixes",
       "blocker": null,
@@ -1852,8 +1853,8 @@
       "title": "Give the app rounded and maskable icons for phones and computers",
       "role": "Frontend/design",
       "priority": "P1",
-      "status": "in_review",
-      "updated_at": "2026-12-13",
+      "status": "done",
+      "updated_at": "2026-12-14",
       "owner": "Claude",
       "branch": "feat/JUV-131-app-icons",
       "blocker": null,

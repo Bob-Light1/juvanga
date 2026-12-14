@@ -1,6 +1,6 @@
 # JUV-130 — Fixes from the JUV-121 audit
 
-Owner: Claude · Branch: `feat/JUV-130-sharing-fixes`, stacked on `feat/JUV-122-living-learner` and the other unpushed branches below it · Date: 2026-12-13 · Status: `in_review`.
+Owner: Claude · Branch: `feat/JUV-130-sharing-fixes`, stacked on `feat/JUV-122-living-learner` and the other unpushed branches below it · Date: 2026-12-13 · Status: `done` with owner approval (2026-12-14).
 
 ## Owner decisions
 
@@ -26,7 +26,7 @@ Owner: Claude · Branch: `feat/JUV-130-sharing-fixes`, stacked on `feat/JUV-122-
 - [x] **Nothing leaves the device unless the learner chooses it:** the Google link is a plain link opened in a new tab; the privacy page names what Google receives. Unit tests check that the link carries only `action`, `text`, `dates` and `details`.
 - [x] **A long name stays inside the image:** a browser test measures every drawn line of a 59-character name without spaces.
 - [x] **No layout shift when the reminder opens; keyboard, dark scheme and 360 px width:** the two choices take the button's own width, under it. A local capture script opened and closed the reminder with Enter at 360 px (light and dark) and 1280 px, with no horizontal overflow.
-- [ ] **Owner review:** pending.
+- [x] **Owner review:** approved by the owner on 2026-12-14 (below).
 
 ## Evidence
 
@@ -39,6 +39,10 @@ All on 2026-12-13 with Node 24.
   - The first attempt never started: its test server did not answer within 60 s. The machine's load average was about 13 on 4 cores, mostly from a system file-integrity scan (`aide`).
   - The second attempt stopped when the session ended, after 15 tests had passed. The third attempt ran in full.
 - Captures of the reminder, the long-name image and the failed share: a scratchpad script on a local preview, outside the repository.
+
+## Owner approval — 2026-12-14
+
+The owner wrote: "JUV-122, 130 et 131 ont ete relu et valides par moi seul." This is owner-reported review by the owner alone; no other person reviewed the ticket. The devices and browsers used for the review were not reported.
 
 ## Not verified
 

@@ -293,3 +293,14 @@ The owner asked: "Peux-tu mettre en place un ticket pour la fonctionnalite de no
 - **Placement, proposed by Claude and not yet confirmed by the owner:** P1, after the push channel (JUV-406), course publication (JUV-211), versioned offers (JUV-302) and the account inbox (JUV-217). The public site has no server to keep subscriptions or send messages, and a promotion needs a priced offer.
 - **Unchanged:** M0 sends no notification. Promotions follow the honest-persuasion rules of [DEC-16](#dec-16-n0-review-feedback-and-honest-persuasion--2026-12-03): real price, conditions and end date, no countdown or invented scarcity.
 - **Open:** which devices can receive web push, to check before building; legal review of commercial messages before the first send.
+
+## DEC-30 M0 acceptance: testers, facilitator and participant records — 2026-12-14
+
+The owner wrote: "Les cinq testeurs sont deja recrutes." Claude then asked four questions, and the owner chose the answers below.
+
+- **Testers:** five testers are recruited. This is the owner's statement, not observed by Claude. Their identities stay outside the repository.
+- **Facilitator and reviewer:** the owner runs the sessions and reviews the observations. No independent reviewer is appointed.
+- **Consent:** collected at the start of each session, as the [protocol](../reviews/M0-ACCEPTANCE.md) describes. No consent was collected before the sessions.
+- **Participant records:** names, contact details and consent evidence are kept outside the repository and deleted once the anonymous acceptance report is written.
+- **Planned coverage:** at least one real phone, and a keyboard-only journey on a computer. Told that no Safari or Firefox session was planned, the owner added: "Je vais trouver un testeur pour safari et firefox." Later the same day: "J'ai trouve un testeur pour ordinateur." Which operating system and browsers that tester uses is not yet stated; Safari needs a Mac on a computer. Screen readers are not planned; the report must list them as not covered.
+- **Unchanged:** JUV-113 is done only after five observed sessions, a start-to-finish course journey and no unresolved serious or critical accessibility defect.

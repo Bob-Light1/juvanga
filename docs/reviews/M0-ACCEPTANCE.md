@@ -1,15 +1,15 @@
 # M0 acceptance report and observation protocol
 
 Date: 2026-11-07. Preparation owner: Codex. Branch: `feat/JUV-113-acceptance-preparation`.
-Status: **blocked; real-tester acceptance not executed**. No participants have been observed and no completion rate is available. The project owner confirmed that testers could be recruited but no observations exist. An automated scenario is not a human participant.
+Status (updated 2026-12-14): **in progress; no session run yet**. The owner reports five recruited testers and runs the sessions ([DEC-30](../product/DECISIONS.md#dec-30-m0-acceptance-testers-facilitator-and-participant-records--2026-12-14)). No participant has been observed and no completion rate is available. An automated scenario is not a human participant.
 
 ## Entry gates
 
 JUV-111 must be done, including an actual support URL, authorized reception test and accurate retention notice. JUV-112 is done; its [technical results and limits](../delivery/VALIDATION-JUV-112.md) are supporting evidence only. Do not activate JUV-113 before all backlog dependencies are done.
 
-Course gate satisfied on 2026-11-26: `meeting-notes-action-plan` version 1, published `2026-11-26T07:50:59Z` by [owner decision](../product/DECISIONS.md#dec-07-publication-decision--2026-11-26), identical to the approved text. Recorded on 2026-11-27: the course is live on `https://juvanga.pages.dev` from `main` at `5e80fcc`, PWA cache `juvanga-public-2f9ae5e6c3ec725358ff` ([deployment evidence](../operations/M0-RELEASE.md#acceptance-candidate-deployment-evidence--2026-11-27)). JUV-115 visuals are included. If `main` changes before a session, record the new commit and cache first.
+Course gate satisfied on 2026-11-26: `meeting-notes-action-plan` version 1, published `2026-11-26T07:50:59Z` by [owner decision](../product/DECISIONS.md#dec-07-publication-decision--2026-11-26), identical to the approved text. Recorded on 2026-11-27: the course is live on `https://juvanga.pages.dev` from `main` at `5e80fcc`, PWA cache `juvanga-public-2f9ae5e6c3ec725358ff` ([deployment evidence](../operations/M0-RELEASE.md#acceptance-candidate-deployment-evidence--2026-11-27)). JUV-115 visuals are included. If `main` changes before a session, record the new commit and cache first. Superseded by DEC-15 and DEC-18: acceptance uses the N0 course `premiers-pas-ia`, live since 2026-12-04, now in version 2 (DEC-22). The session tasks below were written for the withdrawn three-lesson course and must be adapted to N0 before the first session.
 
-Appoint a facilitator/reviewer, obtain five consenting real participants, and provide a working browser/device for each planned session. Recruitment, invitations and account creation have not been performed. Keep participant names/contact details and any consent evidence under the facilitator's controlled records, not in the repository. Explain the purpose, voluntary participation, ability to stop, use of redacted observations and the chosen retention/deletion date before starting. Recording audio/video/screenshots requires separate explicit agreement; it is not necessary for this protocol. Choose and record actual retention terms rather than claiming an unapproved policy.
+Appoint a facilitator/reviewer, obtain five consenting real participants, and provide a working browser/device for each planned session. Update 2026-12-14 ([DEC-30](../product/DECISIONS.md#dec-30-m0-acceptance-testers-facilitator-and-participant-records--2026-12-14)): the owner reports five recruited testers, facilitates and reviews; consent is collected at the start of each session; participant records are deleted once the anonymous report is written. No account is needed. Keep participant names/contact details and any consent evidence under the facilitator's controlled records, not in the repository. Explain the purpose, voluntary participation, ability to stop, use of redacted observations and the chosen retention/deletion date before starting. Recording audio/video/screenshots requires separate explicit agreement; it is not necessary for this protocol. Choose and record actual retention terms rather than claiming an unapproved policy.
 
 ## Session tasks (planned, not observed)
 
@@ -42,14 +42,14 @@ Distribute coverage across the five sessions and any facilitator checks. Five pa
 
 | Report field | Current result |
 | --- | --- |
-| Acceptance artifact / course version / URL | Candidate `5e80fcc` / `meeting-notes-action-plan` v1 / `https://juvanga.pages.dev` (technical, noindex); not yet accepted |
-| Facilitator / independent reviewer | Not appointed |
-| Five participant sessions / consent | Not performed or recorded |
-| Real-device / screen-reader observations | Not performed |
+| Acceptance artifact / course version / URL | N0 `premiers-pas-ia` v2 / `https://juvanga.pages.dev` (technical, noindex); commit and cache to record on the day of the first session; not yet accepted |
+| Facilitator / independent reviewer | Owner (DEC-30) / none appointed |
+| Five participant sessions / consent | Five testers recruited (owner statement); no session performed; consent collected at the start of each session |
+| Real-device / screen-reader observations | Planned: one real phone, a keyboard-only computer journey, and Safari and Firefox: the owner reports a computer tester found, operating system and browsers not yet stated. Screen readers not planned. Nothing performed |
 | Course start-to-finish completion | Not observed with real testers |
 | New human-reported defects and fixes | No sessions to assess; no inferred absence of defects |
 | Automated supporting checks | See JUV-112 evidence; synthetic course is test-only |
-| Acceptance decision | Blocked; no sign-off |
+| Acceptance decision | Not reached; no session run |
 
 ## Exit and handoff
 

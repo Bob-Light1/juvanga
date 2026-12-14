@@ -1,6 +1,6 @@
 # JUV-122 — Living learner with Motion
 
-Owner: Claude · Branch: `feat/JUV-122-living-learner`, which stacks on `feat/JUV-122-rive-preparation` and the unpushed `docs/JUV-121-deployment-evidence` · Date: 2026-12-13 · Status: `in_review`, awaiting the owner's review of the motion.
+Owner: Claude · Branch: `feat/JUV-122-living-learner`, which stacks on `feat/JUV-122-rive-preparation` and the unpushed `docs/JUV-121-deployment-evidence` · Date: 2026-12-13 · Status: `done` with owner approval (2026-12-14).
 
 ## Owner decisions
 
@@ -26,7 +26,7 @@ Owner: Claude · Branch: `feat/JUV-122-living-learner`, which stacks on `feat/JU
 - [x] **Greeting and cheer; nothing repeats by itself:** browser test, the home check waits 2.5 s after the greeting. Frame captures at 360 px (light) and 1280 px (dark).
 - [x] **At rest with reduced motion, without JavaScript and in prerendered pages; the logo never moves:** browser tests. The animated parts belong to the learner, not to the logo.
 - [x] **No CSP change and no violation:** the new tests run under the production CSP header and record no violation. No inline `style` attribute appears in prerendered SVG.
-- [ ] **Owner review of the motion:** pending.
+- [x] **Owner review of the motion:** approved by the owner on 2026-12-14 (below).
 
 ## Evidence
 
@@ -80,7 +80,11 @@ The owner asked for an audit of the animated learner, with improvements where ne
 - **Fix:** below 360 px the recap card keeps 16 px side padding instead of 24 px, which leaves 246 px. The learner-motion tests then passed in both browsers.
 - **Checks on the fix:** the full `test:e2e` passed 82 tests in Chromium 158 without `PLAYWRIGHT_CHANNEL`, as CI runs it. `npm run verify` passed (144 unit tests), `test:reader` passed 33 with Chrome, then `npm run build` restored the public build.
 
+## Owner approval — 2026-12-14
+
+The owner wrote: "JUV-122, 130 et 131 ont ete relu et valides par moi seul." This is owner-reported review by the owner alone; no other person reviewed the ticket. The devices and browsers used for the review were not reported.
+
 ## Not verified
 
 - Real phones, Safari/iOS, Firefox, screen readers, throttled CPU. System Firefox is a snap package: in headless mode it timed out without producing a capture, so finding 6 was not reproduced there.
-- Whether hover replays feel intrusive on desktop: owner review.
+- Whether hover replays feel intrusive on desktop: the owner approved the motion, but did not say whether they checked hover on a desktop.

@@ -314,3 +314,13 @@ The owner answered the questions of the N1 trial outline written for JUV-132: "L
 - **Learners' own tasks.** In paid levels, follow-up work may use a learner's own work tasks. The question asked about tasks with nothing sensitive; the guide's rule stands that nothing personal or confidential is pasted into a public assistant.
 - **N1 content** is to be improved with the owner, starting from Claude's proposals. The [N1 module structure](N1-COURSE.md) stays a proposal until then.
 - **AGENTS.md** now points to the [course design guide](COURSE-DESIGN.md), so that Codex follows the same method.
+
+## DEC-32 N1 principles, programme additions, attestation and Microsoft 365 — 2026-12-14
+
+The owner answered Claude's N1 proposals (JUV-330): "Les pre-requis doivent etre rappeles a chaque debut de Niveau... Pas a la fin du niveau precedent." "Tous ces principes doivent etre adoptes." "Conserver le programme propose, mais ajouter : Emails, Creation et analyse de contrats, Organisation analyse et utilisation d'un ordinateur avec l'aide de 'IA, creation et traitement de documents (words, pdf, excel), Powerpoint, recherche d'information, creer et preparer une presentation ou interview, creation d'un projet de travail, maitriser la gestion du contexte et la securistion des informations, creation de visuels (Si mes ajouts ne te posent aucun probleme)." "Une attestation doit etre remise, et comme tu l'as dit, jamais presentee comme un diplome." "Certains clients utiliseront forcement Microsoft 365."
+
+- **Prerequisites** are recalled at the start of each level, never at the end of the previous one. This refines [DEC-31](#dec-31-course-prerequisites-learners-own-tasks-and-the-course-design-guide--2026-12-14).
+- **Seven principles adopted** for N1: start from each learner's real tasks; one deliverable per session; confidentiality and verification in every session; more room for document analysis and figures; an honest, self-measured gain; French-English work checked by a competent reader; sector scenarios and a draft usage charter for sessions reserved to one organization.
+- **Programme.** The eight proposed sessions are kept, with the owner's additions above. Where each addition goes, and the safeguards for contracts, computer help and visuals, are Claude's proposals in the [N1 plan](N1-COURSE.md), awaiting the owner's review.
+- **Attestation.** N1 ends with an attestation, never presented as a diploma or an official certification. This settles the [offer's open point](OFFERS.md#open-points). Its conditions are a proposal in the N1 plan.
+- **Microsoft 365.** Some clients will use it, so N1 covers Copilot where the organization has it, after a vendor check.

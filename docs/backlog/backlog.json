@@ -3788,10 +3788,11 @@
       "status": "todo",
       "owner": null,
       "branch": null,
-      "updated_at": "2026-11-06",
+      "updated_at": "2026-12-14",
       "depends_on": [
         "JUV-213",
-        "JUV-301"
+        "JUV-301",
+        "JUV-330"
       ],
       "steps": [
         "Define depth/prerequisites/competencies",
@@ -4118,6 +4119,54 @@
       ],
       "evidence": [],
       "blocker": null
+    },
+    {
+      "id": "JUV-330",
+      "milestone": "M2",
+      "epic": "learning-editorial",
+      "title": "Co-design the N1 course plan with the owner",
+      "role": "Education",
+      "priority": "P0",
+      "status": "in_progress",
+      "updated_at": "2026-12-14",
+      "owner": "Claude",
+      "branch": "docs/JUV-330-n1-course-plan",
+      "blocker": null,
+      "depends_on": [
+        "JUV-132"
+      ],
+      "steps": [
+        "Owner request, 2026-12-14: improve the N1 content together, from Claude's best proposals (DEC-31, DEC-32)",
+        "Rewrite docs/product/N1-COURSE.md with the adopted principles, the eight-session programme with the owner's additions, the follow-up workshops and the attestation",
+        "Detail each session with the owner: objectives, timed plan, demos, practice, criteria, trainer notes and handout",
+        "Run the vendor checks: Microsoft 365 Copilot, file handling on free plans, web search and image generation"
+      ],
+      "acceptance": [
+        "The plan follows docs/product/COURSE-DESIGN.md and records each owner choice",
+        "Every session and workshop has observable objectives, a deliverable and criteria",
+        "Vendor facts are dated in docs/SOURCES.md or left out",
+        "The owner approves the complete plan"
+      ],
+      "verification": [
+        "npm run verify; owner review of the complete plan"
+      ],
+      "requirements": [
+        "LEARN-01",
+        "COUR-04"
+      ],
+      "references": [
+        "docs/product/COURSE-DESIGN.md",
+        "docs/product/OFFERS.md"
+      ],
+      "evidence": [
+        "docs/product/N1-COURSE.md",
+        "docs/product/DECISIONS.md#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14",
+        "docs/sessions/2026-12-14-n1-course-plan.md"
+      ],
+      "estimate_days": [
+        3,
+        6
+      ]
     },
     {
       "id": "JUV-401",

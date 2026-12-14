@@ -77,4 +77,4 @@ This is a planning hypothesis, not a measurement.
 - Leaders flat fee; community licence for organizations; whether the community is included during each paid course's follow-up period.
 - Whether N2 includes an offered subscription. Building custom assistants may require a paid plan.
 - Whether each module's outline is public. It is recommended because public buyers need a detailed programme before ordering.
-- A completion attestation after a human-reviewed final project. If adopted, it must never be presented as an official diploma or certification.
+- ~~A completion attestation after a human-reviewed final project. If adopted, it must never be presented as an official diploma or certification.~~ Decided on 2026-12-14 ([DEC-32](DECISIONS.md#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14)): N1 ends with an attestation, never presented as a diploma or an official certification. Conditions: [N1 plan](N1-COURSE.md).

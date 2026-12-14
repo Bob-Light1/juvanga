@@ -1,0 +1,23 @@
+# Handoff — 2026-12-14 — Claude
+
+- Ticket(s), branch and commit if any: JUV-330 (`in_progress`, new); branch `docs/JUV-330-n1-course-plan`, based on `main` at `bbabf89`.
+- Session objective: turn the owner's answers on Claude's N1 proposals into the N1 plan.
+- Completed / evidence:
+  - [DEC-32](../product/DECISIONS.md#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14) records the owner's decisions:
+    - prerequisites are recalled at the start of each level;
+    - seven principles are adopted;
+    - the owner added topics to the programme;
+    - N1 ends with an attestation;
+    - some clients use Microsoft 365.
+  - The [N1 plan](../product/N1-COURSE.md) is rewritten:
+    - eight in-person sessions carry most additions, and three follow-up workshops carry the rest;
+    - safeguards for files, contracts, figures, research, computer help, visuals and interviews;
+    - the attestation conditions;
+    - module 1 updated for e-mails and context management.
+  - The guide's §2 and §7 and the offer's open point now match DEC-32. JUV-330 is created; JUV-322 depends on it.
+- Commands actually run and results: `npm run backlog:generate` (107 tickets); `npm run check:docs` passed; `npm run verify` on Node 24.22.3 passed (144 unit tests, public build unchanged). Browser suites not run: no app code changed.
+- Not verified: no vendor fact was researched (Copilot, files, search, images, memory); the topic placement, safeguards and attestation conditions await the owner.
+- New decisions (ADR/DEC links): DEC-32.
+- Blockers / owner / next action: the owner reviews the placement of the additions, the safeguards and the attestation conditions; then sessions 3 to 8 are detailed one module at a time.
+- Files in progress and conflict risks: none beyond this branch.
+- Next task and first command: `npm run --silent task -- JUV-330`, then detail module 2 in `docs/product/N1-COURSE.md`.

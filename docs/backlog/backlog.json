@@ -983,7 +983,7 @@
       "priority": "P0",
       "status": "in_progress",
       "owner": "Claude",
-      "branch": "docs/JUV-113-testers-and-owner-approvals",
+      "branch": "docs/JUV-113-n0-session-tasks",
       "updated_at": "2026-12-14",
       "depends_on": [
         "JUV-106",
@@ -1020,7 +1020,8 @@
         "docs/sessions/2026-11-26-course-publication.md",
         "docs/operations/M0-RELEASE.md#acceptance-candidate-deployment-evidence--2026-11-27",
         "docs/sessions/2026-11-27-acceptance-artifact.md",
-        "docs/product/DECISIONS.md#dec-30-m0-acceptance-testers-facilitator-and-participant-records--2026-12-14"
+        "docs/product/DECISIONS.md#dec-30-m0-acceptance-testers-facilitator-and-participant-records--2026-12-14",
+        "docs/sessions/2026-12-14-acceptance-session-tasks.md"
       ],
       "blocker": null
     },

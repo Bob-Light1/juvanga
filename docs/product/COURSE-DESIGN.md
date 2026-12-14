@@ -21,7 +21,7 @@ These rules apply to every course, every format and every level.
 Write a plan before any lesson. The plan lives in `docs/product/<CODE>-COURSE.md`; [N0-COURSE.md](N0-COURSE.md) is the model. The owner approves the plan before drafting starts.
 
 - **Audience.** Name who the learner is and what they already know. The launch audience is executives, administrators and employees of public, private and parapublic organizations in Cameroon ([OFFERS.md](OFFERS.md)).
-- **Entry assumptions.** No course is mandatory ([DEC-31](DECISIONS.md#dec-31-course-prerequisites-learners-own-tasks-and-the-course-design-guide--2026-12-14)). State which skills the level builds on, recommend the earlier level, and remind learners that level N+1 builds on the skills of level N. A later level opens with a short recap check, and a one-page summary helps those who skipped the earlier level.
+- **Entry assumptions.** No course is mandatory ([DEC-31](DECISIONS.md#dec-31-course-prerequisites-learners-own-tasks-and-the-course-design-guide--2026-12-14)). State which skills the level builds on, recommend the earlier level, and remind learners that level N+1 builds on the skills of level N. The reminder comes at the start of each level, never at the end of the previous one ([DEC-32](DECISIONS.md#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14)). A later level opens with a short recap check, and a one-page summary helps those who skipped the earlier level.
 - **Outcome.** One useful work product the learner leaves with, such as "a short office text produced with the assistant and then verified". Then a short list of observable abilities: verbs a trainer could watch, not "understand" or "know about".
 - **Prerequisites, honestly.** If a vendor account is needed, say so. Write « sans compte Juvanga », never « sans compte » (copy audit T3).
 - **Time.** An estimate is a planning hypothesis until acceptance measures it.
@@ -79,7 +79,7 @@ N0 lesson 4, « Vérifier et améliorer la réponse », is the reference lesson:
 
 - **Self-paced levels** use self-assessment only. Exercise text is never stored. The criteria are a reading aid, not a grade.
 - **Paid levels** add trainer feedback against the same criteria, and later the platform's human review (JUV-215). Feedback names what to revise; it is not a score.
-- **A final project** may lead to an attestation only if the owner adopts one ([open point](OFFERS.md#open-points)). It states what was reviewed and never claims a diploma or official certification.
+- **Paid levels end with an attestation** after a final project reviewed by the trainer ([DEC-32](DECISIONS.md#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14)). It states what was done and reviewed, and never claims a diploma or an official certification.
 
 ## 8. Formats: what is shared and what changes
 

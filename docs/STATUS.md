@@ -38,6 +38,6 @@ No business backend, hosted database, real accounts, SMTP, synchronization or En
 
 Commands: `npm run context`, `npm run next`, `npm run verify`, `node scripts/preview-draft.mjs content/drafts/premiers-pas-ia 4180 v2.json` (phone preview), `npm run db:start`, `npm run test:db`, `npm run db:stop`, `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`, `PLAYWRIGHT_CHANNEL=chrome npm run test:reader`. Run browser suites sequentially.
 
-**Next:** the owner runs the JUV-113 sessions (critical path); improve the [N1 plan](product/N1-COURSE.md) with the owner, using the [course design guide](product/COURSE-DESIGN.md) ([JUV-132](delivery/VALIDATION-JUV-132.md)). JUV-409 (P1) plans notifications ([DEC-29](product/DECISIONS.md#dec-29-notifications-limited-to-new-courses-and-course-promotions--2026-12-13)). JUV-202 depends on JUV-114.
+**Next:** the owner runs the JUV-113 sessions (critical path); JUV-330: improve the [N1 plan](product/N1-COURSE.md) with the owner ([DEC-32](product/DECISIONS.md#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14)), per the [course design guide](product/COURSE-DESIGN.md). JUV-409 (P1) plans notifications ([DEC-29](product/DECISIONS.md#dec-29-notifications-limited-to-new-courses-and-course-promotions--2026-12-13)). JUV-202 depends on JUV-114.
 
-Latest handoff: [course design guide](sessions/2026-12-14-course-design-guide.md). Prior: [acceptance session tasks](sessions/2026-12-14-acceptance-session-tasks.md).
+Latest handoff: [N1 plan](sessions/2026-12-14-n1-course-plan.md). Prior: [course design guide](sessions/2026-12-14-course-design-guide.md).

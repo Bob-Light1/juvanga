@@ -2,7 +2,7 @@
 
 Generated from `backlog.json`. Edit the source, then run `npm run backlog:generate`. Do not edit this view.
 
-106 tasks. Estimates are indicative person-days, excluding waiting, validation and provider costs. An estimate is not a delivery date.
+107 tasks. Estimates are indicative person-days, excluding waiting, validation and provider costs. An estimate is not a delivery date.
 
 Usage: `npm run next` for ready tasks; `npm run task -- JUV-101` for a ticket. Status and owner are in JSON. `done` requires evidence; an unchecked box in this generated view is a reference criterion, not a second tracker.
 
@@ -11,7 +11,7 @@ Usage: `npm run next` for ready tasks; `npm run task -- JUV-101` for a ticket. S
 | F0 | 7 | 6–12.5 |
 | M0 | 32 | 45.5–84 |
 | M1 | 23 | 40–79 |
-| M2 | 29 | 75–146 |
+| M2 | 30 | 78–152 |
 | P1 | 9 | 27–52 |
 | P2 | 6 | 28–55 |
 
@@ -116,7 +116,7 @@ Usage: `npm run next` for ready tasks; `npm run task -- JUV-101` for a ticket. S
 | [JUV-319](epics/organizations.md#juv-319) | M2 | Create organizations, memberships and cohorts | JUV-205, JUV-302 | todo |
 | [JUV-320](epics/organizations.md#juv-320) | M2 | Allocate seats and expiring invitations | JUV-319, JUV-307 | todo |
 | [JUV-321](epics/organizations.md#juv-321) | M2 | Display authorized B2B progress | JUV-320, JUV-215, JUV-301 | todo |
-| [JUV-322](epics/learning-editorial.md#juv-322) | M2 | Produce the first complete paid C1 course | JUV-213, JUV-301 | todo |
+| [JUV-322](epics/learning-editorial.md#juv-322) | M2 | Produce the first complete paid C1 course | JUV-213, JUV-301, JUV-330 | todo |
 | [JUV-323](epics/learning-editorial.md#juv-323) | M2 | Issue a certificate based on competencies | JUV-322, JUV-215, JUV-317 | todo |
 | [JUV-324](epics/pilot-operations.md#juv-324) | M2 | Manage sensitive permissions and separation of duties | JUV-306, JUV-318, JUV-320 | todo |
 | [JUV-325](epics/pilot-operations.md#juv-325) | M2 | Finalize operations, retention and applicable compliance | JUV-318, JUV-321, JUV-218, JUV-301 | todo |
@@ -124,6 +124,7 @@ Usage: `npm run next` for ready tasks; `npm run task -- JUV-101` for a ticket. S
 | [JUV-327](epics/pilot-operations.md#juv-327) | M2 | Test privacy, accessibility and private cache | JUV-321, JUV-323, JUV-324, JUV-325 | todo |
 | [JUV-328](epics/pilot-operations.md#juv-328) | M2 | Test pilot restoration, load and budget | JUV-326, JUV-327, JUV-219 | todo |
 | [JUV-329](epics/pilot-operations.md#juv-329) | M2 | Launch and observe the commercial pilot | JUV-328, JUV-325, JUV-322 | todo |
+| [JUV-330](epics/learning-editorial.md#juv-330) | M2 | Co-design the N1 course plan with the owner | JUV-132 | in_progress |
 | [JUV-401](epics/extensions.md#juv-401) | P1 | Define forum moderation and scopes | JUV-329 | todo |
 | [JUV-402](epics/extensions.md#juv-402) | P1 | Build isolated forums and authorized search | JUV-401 | todo |
 | [JUV-403](epics/extensions.md#juv-403) | P1 | Import safe, structured AI drafts | JUV-329, JUV-211, JUV-212 | todo |

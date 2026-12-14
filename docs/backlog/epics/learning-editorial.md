@@ -451,7 +451,7 @@ Evidence: none — task not delivered.
 
 Milestone **M2** · Education · 15–30 person-days · status **todo**
 
-Dependencies: JUV-213, JUV-301.
+Dependencies: JUV-213, JUV-301, JUV-330.
 
 ### Work
 
@@ -508,3 +508,39 @@ References: [docs/architecture/DATA-MODEL.md](../../../docs/architecture/DATA-MO
 Owner: unassigned ; branch: —.
 
 Evidence: none — task not delivered.
+
+---
+
+<a id="juv-330"></a>
+
+## JUV-330 — Co-design the N1 course plan with the owner
+
+Milestone **M2** · Education · 3–6 person-days · status **in_progress**
+
+Dependencies: JUV-132.
+
+### Work
+
+- Owner request, 2026-12-14: improve the N1 content together, from Claude's best proposals (DEC-31, DEC-32)
+- Rewrite docs/product/N1-COURSE.md with the adopted principles, the eight-session programme with the owner's additions, the follow-up workshops and the attestation
+- Detail each session with the owner: objectives, timed plan, demos, practice, criteria, trainer notes and handout
+- Run the vendor checks: Microsoft 365 Copilot, file handling on free plans, web search and image generation
+
+### Acceptance criteria
+
+- [ ] The plan follows docs/product/COURSE-DESIGN.md and records each owner choice
+- [ ] Every session and workshop has observable objectives, a deliverable and criteria
+- [ ] Vendor facts are dated in docs/SOURCES.md or left out
+- [ ] The owner approves the complete plan
+
+### Verification
+
+- npm run verify; owner review of the complete plan
+
+Requirements: LEARN-01, COUR-04.
+
+References: [docs/product/COURSE-DESIGN.md](../../../docs/product/COURSE-DESIGN.md) ; [docs/product/OFFERS.md](../../../docs/product/OFFERS.md).
+
+Owner: Claude ; branch: docs/JUV-330-n1-course-plan.
+
+Evidence: docs/product/N1-COURSE.md ; docs/product/DECISIONS.md#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14 ; docs/sessions/2026-12-14-n1-course-plan.md.

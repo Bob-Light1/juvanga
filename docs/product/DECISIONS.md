@@ -336,3 +336,10 @@ The owner answered Claude's module 2 review questions (JUV-330): "Le module 2 me
 - **Module 3** (*Excel et chiffres*, *Monter un projet de travail*) suits the owner: "Oui, le module 3 me convient" (same day).
 - **Module 4** (*PowerPoint et prise de parole*, *Projet final et charte*) suits the owner, with the rehearsal done aloud after Claude's [voice check](../SOURCES.md#juv-330-n1-voice-facts--2026-12-17): "Oui, le module 4 me convient".
 - **Attestation, project condition:** the final project meets module 4 criteria 1, 4 and 5 after the trainer's review: "Oui la condition me convient". This settles the proposal in [DEC-32](#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14).
+
+## DEC-34 N1 plan approved; workshops in person — 2026-12-17
+
+The owner answered on the follow-up workshops and the complete N1 plan (JUV-330): "Les atteliers se feronts en presentiel." "Les atteliers me conviennent pour le moment." "Je valide le plan."
+
+- **Plan approved.** The [N1 plan](N1-COURSE.md) is the approved outline: principles, programme, four modules, six workshops, attestation and offered subscription. French learner materials are still to write.
+- **Workshops in person.** The six follow-up workshops run in person. Learners who bought N1 online therefore attend them in person, as the offer includes the group sessions.

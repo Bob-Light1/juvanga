@@ -125,7 +125,7 @@ Usage: `npm run next` for ready tasks; `npm run task -- JUV-101` for a ticket. S
 | [JUV-327](epics/pilot-operations.md#juv-327) | M2 | Test privacy, accessibility and private cache | JUV-321, JUV-323, JUV-324, JUV-325 | todo |
 | [JUV-328](epics/pilot-operations.md#juv-328) | M2 | Test pilot restoration, load and budget | JUV-326, JUV-327, JUV-219 | todo |
 | [JUV-329](epics/pilot-operations.md#juv-329) | M2 | Launch and observe the commercial pilot | JUV-328, JUV-325, JUV-322 | todo |
-| [JUV-330](epics/learning-editorial.md#juv-330) | M2 | Co-design the N1 course plan with the owner | JUV-132 | in_progress |
+| [JUV-330](epics/learning-editorial.md#juv-330) | M2 | Co-design the N1 course plan with the owner | JUV-132 | done |
 | [JUV-401](epics/extensions.md#juv-401) | P1 | Define forum moderation and scopes | JUV-329 | todo |
 | [JUV-402](epics/extensions.md#juv-402) | P1 | Build isolated forums and authorized search | JUV-401 | todo |
 | [JUV-403](epics/extensions.md#juv-403) | P1 | Import safe, structured AI drafts | JUV-329, JUV-211, JUV-212 | todo |

@@ -1,6 +1,6 @@
-# N1 in-person course — AI at the office (draft plan)
+# N1 in-person course — AI at the office (approved plan)
 
-Ticket: JUV-330; first written as the JUV-132 trial of `/juv-course`. Date: 2026-12-14. Status: **draft**. The principles, programme topics, attestation and Microsoft 365 coverage are owner decisions ([DEC-31](DECISIONS.md#dec-31-course-prerequisites-learners-own-tasks-and-the-course-design-guide--2026-12-14), [DEC-32](DECISIONS.md#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14)). The owner approved where each topic goes, the safeguards and the attestation conditions on 2026-12-14. Module details and timings are Claude's proposals: module 1 was revised and module 2 written on 2026-12-14, after the vendor checks. The owner accepted module 2 for now on 2026-12-17 ([DEC-33](DECISIONS.md#dec-33-n1-module-2-and-the-offered-subscriptions--2026-12-17)); module 3 was written and accepted the same day, then module 4 was written and accepted, and the follow-up workshops were detailed. Nothing is on sale ([OFFERS.md](OFFERS.md)). This plan follows the [course design guide](COURSE-DESIGN.md); it is not course content and is not published anywhere.
+Ticket: JUV-330; first written as the JUV-132 trial of `/juv-course`. Date: 2026-12-14, approved 2026-12-17. Status: **approved outline** ([DEC-34](DECISIONS.md#dec-34-n1-plan-approved-workshops-in-person--2026-12-17)); French learner materials are still to write. The principles, programme topics, attestation and Microsoft 365 coverage are owner decisions ([DEC-31](DECISIONS.md#dec-31-course-prerequisites-learners-own-tasks-and-the-course-design-guide--2026-12-14), [DEC-32](DECISIONS.md#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14)). The owner approved where each topic goes, the safeguards and the attestation conditions on 2026-12-14. Module details and timings are Claude's proposals: module 1 was revised and module 2 written on 2026-12-14, after the vendor checks. The owner accepted module 2 for now on 2026-12-17 ([DEC-33](DECISIONS.md#dec-33-n1-module-2-and-the-offered-subscriptions--2026-12-17)); module 3 was written and accepted the same day, then module 4 was written and accepted, and the follow-up workshops were detailed. Nothing is on sale ([OFFERS.md](OFFERS.md)). This plan follows the [course design guide](COURSE-DESIGN.md); it is not course content and is not published anywhere.
 
 ## Brief
 
@@ -331,6 +331,78 @@ The attestation's project condition is met when the final project meets criteria
 
 The outline-to-slides request, the rehearsal request (« Joue le rôle de… Pose-moi une question à la fois »), the checklist « avant de présenter », the final project frame and the charter template. French product copy, written once the owner approves this outline.
 
+## Follow-up workshops — detail
+
+**Common frame, 90 minutes.**
+
+| Time | Segment |
+| --- | --- |
+| 0:00–0:10 | Round: what each learner used since the last meeting, and one difficulty |
+| 0:10–0:30 | Live demo, with its prepared fallback |
+| 0:30–1:10 | Practice: alone, or in pairs on one device |
+| 1:10–1:25 | Results shown with the learner's agreement, then self-assessment against the criteria |
+| 1:25–1:30 | Next step and the date of the next workshop |
+
+Learners who bought N1 online join these workshops without having attended the sessions: the round and the demo recall the method they need. Attendance is not an attestation condition. Workshops run in person (DEC-34). A learner's screen is shown to the group only with their agreement and with nothing sensitive on it.
+
+### A1 — *Rechercher une information fiable* (month 1)
+
+- **Objectives.** Get an answer with sources through web search; open each cited source and check that it says what the answer claims; spot an invented or misattributed reference; write a short brief that cites only checked sources.
+- **Demo.** A public administrative question chosen and checked by the trainer beforehand. One cited page does not say what the answer claims: the trainer opens it, shows the gap, and removes the claim.
+- **Practice.** A non-sensitive question from the learner's work, or one from a card. Half a page, each claim with its source.
+- **Deliverable.** A short sourced brief.
+- **Criteria.** « J’ai ouvert chaque source citée. » « Chaque affirmation de ma note se retrouve dans une source que j’ai ouverte. » « J’ai retiré ce que je n’ai pas pu vérifier. »
+- **Tools.** Both free plans have web search ([vendor facts](#vendor-facts-and-their-effects)).
+
+### A2 — *Mon ordinateur avec l’aide de l’IA* (month 1)
+
+- **Objectives.** Design a folder plan with a naming rule; find a feature by describing the need; solve a common problem by following steps one understands; refuse a step one does not understand.
+- **Demo.** « Mon imprimante n’est plus trouvée. » The answer includes a command. The trainer asks what each step does, skips the command, and shows when to call the IT service.
+- **Practice.** A messy list of 40 fictional file names becomes a folder plan and a naming rule. Then three problems from a card: a feature to find, a keyboard shortcut, a setting.
+- **Deliverable.** My folder plan and three solved problems.
+- **Criteria.** « Mon plan de classement a une règle de nommage que j’applique. » « Je comprends chaque étape que j’ai suivie. » « Je n’ai exécuté aucune commande ni installé aucun logiciel sans le comprendre et sans l’accord de mon service informatique. » « Je n’ai jamais donné le contrôle de mon ordinateur à un assistant. »
+
+### A3 — *Créer des visuels* (month 2)
+
+- **Objectives.** Brief an image: subject, style, format and text; check every word in an image and put text in with an editor when the image gets it wrong; make a simple diagram; label an AI-made image.
+- **Demo.** A poster for a fictional open day of the « Office fictif des archives du Littoral ». The generated text is misspelled; the trainer removes it from the brief and adds the text in PowerPoint instead.
+- **Practice.** One visual for a real, non-sensitive need, or the diagram of a procedure. Prompts are written and checked before generating, since free image generation is limited.
+- **Deliverable.** One visual.
+- **Criteria.** « Mon visuel ne montre aucun visage réel ni logo d’une autre organisation. » « J’ai vérifié chaque mot écrit dans l’image. » « S’il sert dans une communication officielle, mon visuel indique qu’il a été fait avec l’IA. »
+- **Tools.** Images with ChatGPT or Copilot; diagrams and charts with Claude, which does not generate images.
+
+### A4 — *Clinique de cas réels* (month 2)
+
+- **Objectives.** Present a blocked real task without sensitive content; improve it with the group; keep the improved template.
+- **Before.** Each learner sends a short description of the case three days before. The trainer checks that nothing is sensitive and picks three or four cases for the demo time.
+- **Demo and practice.** The chosen cases are worked live, each with its owner's agreement; then each learner improves their own case.
+- **Deliverable.** One improved task: its template, a result and the check made.
+- **Criteria.** « Mon cas ne contient aucune donnée sensible et j’ai accepté qu’il soit montré. » « Mon modèle amélioré a été testé et son résultat vérifié. »
+
+### A5 — *Nouveautés des outils* (month 3)
+
+- **Objectives.** Know what changed in the assistants since the course; recheck privacy and memory settings; update one template or setting.
+- **Before.** The trainer reads the vendors' official pages in the week before and dates each change in [SOURCES.md](../SOURCES.md). A change that cannot be checked is not presented.
+- **Demo.** One or two changes that matter for office work, shown live.
+- **Practice.** Each learner rechecks their settings and updates one template.
+- **Deliverable.** An updated template or setting.
+- **Criteria.** « J’ai revérifié mes réglages de confidentialité et de mémoire. » « Mon modèle mis à jour a été testé à nouveau. »
+
+### A6 — *Bilan* (month 3)
+
+| Time | Segment |
+| --- | --- |
+| 0:00–0:10 | Round |
+| 0:10–0:40 | The second time measure: the task timed in session 1, done again in the same conditions, or measured at work the week before and reported |
+| 0:40–1:00 | Gains shared with each learner's agreement, as measured, including small ones |
+| 1:00–1:15 | What to keep; each charter updated |
+| 1:15–1:25 | N2 presented with its content, prerequisites and price, without pressure or a deadline |
+| 1:25–1:30 | Anonymous feedback form |
+
+- **Deliverable.** My measured gain and my next steps.
+- **Criteria.** « J’ai mesuré la même tâche dans les mêmes conditions qu’au début. » « J’annonce mon gain tel que mesuré, même s’il est faible. » « Ma charte est à jour. »
+- **Gains and publicity.** A learner's gain belongs to them. Juvanga may use a gain in its communication only with that learner's written agreement, and never invents or rounds one ([DEC-16](DECISIONS.md#dec-16-n0-review-feedback-and-honest-persuasion--2026-12-03)).
+
 ## Vendor facts and their effects
 
 Checked on 2026-12-14 against official pages ([sources](../SOURCES.md#juv-330-n1-vendor-facts--2026-12-14)). Menu labels still come from dated owner screenshots before a session is written.
@@ -359,6 +431,8 @@ Checked on 2026-12-14 against official pages ([sources](../SOURCES.md#juv-330-n1
 **Third answers, 2026-12-14:** the owner approved the placement of the additions, the safeguards and the attestation conditions ("OUi je valide"), and asked for the vendor checks before module 2.
 
 **Fourth answers, 2026-12-17** ([DEC-33](DECISIONS.md#dec-33-n1-module-2-and-the-offered-subscriptions--2026-12-17)): module 2 suits the owner for now; Word's « Comparer » and the scanned page are kept; the decision note moves to session 5; the learner chooses one offered month of ChatGPT Plus or Claude Pro, at most 20 USD; modules 3 and 4 suit the owner, the rehearsal is done aloud, and the attestation's project condition is approved.
+
+**Fifth answers, 2026-12-17** ([DEC-34](DECISIONS.md#dec-34-n1-plan-approved-workshops-in-person--2026-12-17)): workshops run in person; they suit the owner for now; the plan is approved.
 
 ## JUV-132 trial findings
 

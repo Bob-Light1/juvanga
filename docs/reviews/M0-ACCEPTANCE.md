@@ -1,7 +1,7 @@
 # M0 acceptance report and observation protocol
 
 Date: 2026-11-07. Preparation owner: Codex. Branch: `feat/JUV-113-acceptance-preparation`.
-Status (updated 2026-12-14): **in progress; no session run yet**. The owner reports five recruited testers and runs the sessions ([DEC-30](../product/DECISIONS.md#dec-30-m0-acceptance-testers-facilitator-and-participant-records--2026-12-14)). No participant has been observed and no completion rate is available. An automated scenario is not a human participant.
+Status (updated 2026-12-17): **in progress; sessions started, no observation recorded yet**. The owner reports five recruited testers and runs the sessions ([DEC-30](../product/DECISIONS.md#dec-30-m0-acceptance-testers-facilitator-and-participant-records--2026-12-14)). On 2026-12-17 the owner reported that one tester (R1 below) completed both sittings; no observation from those sittings is recorded yet, and no completion rate is available. An automated scenario is not a human participant.
 
 ## Entry gates
 
@@ -69,12 +69,20 @@ Five participants do not imply five devices or representative accessibility cove
 | --- | --- |
 | Acceptance artifact / course version / URL | N0 `premiers-pas-ia` v2 / `https://juvanga.pages.dev` (technical, noindex); commit and cache to record on the day of the first session; not yet accepted |
 | Facilitator / independent reviewer | Owner (DEC-30) / none appointed |
-| Five participant sessions / consent | Five testers recruited (owner statement); no session performed; consent collected at the start of each session |
+| Five participant sessions / consent | Five testers recruited (owner statement); one tester completed both sittings (owner statement, 2026-12-17), observations not yet recorded; consent planned at the start of each session |
 | Real-device / screen-reader observations | Planned: see the coverage matrix. Nothing performed |
 | Course start-to-finish completion | Not observed with real testers |
 | New human-reported defects and fixes | No sessions to assess; no inferred absence of defects |
 | Automated supporting checks | See JUV-112 evidence; synthetic course is test-only |
-| Acceptance decision | Not reached; no session run |
+| Acceptance decision | Not reached |
+
+## Feedback reported outside sessions
+
+These entries are not observations and do not count toward the five sessions. Each one is the owner's summary of a tester's written message, paraphrased without name or quotation, with the owner's later clarifications. Interpretations are Claude's and are not owner decisions.
+
+| Ref | Owner's summary given | Device / browser (as reported) | Summary | Interpretation | Follow-up |
+| --- | --- | --- | --- | --- | --- |
+| R1 | 2026-12-17; message date not recorded | Phone and computer, Chrome; used both the light and dark schemes; no help needed. The tester had completed both sittings with the owner (owner statement) | Appearance: the tester finds the app fun, but the background colour bothers them, though they grant it is easy on the eyes. They expect the app to be judged on form before content, and ask for brighter colours. Content: as a student who uses AI assistants every day, they already do what the course teaches and want more substantial content. Clarified by the owner: the tester wants more brightness in the background. | Both schemes were used, so the remark covers both ([DEC-20](../product/DECISIONS.md#dec-20-appearance-choice-stored-on-the-device--2026-12-11)). In light, the page is cream sand `#FBF3E4` with many night `#14213D` buttons and panels; in dark, the page is very dark navy `#0E1830` ([brand palette](../design/BRAND.md#canonical-palette)). "More brightness" most likely means a whiter page and livelier accents. The tester is outside N0's [audience](../product/N0-COURSE.md#outcome-and-audience), people new to AI assistants; the content remark concerns N1, and whether the course page states its level. One message is not a pattern. | Compare with the other testers before any design or content change. Nothing decided. |
 
 ## Exit and handoff
 

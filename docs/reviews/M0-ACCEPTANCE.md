@@ -72,7 +72,7 @@ Five participants do not imply five devices or representative accessibility cove
 | Five participant sessions / consent | Five testers recruited (owner statement); four observed on 2026-12-16 for about one hour, with verbal consent only; the fifth not yet observed |
 | Real-device / screen-reader observations | Owner's summary: a Mac, three phones and a PC; Chrome, Opera, and Safari on iPhone. Models and versions not recorded; Firefox, F-keyboard, F-zoom and screen readers `not_run` |
 | Course start-to-finish completion | Not observed: about one hour observed against the course's 114-minute estimate; the rest continues at home |
-| New human-reported defects and fixes | Attestation: all four testers were blocked (blocking; not yet reproduced; no ticket yet). No other defect reported; this does not prove none exists |
+| New human-reported defects and fixes | Attestation: all four testers were blocked (blocking; [reproduced](#attestation-block-reproduced--2026-12-17) by Claude; no ticket yet). No other defect reported; this does not prove none exists |
 | Automated supporting checks | See JUV-112 evidence; synthetic course is test-only |
 | Acceptance decision | Not reached |
 
@@ -87,9 +87,21 @@ Reported by the owner on 2026-12-17. This is a group summary, not a per-particip
 - **Attestation:** all four were blocked at the attestation; several found that it does not appear in an intuitive way. This is a blocking issue. It needs a reproduction, a ticket, a fix and a retest.
 - **Content:** they wished for a fuller free course. The same request appears in R1 below.
 
-Possible causes of the attestation block, not verified by Claude: the attestation requires every lesson of the course read ([DEC-19](../product/DECISIONS.md#dec-19-consented-local-reading-history--2026-12-10)), and only lessons read after the learner accepts « Reprendre ici la prochaine fois ? » count. One hour against a 114-minute estimate, or a « Non merci », would leave lessons uncounted.
+The attestation requires every lesson of the course read ([DEC-19](../product/DECISIONS.md#dec-19-consented-local-reading-history--2026-12-10)), and only lessons read after the learner accepts « Reprendre ici la prochaine fois ? » count. See the reproduction below.
 
 Limitations: no scenario-by-scenario observation, no assistance count per participant, no time per task, and no observation of the part done at home. These sessions do not meet the exit criteria below.
+
+## Attestation block reproduced — 2026-12-17
+
+Claude reproduced the block in headless Chrome at 390 × 844 px and 1280 × 800 px, on a local build of `main` at `0e83339` (N0 v2), with a fresh profile for each path. It is not a crash: the attestation works, but every path hides it.
+
+| Path | What the learner sees |
+| --- | --- |
+| Accepts « Reprendre ici la prochaine fois ? », reads the 8 lessons to the end | At the end of lesson 8 the most visible button is the paid offer « Découvrir « L’IA au bureau » », and nothing mentions the attestation. « Revenir au parcours » opens the course page at its top; the attestation form is 1.1 screens down on a phone (1.2 on a computer), below the progress panel, with no sign of it on the first screen. |
+| Declines, or never answers, then reads the 8 lessons | The course page still offers « Commencer le parcours », and a grey sentence states the condition. Nothing there turns progress on, and lessons read before consent never count: the learner must accept, then read all 8 lessons again. |
+| Accepts, but skips lessons or does not scroll to their end | « Encore N leçons à lire jusqu’au bout… », without naming the lessons: 3 after skipping lessons 5 to 7, and 7 after opening each lesson without reaching its end. |
+
+The code places the attestation only on the course page: neither the home page nor « Ma progression » mentions it. Which path each tester took was not recorded. Claude's reading: with one hour against a 114-minute estimate, the last two paths are likely, and the first path hides the attestation anyway.
 
 ## Feedback reported outside sessions
 

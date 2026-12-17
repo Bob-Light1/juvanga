@@ -1,6 +1,6 @@
 # N1 in-person course — AI at the office (draft plan)
 
-Ticket: JUV-330; first written as the JUV-132 trial of `/juv-course`. Date: 2026-12-14. Status: **draft**. The principles, programme topics, attestation and Microsoft 365 coverage are owner decisions ([DEC-31](DECISIONS.md#dec-31-course-prerequisites-learners-own-tasks-and-the-course-design-guide--2026-12-14), [DEC-32](DECISIONS.md#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14)). The owner approved where each topic goes, the safeguards and the attestation conditions on 2026-12-14. Module details and timings are Claude's proposals: module 1 was revised and module 2 written on 2026-12-14, after the vendor checks. The owner accepted module 2 for now on 2026-12-17 ([DEC-33](DECISIONS.md#dec-33-n1-module-2-and-the-offered-subscriptions--2026-12-17)); module 3 was written and accepted the same day. Nothing is on sale ([OFFERS.md](OFFERS.md)). This plan follows the [course design guide](COURSE-DESIGN.md); it is not course content and is not published anywhere.
+Ticket: JUV-330; first written as the JUV-132 trial of `/juv-course`. Date: 2026-12-14. Status: **draft**. The principles, programme topics, attestation and Microsoft 365 coverage are owner decisions ([DEC-31](DECISIONS.md#dec-31-course-prerequisites-learners-own-tasks-and-the-course-design-guide--2026-12-14), [DEC-32](DECISIONS.md#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14)). The owner approved where each topic goes, the safeguards and the attestation conditions on 2026-12-14. Module details and timings are Claude's proposals: module 1 was revised and module 2 written on 2026-12-14, after the vendor checks. The owner accepted module 2 for now on 2026-12-17 ([DEC-33](DECISIONS.md#dec-33-n1-module-2-and-the-offered-subscriptions--2026-12-17)); module 3 was written and accepted the same day, then module 4 was written and accepted, and the follow-up workshops were detailed. Nothing is on sale ([OFFERS.md](OFFERS.md)). This plan follows the [course design guide](COURSE-DESIGN.md); it is not course content and is not published anywhere.
 
 ## Brief
 
@@ -67,7 +67,7 @@ Six workshops of about 1.5 hours, the duration assumed in the offer's capacity e
 
 ## Attestation (DEC-32)
 
-Proposed conditions: attendance at 7 of the 8 sessions, or a missed session caught up in individual follow-up, and a final project that meets its criteria after the trainer's review. The French working title is « Attestation de formation ». It names the course, dates, hours attended and the reviewed project, and states that it is neither a diploma nor an official certification. Until the platform issues attestations (JUV-323), the owner issues them by hand.
+Conditions, approved by the owner: attendance at 7 of the 8 sessions, or a missed session caught up in individual follow-up, and a final project that meets module 4 criteria 1, 4 and 5 after the trainer's review (DEC-33). The French working title is « Attestation de formation ». It names the course, dates, hours attended and the reviewed project, and states that it is neither a diploma nor an official certification. Until the platform issues attestations (JUV-323), the owner issues them by hand.
 
 ## Module 1 — *Rédiger* (sessions 1 and 2)
 
@@ -266,6 +266,71 @@ The summary-with-sources request, the rule « répondez uniquement à partir du 
 
 The formula request (« Excel en français, explique chaque argument, donne un test »), the control checks, the cleaning log, the decision note frame, the project sheet and action plan columns, and the checklist « avant de téléverser » for spreadsheets. French product copy, written once the owner approves this outline.
 
+## Module 4 — *Présenter et conclure* (sessions 7 and 8)
+
+**Observable objectives.** At the end of week 4, the learner can:
+
+1. turn a project sheet into a slide outline, then a short deck with speaker notes, where every figure and date has a source they can show;
+2. rehearse with the assistant as the audience or as an interviewer, and prepare answers they have checked themselves;
+3. present their final project in three minutes: the task before and after, the request template, one check made, and the gain they measured;
+4. write a personal charter for using AI assistants at work;
+5. plan their follow-up: workshops, individual hours and the second time measure.
+
+**Fictional material.** The project sheet from session 6, for a kick-off presentation to the director of the « Office fictif des archives du Littoral ». For interview practice, a fictional job posting: « Assistant(e) administratif(ve) — Exemple Logistique SA ».
+
+**No upload needed.** The project sheet is pasted. Claude Free can produce a .pptx file; a PowerPoint file to analyze is exported to PDF first, since Claude does not accept PPTX.
+
+### Session 7 — *PowerPoint et prise de parole*
+
+| Time | Segment | What happens |
+| --- | --- | --- |
+| 0:00–0:15 | Final project check | Each learner says in one minute which task they speed up and which template they use; the trainer spots projects that need help |
+| 0:15–0:35 | Live demo: from the sheet to the slides | The trainer asks for an outline, one message per slide, then the slides and their speaker notes. The assistant adds a figure that is not in the sheet (« 40 % de délais en moins »). The trainer removes it: no figure without a source |
+| 0:35–1:00 | Guided practice in pairs | A kick-off deck of six slides with notes: generated as a .pptx by Claude, or built in PowerPoint or LibreOffice Impress. Every figure and date is checked against the project sheet. Copilot in PowerPoint where licensed |
+| 1:00–1:10 | Break | |
+| 1:10–1:40 | Rehearsal aloud | In voice mode, on a phone with earphones, the assistant plays the director and asks one hard question at a time, or the interviewer for the fictional job. The learner answers aloud, then asks for feedback on clarity and length, and writes three prepared answers. An answer never claims experience the learner does not have. Fallback: the same exchange typed, with a partner reading the questions aloud |
+| 1:40–1:50 | Avant de présenter | No confidential data on a slide; no real person's likeness and no other organization's logo; an AI-made image is labelled and its text checked; notes reread aloud |
+| 1:50–2:00 | Follow-up work | Explained below |
+
+**Follow-up work 4.** Redo the final project task with the kit, time it, and prepare the three-minute presentation: the task before and after, the template, one check that caught or would have caught an error, and the measured gain.
+
+### Session 8 — *Projet final et charte*
+
+| Time | Segment | What happens |
+| --- | --- | --- |
+| 0:00–0:45 | Final presentations | Three minutes each, then one question from the trainer. With fewer than ten learners, more questions from the group |
+| 0:45–1:00 | Review | Each learner self-assesses against the criteria below; the trainer completes a written feedback sheet for each project |
+| 1:00–1:10 | Break | |
+| 1:10–1:35 | My charter | From a template: what I never paste, what I always check, the settings I keep, and what I do after a mistake (delete the conversation and the memory made from it, tell my manager). In sessions reserved to one organization, the group also drafts the organization's usage charter, for its management to decide |
+| 1:35–1:50 | Follow-up plan | The kit of eight deliverables gathered; the individual follow-up hour booked; the workshop calendar; the second time measure, taken at workshop A6 |
+| 1:50–2:00 | Closing | Attestation conditions and who meets them; an anonymous course feedback form |
+
+### Module 4 criteria (working French copy)
+
+1. « Chaque chiffre et chaque date de ma présentation viennent d’une source que je peux montrer. »
+2. « Mes diapositives ne contiennent ni donnée confidentielle, ni visage réel, ni logo d’une autre organisation, et une image faite par l’IA est signalée. »
+3. « J’ai préparé mes réponses aux questions difficiles et je les ai relues moi-même. »
+4. « Mon projet final montre la tâche avant et après, mon modèle de demande et au moins une vérification. »
+5. « Le gain que j’annonce est celui que j’ai mesuré, sans l’arrondir à mon avantage. »
+6. « Ma charte dit ce que je ne colle jamais, ce que je vérifie toujours et ce que je fais après une erreur. »
+
+The attestation's project condition is met when the final project meets criteria 1, 4 and 5 after the trainer's review.
+
+### Module 4 trainer notes
+
+- **Setup.** Projector, timer and printed feedback sheets for session 8. Each presentation is shown only with the learner's agreement, and nothing sensitive is on screen.
+- **Tools.** Copilot in PowerPoint needs Microsoft 365 Copilot (Basic or Premium); others use Claude or build the deck themselves.
+- **Voice.** Both free plans offer spoken conversation, with limits that are not published ([voice facts](../SOURCES.md#juv-330-n1-voice-facts--2026-12-17)). Claude's French is in beta; ChatGPT lists French voices. Test both in French on the room's connection before the session. Ten learners speaking at once are loud: earphones, or pairs taking turns on one phone. Voice uses the same limits as text, so keep this segment for the end of the day's uploads and requests. Claude saves a transcript in the chat history, and ChatGPT was not checked, so « avant de coller » applies aloud too: no real names or cases.
+- **An honest gain.** A small or negative gain is a valid result and is presented as measured. Juvanga promises no figure.
+- **Charters.** The personal charter is the learner's own; it does not replace the organization's rules. A draft organization charter goes to that organization's management.
+- **Attestation.** The trainer records attendance and the project review. The owner issues the attestations by hand until JUV-323.
+- **Common errors to watch.** An invented statistic on a slide; too much text per slide; garbled text in an AI image; an interview answer that invents experience; a gain rounded up; a charter copied without being made personal.
+- **Expected range.** Decks, answers and charters differ widely and can all meet the criteria. Feedback names what to revise, never a score.
+
+### Module 4 learner handout (one page)
+
+The outline-to-slides request, the rehearsal request (« Joue le rôle de… Pose-moi une question à la fois »), the checklist « avant de présenter », the final project frame and the charter template. French product copy, written once the owner approves this outline.
+
 ## Vendor facts and their effects
 
 Checked on 2026-12-14 against official pages ([sources](../SOURCES.md#juv-330-n1-vendor-facts--2026-12-14)). Menu labels still come from dated owner screenshots before a session is written.
@@ -293,7 +358,7 @@ Checked on 2026-12-14 against official pages ([sources](../SOURCES.md#juv-330-n1
 
 **Third answers, 2026-12-14:** the owner approved the placement of the additions, the safeguards and the attestation conditions ("OUi je valide"), and asked for the vendor checks before module 2.
 
-**Fourth answers, 2026-12-17** ([DEC-33](DECISIONS.md#dec-33-n1-module-2-and-the-offered-subscriptions--2026-12-17)): module 2 suits the owner for now; Word's « Comparer » and the scanned page are kept; the decision note moves to session 5; the learner chooses one offered month of ChatGPT Plus or Claude Pro, at most 20 USD; module 3 suits the owner.
+**Fourth answers, 2026-12-17** ([DEC-33](DECISIONS.md#dec-33-n1-module-2-and-the-offered-subscriptions--2026-12-17)): module 2 suits the owner for now; Word's « Comparer » and the scanned page are kept; the decision note moves to session 5; the learner chooses one offered month of ChatGPT Plus or Claude Pro, at most 20 USD; modules 3 and 4 suit the owner, the rehearsal is done aloud, and the attestation's project condition is approved.
 
 ## JUV-132 trial findings
 

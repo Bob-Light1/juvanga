@@ -188,6 +188,14 @@ Official pages read on 2026-12-14 for the [N1 plan](product/N1-COURSE.md), logge
 
 **Not verified:** Copilot availability in Cameroon; which Microsoft 365 subscriptions include Microsoft 365 Copilot (Basic); Copilot in Microsoft 365 Personal and Family; ChatGPT prices on an official page we read in full; whether ChatGPT Free has temporary chats; payment methods from Cameroon; whether search answers cite their sources on either free plan.
 
+## JUV-330 N1 voice facts — 2026-12-17
+
+Official pages read on 2026-12-17 for the N1 rehearsal in session 7, through a web-fetch agent. Neither page gives an absolute update date. Sources: [ChatGPT Voice](https://help.openai.com/en/articles/20001274-chatgpt-voice); [Claude voice mode](https://support.claude.com/en/articles/11101966-use-voice-mode); [Claude voice changelog, 2026-07-23](https://claude.com/changelog/voice-mode-models-tools-languages).
+
+- **ChatGPT.** Free has "Limited access to GPT-Live-1.1 Quip. Limits may change", with no figure. Live, which "can listen and speak at the same time", runs "on the web, iOS and Android". French voices are listed ("Aube and Rivage"); the page gives no list of supported languages. Features "may depend on your plan, workspace settings, region, app version". Live is "not yet optimized for conversations with multiple speakers".
+- **Claude.** Voice mode, "a full two-way conversation", is "available to all plans (Free, Pro, Max, Ultra, Team, and Enterprise)" on "Claude Mobile (iOS and Android), Claude Desktop, and the web". The changelog names French, and Free includes "every available language", but "Support for languages other than English is in beta". Voice "count[s] toward your regular usage limits", with no figure.
+- Neither page names a regional restriction; availability in Cameroon was not tested.
+
 ## Order of authority
 
 Current user instruction → explicit project decisions → source requirements not superseded → documented assumptions. Resolve and trace significant contradictions; ADRs do not cancel financial requirements for technical convenience.

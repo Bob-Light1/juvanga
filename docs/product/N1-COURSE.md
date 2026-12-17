@@ -1,6 +1,6 @@
 # N1 in-person course — AI at the office (draft plan)
 
-Ticket: JUV-330; first written as the JUV-132 trial of `/juv-course`. Date: 2026-12-14. Status: **draft**. The principles, programme topics, attestation and Microsoft 365 coverage are owner decisions ([DEC-31](DECISIONS.md#dec-31-course-prerequisites-learners-own-tasks-and-the-course-design-guide--2026-12-14), [DEC-32](DECISIONS.md#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14)). The owner approved where each topic goes, the safeguards and the attestation conditions on 2026-12-14. Module details and timings are Claude's proposals: module 1 was revised and module 2 written on 2026-12-14, after the vendor checks. Nothing is on sale ([OFFERS.md](OFFERS.md)). This plan follows the [course design guide](COURSE-DESIGN.md); it is not course content and is not published anywhere.
+Ticket: JUV-330; first written as the JUV-132 trial of `/juv-course`. Date: 2026-12-14. Status: **draft**. The principles, programme topics, attestation and Microsoft 365 coverage are owner decisions ([DEC-31](DECISIONS.md#dec-31-course-prerequisites-learners-own-tasks-and-the-course-design-guide--2026-12-14), [DEC-32](DECISIONS.md#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14)). The owner approved where each topic goes, the safeguards and the attestation conditions on 2026-12-14. Module details and timings are Claude's proposals: module 1 was revised and module 2 written on 2026-12-14, after the vendor checks. The owner accepted module 2 for now on 2026-12-17 ([DEC-33](DECISIONS.md#dec-33-n1-module-2-and-the-offered-subscriptions--2026-12-17)); module 3 was written and accepted the same day. Nothing is on sale ([OFFERS.md](OFFERS.md)). This plan follows the [course design guide](COURSE-DESIGN.md); it is not course content and is not published anywhere.
 
 ## Brief
 
@@ -34,9 +34,9 @@ The owner's additions (DEC-32) do not all fit in 16 hours at the depth the princ
 | 1 · Rédiger | S1 *Écrire juste : courriers et e-mails* | Recall of N0 skills, task diagnostic; writing from a model and a style; answering a long e-mail thread; Copilot in Outlook for Microsoft 365 users | A verified letter and e-mail; my three tasks and their time |
 | 1 · Rédiger | S2 *Comptes rendus, notes et maîtrise du contexte* | Minutes from rough notes; what the assistant keeps (conversation, projects, memory, history) and when to start over; a note adapted into English | Three reusable request templates |
 | 2 · Analyser | S3 *Lire et traiter des documents Word et PDF* | A faithful summary with source sentences; questions to a document; what is missing; restructuring a document; Copilot in Word where licensed | A sourced summary sheet |
-| 2 · Analyser | S4 *Contrats : analyser et préparer un projet* | Plain-language explanation clause by clause; comparing two versions; risks and questions for a lawyer; a simple draft from a model; a decision note | A clause table with questions, and an annotated draft |
-| 3 · Chiffres et projets | S5 *Excel et chiffres* | Formulas explained, cleaning, summary tables and charts; every calculation checked another way; Copilot in Excel where licensed | A verified spreadsheet |
-| 3 · Chiffres et projets | S6 *Monter un projet de travail* | Objective, scope, stakeholders, action plan, schedule, risks; preparing its kick-off meeting | A project sheet and action plan |
+| 2 · Analyser | S4 *Contrats : analyser et préparer un projet* | Plain-language explanation clause by clause; comparing two versions, checked with Word's « Comparer »; risks and questions for a lawyer; a simple draft from a model | A clause table with questions, and an annotated draft |
+| 3 · Chiffres et projets | S5 *Excel et chiffres* | Formulas explained, cleaning, summary tables and charts; every calculation checked another way; comparing offers in a decision note (DEC-33); Copilot in Excel where licensed | A verified spreadsheet and a decision note |
+| 3 · Chiffres et projets | S6 *Monter un projet de travail* | Objective, scope, stakeholders, action plan, schedule, risks; preparing its kick-off meeting | A project sheet, action plan and kick-off agenda |
 | 4 · Présenter et conclure | S7 *PowerPoint et prise de parole* | From outline to slides and speaker notes; rehearsal with the assistant as audience or interviewer, for a presentation or an interview; Copilot in PowerPoint where licensed | A presentation, its notes and prepared answers |
 | 4 · Présenter et conclure | S8 *Projet final et charte* | Three-minute presentation of the accelerated task and its measured gain; trainer review against the criteria; personal security charter; follow-up plan | A reviewed project, my charter, the attestation if its conditions are met |
 
@@ -136,15 +136,15 @@ The four elements, the verification checklist, what the assistant keeps from a c
 2. question a document and get answers taken only from it, with « ce n'est pas dans le document » when the answer is absent;
 3. restructure a Word document without adding or dropping a rule;
 4. explain a contract clause by clause in plain language, and compare two versions of it;
-5. list risks and questions for a lawyer, and prepare a simple draft marked for legal review;
-6. compare several offers in a decision note whose figures are all checked.
+5. list risks and questions for a lawyer, and prepare a simple draft marked for legal review.
+
+Comparing offers in a decision note moved to session 5 (DEC-33).
 
 **Fictional documents**, prepared as files before the session:
 
-- the « Office fictif des archives du Littoral » annual activity report, a PDF of about ten pages with figures, without a year;
+- the « Office fictif des archives du Littoral » annual activity report, a PDF of about ten pages with figures, without a year; one page is a scan, with a table of figures (DEC-33);
 - a poorly organized internal procedure of the same office, as a Word file;
-- a service contract between Exemple Logistique SA and the fictional « Société Modèle Transport SARL », in two versions that differ on payment terms, penalties, notice period and automatic renewal;
-- three fictional supplier offers in XAF, with delays and warranties.
+- a service contract between Exemple Logistique SA and the fictional « Société Modèle Transport SARL », in two versions that differ on payment terms, penalties, notice period and automatic renewal, as Word files.
 
 Files are shared by a download link and printed. With ChatGPT Free's 3 uploads a day, session 3 uses two uploads and session 4 uses pasted text.
 
@@ -154,7 +154,7 @@ Files are shared by a download link and printed. With ChatGPT Free's 3 uploads a
 | --- | --- | --- |
 | 0:00–0:15 | Follow-up review | What worked when learners used their template on a real task |
 | 0:15–0:35 | Live demo: a summary with its sources | The trainer uploads the report and asks for five points, each with the sentence and the page it comes from. One point gives a figure the report does not contain. The trainer searches the PDF for it, finds nothing, and corrects it by follow-up |
-| 0:35–1:00 | Guided practice in pairs | Five questions to the report, two of them about information it does not contain. The request says: answer only from the document, otherwise say so. Each answer is checked by searching the PDF |
+| 0:35–1:00 | Guided practice in pairs | Five questions to the report: two about information it does not contain, one about a figure on the scanned page. The request says: answer only from the document, otherwise say so. Each answer is checked by searching the PDF; figures from the scan are checked digit by digit |
 | 1:00–1:10 | Break | |
 | 1:10–1:40 | Restructure a Word document | Alone: the internal procedure becomes headings, numbered steps and a table of who does what, "without adding or removing any rule". A checklist confirms that every rule of the original is still there. Copilot in Word where licensed |
 | 1:40–1:50 | Avant de téléverser | Uploading is pasting. Before uploading, remove names and numbers, and check comments, tracked changes and document properties, which travel with a Word file |
@@ -168,18 +168,17 @@ Files are shared by a download link and printed. With ChatGPT Free's 3 uploads a
 | --- | --- | --- |
 | 0:00–0:15 | Follow-up review and frame | Summaries reviewed in pairs. The frame: the assistant is not a lawyer; the output is questions and a draft for a qualified lawyer; a real contract goes into a public assistant only with the organization's permission and anonymized |
 | 0:15–0:35 | Live demo: explain a contract | Version 1, pasted. For each clause: who must do what, by when, for how much, and what happens otherwise. The answer gets the notice period wrong and cites a legal article. The trainer checks the clause text, corrects the period, and sets the article aside for a lawyer |
-| 0:35–1:00 | Guided practice in pairs | Compare versions 1 and 2: a table of clause, version 1, version 2 and effect for Exemple Logistique SA, then risks and questions for the lawyer. Every claimed change is checked in both texts |
-| 1:00–1:10 | Break | |
-| 1:10–1:35 | A draft from a model | Alone: a simple service agreement from a model contract and a card of facts. Every unknown is marked « [À COMPLÉTER] » instead of being invented. The first line reads « Projet — à faire relire par un juriste » |
-| 1:35–1:50 | Compare and decide | The three offers become a decision note for the director: a table, the criteria, a recommendation. Every total and delay is checked; the decision stays human |
-| 1:50–2:00 | Module exercise | Self-assessment against the criteria below; trainer feedback |
+| 0:35–1:05 | Guided practice in pairs | Compare versions 1 and 2: a table of clause, version 1, version 2 and effect for Exemple Logistique SA, then risks and questions for the lawyer. Every claimed change is checked in both texts. Then Word's « Comparer » lists the real differences (DEC-33): pairs mark what the assistant missed or invented |
+| 1:05–1:15 | Break | |
+| 1:15–1:45 | A draft from a model | Alone: a simple service agreement from a model contract and a card of facts. Every unknown is marked « [À COMPLÉTER] » instead of being invented. The first line reads « Projet — à faire relire par un juriste » |
+| 1:45–2:00 | Module exercise | Self-assessment against the criteria below; trainer feedback |
 
 ### Module 2 criteria (working French copy)
 
 1. « Chaque point de ma synthèse renvoie à une phrase du document, que j'ai retrouvée. »
 2. « Quand une information manque dans le document, la réponse le dit, et je ne l'ai pas inventée. »
 3. « Ma nouvelle version garde chaque règle du document d'origine, sans ajout. »
-4. « J'ai vérifié chaque différence entre les deux versions du contrat dans les deux textes. »
+4. « J'ai vérifié chaque différence entre les deux versions du contrat dans les deux textes, et la comparaison de Word n'en montre aucune autre. »
 5. « Mon projet porte la mention « Projet — à faire relire par un juriste » et marque chaque information inconnue « [À COMPLÉTER] ». »
 6. « Je n'ai téléversé aucun document réel sans l'accord de mon organisation et sans l'avoir anonymisé. »
 
@@ -187,13 +186,85 @@ Files are shared by a download link and printed. With ChatGPT Free's 3 uploads a
 
 - **Setup.** Test every file on both free assistants before the session. Keep printed copies for searching by hand when the connection fails.
 - **Upload budget.** Two uploads in session 3, none in session 4. A learner who has used their ChatGPT uploads switches to Claude, which takes PDF and DOCX.
-- **Common errors to watch.** Trusting a page number without checking it; the assistant filling a gap the document leaves; a restructured version that drops a rule; an invented legal article; totals compared with and without tax.
+- **Word's « Comparer ».** Desktop Word has it under Révision; LibreOffice Writer has its own document comparison. Check before the session what the room's computers have, and confirm the menu labels with screenshots.
+- **Scanned pages.** The assistant reads a scan through text recognition and misreads figures more often than typed text. The scanned page is the place to show it.
+- **Common errors to watch.** Trusting a page number without checking it; the assistant filling a gap the document leaves; a misread figure on a scan; a restructured version that drops a rule; an invented legal article; a contract difference the assistant missed.
 - **Law.** Cameroon applies the OHADA uniform acts to business law. Assistants often answer from French law instead. Every legal reference goes to a lawyer.
 - **Expected range.** Several summaries and tables meet the criteria. Feedback names what to revise, never a score.
 
 ### Module 2 learner handout (one page)
 
-The summary-with-sources request, the rule « répondez uniquement à partir du document », the contract comparison table, the draft markers, and the checklist « avant de téléverser ». French product copy, written once the owner approves this outline.
+The summary-with-sources request, the rule « répondez uniquement à partir du document », the contract comparison table checked with « Comparer », the draft markers, and the checklist « avant de téléverser ». French product copy, written once the owner approves this outline.
+
+## Module 3 — *Chiffres et projets* (sessions 5 and 6)
+
+**Observable objectives.** At the end of week 3, the learner can:
+
+1. get a formula explained, or written for a stated need, in the French Excel of their computer, and test it on rows whose result they know;
+2. clean a messy table and account for every change: rows and totals before and after;
+3. build a summary table and a chart that answer a stated question;
+4. check every total, average or percentage another way than the assistant's text;
+5. compare several offers in a decision note whose figures are all checked (moved from session 4, DEC-33);
+6. turn a work request into a project sheet and an action plan with owners, consistent dates and deliverables;
+7. prepare the project's kick-off meeting.
+
+**Fictional files**, prepared before the session with their control figures on a printed card:
+
+- the « Exemple Logistique SA » delivery register for one month, an Excel file of about 200 rows by depot, with the usual mess: dates in two formats, duplicated rows, one depot spelled three ways, amounts typed as text (« 150 000 FCFA »), one empty cell;
+- three supplier offers in XAF with delays and warranties: one is quoted excluding tax, the others including tax. The facts card gives the applicable tax rate, checked before the session;
+- a memo from the director of the « Office fictif des archives du Littoral » asking for a project: receive requests for copies of archived documents online. It gives a goal, a budget in XAF, a deadline in weeks and the services involved, and leaves some points open.
+
+**Upload budget.** Session 5 uploads the register once; the offers are pasted. Session 6 uploads nothing. Claude Free accepts XLSX; a learner without uploads left works from a 30-row extract pasted as text.
+
+### Session 5 — *Excel et chiffres*
+
+| Time | Segment | What happens |
+| --- | --- | --- |
+| 0:00–0:10 | Opening | Which spreadsheets take each learner's time, from the session 1 diagnostic |
+| 0:10–0:30 | Live demo: a formula and its test | The trainer asks for the total delivered by depot. The answer gives an English function with commas, which the room's French Excel rejects; asked again « pour Excel en français », it works. Tested on a depot whose total is on the card, it is still wrong: one depot is spelled three ways. Cleaning comes first |
+| 0:30–1:00 | Guided practice in pairs: cleaning | The assistant proposes a cleaning plan; learners apply it in Excel themselves (find and replace, remove duplicates, convert text to numbers and dates) and keep a log: rows and total before, each change, rows and total after. The totals must match the card |
+| 1:00–1:10 | Break | |
+| 1:10–1:35 | A summary table and a chart | Question: which depot had the most late deliveries this month? A pivot table and a chart, then one figure checked with a filter. Copilot in Excel where licensed |
+| 1:35–1:55 | Compare and decide | The three offers become a decision note for the director: a table, the criteria, a recommendation. Totals are computed in Excel on comparable amounts, never taken from the assistant's text; the decision stays human |
+| 1:55–2:00 | Avant de téléverser | A spreadsheet carries hidden sheets, hidden columns, comments and names. Remove them before uploading |
+
+**Follow-up work 3.** Apply the formula test and the control checks to a spreadsheet task: the learner's own if it contains nothing sensitive (DEC-31), or a published public table. Bring the file and the checks.
+
+### Session 6 — *Monter un projet de travail*
+
+| Time | Segment | What happens |
+| --- | --- | --- |
+| 0:00–0:15 | Follow-up review | Spreadsheets and their checks reviewed in pairs |
+| 0:15–0:35 | Live demo: from a memo to a project sheet | The trainer gives the director's memo. The assistant proposes objective, scope, stakeholders and steps, and adds a budget line and a date the memo does not contain. The trainer marks them « [À CONFIRMER] » and asks again |
+| 0:35–1:00 | Guided practice in pairs: the action plan | A table of action, owner (a role), start, end, deliverable and dependency. Checks: no action ends before it starts or after the deadline, every action has an owner. Then a risk table: risk, likelihood, effect, measure |
+| 1:00–1:10 | Break | |
+| 1:10–1:30 | The schedule in Excel | The plan becomes a week-by-week schedule in Excel, with the deadline marked; the learner checks that the memo's deadline holds |
+| 1:30–1:45 | The kick-off meeting | An agenda, the decisions to take and an invitation e-mail, using the module 1 templates |
+| 1:45–1:55 | Module exercise | Self-assessment against the criteria below; trainer feedback |
+| 1:55–2:00 | Final project | Each learner confirms the task they will speed up for session 8 and its time from the session 1 diagnostic |
+
+### Module 3 criteria (working French copy)
+
+1. « J’ai testé chaque formule sur des lignes dont je connaissais le résultat. »
+2. « Mon nettoyage est noté : lignes et totaux avant et après, et chaque changement expliqué. »
+3. « J’ai vérifié chaque total, moyenne ou pourcentage par un autre moyen que le texte de l’assistant. »
+4. « Ma note de décision compare des montants de même nature et laisse la décision au responsable. »
+5. « Chaque action de mon plan a un responsable, des dates cohérentes et un livrable. »
+6. « Chaque information absente de la demande est marquée « [À CONFIRMER] » au lieu d’être inventée. »
+7. « Je n’ai téléversé aucun tableau réel sans l’accord de mon organisation et sans l’avoir anonymisé. »
+
+### Module 3 trainer notes
+
+- **Setup.** Test every file on both free assistants. Know the room's spreadsheet: French Excel, Excel for the web or LibreOffice Calc. Print the control figures.
+- **Formula language.** A French Excel expects French function names and semicolons; assistants often answer in English with commas. Ask for « Excel en français » from the start.
+- **Computing.** How each free plan computes on an uploaded file was not checked. The plan does not depend on it: every figure is computed in the spreadsheet and checked another way.
+- **Common errors to watch.** English function names; numbers typed as text; dates read month first; a pivot table that misses a misspelled category; a percentage of the wrong base; amounts compared with and without tax; a plan whose dates are impossible; an invented budget line or date.
+- **Projects.** Fictional memo in session. In sessions reserved to one organization, a real project of that organization may replace it, with its permission and nothing sensitive.
+- **Expected range.** Several tables, notes and plans meet the criteria. Feedback names what to revise, never a score.
+
+### Module 3 learner handout (one page)
+
+The formula request (« Excel en français, explique chaque argument, donne un test »), the control checks, the cleaning log, the decision note frame, the project sheet and action plan columns, and the checklist « avant de téléverser » for spreadsheets. French product copy, written once the owner approves this outline.
 
 ## Vendor facts and their effects
 
@@ -221,6 +292,8 @@ Checked on 2026-12-14 against official pages ([sources](../SOURCES.md#juv-330-n1
 **Second answers, 2026-12-14** ([DEC-32](DECISIONS.md#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14)): prerequisites are recalled at the start of each level; the seven principles are adopted; the programme is kept with the owner's additions; an attestation is issued, never presented as a diploma; some clients will use Microsoft 365.
 
 **Third answers, 2026-12-14:** the owner approved the placement of the additions, the safeguards and the attestation conditions ("OUi je valide"), and asked for the vendor checks before module 2.
+
+**Fourth answers, 2026-12-17** ([DEC-33](DECISIONS.md#dec-33-n1-module-2-and-the-offered-subscriptions--2026-12-17)): module 2 suits the owner for now; Word's « Comparer » and the scanned page are kept; the decision note moves to session 5; the learner chooses one offered month of ChatGPT Plus or Claude Pro, at most 20 USD; module 3 suits the owner.
 
 ## JUV-132 trial findings
 

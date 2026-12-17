@@ -541,6 +541,6 @@ Requirements: LEARN-01, COUR-04.
 
 References: [docs/product/COURSE-DESIGN.md](../../../docs/product/COURSE-DESIGN.md) ; [docs/product/OFFERS.md](../../../docs/product/OFFERS.md).
 
-Owner: Claude ; branch: docs/JUV-330-vendor-checks.
+Owner: Claude ; branch: docs/JUV-330-n1-modules.
 
 Evidence: docs/product/N1-COURSE.md ; docs/product/DECISIONS.md#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14 ; docs/sessions/2026-12-14-n1-course-plan.md ; docs/SOURCES.md#juv-330-n1-vendor-facts--2026-12-14 ; docs/sessions/2026-12-14-n1-vendor-checks.md.

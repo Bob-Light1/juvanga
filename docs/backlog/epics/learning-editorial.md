@@ -515,7 +515,7 @@ Evidence: none — task not delivered.
 
 ## JUV-330 — Co-design the N1 course plan with the owner
 
-Milestone **M2** · Education · 3–6 person-days · status **in_progress**
+Milestone **M2** · Education · 3–6 person-days · status **done**
 
 Dependencies: JUV-132.
 
@@ -541,6 +541,6 @@ Requirements: LEARN-01, COUR-04.
 
 References: [docs/product/COURSE-DESIGN.md](../../../docs/product/COURSE-DESIGN.md) ; [docs/product/OFFERS.md](../../../docs/product/OFFERS.md).
 
-Owner: Claude ; branch: docs/JUV-330-vendor-checks.
+Owner: Claude ; branch: docs/JUV-330-n1-modules.
 
-Evidence: docs/product/N1-COURSE.md ; docs/product/DECISIONS.md#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14 ; docs/sessions/2026-12-14-n1-course-plan.md ; docs/SOURCES.md#juv-330-n1-vendor-facts--2026-12-14 ; docs/sessions/2026-12-14-n1-vendor-checks.md.
+Evidence: docs/product/N1-COURSE.md ; docs/product/DECISIONS.md#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14 ; docs/sessions/2026-12-14-n1-course-plan.md ; docs/SOURCES.md#juv-330-n1-vendor-facts--2026-12-14 ; docs/sessions/2026-12-14-n1-vendor-checks.md ; docs/product/DECISIONS.md#dec-33-n1-module-2-and-the-offered-subscriptions--2026-12-17 ; docs/product/DECISIONS.md#dec-34-n1-plan-approved-workshops-in-person--2026-12-17 ; docs/SOURCES.md#juv-330-n1-voice-facts--2026-12-17 ; docs/sessions/2026-12-17-n1-plan-approved.md.

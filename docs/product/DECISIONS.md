@@ -324,3 +324,22 @@ The owner answered Claude's N1 proposals (JUV-330): "Les pre-requis doivent etre
 - **Programme.** The eight proposed sessions are kept, with the owner's additions above. Where each addition goes, and the safeguards for contracts, computer help and visuals, are Claude's proposals in the [N1 plan](N1-COURSE.md), awaiting the owner's review.
 - **Attestation.** N1 ends with an attestation, never presented as a diploma or an official certification. This settles the [offer's open point](OFFERS.md#open-points). Its conditions are a proposal in the N1 plan.
 - **Microsoft 365.** Some clients will use it, so N1 covers Copilot where the organization has it, after a vendor check.
+
+## DEC-33 N1 module 2 and the offered subscriptions — 2026-12-17
+
+The owner answered Claude's module 2 review questions (JUV-330): "Le module 2 me convient pour l'instant." "Oui, tes propositions sont gardes actuellement." "passer en Seance 5." "Les deux sont offerts en Pro."
+
+- **Module 2** is accepted for now, with Claude's two additions: contract differences are checked with Word's « Comparer », and the activity report includes a scanned page.
+- **The decision note** comparing three offers moves from session 4 to session 5, *Excel et chiffres*, where figures have more time.
+- **Offered subscriptions.** The first answer could mean both assistants offered as paid plans, while [OFFERS.md](OFFERS.md) says one, about 20 USD. Claude asked whether "Pro" means ChatGPT Plus (20 USD a month on 2026-12-14) or ChatGPT Pro, a far more expensive plan whose price was not checked, and whether the offer's price stays. OFFERS.md changes after that confirmation.
+- **Clarified the same day:** "Oui, ChatGPT Plus ou Claude Pro : L'un deux coutant $20, pas les deux a la fois, rassure-toi que notre ofrre ne depasse pas $20 dans la promesse (Cependant ecrit la promesse de telle sorte qu'elle soit bien vendable.)" The learner chooses one month of ChatGPT Plus or Claude Pro; the cost stays at most 20 USD per learner, and the price of N1 is unchanged. [OFFERS.md](OFFERS.md) gives the working French promise.
+- **Module 3** (*Excel et chiffres*, *Monter un projet de travail*) suits the owner: "Oui, le module 3 me convient" (same day).
+- **Module 4** (*PowerPoint et prise de parole*, *Projet final et charte*) suits the owner, with the rehearsal done aloud after Claude's [voice check](../SOURCES.md#juv-330-n1-voice-facts--2026-12-17): "Oui, le module 4 me convient".
+- **Attestation, project condition:** the final project meets module 4 criteria 1, 4 and 5 after the trainer's review: "Oui la condition me convient". This settles the proposal in [DEC-32](#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14).
+
+## DEC-34 N1 plan approved; workshops in person — 2026-12-17
+
+The owner answered on the follow-up workshops and the complete N1 plan (JUV-330): "Les atteliers se feronts en presentiel." "Les atteliers me conviennent pour le moment." "Je valide le plan."
+
+- **Plan approved.** The [N1 plan](N1-COURSE.md) is the approved outline: principles, programme, four modules, six workshops, attestation and offered subscription. French learner materials are still to write.
+- **Workshops in person.** The six follow-up workshops run in person. Learners who bought N1 online therefore attend them in person, as the offer includes the group sessions.

@@ -40,4 +40,4 @@ Commands: `npm run context`, `npm run next`, `npm run verify`, `node scripts/pre
 
 **Next:** the owner runs the JUV-113 sessions (critical path); JUV-330: improve the [N1 plan](product/N1-COURSE.md) with the owner ([DEC-32](product/DECISIONS.md#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14)), per the [course design guide](product/COURSE-DESIGN.md). JUV-409 (P1) plans notifications ([DEC-29](product/DECISIONS.md#dec-29-notifications-limited-to-new-courses-and-course-promotions--2026-12-13)). JUV-202 depends on JUV-114.
 
-Latest handoff: [N1 plan](sessions/2026-12-14-n1-course-plan.md). Prior: [course design guide](sessions/2026-12-14-course-design-guide.md).
+Latest handoff: [N1 vendor checks](sessions/2026-12-14-n1-vendor-checks.md). Prior: [N1 plan](sessions/2026-12-14-n1-course-plan.md).

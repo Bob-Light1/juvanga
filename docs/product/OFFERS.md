@@ -34,7 +34,7 @@ Launch with a single domain: using generative AI assistants for everyday profess
 
 N2 rounding: the group totals are −14.3% and −25.7% after rounding to readable amounts.
 
-The offered subscription covers one month of one consumer AI assistant plan, around 20 USD per month per learner. That figure is an unverified estimate, not researched: check prices, the payment method and the provider's terms before the first sale, and record the source in [SOURCES.md](../SOURCES.md). The learner should hold the account; the purchase and reimbursement mechanism is open.
+The offered subscription covers one month of one consumer AI assistant plan, around 20 USD per month per learner. On 2026-12-14, Claude Pro and ChatGPT Plus were listed at $20 per month, and ChatGPT Go at $8 in the US ([sources](../SOURCES.md#juv-330-n1-vendor-facts--2026-12-14)). The payment method from Cameroon and the providers' terms are still to check before the first sale. The learner should hold the account; the purchase and reimbursement mechanism is open.
 
 Every course teaches data confidentiality from N0 onwards: what must never be pasted into a public AI assistant. Public and parapublic buyers are expected to care about this.
 

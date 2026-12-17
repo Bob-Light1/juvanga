@@ -67,7 +67,7 @@ Five participants do not imply five devices or representative accessibility cove
 
 | Report field | Current result |
 | --- | --- |
-| Acceptance artifact / course version / URL | N0 `premiers-pas-ia` v2 / `https://juvanga.pages.dev` (technical, noindex); commit and cache to record on the day of the first session; not yet accepted |
+| Acceptance artifact / course version / URL | N0 `premiers-pas-ia` v2 / `https://juvanga.pages.dev` (technical, noindex); not yet accepted. The 2026-12-16 sessions most likely ran on `main` at `0e83339`, cache `juvanga-public-f2afbec4e339733ec4a0`, which Claude saw live on 2026-12-17 before the next push; the day's commit was not recorded. Live since 2026-12-17, checked by Claude on the site: `main` at `e08895b` (JUV-133), cache `juvanga-public-c04ed8a23fb15f42f33d` |
 | Facilitator / independent reviewer | Owner (DEC-30) / none appointed |
 | Five participant sessions / consent | Five testers recruited (owner statement); four observed on 2026-12-16 for about one hour, with verbal consent only; the fifth not yet observed |
 | Real-device / screen-reader observations | Owner's summary: a Mac, three phones and a PC; Chrome, Opera, and Safari on iPhone. Models and versions not recorded; Firefox, F-keyboard, F-zoom and screen readers `not_run` |

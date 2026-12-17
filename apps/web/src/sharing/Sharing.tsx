@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router';
 import { ActionLink, Button, TextField } from '../components/ui';
 import { courseReading } from '../CourseProgress';
 import { coursePath } from '../content/overview.ts';
@@ -12,6 +13,7 @@ import { promptInstall, useInstallOption } from './install.ts';
 import { nativeShare, saveFile, whatsappHref } from './share.ts';
 
 const copy = messages.sharing;
+const progressCopy = messages.progress;
 const fill = (text: string, values: Record<string, string | number>) =>
   Object.entries(values).reduce((result, [key, value]) => result.replaceAll(`{${key}}`, String(value)), text);
 
@@ -114,6 +116,55 @@ export function InstallInvite() {
 }
 
 type Image = { url: string; blob: Blob; alt: string };
+type Reading = ReturnType<typeof courseReading>;
+
+// JUV-133: what the attestation still needs, with the way to get it. Without consent nothing counts, so the
+// learner can give it here; with consent, each unread lesson is named with its link.
+function AttestationNeeds({ course, reading, unread }: { course: ReadingCourse; reading: Reading; unread: ReadingLesson[] }) {
+  const box = useRef<HTMLDivElement>(null);
+  const enable = () => {
+    progressStore.enable();
+    requestAnimationFrame(() => box.current?.focus({ preventScroll: true }));
+  };
+  return <div ref={box} tabIndex={-1} className="attestation-hint">
+    {reading.enabled ? <>
+      <p>{plural(copy.attestationPending, unread.length)}</p>
+      <ul className="attestation-unread">{unread.map(lesson => <li key={lesson.id}><Link className="text-link" to={lessonPath(course, lesson)}>{lesson.title}</Link></li>)}</ul>
+    </> : <>
+      <p>{fill(copy.attestationNeedsProgress, { total: reading.lessons.length })}</p>
+      <Button variant="secondary" onClick={enable}>{progressCopy.enable}</Button>
+    </>}
+  </div>;
+}
+
+/**
+ * JUV-133: the end of the last lesson says where the attestation stands, before the paid offer. The learner has
+ * reached the end of this lesson, so it counts as read here, and the link marks it read as the finish link does.
+ */
+export function LessonAttestation({ course, lesson }: { course: ReadingCourse; lesson: ReadingLesson }) {
+  const state = useProgress();
+  const hydrated = useHydrated();
+  const reading = courseReading(course, state);
+  if (!hydrated || !reading.lessons.length || !['enabled', 'disabled'].includes(state.status)) return null;
+  const unread = reading.lessons.filter(item => item.id !== lesson.id && !reading.read.has(item.id));
+  const markRead = () => progressStore.complete({ courseId: course.id, courseVersion: course.version, lessonId: lesson.id });
+  return <aside className="attestation-callout" aria-labelledby="attestation-callout-title">
+    <h2 id="attestation-callout-title">{copy.attestationTitle}</h2>
+    {reading.enabled && !unread.length ? <>
+      <p>{fill(copy.attestationIntro, { count: reading.lessons.length })}</p>
+      <ActionLink internal href={`${coursePath(course)}#attestation`} onClick={markRead}>{copy.attestationCreate}</ActionLink>
+    </> : <AttestationNeeds course={course} reading={reading} unread={unread} />}
+  </aside>;
+}
+
+/** JUV-133: once every lesson is read, the top of the course page points to the attestation. */
+export function AttestationPointer({ course }: { course: ReadingCourse }) {
+  const state = useProgress();
+  const hydrated = useHydrated();
+  const reading = courseReading(course, state);
+  if (!hydrated || !reading.enabled || reading.readCount < reading.lessons.length) return null;
+  return <p className="attestation-pointer"><strong>{copy.attestationDone}</strong> <a className="text-link" href="#attestation">{copy.attestationCreate}</a></p>;
+}
 
 /** Course page, once every lesson of this version is read with consent (DEC-19). */
 export function CourseAttestation({ course }: { course: ReadingCourse }) {
@@ -126,11 +177,19 @@ export function CourseAttestation({ course }: { course: ReadingCourse }) {
   const [image, setImage] = useState<Image>();
   const [shareFailed, setShareFailed] = useState(false);
   const field = useRef<HTMLInputElement>(null);
+  const section = useRef<HTMLElement>(null);
   const hydrated = useHydrated();
+  const location = useLocation();
   const count = summary.lessons.length;
+  const complete = summary.enabled && count > 0 && summary.readCount === count;
+  // JUV-133: arriving from the last lesson's link, the form comes into view. This runs after the page scroll reset.
+  useEffect(() => {
+    if (!complete || location.hash !== '#attestation' || !section.current) return;
+    section.current.scrollIntoView({ block: 'start' });
+    section.current.focus({ preventScroll: true });
+  }, [complete, hydrated, location.hash, location.key]);
   if (!hydrated || !count || !['enabled', 'disabled'].includes(state.status)) return null;
-  if (!summary.enabled) return <p className="attestation-hint">{fill(copy.attestationNeedsProgress, { total: count })}</p>;
-  if (summary.readCount < count) return <p className="attestation-hint">{plural(copy.attestationPending, count - summary.readCount)}</p>;
+  if (!complete) return <AttestationNeeds course={course} reading={summary} unread={summary.lessons.filter(lesson => !summary.read.has(lesson.id))} />;
   const create = async () => {
     const typed = name.trim().replace(/\s+/g, ' ');
     // JUV-130: focus goes to the field, so a screen reader announces the error with it.
@@ -154,7 +213,7 @@ export function CourseAttestation({ course }: { course: ReadingCourse }) {
   const file = image && new File([image.blob], copy.fileName, { type: 'image/png' });
   const courseText = fill(copy.courseText, { count, course: course.title });
   const canShareFile = Boolean(file && typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] }));
-  return <section className="section attestation" aria-labelledby="attestation-title">
+  return <section ref={section} id="attestation" tabIndex={-1} className="section attestation" aria-labelledby="attestation-title">
     <h2 id="attestation-title">{copy.attestationTitle}</h2>
     <p>{fill(copy.attestationIntro, { count })}</p>
     {/* No form: nothing is submitted, and browsers do not offer to remember the name. */}

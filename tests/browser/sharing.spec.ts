@@ -41,8 +41,10 @@ test('without JavaScript a lesson and the course page show no share, reminder or
   await page.goto(lessonPath(lessons[0].id));
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(lessons[0].title);
   await expect(page.locator('.return-actions, .install-invite')).toHaveCount(0);
+  await page.goto(lessonPath(lessons.at(-1)!.id));
+  await expect(page.locator('.attestation-callout')).toHaveCount(0);
   await page.goto(coursePath);
-  await expect(page.locator('.attestation, .attestation-hint')).toHaveCount(0);
+  await expect(page.locator('.attestation, .attestation-hint, .attestation-pointer')).toHaveCount(0);
   await context.close();
 });
 
@@ -221,11 +223,14 @@ for (const width of [360, 1280]) {
     await page.addInitScript(nativeShare);
     await page.goto(coursePath);
     // Owner review, 2026-12-13: before it is available, the page says how the attestation is earned.
-    await expect(page.locator('.attestation-hint')).toHaveText(`Une attestation de parcours peut être créée quand les ${lessons.length} leçons sont lues sur cet appareil. Seules les leçons lues après votre accord pour enregistrer la progression comptent.`);
+    await expect(page.locator('.attestation-hint p')).toHaveText(`Une attestation de parcours peut être créée quand les ${lessons.length} leçons sont lues sur cet appareil. Seules les leçons lues après votre accord pour enregistrer la progression comptent.`);
+    await expect(page.locator('.attestation-hint').getByRole('button', { name: 'Enregistrer ma progression sur cet appareil' })).toBeVisible();
     await store(page, record(lessons.slice(0, -1)));
     await expect(page.getByText(`${lessons.length - 1} leçons lues sur ${lessons.length}`)).toBeVisible();
     await expect(page.locator('.attestation')).toHaveCount(0);
-    await expect(page.locator('.attestation-hint')).toHaveText('Encore 1 leçon à lire jusqu’au bout sur cet appareil pour créer votre attestation de parcours.');
+    await expect(page.locator('.attestation-hint p')).toHaveText('Encore 1 leçon à lire jusqu’au bout sur cet appareil pour créer votre attestation de parcours :');
+    // JUV-133: the unread lesson is named, with its link.
+    await expect(page.locator('.attestation-unread').getByRole('link')).toHaveText([lessons.at(-1)!.title.replaceAll('\u00a0', ' ')]);
 
     await store(page, record(lessons));
     const section = page.getByRole('region', { name: 'Votre attestation de parcours' });
@@ -303,6 +308,57 @@ test('the attestation focuses an empty name, fits a long name and offers WhatsAp
   expect((await axe(page)).violations).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: test.info().outputPath('attestation-share-failed-360.png'), fullPage: true });
+});
+
+// JUV-133: four testers could not find the attestation. The last lesson says where it stands before the paid offer,
+// the course page points to it, consent can be given where it is needed, and unread lessons are named.
+test('the last lesson and the course page lead to the attestation (JUV-133)', async ({ page }) => {
+  const last = lessons.at(-1)!;
+  const plain = (text: string) => text.replaceAll(' ', ' ');
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto(lessonPath(lessons[0].id));
+  // Before any choice, the reading question says that the attestation needs consent.
+  const prompt = page.getByRole('region', { name: 'Reprendre ici la prochaine fois ?' });
+  await expect(prompt.getByText('Avec votre accord, les leçons lues comptent pour l’attestation de parcours.')).toBeVisible();
+
+  await page.goto(lessonPath(last.id));
+  const callout = page.getByRole('complementary', { name: 'Votre attestation de parcours' });
+  await expect(callout).toContainText(`Une attestation de parcours peut être créée quand les ${lessons.length} leçons sont lues sur cet appareil.`);
+  // The callout comes before the paid offer.
+  expect(await page.evaluate(() => {
+    const callout = document.querySelector('.attestation-callout'), end = document.querySelector('.course-end');
+    return Boolean(callout && end && callout.compareDocumentPosition(end) & Node.DOCUMENT_POSITION_FOLLOWING);
+  })).toBe(true);
+  expect((await axe(page)).violations).toEqual([]);
+  await callout.getByRole('button', { name: 'Enregistrer ma progression sur cet appareil' }).click();
+  // Lessons read before consent never count: the others are listed, this one counts once its end is reached.
+  await expect(callout.locator('.attestation-hint')).toBeFocused();
+  await expect(callout.locator('.attestation-hint p')).toHaveText(`Encore ${lessons.length - 1} leçons à lire jusqu’au bout sur cet appareil pour créer votre attestation de parcours :`);
+  await expect(callout.getByRole('link')).toHaveText(lessons.slice(0, -1).map(lesson => plain(lesson.title)));
+  await expect(prompt.getByText('Avec votre accord', { exact: false })).toHaveCount(0);
+
+  await store(page, record(lessons.slice(0, -1)));
+  await expect(callout).toContainText(`Vous avez lu les ${lessons.length} leçons de ce parcours sur cet appareil.`);
+  await callout.getByRole('link', { name: 'Créer mon attestation' }).click();
+  await expect(page).toHaveURL(`${coursePath}#attestation`);
+  const section = page.getByRole('region', { name: 'Votre attestation de parcours' });
+  await expect(section).toBeFocused();
+  await expect(section).toBeInViewport();
+  // The link marks the last lesson read, as the finish link does.
+  expect(JSON.parse((await stored(page))!).completed).toContainEqual(ref(last.id));
+
+  // Arriving at the top of the course page, a pointer leads to the form, which sits before the progress panel.
+  await page.goto(coursePath);
+  const pointer = page.locator('.attestation-pointer');
+  await expect(pointer).toHaveText('Parcours terminé. Créer mon attestation');
+  await expect(pointer).toBeInViewport();
+  expect(await page.evaluate(() => Boolean(document.querySelector('.attestation')!.compareDocumentPosition(document.querySelector('.notice')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  await pointer.getByRole('link', { name: 'Créer mon attestation' }).click();
+  await expect(section).toBeFocused();
+  await expect(section).toBeInViewport();
+  expect((await axe(page)).violations).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: test.info().outputPath('attestation-pointer-360.png'), fullPage: true });
 });
 
 const axe = (page: Page) => new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();

@@ -73,3 +73,11 @@ Unit tests cover allowlist serialization, refusal, denied reads/writes/removal, 
 **Verification:** unit tests cover the version-2 migration, the dismissal write and its consent check. Browser tests cover the invitation and the attestation's absence from storage, URLs, caches and requests ([validation](../../delivery/VALIDATION-JUV-121.md)).
 
 **Owner confirmation, 2026-12-13:** the owner confirmed remembering the refusal ([DEC-24](../../product/DECISIONS.md#dec-24-sharing-images-postponed-install-refusal-remembered--2026-12-13)).
+
+## Amendment — 2026-12-17 (JUV-133)
+
+**Source:** in the M0 sessions of 2026-12-16, all four testers were blocked at the attestation ([reproduction](../../reviews/M0-ACCEPTANCE.md#attestation-block-reproduced--2026-12-17)). The owner asked for the fix on 2026-12-17.
+
+**Consent:** where the attestation still needs consent, on the last lesson and on the course page, a button offers « Enregistrer ma progression sur cet appareil ». It calls the same explicit enable action as the lesson prompt. Lessons read before consent still never count. Before any choice, the lesson prompt says that the attestation needs consent.
+
+**Writes:** « Créer mon attestation » at the end of the last lesson marks that lesson read, after the usual consent check, as the finish link already did. The format and every other write are unchanged.

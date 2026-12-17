@@ -985,7 +985,7 @@ Evidence: docs/delivery/VALIDATION-JUV-131.md ; docs/sessions/2026-12-13-app-ico
 
 ## JUV-133 — Make the course attestation easy to find and to earn
 
-Milestone **M0** · Frontend/design · 1–2 person-days · status **todo**
+Milestone **M0** · Frontend/design · 1–2 person-days · status **in_review**
 
 Dependencies: JUV-121.
 
@@ -1014,6 +1014,6 @@ Requirements: USR-04, USR-08, DATA-07.
 
 References: [docs/reviews/M0-ACCEPTANCE.md](../../../docs/reviews/M0-ACCEPTANCE.md) ; [docs/product/DECISIONS.md](../../../docs/product/DECISIONS.md).
 
-Owner: unassigned ; branch: —.
+Owner: Claude ; branch: feat/JUV-133-attestation-access.
 
-Evidence: none — task not delivered.
+Evidence: docs/delivery/VALIDATION-JUV-133.md ; docs/sessions/2026-12-17-tester-feedback-and-attestation.md.

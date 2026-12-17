@@ -1,6 +1,6 @@
 # N1 in-person course — AI at the office (draft plan)
 
-Ticket: JUV-330; first written as the JUV-132 trial of `/juv-course`. Date: 2026-12-14. Status: **draft**. The principles, programme topics, attestation and Microsoft 365 coverage are owner decisions ([DEC-31](DECISIONS.md#dec-31-course-prerequisites-learners-own-tasks-and-the-course-design-guide--2026-12-14), [DEC-32](DECISIONS.md#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14)). Where each topic goes, the safeguards, the timings and the attestation conditions are Claude's proposals, awaiting the owner. Nothing is on sale ([OFFERS.md](OFFERS.md)). This plan follows the [course design guide](COURSE-DESIGN.md); it is not course content and is not published anywhere.
+Ticket: JUV-330; first written as the JUV-132 trial of `/juv-course`. Date: 2026-12-14. Status: **draft**. The principles, programme topics, attestation and Microsoft 365 coverage are owner decisions ([DEC-31](DECISIONS.md#dec-31-course-prerequisites-learners-own-tasks-and-the-course-design-guide--2026-12-14), [DEC-32](DECISIONS.md#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14)). The owner approved where each topic goes, the safeguards and the attestation conditions on 2026-12-14. Module details and timings are Claude's proposals: module 1 was revised and module 2 written on 2026-12-14, after the vendor checks. Nothing is on sale ([OFFERS.md](OFFERS.md)). This plan follows the [course design guide](COURSE-DESIGN.md); it is not course content and is not published anywhere.
 
 ## Brief
 
@@ -33,11 +33,11 @@ The owner's additions (DEC-32) do not all fit in 16 hours at the depth the princ
 | --- | --- | --- | --- |
 | 1 · Rédiger | S1 *Écrire juste : courriers et e-mails* | Recall of N0 skills, task diagnostic; writing from a model and a style; answering a long e-mail thread; Copilot in Outlook for Microsoft 365 users | A verified letter and e-mail; my three tasks and their time |
 | 1 · Rédiger | S2 *Comptes rendus, notes et maîtrise du contexte* | Minutes from rough notes; what the assistant keeps (conversation, projects, memory, history) and when to start over; a note adapted into English | Three reusable request templates |
-| 2 · Analyser | S3 *Lire et traiter des documents Word et PDF* | A faithful summary with source sentences; questions to a document; what is missing; restructuring a document; Copilot in Word | A sourced summary sheet |
+| 2 · Analyser | S3 *Lire et traiter des documents Word et PDF* | A faithful summary with source sentences; questions to a document; what is missing; restructuring a document; Copilot in Word where licensed | A sourced summary sheet |
 | 2 · Analyser | S4 *Contrats : analyser et préparer un projet* | Plain-language explanation clause by clause; comparing two versions; risks and questions for a lawyer; a simple draft from a model; a decision note | A clause table with questions, and an annotated draft |
-| 3 · Chiffres et projets | S5 *Excel et chiffres* | Formulas explained, cleaning, summary tables and charts; every calculation checked another way; Copilot in Excel | A verified spreadsheet |
+| 3 · Chiffres et projets | S5 *Excel et chiffres* | Formulas explained, cleaning, summary tables and charts; every calculation checked another way; Copilot in Excel where licensed | A verified spreadsheet |
 | 3 · Chiffres et projets | S6 *Monter un projet de travail* | Objective, scope, stakeholders, action plan, schedule, risks; preparing its kick-off meeting | A project sheet and action plan |
-| 4 · Présenter et conclure | S7 *PowerPoint et prise de parole* | From outline to slides and speaker notes; rehearsal with the assistant as audience or interviewer, for a presentation or an interview; Copilot in PowerPoint | A presentation, its notes and prepared answers |
+| 4 · Présenter et conclure | S7 *PowerPoint et prise de parole* | From outline to slides and speaker notes; rehearsal with the assistant as audience or interviewer, for a presentation or an interview; Copilot in PowerPoint where licensed | A presentation, its notes and prepared answers |
 | 4 · Présenter et conclure | S8 *Projet final et charte* | Three-minute presentation of the accelerated task and its measured gain; trainer review against the criteria; personal security charter; follow-up plan | A reviewed project, my charter, the attestation if its conditions are met |
 
 Every session ends with the five minutes « avant de coller » (principle 3). Context management and information security run through all sessions: S2 teaches the context, S8 closes with the charter.
@@ -91,7 +91,7 @@ Proposed conditions: attendance at 7 of the 8 sessions, or a missed session caug
 | 0:20–0:40 | Live demo: write from a model | Reply to a citizen asking for a copy of an archived document. The trainer gives a fictional model letter and asks for the same administrative style. The answer invents a reference number; the trainer spots it and corrects it |
 | 0:40–1:05 | Guided practice in pairs | « Courrier de réponse à un usager » from a card of fictional facts; check against the card; correct by follow-up |
 | 1:05–1:15 | Break | |
-| 1:15–1:45 | E-mails | Alone: a fictional thread of five e-mails at Exemple Logistique SA. List every request, draft the answer, adjust it for the director and for a partner. Copilot in Outlook is shown to Microsoft 365 users once the vendor check is done |
+| 1:15–1:45 | E-mails | Alone: a fictional thread of five e-mails at Exemple Logistique SA. List every request, draft the answer, adjust it for the director and for a partner. Copilot in Outlook, part of Copilot Chat, is shown to Microsoft 365 users |
 | 1:45–1:50 | Avant de coller | What never goes into a letter or e-mail request |
 | 1:50–2:00 | Follow-up work | Explained below |
 
@@ -120,7 +120,7 @@ Proposed conditions: attendance at 7 of the 8 sessions, or a missed session caug
 ### Module 1 trainer notes
 
 - **Setup.** A screen or projector, power strips and a tested connection. Screenshots of each demo's expected answer, in case the connection fails or the answer differs.
-- **Tool limits.** Free plans may limit messages during two hours of steady use; the limits are not verified. Fallback: switch to the other assistant, or pair up on one device.
+- **Tool limits.** ChatGPT Free allows 3 file uploads a day; Claude Free limits usage every 5 hours and every week, without a published figure. Fallback: switch to the other assistant, or pair up on one device.
 - **Common errors to watch.** Pasting a real letter with names; copying a real model letter without anonymizing it; trusting an invented reference number, date or legal article; a formal style that adds commitments; replying to an e-mail thread while missing one request.
 - **Expected range.** Several wordings meet the criteria. Feedback names what to revise, never a score.
 
@@ -128,13 +128,91 @@ Proposed conditions: attendance at 7 of the 8 sessions, or a missed session caug
 
 The four elements, the verification checklist, what the assistant keeps from a conversation, the three template skeletons and the « ne jamais coller » list. French product copy, written once the owner approves this outline.
 
-## Vendor checks still needed
+## Module 2 — *Analyser des documents et des contrats* (sessions 3 and 4)
 
-- **Microsoft 365 Copilot.** Which Copilot each client has (Copilot Chat with a work account, or the paid Microsoft 365 Copilot licence), what works in Outlook, Word, Excel and PowerPoint with each, availability and French in Cameroon. Copilot segments wait for this check.
-- **Files on free plans.** Whether free ChatGPT and Claude accept Word, PDF and Excel files, and their limits.
-- **Search and images on free plans.** Web search with sources, and image generation: availability and limits.
-- **Memory settings.** Where each assistant shows and switches off memory, from dated owner screenshots.
-- **Offered subscription.** Which plan, its price, the payment method and who holds the account ([OFFERS.md](OFFERS.md)).
+**Observable objectives.** At the end of week 2, the learner can:
+
+1. obtain a faithful summary of a long document, each point tied to a sentence they found in it;
+2. question a document and get answers taken only from it, with « ce n'est pas dans le document » when the answer is absent;
+3. restructure a Word document without adding or dropping a rule;
+4. explain a contract clause by clause in plain language, and compare two versions of it;
+5. list risks and questions for a lawyer, and prepare a simple draft marked for legal review;
+6. compare several offers in a decision note whose figures are all checked.
+
+**Fictional documents**, prepared as files before the session:
+
+- the « Office fictif des archives du Littoral » annual activity report, a PDF of about ten pages with figures, without a year;
+- a poorly organized internal procedure of the same office, as a Word file;
+- a service contract between Exemple Logistique SA and the fictional « Société Modèle Transport SARL », in two versions that differ on payment terms, penalties, notice period and automatic renewal;
+- three fictional supplier offers in XAF, with delays and warranties.
+
+Files are shared by a download link and printed. With ChatGPT Free's 3 uploads a day, session 3 uses two uploads and session 4 uses pasted text.
+
+### Session 3 — *Lire et traiter des documents Word et PDF*
+
+| Time | Segment | What happens |
+| --- | --- | --- |
+| 0:00–0:15 | Follow-up review | What worked when learners used their template on a real task |
+| 0:15–0:35 | Live demo: a summary with its sources | The trainer uploads the report and asks for five points, each with the sentence and the page it comes from. One point gives a figure the report does not contain. The trainer searches the PDF for it, finds nothing, and corrects it by follow-up |
+| 0:35–1:00 | Guided practice in pairs | Five questions to the report, two of them about information it does not contain. The request says: answer only from the document, otherwise say so. Each answer is checked by searching the PDF |
+| 1:00–1:10 | Break | |
+| 1:10–1:40 | Restructure a Word document | Alone: the internal procedure becomes headings, numbered steps and a table of who does what, "without adding or removing any rule". A checklist confirms that every rule of the original is still there. Copilot in Word where licensed |
+| 1:40–1:50 | Avant de téléverser | Uploading is pasting. Before uploading, remove names and numbers, and check comments, tracked changes and document properties, which travel with a Word file |
+| 1:50–2:00 | Follow-up work | Explained below |
+
+**Follow-up work 2.** Apply the summary-with-sources method to a long document: a public one, such as a published official report, or the learner's own if it contains nothing sensitive (DEC-31). Bring the summary and the checks.
+
+### Session 4 — *Contrats : analyser et préparer un projet*
+
+| Time | Segment | What happens |
+| --- | --- | --- |
+| 0:00–0:15 | Follow-up review and frame | Summaries reviewed in pairs. The frame: the assistant is not a lawyer; the output is questions and a draft for a qualified lawyer; a real contract goes into a public assistant only with the organization's permission and anonymized |
+| 0:15–0:35 | Live demo: explain a contract | Version 1, pasted. For each clause: who must do what, by when, for how much, and what happens otherwise. The answer gets the notice period wrong and cites a legal article. The trainer checks the clause text, corrects the period, and sets the article aside for a lawyer |
+| 0:35–1:00 | Guided practice in pairs | Compare versions 1 and 2: a table of clause, version 1, version 2 and effect for Exemple Logistique SA, then risks and questions for the lawyer. Every claimed change is checked in both texts |
+| 1:00–1:10 | Break | |
+| 1:10–1:35 | A draft from a model | Alone: a simple service agreement from a model contract and a card of facts. Every unknown is marked « [À COMPLÉTER] » instead of being invented. The first line reads « Projet — à faire relire par un juriste » |
+| 1:35–1:50 | Compare and decide | The three offers become a decision note for the director: a table, the criteria, a recommendation. Every total and delay is checked; the decision stays human |
+| 1:50–2:00 | Module exercise | Self-assessment against the criteria below; trainer feedback |
+
+### Module 2 criteria (working French copy)
+
+1. « Chaque point de ma synthèse renvoie à une phrase du document, que j'ai retrouvée. »
+2. « Quand une information manque dans le document, la réponse le dit, et je ne l'ai pas inventée. »
+3. « Ma nouvelle version garde chaque règle du document d'origine, sans ajout. »
+4. « J'ai vérifié chaque différence entre les deux versions du contrat dans les deux textes. »
+5. « Mon projet porte la mention « Projet — à faire relire par un juriste » et marque chaque information inconnue « [À COMPLÉTER] ». »
+6. « Je n'ai téléversé aucun document réel sans l'accord de mon organisation et sans l'avoir anonymisé. »
+
+### Module 2 trainer notes
+
+- **Setup.** Test every file on both free assistants before the session. Keep printed copies for searching by hand when the connection fails.
+- **Upload budget.** Two uploads in session 3, none in session 4. A learner who has used their ChatGPT uploads switches to Claude, which takes PDF and DOCX.
+- **Common errors to watch.** Trusting a page number without checking it; the assistant filling a gap the document leaves; a restructured version that drops a rule; an invented legal article; totals compared with and without tax.
+- **Law.** Cameroon applies the OHADA uniform acts to business law. Assistants often answer from French law instead. Every legal reference goes to a lawyer.
+- **Expected range.** Several summaries and tables meet the criteria. Feedback names what to revise, never a score.
+
+### Module 2 learner handout (one page)
+
+The summary-with-sources request, the rule « répondez uniquement à partir du document », the contract comparison table, the draft markers, and the checklist « avant de téléverser ». French product copy, written once the owner approves this outline.
+
+## Vendor facts and their effects
+
+Checked on 2026-12-14 against official pages ([sources](../SOURCES.md#juv-330-n1-vendor-facts--2026-12-14)). Menu labels still come from dated owner screenshots before a session is written.
+
+| Fact | Effect on the plan |
+| --- | --- |
+| Copilot Chat, included with eligible Microsoft 365 work licences, works in Outlook and Teams, not in Word, Excel or PowerPoint | Before a session reserved to an organization, ask which tier it has and test on one of its accounts. S1 shows Copilot in Outlook to Microsoft 365 users. S3, S5 and S7 show Copilot in Word, Excel and PowerPoint only where the organization has Microsoft 365 Copilot (Basic or Premium); others upload the file to ChatGPT or Claude |
+| Copilot's fair-use limits are not published | Trainer notes keep a ChatGPT or Claude fallback |
+| ChatGPT Free allows 3 file uploads per day | S3 to S5 plan at most two uploads per learner, prefer pasted text, and pair learners when needed |
+| Claude Free accepts PDF, DOCX and XLSX, not PPTX, and creates Word, Excel, PowerPoint and PDF files. Its usage is limited every 5 hours and every week | S7 can have Claude produce a .pptx deck. A PowerPoint file to analyze is exported to PDF first |
+| Both free plans have web search | Workshop A1 runs on free plans. Learners open each cited page, since the pages read do not say how sources are shown |
+| Claude does not generate images; image generation is limited on ChatGPT Free and on Copilot | Workshop A3 uses ChatGPT or Copilot for images, and Claude for diagrams and charts |
+| Claude's memory is on by default on Free. On Claude and ChatGPT, deleting a chat does not delete the memory made from it | S2 shows where memory is turned off and managed, and Claude's incognito chats. « Avant de coller » covers memory too |
+| ChatGPT Plus and Claude Pro cost $20 per month (Claude Pro $17 billed yearly); ChatGPT Go costs $8 in the US, localized, and may show ads | The offered month matches the offer's estimate of about $20. Go is cheaper but shows ads; the owner chooses |
+
+**Still unverified:** Copilot availability in Cameroon, which subscriptions include Microsoft 365 Copilot (Basic), Copilot in Microsoft 365 Personal and Family, paying from Cameroon, and the exact menu labels.
+
+**Finding for N0.** Claude's memory is on by default on Free. N0 lesson 1 teaches the training setting, not memory. A future N0 version could add it, on the owner's decision.
 
 ## Owner answers
 
@@ -142,7 +220,7 @@ The four elements, the verification checklist, what the assistant keeps from a c
 
 **Second answers, 2026-12-14** ([DEC-32](DECISIONS.md#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14)): prerequisites are recalled at the start of each level; the seven principles are adopted; the programme is kept with the owner's additions; an attestation is issued, never presented as a diploma; some clients will use Microsoft 365.
 
-**Next questions.** Does the placement of the additions suit you, especially the three workshops? Do you accept the safeguards and the attestation conditions?
+**Third answers, 2026-12-14:** the owner approved the placement of the additions, the safeguards and the attestation conditions ("OUi je valide"), and asked for the vendor checks before module 2.
 
 ## JUV-132 trial findings
 

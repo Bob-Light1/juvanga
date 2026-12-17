@@ -158,6 +158,36 @@ Read on 2026-12-13 for [DEC-28](product/DECISIONS.md#dec-28-rounded-and-maskable
 - [Apple, Configuring Web Applications](https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html), an archived guide updated 2016-12-12: `<link rel="apple-touch-icon" href="…">` names the icon; without a link, Safari looks for `apple-touch-icon…` files at the site root. The page lists 180 × 180 among its sizes.
 - The W3C manifest draft of 4 December 2026 was fetched, but its section on the safe zone was only seen in a summary, not read word for word.
 
+## JUV-330 N1 vendor facts — 2026-12-14
+
+Official pages read on 2026-12-14 for the [N1 plan](product/N1-COURSE.md), logged out unless stated. "Limited" means the page gives no figure.
+
+**Microsoft 365 Copilot.** [Copilot with and without a licence](https://support.microsoft.com/en-us/microsoft-365-copilot/how-copilot-chat-works-with-and-without-a-microsoft-365-copilot-license); [Microsoft 365 Copilot overview](https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-overview) (updated 2026-12-10); [fair-use limits](https://support.microsoft.com/microsoft-365-copilot/limits-for-features-copilot-chat); [supported languages](https://support.microsoft.com/en-us/office/supported-languages-for-microsoft-copilot-94518d61-644b-4118-9492-617eea4801d8) (last updated September 2026); [pricing](https://www.microsoft.com/en-us/microsoft-365-copilot/pricing).
+
+- The overview names three tiers: "Copilot Chat (Basic)", "Microsoft 365 Copilot (Basic)" and "Microsoft 365 Copilot (Premium)".
+- Copilot Chat (Basic) is "included with eligible Microsoft 365 licenses". It covers Outlook and Teams, but its users "don't have access to Copilot in Word, Excel, PowerPoint, and OneNote". Work data is limited to uploaded files.
+- Microsoft 365 Copilot (Basic) works in Word, Excel, PowerPoint and OneNote, with fair-use limits. The pages do not say which subscriptions include it. Premium adds grounding in "emails, files, meetings, calendars".
+- Fair-use limits apply to users without a licence add-on; "Microsoft does not publish or share specific numeric limits." Image generation is limited.
+- French (France) and French (Canada) are supported. Copilot is "available globally in over 170 markets", except China and embargoed markets; Cameroon is not named. The international availability page timed out and was not read.
+- The pricing page shows "Microsoft 365 Copilot Business" at $21.00, now $18.00, per user per month paid yearly, or $25.20 monthly, with "Microsoft 365 apps not included". No price for the add-on was found. The consumer page on Copilot in Microsoft 365 Personal and Family timed out and was not read.
+
+**ChatGPT.** [Pricing](https://chatgpt.com/pricing); [file uploads](https://help.openai.com/en/articles/8555545-file-uploads-faq) (updated 2026-12-14); [memory](https://help.openai.com/en/articles/8590148-memory-faq) and [data analysis](https://help.openai.com/en/articles/8437071) (updated about 2026-12-01); [Free](https://chatgpt.com/plans/free/) and [Go](https://chatgpt.com/plans/go/) plan pages.
+
+- Free accepts DOCX, PDF, XLSX and PPTX. Documents up to 512 MB, spreadsheets about 50 MB. "Free users are limited to 3 file uploads per day", and limits may drop at peak hours. Projects hold 5 files on Free.
+- On Free, search is "Yes"; data analysis, image generation and memory are "Limited". The pages read do not say whether search answers cite sources.
+- Memory controls sit under Settings, Personalization, Memory. "Turning off Memory does not delete your past chats", and deleting a chat "does not necessarily delete a separate saved memory".
+- Prices: the pricing page text gave no figures. OpenAI's [ChatGPT Go announcement](https://openai.com/index/introducing-chatgpt-go), seen in a search summary only, gives Go at $8, Plus at $20 and Pro at $200 per month in the US, localized in some markets; Go may show ads. Go adds more uploads, data analysis, image creation and memory.
+
+**Claude.** [Pricing](https://claude.com/pricing); support articles on [file uploads](https://support.claude.com/en/articles/8241126-upload-files-to-claude), [file creation](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude) (both updated this week), [web search](https://support.claude.com/en/articles/10684626-enable-and-use-web-search), [images](https://support.claude.com/en/articles/9002504-can-claude-produce-images) (dated 2026-03-16), [memory and chat search](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) (updated this week) and [incognito chats](https://support.claude.com/en/articles/12260368-use-incognito-chats).
+
+- Uploads: PDF, DOCX, CSV, TXT, XLSX and others; XLSX needs code execution and file creation. PPTX is not an upload type. Up to 20 files per chat, 500 MB each; the article gives no plan split.
+- File creation is "available to all Claude users", Free included, and on by default: .xlsx, .pptx, .docx and PDF, up to 30 MB.
+- Web search is "Yes" on Free, enabled from the "+" button. Claude "doesn't generate photos or illustrations"; it builds diagrams and charts from HTML and SVG.
+- "Memory is on by default for Free, Pro, Max, and Ultra plans." It is turned off under Settings, Your Claude, "Generate memory from chats", and managed under "Your memory". Deleting a chat does not remove memory made from it. Chat search is for paid plans only. Incognito chats exist on every plan and are "not saved to your chat history or to Claude's memory".
+- Free has "Limited usage every 5 hours and every week". Pro costs $20 per month, or $17 per month billed yearly ($200).
+
+**Not verified:** Copilot availability in Cameroon; which Microsoft 365 subscriptions include Microsoft 365 Copilot (Basic); Copilot in Microsoft 365 Personal and Family; ChatGPT prices on an official page we read in full; whether ChatGPT Free has temporary chats; payment methods from Cameroon; whether search answers cite their sources on either free plan.
+
 ## Order of authority
 
 Current user instruction → explicit project decisions → source requirements not superseded → documented assumptions. Resolve and trace significant contradictions; ADRs do not cancel financial requirements for technical convenience.

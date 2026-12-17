@@ -40,4 +40,4 @@ Commands: `npm run context`, `npm run next`, `npm run verify`, `node scripts/pre
 
 **Next:** a tester retests JUV-133 (copy approved); remaining JUV-113 sessions (critical path); JUV-330: improve the [N1 plan](product/N1-COURSE.md) with the owner ([DEC-32](product/DECISIONS.md#dec-32-n1-principles-programme-additions-attestation-and-microsoft-365--2026-12-14)). JUV-409 (P1) plans notifications ([DEC-29](product/DECISIONS.md#dec-29-notifications-limited-to-new-courses-and-course-promotions--2026-12-13)). JUV-202 depends on JUV-114.
 
-Latest handoff: [tester feedback and attestation](sessions/2026-12-17-tester-feedback-and-attestation.md). Prior: [N1 plan](sessions/2026-12-14-n1-course-plan.md).
+Latest handoff: [tester feedback and attestation](sessions/2026-12-17-tester-feedback-and-attestation.md). Prior: [N1 vendor checks](sessions/2026-12-14-n1-vendor-checks.md).

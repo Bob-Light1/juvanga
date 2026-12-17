@@ -1,7 +1,7 @@
 {
   "$schema": "./backlog.schema.json",
   "schema_version": 1,
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-17",
   "estimate_unit": "indicative person-days, excluding waiting time and provider costs",
   "milestones": [
     "F0",
@@ -983,8 +983,8 @@
       "priority": "P0",
       "status": "in_progress",
       "owner": "Claude",
-      "branch": "docs/JUV-113-n0-session-tasks",
-      "updated_at": "2026-12-14",
+      "branch": "docs/JUV-113-tester-feedback",
+      "updated_at": "2026-12-17",
       "depends_on": [
         "JUV-106",
         "JUV-109",
@@ -1942,6 +1942,54 @@
         "docs/sessions/2026-12-14-course-design-guide.md",
         "docs/product/DECISIONS.md#dec-31-course-prerequisites-learners-own-tasks-and-the-course-design-guide--2026-12-14"
       ],
+      "estimate_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "JUV-133",
+      "milestone": "M0",
+      "epic": "public-learning",
+      "title": "Make the course attestation easy to find and to earn",
+      "role": "Frontend/design",
+      "priority": "P0",
+      "status": "todo",
+      "updated_at": "2026-12-17",
+      "owner": null,
+      "branch": null,
+      "blocker": null,
+      "depends_on": [
+        "JUV-121"
+      ],
+      "steps": [
+        "Found in JUV-113: all four testers observed on 2026-12-16 were blocked at the attestation; Claude reproduced it on 2026-12-17 (owner asked for the ticket the same day)",
+        "End of the last lesson: show the attestation, or a direct link to it, before the paid offer",
+        "Course page: once every lesson is read, place the attestation at the top",
+        "Name each unread lesson with a link, instead of a count only",
+        "Say in the reading-progress question that the attestation needs consent, and let the learner give consent from the course page; lessons read before consent still never count (DEC-19)",
+        "Owner reviews the new French copy before merge"
+      ],
+      "acceptance": [
+        "After reading every lesson with consent, the learner sees the attestation or a direct link to it on the first screen past the last lesson's end, before the paid offer",
+        "On the course page the attestation is above the fold once every lesson is read, on a 360px phone and on a computer",
+        "Unread lessons are listed by title, each with a link",
+        "Before consent, both the question and the course page say that the attestation needs it; consent can be given from the course page",
+        "Nothing is stored without consent; keyboard, reduced motion, no-JavaScript output and 360px width keep working"
+      ],
+      "verification": [
+        "npm run verify; PLAYWRIGHT_CHANNEL=chrome npm run test:e2e, then PLAYWRIGHT_CHANNEL=chrome npm run test:reader; browser scenarios for the reproduced paths (consent accepted, declined or unanswered; lessons skipped or not read to the end); a focused retest with a tester"
+      ],
+      "requirements": [
+        "USR-04",
+        "USR-08",
+        "DATA-07"
+      ],
+      "references": [
+        "docs/reviews/M0-ACCEPTANCE.md",
+        "docs/product/DECISIONS.md"
+      ],
+      "evidence": [],
       "estimate_days": [
         1,
         2

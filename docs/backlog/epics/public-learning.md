@@ -432,7 +432,7 @@ Requirements: USR-04, USR-08.
 
 References: [docs/delivery/QUALITY.md](../../../docs/delivery/QUALITY.md).
 
-Owner: Claude ; branch: docs/JUV-113-n0-session-tasks.
+Owner: Claude ; branch: docs/JUV-113-tester-feedback.
 
 Evidence: docs/reviews/M0-ACCEPTANCE.md ; docs/sessions/2026-11-07-acceptance-preparation.md ; docs/sessions/2026-11-26-course-publication.md ; docs/operations/M0-RELEASE.md#acceptance-candidate-deployment-evidence--2026-11-27 ; docs/sessions/2026-11-27-acceptance-artifact.md ; docs/product/DECISIONS.md#dec-30-m0-acceptance-testers-facilitator-and-participant-records--2026-12-14 ; docs/sessions/2026-12-14-acceptance-session-tasks.md.
 
@@ -978,3 +978,42 @@ References: [docs/design/BRAND.md](../../../docs/design/BRAND.md) ; [docs/archit
 Owner: Claude ; branch: feat/JUV-131-app-icons.
 
 Evidence: docs/delivery/VALIDATION-JUV-131.md ; docs/sessions/2026-12-13-app-icons.md.
+
+---
+
+<a id="juv-133"></a>
+
+## JUV-133 — Make the course attestation easy to find and to earn
+
+Milestone **M0** · Frontend/design · 1–2 person-days · status **todo**
+
+Dependencies: JUV-121.
+
+### Work
+
+- Found in JUV-113: all four testers observed on 2026-12-16 were blocked at the attestation; Claude reproduced it on 2026-12-17 (owner asked for the ticket the same day)
+- End of the last lesson: show the attestation, or a direct link to it, before the paid offer
+- Course page: once every lesson is read, place the attestation at the top
+- Name each unread lesson with a link, instead of a count only
+- Say in the reading-progress question that the attestation needs consent, and let the learner give consent from the course page; lessons read before consent still never count (DEC-19)
+- Owner reviews the new French copy before merge
+
+### Acceptance criteria
+
+- [ ] After reading every lesson with consent, the learner sees the attestation or a direct link to it on the first screen past the last lesson's end, before the paid offer
+- [ ] On the course page the attestation is above the fold once every lesson is read, on a 360px phone and on a computer
+- [ ] Unread lessons are listed by title, each with a link
+- [ ] Before consent, both the question and the course page say that the attestation needs it; consent can be given from the course page
+- [ ] Nothing is stored without consent; keyboard, reduced motion, no-JavaScript output and 360px width keep working
+
+### Verification
+
+- npm run verify; PLAYWRIGHT_CHANNEL=chrome npm run test:e2e, then PLAYWRIGHT_CHANNEL=chrome npm run test:reader; browser scenarios for the reproduced paths (consent accepted, declined or unanswered; lessons skipped or not read to the end); a focused retest with a tester
+
+Requirements: USR-04, USR-08, DATA-07.
+
+References: [docs/reviews/M0-ACCEPTANCE.md](../../../docs/reviews/M0-ACCEPTANCE.md) ; [docs/product/DECISIONS.md](../../../docs/product/DECISIONS.md).
+
+Owner: unassigned ; branch: —.
+
+Evidence: none — task not delivered.

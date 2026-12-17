@@ -72,7 +72,7 @@ Five participants do not imply five devices or representative accessibility cove
 | Five participant sessions / consent | Five testers recruited (owner statement); four observed on 2026-12-16 for about one hour, with verbal consent only; the fifth not yet observed |
 | Real-device / screen-reader observations | Owner's summary: a Mac, three phones and a PC; Chrome, Opera, and Safari on iPhone. Models and versions not recorded; Firefox, F-keyboard, F-zoom and screen readers `not_run` |
 | Course start-to-finish completion | Not observed: about one hour observed against the course's 114-minute estimate; the rest continues at home |
-| New human-reported defects and fixes | Attestation: all four testers were blocked (blocking; [reproduced](#attestation-block-reproduced--2026-12-17) by Claude; no ticket yet). No other defect reported; this does not prove none exists |
+| New human-reported defects and fixes | Attestation: all four testers were blocked (blocking; [reproduced](#attestation-block-reproduced--2026-12-17) by Claude; fix in [JUV-133](../backlog/epics/public-learning.md#juv-133), then a focused retest). No other defect reported; this does not prove none exists |
 | Automated supporting checks | See JUV-112 evidence; synthetic course is test-only |
 | Acceptance decision | Not reached |
 
@@ -101,7 +101,7 @@ Claude reproduced the block in headless Chrome at 390 × 844 px and 1280 × 800 
 | Declines, or never answers, then reads the 8 lessons | The course page still offers « Commencer le parcours », and a grey sentence states the condition. Nothing there turns progress on, and lessons read before consent never count: the learner must accept, then read all 8 lessons again. |
 | Accepts, but skips lessons or does not scroll to their end | « Encore N leçons à lire jusqu’au bout… », without naming the lessons: 3 after skipping lessons 5 to 7, and 7 after opening each lesson without reaching its end. |
 
-The code places the attestation only on the course page: neither the home page nor « Ma progression » mentions it. Which path each tester took was not recorded. Claude's reading: with one hour against a 114-minute estimate, the last two paths are likely, and the first path hides the attestation anyway.
+The code places the attestation only on the course page: neither the home page nor « Ma progression » mentions it. Which path each tester took was not recorded. Claude's reading: with one hour against a 114-minute estimate, the last two paths are likely, and the first path hides the attestation anyway. The fix is tracked in [JUV-133](../backlog/epics/public-learning.md#juv-133).
 
 ## Feedback reported outside sessions
 

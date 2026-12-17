@@ -72,7 +72,7 @@ Usage: `npm run next` for ready tasks; `npm run task -- JUV-101` for a ticket. S
 | [JUV-130](epics/public-learning.md#juv-130) | M0 | Fix the sharing, reminder, install and attestation gaps found in the JUV-121 audit | JUV-121 | done |
 | [JUV-131](epics/public-learning.md#juv-131) | M0 | Give the app rounded and maskable icons for phones and computers | JUV-112 | done |
 | [JUV-132](epics/learning-editorial.md#juv-132) | M0 | Write the Juvanga course design guide and create the /juv-course skill | JUV-127 | done |
-| [JUV-133](epics/public-learning.md#juv-133) | M0 | Make the course attestation easy to find and to earn | JUV-121 | todo |
+| [JUV-133](epics/public-learning.md#juv-133) | M0 | Make the course attestation easy to find and to earn | JUV-121 | in_review |
 | [JUV-201](epics/identity-platform.md#juv-201) | M1 | Initialize PostgreSQL, migrations and local environment | JUV-006 | done |
 | [JUV-202](epics/identity-platform.md#juv-202) | M1 | Create Hono API, OpenAPI and same-origin routing | JUV-201, JUV-114 | todo |
 | [JUV-203](epics/identity-platform.md#juv-203) | M1 | Configure provider email, identity and MFA | JUV-202 | todo |

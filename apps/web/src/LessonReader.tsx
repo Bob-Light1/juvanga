@@ -20,7 +20,7 @@ import { Demo } from './lesson/Demo';
 import { Quiz } from './lesson/Quiz';
 import { useImageZoom } from './lesson/ImageViewer';
 import { useHydrated } from './lesson/use-hydrated.ts';
-import { InstallInvite, LessonReturn } from './sharing/Sharing';
+import { InstallInvite, LessonAttestation, LessonReturn } from './sharing/Sharing';
 
 const copy = messages.reader;
 
@@ -191,6 +191,7 @@ export function LessonReader({ course, lesson }: { course: ReadingCourse; lesson
         <p>{messages.offer.bridges[bridge]}</p>
         <Link className="text-link" to={offer} state={returnState(lessonPath(course, lesson))}>{messages.offer.bridgeLink}</Link>
       </aside>}
+      {!next && <LessonAttestation course={course} lesson={lesson} />}
       {!next && offer && <CourseEnd course={course} offer={offer} from={lessonPath(course, lesson)} />}
       <nav className="lesson-pagination" aria-label={copy.pagination} ref={end}>
         {next ? <div className="lesson-next">

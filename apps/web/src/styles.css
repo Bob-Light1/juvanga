@@ -272,6 +272,7 @@ input.field-input:read-only { background: var(--color-sand); }
 details[open] > summary .more-closed, details:not([open]) > summary .more-opened { display: none; }
 .progress-controls-compact { padding: var(--space-4) var(--space-6); margin-block: var(--space-6); }
 .progress-controls-compact h2 { font-size: 1rem; line-height: 1.4; margin-bottom: var(--space-1); }
+.progress-controls-compact h2 + p { font-size: .95rem; margin: 0 0 var(--space-1); }
 .outline-narrow { display: none; }
 .outline-narrow summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; }
 @media (max-width: 800px) {
@@ -673,7 +674,14 @@ html.viewer-open { overflow: hidden; }
 .install-invite p { margin: 0 0 var(--space-3); }
 .install-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .attestation .field { max-width: 32rem; }
-.attestation-hint { max-width: 60ch; margin: var(--space-4) 0 0; color: var(--color-muted); }
+.attestation-hint { max-width: 60ch; margin: var(--space-4) 0 0; }
+.attestation-hint p { margin: 0 0 var(--space-2); color: var(--color-muted); }
+/* JUV-133: unread lessons named with their links; the consent button sits under the sentence. */
+.attestation-unread { margin: 0; padding-left: var(--space-6); }
+.attestation-callout { margin-block: var(--space-8); padding: var(--space-6); border: 2px solid var(--color-gold); border-radius: var(--radius-lg); background: var(--color-white); }
+.attestation-callout h2 { margin-top: 0; }
+.attestation-callout .attestation-hint { margin-top: 0; }
+.attestation-pointer { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2); margin: var(--space-2) 0 0; }
 .attestation-preview { margin: var(--space-6) 0 0; }
 .attestation-preview img { display: block; width: min(100%, 27rem); height: auto; border-radius: var(--radius-md); box-shadow: var(--panel-edge); }
 .lesson-recap-list .icon-line { stroke: var(--color-leaf); }

@@ -1954,10 +1954,10 @@
       "title": "Make the course attestation easy to find and to earn",
       "role": "Frontend/design",
       "priority": "P0",
-      "status": "todo",
+      "status": "in_review",
       "updated_at": "2026-12-17",
-      "owner": null,
-      "branch": null,
+      "owner": "Claude",
+      "branch": "feat/JUV-133-attestation-access",
       "blocker": null,
       "depends_on": [
         "JUV-121"
@@ -1989,7 +1989,10 @@
         "docs/reviews/M0-ACCEPTANCE.md",
         "docs/product/DECISIONS.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/delivery/VALIDATION-JUV-133.md",
+        "docs/sessions/2026-12-17-tester-feedback-and-attestation.md"
+      ],
       "estimate_days": [
         1,
         2

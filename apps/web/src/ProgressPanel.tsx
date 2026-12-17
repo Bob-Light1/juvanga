@@ -21,6 +21,7 @@ export function ProgressControls({ compact = false }: { compact?: boolean }) {
   // "Effacer", so a quick double click could save and then erase.
   return <section ref={panel} tabIndex={-1} className={`progress-controls${compact ? ' progress-controls-compact' : ''}`} aria-labelledby="progress-controls-title">
     <h2 id="progress-controls-title">{compact ? copy.compactTitle : copy.controlsTitle}</h2>
+    {compact && state.status === 'disabled' && <p>{copy.compactAttestation}</p>}
     {compact ? <More><p>{copy.privacy}</p></More> : <p>{copy.privacy}</p>}
     {state.status === 'loading' ? <p>{copy.noScript}</p> : state.status === 'disabled' ? <>
       {/* JUV-126: before any choice, the lesson prompt shows no status; "not saved" read like an error there. */}

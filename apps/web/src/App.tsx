@@ -18,7 +18,7 @@ import { LearningLoop } from './components/LearningLoop';
 import { LearnerScene } from './components/illustrations';
 import { ThemeSwitch } from './components/ThemeSwitch';
 import { CourseProgress, courseReading } from './CourseProgress';
-import { CourseAttestation } from './sharing/Sharing';
+import { AttestationPointer, CourseAttestation } from './sharing/Sharing';
 import { useProgress } from './progress/use-progress.ts';
 import { showcaseCourse } from './content/showcase.ts';
 import { ChallengeSection, DemoSection, HeroNext } from './home/HomeSections';
@@ -67,10 +67,13 @@ function CoursePage({ course }: { course: CourseOverview }) {
   // DEC-19: a returning learner continues at the first unread lesson; nothing read keeps the plain start.
   const target = reading?.readCount ? reading.firstUnread : undefined;
   const action = !reading?.readCount ? copy.start : target ? messages.progress.continue.replace('{number}', String(reading.lessons.indexOf(target) + 1)) : messages.progress.reread;
+  // JUV-133: once every lesson is read, the attestation comes before the progress panel.
+  const complete = Boolean(reading?.enabled && reading.lessons.length && reading.readCount === reading.lessons.length);
   return <>
-    <div className="page-intro course-intro"><Link className="text-link" to="/courses">{copy.backToCatalogue}</Link><p className="eyebrow eyebrow-icon"><Icon name="course" />{copy.level}</p><h1>{course.title}</h1><p className="intro">{course.summary}</p><span className="pill">{copy.free}</span></div>
+    <div className="page-intro course-intro"><Link className="text-link" to="/courses">{copy.backToCatalogue}</Link><p className="eyebrow eyebrow-icon"><Icon name="course" />{copy.level}</p><h1>{course.title}</h1>{reader && <AttestationPointer course={reader} />}<p className="intro">{course.summary}</p><span className="pill">{copy.free}</span></div>
+    {reader && complete && <CourseAttestation course={reader} />}
     <aside className="notice">{reader && first ? <><CourseProgress course={reader} state={state} /><ActionLink internal href={lessonPath(reader, target ?? first)} variant="secondary">{action}</ActionLink></> : <><strong>{copy.comingSoon}</strong><p>{course.availability === 'coming-soon' ? copy.comingSoonDetail : copy.readerPending}</p></>}</aside>
-    {reader && <CourseAttestation course={reader} />}
+    {reader && !complete && <CourseAttestation course={reader} />}
     <div className="course-details"><section className="section" aria-labelledby="objectives-title"><h2 id="objectives-title">{copy.objectives}</h2><ul>{course.objectives.map(objective => <li key={objective}>{objective}</li>)}</ul></section>
     <section className="section" aria-labelledby="prerequisites-title"><h2 id="prerequisites-title">{copy.prerequisites}</h2>{course.prerequisites.length ? <ul>{course.prerequisites.map(item => <li key={item}>{item}</li>)}</ul> : <p>{copy.noPrerequisites}</p>}</section></div>
     <section className="section" aria-labelledby="programme-title"><h2 id="programme-title">{copy.programme}</h2>{course.modules.map(module => <div key={module.id}><h3>{module.title}</h3><ol className="lesson-outline">{module.lessons.map(lesson => <li key={lesson.id}>{reader && reading?.read.has(lesson.id)

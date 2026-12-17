@@ -166,6 +166,8 @@ export const fr = {
     description: 'Retrouvez où vous en êtes, si vous avez choisi de l’enregistrer sur cet appareil.',
     controlsTitle: 'Votre choix sur cet appareil',
     compactTitle: 'Reprendre ici la prochaine fois ?',
+    // JUV-133: testers did not know that the attestation needs this consent.
+    compactAttestation: 'Avec votre accord, les leçons lues comptent pour l’attestation de parcours.',
     privacy: 'Sur un appareil personnel, Juvanga peut retenir votre dernière leçon et l’endroit où vous étiez, les leçons lues, vos jours d’étude et, si vous la refusez, l’invitation à installer l’application. Vos réponses aux exercices ne sont jamais gardées. Tout reste sur cet appareil et s’efface ici à tout moment. Sur un appareil partagé, continuez sans enregistrer.',
     disabled: 'Votre progression n’est pas enregistrée.',
     declined: 'Vous continuez sans enregistrer.',
@@ -231,9 +233,13 @@ export const fr = {
     installDone: 'Juvanga est installé sur cet appareil.',
     attestationTitle: 'Votre attestation de parcours',
     // Owner review, 2026-12-13: say how the attestation is earned before it is available.
-    attestationPending: { one: 'Encore {count} leçon à lire jusqu’au bout sur cet appareil pour créer votre attestation de parcours.', other: 'Encore {count} leçons à lire jusqu’au bout sur cet appareil pour créer votre attestation de parcours.' },
+    // JUV-133: the unread lessons follow this sentence as a list of links.
+    attestationPending: { one: 'Encore {count} leçon à lire jusqu’au bout sur cet appareil pour créer votre attestation de parcours :', other: 'Encore {count} leçons à lire jusqu’au bout sur cet appareil pour créer votre attestation de parcours :' },
     attestationNeedsProgress: 'Une attestation de parcours peut être créée quand les {total} leçons sont lues sur cet appareil. Seules les leçons lues après votre accord pour enregistrer la progression comptent.',
     attestationIntro: 'Vous avez lu les {count} leçons de ce parcours sur cet appareil. Créez une image à garder ou à partager.',
+    // JUV-133: from the end of the last lesson to the attestation form on the course page.
+    attestationCreate: 'Créer mon attestation',
+    attestationDone: 'Parcours terminé.',
     nameLabel: 'Votre nom, tel qu’il apparaîtra',
     nameHint: 'Il reste sur cette page : il n’est ni enregistré ni envoyé.',
     nameMissing: 'Écrivez le nom à faire figurer sur l’attestation.',

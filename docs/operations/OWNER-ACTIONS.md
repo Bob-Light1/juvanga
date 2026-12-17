@@ -1,6 +1,6 @@
 # Owner actions to unblock M0
 
-Updated: 2026-11-26. This guide distinguishes owner-reported preparation from pending configuration and acceptance. M1 local database preparation in JUV-201 is independent of these gates. No account creation, invitation, message or deployment has been executed by this checklist.
+Updated: 2026-12-17. This guide distinguishes owner-reported preparation from pending configuration and acceptance. M1 local database preparation in JUV-201 is independent of these gates. No account creation, invitation, message or deployment has been executed by this checklist.
 
 ## 1. Operate the verified support mailbox
 
@@ -44,6 +44,27 @@ Decided on 2026-12-13 ([DEC-25](../product/DECISIONS.md#dec-25-rive-integration-
 3. Give Claude the `.riv` file, the licence text, the author's name and the Rive editor version. Do not send account passwords.
 
 Claude then integrates it as [ADR-017](../architecture/decisions/017-rive-animation.md) describes, records the licence, and asks for review before any merge.
+
+## 6. Choose the appearance (pending)
+
+Recorded on 2026-12-17. Nothing is decided. A tester asked for more brightness and livelier colours in both schemes ([feedback R1](../reviews/M0-ACCEPTANCE.md#feedback-reported-outside-sessions)). Claude made three variants for comparison only. The site code is unchanged. The owner will show them to other people and choose later.
+
+The comparison is a [private page](https://claude.ai/artifact/BZ2wBFoUasM1kbB5x7wLXv) owned by the owner: phone screenshots of the home page, a lesson and an exercise, taken from `main` at `0e83339`. Each variant only overrides colour tokens:
+
+| Scheme | Option | Colours changed |
+| --- | --- | --- |
+| Light | Current | Cream page `#FBF3E4`, night `#14213D` buttons and markers |
+| Light | A · White page | Page `#FFFFFF`; cards, lesson notes and the duration pill `#F3F5F9`; active tab `#ECEFF5` |
+| Light | B · White and livelier | As A for the page; home card, duration pill and active tab light gold `#FFF3D1`; numbered markers gold `#F5B82E`; buttons and eyebrows orange `#C2410C` with white text; completed progress `#E8590C` |
+| Dark | Current | Page `#0E1830`, raised surfaces `#1A2847` |
+| Dark | C · Lighter dark | Page `#243457`, raised surfaces `#31436A`, error text `#FFA39B` |
+
+Claude computed the main contrast ratios; `npm run check:contrast` has not been run on any variant. The owner's choices are:
+
+1. Light scheme: current, A or B.
+2. Dark scheme: current or C.
+
+Then Claude records the decision, opens a ticket, updates [BRAND.md](../design/BRAND.md#canonical-palette), the tokens and the contrast pairs, and checks every page in both schemes.
 
 ## Later M1 gates
 

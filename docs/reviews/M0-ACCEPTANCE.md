@@ -1,7 +1,7 @@
 # M0 acceptance report and observation protocol
 
 Date: 2026-11-07. Preparation owner: Codex. Branch: `feat/JUV-113-acceptance-preparation`.
-Status (updated 2026-12-14): **in progress; no session run yet**. The owner reports five recruited testers and runs the sessions ([DEC-30](../product/DECISIONS.md#dec-30-m0-acceptance-testers-facilitator-and-participant-records--2026-12-14)). No participant has been observed and no completion rate is available. An automated scenario is not a human participant.
+Status (updated 2026-12-17): **in progress; four testers observed for about one hour, course continued at home**. The owner reports five recruited testers and runs the sessions ([DEC-30](../product/DECISIONS.md#dec-30-m0-acceptance-testers-facilitator-and-participant-records--2026-12-14)). On 2026-12-16 the owner observed four testers for about one hour; they continue the course at home and will report later ([owner's summary](#sessions-of-2026-12-16-owners-summary)). No completion rate is available. An automated scenario is not a human participant.
 
 ## Entry gates
 
@@ -69,12 +69,47 @@ Five participants do not imply five devices or representative accessibility cove
 | --- | --- |
 | Acceptance artifact / course version / URL | N0 `premiers-pas-ia` v2 / `https://juvanga.pages.dev` (technical, noindex); commit and cache to record on the day of the first session; not yet accepted |
 | Facilitator / independent reviewer | Owner (DEC-30) / none appointed |
-| Five participant sessions / consent | Five testers recruited (owner statement); no session performed; consent collected at the start of each session |
-| Real-device / screen-reader observations | Planned: see the coverage matrix. Nothing performed |
-| Course start-to-finish completion | Not observed with real testers |
-| New human-reported defects and fixes | No sessions to assess; no inferred absence of defects |
+| Five participant sessions / consent | Five testers recruited (owner statement); four observed on 2026-12-16 for about one hour, with verbal consent only; the fifth not yet observed |
+| Real-device / screen-reader observations | Owner's summary: a Mac, three phones and a PC; Chrome, Opera, and Safari on iPhone. Models and versions not recorded; Firefox, F-keyboard, F-zoom and screen readers `not_run` |
+| Course start-to-finish completion | Not observed: about one hour observed against the course's 114-minute estimate; the rest continues at home |
+| New human-reported defects and fixes | Attestation: all four testers were blocked (blocking; [reproduced](#attestation-block-reproduced--2026-12-17) by Claude; fix in [JUV-133](../backlog/epics/public-learning.md#juv-133), then a focused retest). No other defect reported; this does not prove none exists |
 | Automated supporting checks | See JUV-112 evidence; synthetic course is test-only |
-| Acceptance decision | Not reached; no session run |
+| Acceptance decision | Not reached |
+
+## Sessions of 2026-12-16 (owner's summary)
+
+Reported by the owner on 2026-12-17. This is a group summary, not a per-participant record, so no row was added to the CSV.
+
+- **Participants and setting:** four testers, about one hour, on 2026-12-16; session times not recorded. For lack of time, the owner asked them to continue the course at home and report their remarks later. The owner says they already had the basics.
+- **Devices and browsers:** a Mac, three phones and a PC; Chrome, Opera, and Safari on iPhone. Which tester used which device was not recorded.
+- **Consent:** verbal only, with no written record.
+- **Overall:** no major difficulty, apart from the attestation.
+- **Attestation:** all four were blocked at the attestation; several found that it does not appear in an intuitive way. This is a blocking issue. It needs a reproduction, a ticket, a fix and a retest.
+- **Content:** they wished for a fuller free course. The same request appears in R1 below.
+
+The attestation requires every lesson of the course read ([DEC-19](../product/DECISIONS.md#dec-19-consented-local-reading-history--2026-12-10)), and only lessons read after the learner accepts « Reprendre ici la prochaine fois ? » count. See the reproduction below.
+
+Limitations: no scenario-by-scenario observation, no assistance count per participant, no time per task, and no observation of the part done at home. These sessions do not meet the exit criteria below.
+
+## Attestation block reproduced — 2026-12-17
+
+Claude reproduced the block in headless Chrome at 390 × 844 px and 1280 × 800 px, on a local build of `main` at `0e83339` (N0 v2), with a fresh profile for each path. It is not a crash: the attestation works, but every path hides it.
+
+| Path | What the learner sees |
+| --- | --- |
+| Accepts « Reprendre ici la prochaine fois ? », reads the 8 lessons to the end | At the end of lesson 8 the most visible button is the paid offer « Découvrir « L’IA au bureau » », and nothing mentions the attestation. « Revenir au parcours » opens the course page at its top; the attestation form is 1.1 screens down on a phone (1.2 on a computer), below the progress panel, with no sign of it on the first screen. |
+| Declines, or never answers, then reads the 8 lessons | The course page still offers « Commencer le parcours », and a grey sentence states the condition. Nothing there turns progress on, and lessons read before consent never count: the learner must accept, then read all 8 lessons again. |
+| Accepts, but skips lessons or does not scroll to their end | « Encore N leçons à lire jusqu’au bout… », without naming the lessons: 3 after skipping lessons 5 to 7, and 7 after opening each lesson without reaching its end. |
+
+The code places the attestation only on the course page: neither the home page nor « Ma progression » mentions it. Which path each tester took was not recorded. Claude's reading: with one hour against a 114-minute estimate, the last two paths are likely, and the first path hides the attestation anyway. The fix is tracked in [JUV-133](../backlog/epics/public-learning.md#juv-133).
+
+## Feedback reported outside sessions
+
+These entries are not observations and do not count toward the five sessions. Each one is the owner's summary of a tester's written message, paraphrased without name or quotation, with the owner's later clarifications. Interpretations are Claude's and are not owner decisions.
+
+| Ref | Owner's summary given | Device / browser (as reported) | Summary | Interpretation | Follow-up |
+| --- | --- | --- | --- | --- | --- |
+| R1 | 2026-12-17; message date not recorded | Phone and computer, Chrome; used both the light and dark schemes; no help needed. The tester took part in the 2026-12-16 session, then continued at home (owner statement) | Appearance: the tester finds the app fun, but the background colour bothers them, though they grant it is easy on the eyes. They expect the app to be judged on form before content, and ask for brighter colours. Content: as a student who uses AI assistants every day, they already do what the course teaches and want more substantial content. Clarified by the owner: the tester wants more brightness in the background. | Both schemes were used, so the remark covers both ([DEC-20](../product/DECISIONS.md#dec-20-appearance-choice-stored-on-the-device--2026-12-11)). In light, the page is cream sand `#FBF3E4` with many night `#14213D` buttons and panels; in dark, the page is very dark navy `#0E1830` ([brand palette](../design/BRAND.md#canonical-palette)). "More brightness" most likely means a whiter page and livelier accents. The tester is outside N0's [audience](../product/N0-COURSE.md#outcome-and-audience), people new to AI assistants; the content remark concerns N1, and whether the course page states its level. One message is not a pattern. | Compare with the other testers before any design or content change. Nothing decided. |
 
 ## Exit and handoff
 

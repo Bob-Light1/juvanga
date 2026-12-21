@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page, type Request } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
 
@@ -27,7 +27,32 @@ function isGoogleCalendarReminder(href: string, origin: string) {
     && /^Juvanga\s:\sleçon \d+, /u.test(url.searchParams.get('text')!) && /^\d{8}T\d{6}Z\/\d{8}T\d{6}Z$/u.test(url.searchParams.get('dates')!)
     && details.split('\n').at(-1)!.startsWith(`${origin}/learn/premiers-pas-ia/v/`);
 }
-const settled = async (page: Page) => { await page.waitForLoadState('networkidle'); await page.waitForTimeout(150); };
+// The page is settled once loaded, its fonts are ready and none of its requests has been pending for 500 ms. Playwright's
+// own 'networkidle' state sometimes never fired on the static offline page in its bundled Chromium (CI, 2026-12-21),
+// although every request of that page had finished; a request that really stays pending still fails here, by name.
+const pendingRequests = new WeakMap<Page, Set<Request>>();
+function trackRequests(page: Page) {
+  let pending = pendingRequests.get(page);
+  if (!pending) {
+    const set = new Set<Request>();
+    page.on('request', request => set.add(request));
+    page.on('requestfinished', request => set.delete(request));
+    page.on('requestfailed', request => set.delete(request));
+    pendingRequests.set(page, pending = set);
+  }
+  return pending;
+}
+const settled = async (page: Page) => {
+  const pending = trackRequests(page);
+  await page.waitForLoadState('load');
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  const deadline = Date.now() + 30_000;
+  for (let quietSince = Date.now(); Date.now() - quietSince < 500; await page.waitForTimeout(50)) {
+    if (pending.size) quietSince = Date.now();
+    if (Date.now() > deadline) throw new Error(`${page.url()}: requests still pending: ${[...pending].map(request => request.url()).join(', ')}`);
+  }
+  await page.waitForTimeout(150);
+};
 
 type Control = { tag: string; text: string; cls: string; top: number; left: number; right: number; width: number; height: number; inline: boolean; tap: string };
 function measure(): Control[] {

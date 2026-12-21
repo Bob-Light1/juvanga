@@ -611,7 +611,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
   .lesson-header { border-radius: 28px; }
   .lesson-header h1 { max-width: 14.5ch; margin-top: var(--space-4); }
   .lesson-steps { max-width: 28rem; }
-  .lesson-header-sun { right: 18px; top: 16px; translate: none; width: 74px; height: 74px; }
+  .lesson-header-sun { right: 18px; top: 16px; translate: none; width: 54px; height: 54px; }
   .lesson-step { padding-right: 90px; }
 }
 

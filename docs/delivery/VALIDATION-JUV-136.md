@@ -81,6 +81,14 @@ Final measurements, on 2026-12-21, after every correction:
 
 Known limit: with text enlarged to 175% or more in a window 701 to 720 px wide, two steps on the same side of the learner can still touch.
 
+## CI failure after the merge — 2026-12-21
+
+At the owner's request, JUV-135 and JUV-136 were merged into `main` and pushed as `6785e69`. Cloudflare Pages and `database` passed; `verify` failed in `test:e2e`, which CI runs with Playwright's bundled Chromium, while the local runs above used Chrome.
+
+- **Cause.** Reproduced locally with the bundled Chromium: the 360 px control audit in `tests/browser/controls.spec.ts` timed out waiting for Playwright's `networkidle` state on `/offline`, in 2 of 4 comparable runs. The trace shows every request of that page finished; the wait itself never resolved. The served pages are not involved.
+- **Fix.** The audit now waits for the page to load, for its fonts, and for 500 ms without a pending request of its own. A request that really stays pending still fails the test, with its address.
+- **Result.** The whole control file passed 3 times in a row with the bundled Chromium (15 of 15).
+
 ## Not verified
 
 Physical phones and tablets, Safari and Opera; screen readers; real printers (PDF output was checked), and printing with the dark appearance chosen; the text-size setting of real phones, simulated here by enlarging the page's root font; the testers' opinion. Browsers without scroll timelines show the same pages without the scroll movements; Firefox, which has none, was checked only on still captures.

@@ -352,3 +352,12 @@ The owner chose from the [comparison](../operations/OWNER-ACTIONS.md#6-choose-th
 - **Dark scheme.** Unchanged. Variant C is not retained.
 - **Brand.** The logo, app icons and attestation image keep the brand's cream.
 - DEC-35 and DEC-36 are recorded on the JUV-331 and JUV-134 branches, not yet merged when this entry was written.
+
+## DEC-38 Visual design: the JUV-136 proposal is adopted — 2026-12-20
+
+The owner compared the JUV-136 proposal with the current version and answered: "La nouvelle proposition me convient." The owner then asked for an audit of what was created, and for every gap found to be fixed without creating new ones (JUV-136).
+
+- **Adopted.** The JUV-136 design: the approved colours used as areas, light and relief, and the sun at the end of every page ([BRAND.md](../design/BRAND.md#depth-and-light--2026-12-19-juv-136-dec-38)). It builds on JUV-135 (DEC-37) and includes it.
+- **Audit.** The findings and their corrections are in [VALIDATION-JUV-136.md](../delivery/VALIDATION-JUV-136.md#audit-after-adoption--2026-12-21).
+- **Known cost.** The first display on a slow phone remains about 0.2 s later than before. Splitting the stylesheet by page type would recover it; that changes the build, needs an ADR and is proposed as a follow-up, not decided.
+- **Published.** On 2026-12-21 the owner asked to commit, merge into `main` and push; JUV-135 and JUV-136 were merged and pushed that day.

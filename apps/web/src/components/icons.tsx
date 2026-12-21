@@ -14,6 +14,9 @@ const paths = {
   information: ['M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z', 'M12 11v5.5M12 7.5v.01'],
   warning: ['M12 3.5L21.5 20h-19z', 'M12 9.5v5M12 17.5v.01'],
   tip: ['M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z', 'M10 20.5h4'],
+  // JUV-136 a lesson already read, drawn white on a leaf disc; and a course image waiting to be shown.
+  check: ['M5.5 12.5l4.5 4.5', 'M10 17l8.5-9'],
+  image: ['M5 4.5h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2z', 'M3.5 17l5-5 4 4 3-3 5 5'],
   // JUV-123 image viewer; drawn without the sun, which would cover the lens.
   'zoom-in': ['M10.5 3.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM15.5 15.5l5 5', 'M10.5 7.5v6M7.5 10.5h6'],
   'zoom-out': ['M10.5 3.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM15.5 15.5l5 5', 'M7.5 10.5h6'],
@@ -27,11 +30,6 @@ const paths = {
 } as const;
 
 export type IconName = keyof typeof paths;
-
-/** Path data for drawing an icon inside a larger illustration. */
-export function iconPaths(name: IconName): readonly string[] {
-  return paths[name];
-}
 
 export function Icon({ name, size = 24, sun = true, className = '' }: { name: IconName; size?: number; sun?: boolean; className?: string }) {
   const [outline, detail] = paths[name];

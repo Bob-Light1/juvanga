@@ -42,3 +42,11 @@ test('pseudo-localization expands every leaf without changing stable keys or arr
   visit(fr, pseudo);
   assert.equal(fr.pages.home, 'Accueil');
 });
+
+// JUV-136: same rule as the published course content. A plain space lets a line start with ":", "»" or a lone unit.
+test('French copy keeps high punctuation, guillemets and time units on the line of their word', () => {
+  const strings = value => typeof value === 'string' ? [value] : Object.values(value).flatMap(strings);
+  const all = strings(fr);
+  assert.ok(all.length > 100);
+  for (const text of all) assert.doesNotMatch(text, / [:;?!\u00bb]|\u00ab |[\d}] (?:min|h|s)(?![\p{L}])/u, text);
+});

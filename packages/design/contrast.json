@@ -163,5 +163,55 @@
     "foreground": "border",
     "background": "inset",
     "minimum": 3
+  },
+  {
+    "foreground": "on-stage",
+    "background": "stage",
+    "minimum": 4.5
+  },
+  {
+    "foreground": "on-stage-muted",
+    "background": "stage",
+    "minimum": 4.5
+  },
+  {
+    "foreground": "gold",
+    "background": "stage",
+    "minimum": 4.5
+  },
+  {
+    "foreground": "on-stage",
+    "background": "on-gold",
+    "minimum": 4.5
+  },
+  {
+    "foreground": "night",
+    "background": "blush",
+    "minimum": 4.5
+  },
+  {
+    "foreground": "danger",
+    "background": "blush",
+    "minimum": 4.5
+  },
+  {
+    "foreground": "warning",
+    "background": "blush",
+    "minimum": 4.5
+  },
+  {
+    "foreground": "night",
+    "background": "mint",
+    "minimum": 4.5
+  },
+  {
+    "foreground": "leaf",
+    "background": "mint",
+    "minimum": 4.5
+  },
+  {
+    "foreground": "muted",
+    "background": "mint",
+    "minimum": 4.5
   }
 ]

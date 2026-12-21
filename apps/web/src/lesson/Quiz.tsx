@@ -15,7 +15,7 @@ export function Quiz({ block }: { block: QuizBlock }) {
   const found = block.items.filter(item => answers[item.id] === item.answer).length;
   const complete = answered === block.items.length && found === block.items.length;
   return <section className="quiz" id={`block-${block.id}`} aria-labelledby={`block-${block.id}-title`}>
-    <p className="quiz-label" id={`block-${block.id}-title`}><Icon name="exercise" sun={false} className="icon-inline" />{block.question ?? copy.quizLabel}</p>
+    <p className="quiz-label" id={`block-${block.id}-title`}><span className="medallion"><Icon name="criteria" /></span>{block.question ?? copy.quizLabel}</p>
     {block.items.map(item => {
       const chosen = answers[item.id];
       const correct = chosen === item.answer;

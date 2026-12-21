@@ -54,6 +54,16 @@ Tap feedback and image viewer (JUV-123, owner phone review of 2026-12-11):
 
 Tests: normal and reduced modes; keyboard and focus changes; 360 px width; throttled CPU; interruption/resume; no unexpected content shift. Reference: https://motion.dev/docs/react-accessibility (consulted on 2026-11-06).
 
+## Depth and light (JUV-136, 2026-12-19, DEC-38)
+
+Still the "lively" level. Nothing plays without a page opening, a scroll or a gesture, and nothing loops except the typing caret and the thinking dots while a demo plays (JUV-117).
+
+- **Home page, once when it opens:** the learner fades in, the four steps rise one after the other (360 ms, 80 ms apart), and the gold line under the promise draws from left to right (700 ms).
+- **On scroll,** where the browser supports scroll timelines: cards slide up by 40 px as they enter the screen, and the sun at the page end rises behind its horizon. Cards move without fading, so their text is readable at every moment. Other browsers show everything in place.
+- **Header (from 701 px wide and 560 px tall):** it stays at the top, and its white background appears with the first 72 px scrolled. In a lower window, such as a phone held sideways, it scrolls away with the page. It has its own view-transition layer (`juv-header`), like the phone tab bar, so incoming pages are painted under it.
+- **Mouse only:** buttons and course cards rise by 2–3 px, and arrows move by 4 px.
+- **Reduced motion** removes all of it: everything is in place from the first frame.
+
 ## Living learner (JUV-122, 2026-12-13)
 
 The learner is animated with Motion's small WAAPI animator (`useAnimateMini`), not Rive ([DEC-26](../product/DECISIONS.md#dec-26-rive-dropped-the-learner-is-animated-with-motion--2026-12-13)). A Rive plan from earlier that day ([ADR-017](../architecture/decisions/017-rive-animation.md)) was rejected.

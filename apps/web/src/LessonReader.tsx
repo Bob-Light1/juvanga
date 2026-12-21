@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { ActionLink, Button } from './components/ui';
 import { Icon, type IconName } from './components/icons';
+import { CourseSun } from './components/CourseSun';
 import { LearnerScene } from './components/illustrations';
 import { useLearnerCheer } from './components/learner-motion';
 import { coursePath } from './content/overview.ts';
@@ -46,7 +47,7 @@ function LessonImage({ block }: { block: Extract<ContentBlock, { type: 'image' }
   return <figure className="lesson-image" id={`block-${block.id}`}>
     <Button variant="secondary" busy={state === 'loading'} aria-controls={`media-${block.id}`} aria-expanded={state === 'loading' || state === 'loaded'}
       onClick={() => setState(state === 'loaded' ? 'idle' : 'loading')}>
-      {state === 'loading' ? copy.imageLoading : state === 'error' ? copy.imageRetry : state === 'loaded' ? copy.imageHide : copy.imageShow}
+      <Icon name="image" size={22} />{state === 'loading' ? copy.imageLoading : state === 'error' ? copy.imageRetry : state === 'loaded' ? copy.imageHide : copy.imageShow}
     </Button>
     <div id={`media-${block.id}`} aria-busy={state === 'loading'}>
       {/* JUV-126: the lesson text already gives the instruction; the description stays visible only without
@@ -118,8 +119,9 @@ export function LessonBlocks({ blocks }: { blocks: ContentBlock[] }) {
       case 'note': {
         const note = notes[block.tone];
         return <aside key={block.id} id={`block-${block.id}`} className={`lesson-note lesson-note-${block.tone}`}>
-          <strong className="lesson-note-label"><Icon name={note.icon} size={22} sun={note.sun} className="icon-inline" />{note.label}</strong>
-          <p className="lesson-prose">{block.text}</p>
+          <span className="medallion"><Icon name={note.icon} sun={note.sun} /></span>
+          <div><strong className="lesson-note-label">{note.label}</strong>
+            <p className="lesson-prose">{block.text}</p></div>
         </aside>;
       }
       case 'link': return <p key={block.id} id={`block-${block.id}`}><a className="text-link" href={block.url}>{block.text}</a></p>;
@@ -154,7 +156,7 @@ export function LessonReader({ course, lesson }: { course: ReadingCourse; lesson
     {/* ADR-016: a scroll-driven reading bar; browsers without scroll timelines simply hide it. */}
     <div className="reading-progress" aria-hidden="true" />
     <aside className="reader-outline"><nav aria-label={copy.outline}>
-      <Link className="text-link" to={coursePath(course)}>{copy.backToCourse}</Link>
+      <Link className="text-link back-link" to={coursePath(course)}>{copy.backToCourse}</Link>
       <p className="reader-course-title">{course.title}</p>
       {/* Wide screens list every lesson; phones fold the list so the lesson starts on the first screen. */}
       <div className="outline-wide">{outline}</div>
@@ -162,15 +164,17 @@ export function LessonReader({ course, lesson }: { course: ReadingCourse; lesson
     </nav></aside>
     <article className="lesson-body" aria-labelledby="lesson-title">
       <header className="lesson-header">
+        {/* JUV-136: the course sun, with this lesson's ray in orange; the step text next to it says the same. */}
+        <CourseSun rays={lessons.map(item => ({ id: item.id, read: Boolean(read?.has(item.id)) }))} current={lesson.id} size={176} className="lesson-header-sun" />
         <p className="eyebrow lesson-step">{copy.step.replace('{number}', String(index + 1)).replace('{total}', String(lessons.length))}
           {lesson.minutes && <span className="pill lesson-minutes">{copy.minutes.replace('{minutes}', String(lesson.minutes))}</span>}</p>
         <div className="lesson-steps" aria-hidden="true">{lessons.map((item, position) => <span key={item.id} data-state={position === index ? 'current' : (read ? read.has(item.id) : position < index) ? 'done' : undefined} />)}</div>
         <h1 id="lesson-title">{lesson.title}</h1>
       </header>
       <ProgressControls compact />
-      <section aria-labelledby="lesson-objectives"><h2 id="lesson-objectives">{copy.objectives}</h2><ul>{lesson.objectives.map(item => <li key={item}>{item}</li>)}</ul></section>
+      <section className="lesson-objectives" aria-labelledby="lesson-objectives"><h2 id="lesson-objectives">{copy.objectives}</h2><ul>{lesson.objectives.map(item => <li key={item}>{item}</li>)}</ul></section>
       <LessonBlocks blocks={lesson.blocks} />
-      <section aria-labelledby="lesson-example"><h2 id="lesson-example">{copy.example}</h2><LessonBlocks blocks={lesson.example} /></section>
+      <section className="lesson-example" aria-labelledby="lesson-example"><h2 id="lesson-example">{copy.example}</h2><LessonBlocks blocks={lesson.example} /></section>
       <section className="lesson-recap" aria-labelledby="lesson-recap-title">
         {/* JUV-122: the learner cheers once the recap is in view; the last lesson leaves that to the course end. */}
         <div className="lesson-recap-head"><h2 id="lesson-recap-title">{copy.recapTitle}</h2>{!(!next && offer) && <RecapLearner />}</div>
@@ -182,9 +186,9 @@ export function LessonReader({ course, lesson }: { course: ReadingCourse; lesson
         <InstallInvite />
       </section>
       <aside className="lesson-practice" aria-labelledby="lesson-practice-title">
-        <p className="lesson-practice-title" id="lesson-practice-title"><Icon name="exercise" size={28} />{copy.practiceTitle}</p>
+        <p className="lesson-practice-title" id="lesson-practice-title"><span className="medallion"><Icon name="exercise" size={28} /></span>{copy.practiceTitle}</p>
         <p>{copy.readingNotice}</p>
-        <ActionLink internal href={exercisePath(course, lesson)} className="button-with-icon">{copy.practice}</ActionLink>
+        <ActionLink internal href={exercisePath(course, lesson)} className="button-on-gold" arrow>{copy.practice}</ActionLink>
       </aside>
       {bridge !== undefined && offer && <aside className="offer-bridge" aria-labelledby="offer-bridge-title">
         <p className="eyebrow" id="offer-bridge-title">{messages.offer.bridgeLabel}</p>
@@ -197,7 +201,7 @@ export function LessonReader({ course, lesson }: { course: ReadingCourse; lesson
         {next ? <div className="lesson-next">
           <p className="eyebrow">{copy.upNext}</p>
           {next.hook && <p className="lesson-next-hook">{next.hook}</p>}
-          <ActionLink internal href={lessonPath(course, next)} rel="next" onClick={markRead}>{copy.next}<span>{next.title}</span></ActionLink>
+          <ActionLink internal href={lessonPath(course, next)} rel="next" onClick={markRead} arrow>{copy.next}<span>{next.title}</span></ActionLink>
         </div> : <ActionLink internal href={coursePath(course)} variant="secondary" onClick={markRead}>{copy.finish}</ActionLink>}
         {previous && <ActionLink internal href={lessonPath(course, previous)} variant="secondary" rel="prev">{copy.previous}<span>{previous.title}</span></ActionLink>}
       </nav>
@@ -214,16 +218,17 @@ function RecapLearner() {
 export function CourseEnd({ course, offer, from }: { course: Pick<ReadingCourse, 'title'>; offer: string; from: string }) {
   const end = messages.offer;
   return <aside className="course-end" aria-labelledby="course-end-title">
+    <span className="band-glow" aria-hidden="true" />
     <LearnerScene pose="celebrate" size={152} className="course-end-scene" />
     <p className="eyebrow">{course.title}</p>
     <h2 id="course-end-title">{end.endTitle}</h2>
     <p>{end.endText}</p>
     <p><strong>{end.endNext}</strong></p>
-    <ActionLink internal href={offer} state={returnState(from)}>{end.endAction}</ActionLink>
+    <ActionLink internal href={offer} state={returnState(from)} className="button-gold" arrow>{end.endAction}</ActionLink>
   </aside>;
 }
 
 export function MissingLesson() {
-  return <div className="page-intro state-scene"><LearnerScene pose="search" /><p className="eyebrow">{messages.pages.notFoundCode}</p><h1>{copy.missingTitle}</h1><p className="intro">{copy.missingHelp}</p>
+  return <div className="page-intro state-scene"><LearnerScene pose="search" size={240} /><p className="eyebrow">{messages.pages.notFoundCode}</p><h1>{copy.missingTitle}</h1><p className="intro">{copy.missingHelp}</p>
     <ActionLink internal href="/courses">{messages.pages.backToCatalogue}</ActionLink></div>;
 }

@@ -13,9 +13,10 @@ import { LessonReader, MissingLesson } from './LessonReader';
 import { lessonPath, readingLessons } from './content/reader.ts';
 import { BrandWorkshop } from './BrandWorkshop';
 import { ActionLink, CourseCard } from './components/ui';
+import { LessonPath } from './components/LessonPath';
 import { Icon } from './components/icons';
 import { LearningLoop } from './components/LearningLoop';
-import { LearnerScene } from './components/illustrations';
+import { HorizonSun, LearnerScene } from './components/illustrations';
 import { ThemeSwitch } from './components/ThemeSwitch';
 import { CourseProgress, courseReading } from './CourseProgress';
 import { AttestationPointer, CourseAttestation } from './sharing/Sharing';
@@ -31,10 +32,17 @@ import { getPage } from './routing';
 const copy = messages.pages;
 
 function OverviewCards() {
-  if (!courses.length) return <div className="empty-catalogue state-scene"><LearnerScene pose="search" /><h3>{copy.emptyTitle}</h3><p>{copy.emptyDescription}</p><ActionLink internal href="/">{copy.backHome}</ActionLink></div>;
-  return <div className="overview-grid">{courses.map(course => <CourseCard key={course.id} title={course.title} description={course.summary}
-    badge={copy.free} meta={course.availability === 'coming-soon' ? `${copy.level} · ${copy.comingSoon}` : copy.level}
-    href={coursePath(course)} actionLabel={copy.overview} icon="course" internal />)}</div>;
+  const state = useProgress();
+  if (!courses.length) return <div className="empty-catalogue state-scene"><LearnerScene pose="search" size={240} /><h3>{copy.emptyTitle}</h3><p>{copy.emptyDescription}</p><ActionLink internal href="/">{copy.backHome}</ActionLink></div>;
+  return <div className="overview-grid">{courses.map(course => {
+    const reader = readers.find(candidate => candidate.id === course.id && candidate.version === course.version);
+    return <CourseCard key={course.id} title={course.title} description={course.summary}
+      badge={copy.free} meta={course.availability === 'coming-soon' ? `${copy.level} · ${copy.comingSoon}` : copy.level}
+      href={coursePath(course)} actionLabel={copy.overview} icon="course" internal>
+      <p className="course-card-heading">{copy.programme}</p>
+      <LessonPath lessons={reader ? readingLessons(reader) : course.modules.flatMap(module => module.lessons)} read={reader && courseReading(reader, state).read} />
+    </CourseCard>;
+  })}</div>;
 }
 
 // JUV-120: the hero says what the free course is in figures taken from its content, then three excerpts
@@ -44,19 +52,22 @@ function Home() {
   return <>
     <section className="hero public-hero" aria-labelledby="home-title">
       {/* Flat children: desktop places the loop in its own column; phones keep it in the first screen, under the title. */}
-      <p className="eyebrow hero-eyebrow">{copy.eyebrow}</p><h1 id="home-title">{copy.homeTitle}</h1>
+      <p className="eyebrow hero-eyebrow">{copy.eyebrow}</p><h1 id="home-title">{copy.homeTitle[0]} <span className="sunline">{copy.homeTitle[1]}</span></h1>
       <LearningLoop caption={copy.loopCaption} labels={copy.loop} />
       <p className="intro">{copy.homeDescription}</p><HeroNext courses={readers} featured={featured} />
     </section>
     <DemoSection course={featured} />
     <ChallengeSection course={featured} />
     {/* DEC-23 removed the before/after section; lesson 3 keeps that demo. DEC-21: the card badge already says "Gratuit"; the former "Apprendre en faisant" section repeated the loop. */}
-    <section className="section" aria-labelledby="featured-title"><p className="eyebrow">{copy.featuredEyebrow}</p><h2 id="featured-title">{copy.featured}</h2><OverviewCards /></section>
+    <section className="section home-featured" aria-labelledby="featured-title"><div className="section-head"><p className="eyebrow">{copy.featuredEyebrow}</p><h2 id="featured-title">{copy.featured}</h2></div><OverviewCards /></section>
   </>;
 }
 
 function Catalogue() {
-  return <><div className="page-intro"><p className="eyebrow">{copy.free}</p><h1>{copy.catalogueTitle}</h1><p className="intro">{copy.catalogueDescription}</p></div><section className="section" aria-labelledby="catalogue-title"><h2 id="catalogue-title">{copy.catalogueSection}</h2><OverviewCards /></section></>;
+  return <>
+    <div className="page-hero"><div className="page-intro"><p className="eyebrow">{copy.free}</p><h1>{copy.catalogueTitle}</h1><p className="intro">{copy.catalogueDescription}</p></div><LearnerScene size={320} className="page-hero-art" /></div>
+    <section className="section catalogue" aria-labelledby="catalogue-title"><h2 id="catalogue-title">{copy.catalogueSection}</h2><OverviewCards /></section>
+  </>;
 }
 
 function CoursePage({ course }: { course: CourseOverview }) {
@@ -69,21 +80,26 @@ function CoursePage({ course }: { course: CourseOverview }) {
   const action = !reading?.readCount ? copy.start : target ? messages.progress.continue.replace('{number}', String(reading.lessons.indexOf(target) + 1)) : messages.progress.reread;
   // JUV-133: once every lesson is read, the attestation comes before the progress panel.
   const complete = Boolean(reading?.enabled && reading.lessons.length && reading.readCount === reading.lessons.length);
+  // Lessons are numbered through the whole course, as in "Leçon 3 sur 8", whatever the module.
+  const starts = course.modules.map((_, index) => 1 + course.modules.slice(0, index).reduce((sum, module) => sum + module.lessons.length, 0));
+  const details = new Map(reader ? readingLessons(reader).map(lesson => [lesson.id, lesson]) : []);
   return <>
-    <div className="page-intro course-intro"><Link className="text-link" to="/courses">{copy.backToCatalogue}</Link><p className="eyebrow eyebrow-icon"><Icon name="course" />{copy.level}</p><h1>{course.title}</h1>{reader && <AttestationPointer course={reader} />}<p className="intro">{course.summary}</p><span className="pill">{copy.free}</span></div>
-    {reader && complete && <CourseAttestation course={reader} />}
-    <aside className="notice">{reader && first ? <><CourseProgress course={reader} state={state} /><ActionLink internal href={lessonPath(reader, target ?? first)} variant="secondary">{action}</ActionLink></> : <><strong>{copy.comingSoon}</strong><p>{course.availability === 'coming-soon' ? copy.comingSoonDetail : copy.readerPending}</p></>}</aside>
+    <div className="course-hero">
+      <div className="page-intro course-intro"><Link className="text-link back-link" to="/courses">{copy.backToCatalogue}</Link><p className="eyebrow eyebrow-icon"><Icon name="course" />{copy.level}</p><h1>{course.title}</h1>{reader && <AttestationPointer course={reader} />}<p className="intro">{course.summary}</p></div>
+      {reader && complete && <CourseAttestation course={reader} />}
+      <aside className="notice course-departure"><span className="band-glow" aria-hidden="true" />{!reading?.readCount && <span className="pill">{copy.free}</span>}{reader && first ? <><CourseProgress course={reader} state={state} size={148} /><ActionLink internal href={lessonPath(reader, target ?? first)} className="button-gold" arrow>{action}</ActionLink></> : <><strong>{copy.comingSoon}</strong><p>{course.availability === 'coming-soon' ? copy.comingSoonDetail : copy.readerPending}</p></>}</aside>
+    </div>
+    <div className="course-details"><section className="course-objectives" aria-labelledby="objectives-title"><h2 id="objectives-title">{copy.objectives}</h2><ul>{course.objectives.map(objective => <li key={objective}>{objective}</li>)}</ul></section>
+    <section className="course-prerequisites" aria-labelledby="prerequisites-title"><h2 id="prerequisites-title">{copy.prerequisites}</h2>{course.prerequisites.length ? <ul>{course.prerequisites.map(item => <li key={item}>{item}</li>)}</ul> : <p>{copy.noPrerequisites}</p>}</section></div>
+    {/* JUV-136: only the browser knows this state, so the block arrives after the page. Below the first screen, it moves nothing in view. */}
     {reader && !complete && <CourseAttestation course={reader} />}
-    <div className="course-details"><section className="section" aria-labelledby="objectives-title"><h2 id="objectives-title">{copy.objectives}</h2><ul>{course.objectives.map(objective => <li key={objective}>{objective}</li>)}</ul></section>
-    <section className="section" aria-labelledby="prerequisites-title"><h2 id="prerequisites-title">{copy.prerequisites}</h2>{course.prerequisites.length ? <ul>{course.prerequisites.map(item => <li key={item}>{item}</li>)}</ul> : <p>{copy.noPrerequisites}</p>}</section></div>
-    <section className="section" aria-labelledby="programme-title"><h2 id="programme-title">{copy.programme}</h2>{course.modules.map(module => <div key={module.id}><h3>{module.title}</h3><ol className="lesson-outline">{module.lessons.map(lesson => <li key={lesson.id}>{reader && reading?.read.has(lesson.id)
-      ? <><Icon name="solution" className="icon-inline icon-read" /><Link className="text-link" to={lessonPath(reader, lesson)}>{lesson.title}</Link><span className="visually-hidden"> {messages.progress.readMark}</span></>
-      : <><Icon name="lesson" className="icon-inline" />{reader ? <Link className="text-link" to={lessonPath(reader, lesson)}>{lesson.title}</Link> : lesson.title}</>}</li>)}</ol></div>)}</section>
+    <section className="section band band-tint programme" aria-labelledby="programme-title"><div className="programme-head"><h2 id="programme-title">{copy.programme}</h2><LearnerScene size={260} className="programme-art" /></div><div className="programme-modules">{course.modules.map((module, index) => <div key={module.id}><h3>{module.title}</h3>
+      <LessonPath lessons={module.lessons.map(lesson => details.get(lesson.id) ?? lesson)} start={starts[index]} read={reading?.read} href={reader && (lesson => lessonPath(reader, lesson))} hooks /></div>)}</div></section>
   </>;
 }
 
 function NotFound() {
-  return <div className="page-intro state-scene"><LearnerScene pose="search" /><p className="eyebrow">{copy.notFoundCode}</p><h1>{copy.notFoundTitle}</h1><p className="intro">{copy.notFoundDescription}</p><ActionLink internal href="/courses">{copy.backToCatalogue}</ActionLink></div>;
+  return <div className="page-intro state-scene"><LearnerScene pose="search" size={240} /><p className="eyebrow">{copy.notFoundCode}</p><h1>{copy.notFoundTitle}</h1><p className="intro">{copy.notFoundDescription}</p><ActionLink internal href="/courses">{copy.backToCatalogue}</ActionLink></div>;
 }
 
 // Scroll positions per history entry, in memory only (never stored): Back and Forward return the
@@ -133,13 +149,16 @@ function PublicLayout() {
   const exercise = page.readingCourse && page.lesson && findExercise(practice, page.readingCourse.id, page.readingCourse.version, page.lesson.id);
   return <>
     <a className="skip-link" href="#main">{copy.skip}</a>
-    <header className="header shell public-header"><Link className="brand-link" to="/" aria-label={copy.homeLink}><img className="brand-lockup-light" src="/brand/juvanga-lockup.svg" alt="" width="228" height="70" /><img className="brand-lockup-dark" src="/brand/juvanga-lockup-dark.svg" alt="" width="228" height="70" /></Link>
+    <div className="page-glow" aria-hidden="true" />
+    <header className="header public-header"><Link className="brand-link" to="/" aria-label={copy.homeLink}><img className="brand-lockup-light" src="/brand/juvanga-lockup.svg" alt="" width="228" height="70" /><img className="brand-lockup-dark" src="/brand/juvanga-lockup-dark.svg" alt="" width="228" height="70" /></Link>
       <nav aria-label={copy.navigation} className="main-nav"><NavLink to="/" end><Icon name="home" />{copy.home}</NavLink><NavLink to="/courses"><Icon name="course" />{copy.catalogue}</NavLink><NavLink to="/progress"><Icon name="progress" />{copy.progress}</NavLink></nav></header>
     <main id="main" className="shell public-main" tabIndex={-1}>
       <PwaStatus />
       {/* JUV-118: React cross-fades page changes where the browser supports view transitions; others swap instantly. */}
       <ViewTransition default="juv-page"><div className="page-view">{page.kind === 'offer' ? <OfferPage backTo={freeCourse && coursePath(freeCourse)} /> : page.kind === 'help' || page.kind === 'privacy' || page.kind === 'feedback' ? <SupportPage kind={page.kind} /> : page.kind === 'progress' ? <ProgressPage courses={readers} /> : page.kind === 'exercise' && page.readingCourse && page.lesson && exercise ? <ExercisePage key={page.path} course={page.readingCourse} lesson={page.lesson} exercise={exercise} /> : page.kind === 'lesson' && page.readingCourse && page.lesson ? <LessonReader key={page.path} course={page.readingCourse} lesson={page.lesson} /> : page.kind === 'missing-lesson' ? <MissingLesson /> : page.kind === 'home' ? <Home /> : page.kind === 'catalogue' ? <Catalogue /> : page.course ? <CoursePage course={page.course} /> : <NotFound />}</div></ViewTransition>
-    </main><footer className="shell footer"><span>{copy.brand}</span><span>{copy.tagline}</span><nav aria-label={messages.support.helpLabel}><Link className="text-link" to="/help">{messages.support.helpLabel}</Link><Link className="text-link" to="/privacy">{messages.support.privacyLabel}</Link><Link className="text-link" to="/feedback">{messages.support.feedbackLabel}</Link></nav><ThemeSwitch /></footer>
+    </main><footer className="footer"><HorizonSun className="footer-sun" /><div className="shell footer-inner">
+      <p className="footer-tagline">{copy.tagline}</p><img src="/brand/juvanga-lockup-dark.svg" alt={copy.brand} width="228" height="70" />
+      <nav aria-label={messages.support.helpLabel}><Link className="text-link" to="/help">{messages.support.helpLabel}</Link><Link className="text-link" to="/privacy">{messages.support.privacyLabel}</Link><Link className="text-link" to="/feedback">{messages.support.feedbackLabel}</Link></nav><ThemeSwitch /></div></footer>
   </>;
 }
 

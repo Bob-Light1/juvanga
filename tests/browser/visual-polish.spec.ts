@@ -113,3 +113,53 @@ test('illustrated states stay decorative, with and without JavaScript', async ({
   await expect(noScript.locator('main .learner-scene')).toBeVisible();
   await context.close();
 });
+
+// JUV-136 audit (DEC-38): paper, forced colours, a low window and enlarged text.
+const tipAndQuiz = `/learn/${course.id}/v/${course.version}/${course.modules.flatMap((module: { lessons: { id: string }[] }) => module.lessons)[2].id}`;
+test('print keeps every lesson block and turns night areas into ink', async ({ page }) => {
+  await page.emulateMedia({ media: 'print', reducedMotion: 'no-preference' });
+  await page.goto(tipAndQuiz);
+  const printed = await page.evaluate(() => ({
+    footer: getComputedStyle(document.querySelector('.footer')!).display,
+    faded: [...document.querySelectorAll('main .lesson-note, main .quiz')].filter(block => getComputedStyle(block).opacity !== '1').length,
+    blocks: document.querySelectorAll('main .lesson-note, main .quiz').length,
+    demo: getComputedStyle(document.querySelector('.demo')!).color,
+  }));
+  // Scroll entrances never ran on paper: the tip and the quiz used to print as blank space.
+  expect(printed.blocks).toBeGreaterThan(1);
+  expect({ footer: printed.footer, faded: printed.faded, demo: printed.demo }).toEqual({ footer: 'none', faded: 0, demo: 'rgb(20, 33, 61)' });
+});
+
+test('forced colours keep the footer lockup on night and draw the current tab with the system highlight', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('/');
+  expect(await page.locator('.footer img').evaluate(image => getComputedStyle(image).backgroundColor)).toBe('rgb(20, 33, 61)');
+  expect(await page.locator('.main-nav a[aria-current]').evaluate(link => getComputedStyle(link).forcedColorAdjust)).toBe('none');
+});
+
+test('the header stays pinned only in a window tall enough to spare it', async ({ page }) => {
+  const position = () => page.locator('.public-header').evaluate(header => getComputedStyle(header).position);
+  await page.setViewportSize({ width: 740, height: 360 });
+  await page.goto('/');
+  expect(await position()).not.toBe('sticky');
+  await page.setViewportSize({ width: 1280, height: 800 });
+  expect(await position()).toBe('sticky');
+});
+
+test('text enlarged to 200 % stays on screen and never covers itself', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [width, route] of [[360, '/'], [360, detail], [820, '/'], [1280, '/']] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(route);
+    // A constructed sheet, as a reader's own setting would: the page's policy refuses inline styles.
+    await page.evaluate(() => { const sheet = new CSSStyleSheet(); sheet.replaceSync('html { font-size: 200% !important; }'); document.adoptedStyleSheets = [sheet]; });
+    const layout = await page.evaluate(() => {
+      const box = (selector: string) => document.querySelector(selector)?.getBoundingClientRect();
+      const steps = [...document.querySelectorAll('.loop-steps li')].map(step => step.getBoundingClientRect());
+      const touching = steps.flatMap((a, i) => steps.slice(i + 1).filter(b => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2)).length;
+      const action = box('.hero-action'), facts = box('.hero-facts'), title = box('.programme-head h2');
+      return { overflow: document.documentElement.scrollWidth > innerWidth, touching, factsUnderAction: !action || !facts || facts.top >= action.bottom, titleInside: !title || title.right <= innerWidth };
+    });
+    expect(layout, `${width}px ${route}`).toEqual({ overflow: false, touching: 0, factsUnderAction: true, titleInside: true });
+  }
+});

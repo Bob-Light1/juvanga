@@ -15,7 +15,7 @@ const externalLinks = new Set(['https://policies.google.com/privacy?hl=fr']);
 function isWhatsappShare(href: string, origin: string) {
   if (!href.startsWith('https://wa.me/?')) return false;
   const url = new URL(href);
-  return url.pathname === '/' && [...url.searchParams.keys()].join() === 'text' && /^Je suis le parcours gratuit « .+ » sur Juvanga\. /u.test(url.searchParams.get('text')!)
+  return url.pathname === '/' && [...url.searchParams.keys()].join() === 'text' && /^Je suis le parcours gratuit «\s.+\s» sur Juvanga\. /u.test(url.searchParams.get('text')!)
     && url.searchParams.get('text')!.endsWith(` ${origin}/courses/premiers-pas-ia`);
 }
 // JUV-130 (DEC-27): the lesson reminder offers Google Calendar's event page, with only the prepared event for the next lesson.

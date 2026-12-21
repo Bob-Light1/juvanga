@@ -38,7 +38,7 @@ Do not combine earlier PDF palette variants. Technical source: `packages/design/
 | tint, inset | #FFF6E0 | Blocks without a full border; quiet areas inside a white card |
 | gold | #F5B82E | Solar accent, decorative progress, course card edge, marker or badge background with night text |
 | dawn | #E8590C | Decorative accent, completed progress, note edge; never small text |
-| action | #C2410C | Buttons with white text, section labels, focus outline |
+| action | #C2410C | Buttons with white text, focus outline. Section labels mix it with 14% night (`#AA3D13`): they also sit on the light behind the first screen |
 | leaf | #1F7A5C | Success, with explicit text and icon |
 | muted | #4B5563 | Secondary text on white/sand |
 | border | #7A746A | Interactive borders on white/sand |
@@ -86,4 +86,20 @@ The owner chose variant B of the [comparison](../operations/OWNER-ACTIONS.md#6-c
 - **What differs between schemes is a role in `tokens.css`:** button, section label, marker, card edge, note edge, progress and active tab. The dark blocks give each role its JUV-118 value.
 - **White on white:** cards with a full border stay white. Blocks without one use `tint`, and quiet areas inside a white card use `inset`.
 - **Notes keep their meaning:** orange edge for « À retenir », brown for « Attention », gold for « Astuce », night for a practice note.
-- **On night panels** the section label takes the panel's text colour, because orange is too dark there.
+- **On night panels** the section label takes the panel's text colour, because orange is too dark there. JUV-136 uses gold instead, which is readable on night.
+
+## Depth and light — 2026-12-19 (JUV-136, DEC-38)
+
+Adopted by the owner on 2026-12-20 ([DEC-38](../product/DECISIONS.md#dec-38-visual-design-the-juv-136-proposal-is-adopted--2026-12-20)). The owner had found JUV-135 clear and airy but dull, and asked for a much richer design with the same colours. The palette values, the logo and the typefaces do not change. What changes is how much of the page each colour covers, and the relief.
+
+- **Colours as areas, not outlines.** Full-width bands alternate white, light gold (`inset`) and night. A course cover is a full gold area with night text. Each band has one flat colour behind its text, so contrast stays measurable; light sits in a separate decorative layer.
+- **The sun is the motif.** It rises behind the learner on the home page, on course covers, and behind the curved night horizon that ends every page. One thin gold line marks that horizon. The logo itself is never reused as decoration.
+- **Relief instead of grey rules.** Cards have a hairline (`--hairline`) and a soft shadow tinted with night. There are three levels: `--shadow-sm`, `--shadow-md`, `--shadow-lg`. Grey outlines remain only on controls that need a visible edge.
+- **Two new quiet surfaces,** both light tints of existing colours: `mint` `#E8F4EF` from leaf, for progress, right answers and tips; `blush` `#FFF0E7` from dawn, for warnings and wrong answers. A label or an icon always repeats the meaning.
+- **Night areas** (`stage`) use gold for labels, focus and the main button.
+- **Corners:** 32 px (`--radius-xl`) for large cards and covers, full pills for buttons and labels.
+- **Dark scheme:** same colours as before, with the same new composition.
+- **On paper:** browsers drop backgrounds, so night areas print as ink on white, buttons keep a white face, and the menu, footer and decorative light are left out. Scroll entrances never hide a block on paper.
+- **Forced colours (high contrast):** the footer lockup keeps its night field, and the current tab and appearance choice take the system highlight.
+- **Enlarged text (up to 200%):** the steps around the learner never meet, the home facts grow downwards, the course programme title keeps its words whole, and phone tab labels stop growing at 15 px so that "Ma progression" stays one word.
+- **French typography:** a non-breaking space now precedes `: ; ? ! »` and follows `«` in the interface copy, so that a line never starts with a lone sign. The same space joins a number to its unit (`1 h 15`, `15 min`) and a lesson to its number. No word changed.

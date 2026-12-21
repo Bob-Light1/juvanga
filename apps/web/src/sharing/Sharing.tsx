@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
+import { AttestationArt } from '../components/illustrations';
 import { ActionLink, Button, TextField } from '../components/ui';
 import { courseReading } from '../CourseProgress';
 import { coursePath } from '../content/overview.ts';
@@ -152,7 +153,7 @@ export function LessonAttestation({ course, lesson }: { course: ReadingCourse; l
     <h2 id="attestation-callout-title">{copy.attestationTitle}</h2>
     {reading.enabled && !unread.length ? <>
       <p>{fill(copy.attestationIntro, { count: reading.lessons.length })}</p>
-      <ActionLink internal href={`${coursePath(course)}#attestation`} onClick={markRead}>{copy.attestationCreate}</ActionLink>
+      <ActionLink internal href={`${coursePath(course)}#attestation`} onClick={markRead} arrow>{copy.attestationCreate}</ActionLink>
     </> : <AttestationNeeds course={course} reading={reading} unread={unread} />}
   </aside>;
 }
@@ -189,7 +190,7 @@ export function CourseAttestation({ course }: { course: ReadingCourse }) {
     section.current.focus({ preventScroll: true });
   }, [complete, hydrated, location.hash, location.key]);
   if (!hydrated || !count || !['enabled', 'disabled'].includes(state.status)) return null;
-  if (!complete) return <AttestationNeeds course={course} reading={summary} unread={summary.lessons.filter(lesson => !summary.read.has(lesson.id))} />;
+  if (!complete) return <div className="attestation-teaser"><AttestationArt rays={count} /><AttestationNeeds course={course} reading={summary} unread={summary.lessons.filter(lesson => !summary.read.has(lesson.id))} /></div>;
   const create = async () => {
     const typed = name.trim().replace(/\s+/g, ' ');
     // JUV-130: focus goes to the field, so a screen reader announces the error with it.
@@ -214,6 +215,8 @@ export function CourseAttestation({ course }: { course: ReadingCourse }) {
   const courseText = fill(copy.courseText, { count, course: course.title });
   const canShareFile = Boolean(file && typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] }));
   return <section ref={section} id="attestation" tabIndex={-1} className="section attestation" aria-labelledby="attestation-title">
+    {/* JUV-136: a small drawing of the document, until the learner's own image takes its place. */}
+    {!image && <AttestationArt rays={count} />}
     <h2 id="attestation-title">{copy.attestationTitle}</h2>
     <p>{fill(copy.attestationIntro, { count })}</p>
     {/* No form: nothing is submitted, and browsers do not offer to remember the name. */}

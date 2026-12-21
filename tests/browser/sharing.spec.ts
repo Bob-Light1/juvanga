@@ -54,7 +54,7 @@ test('the lesson end shares through WhatsApp without Web Share, and natively wit
   const whatsapp = page.getByRole('link', { name: 'Partager sur WhatsApp' });
   const href = new URL((await whatsapp.getAttribute('href'))!);
   expect(href.origin).toBe('https://wa.me');
-  expect(href.searchParams.get('text')).toBe(`Je suis le parcours gratuit « ${course.title} » sur Juvanga. http://127.0.0.1:4173${coursePath}`);
+  expect(href.searchParams.get('text')).toBe(`Je suis le parcours gratuit «\u00a0${course.title}\u00a0» sur Juvanga. http://127.0.0.1:4173${coursePath}`);
   await expect(whatsapp).toHaveAttribute('target', '_blank');
   await expect(whatsapp).toHaveAttribute('rel', 'noopener noreferrer');
 
@@ -64,7 +64,7 @@ test('the lesson end shares through WhatsApp without Web Share, and natively wit
   await expect(page.getByRole('link', { name: 'Partager sur WhatsApp' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Partager', exact: true }).click();
   expect(await page.evaluate(() => (window as unknown as { shareCalls: unknown[] }).shareCalls)).toEqual([
-    { title: 'Juvanga', text: `Je suis le parcours gratuit « ${course.title} » sur Juvanga.`, url: `http://127.0.0.1:4173${coursePath}` },
+    { title: 'Juvanga', text: `Je suis le parcours gratuit «\u00a0${course.title}\u00a0» sur Juvanga.`, url: `http://127.0.0.1:4173${coursePath}` },
   ]);
 });
 
@@ -95,7 +95,7 @@ test('the reminder offers Google Calendar or a calendar file for the next lesson
   expect(download.suggestedFilename()).toBe('juvanga-lecon-2.ics');
   const file = fs.readFileSync((await download.path())!, 'utf8').replace(/\r\n /g, '');
   expect(file).toContain('DTSTART;TZID=Africa/Douala:20261214T181500\r\n');
-  expect(file).toContain(`SUMMARY:Juvanga : leçon 2\\, ${lessons[1].title.replaceAll(',', '\\,')}`);
+  expect(file).toContain(`SUMMARY:Juvanga\u00a0: leçon 2\\, ${lessons[1].title.replaceAll(',', '\\,')}`);
   expect(file).toContain(`URL:${next}\r\n`);
   // Calendars that hide the URL property still show the address at the end of the description.
   expect(file).toMatch(new RegExp(`\r\nDESCRIPTION:[^\r]*\\\\n${next}\r\n`, 'u'));
@@ -136,7 +136,7 @@ test('when native sharing fails, the lesson end offers WhatsApp instead (JUV-130
   await expect(page.getByRole('status').filter({ hasText: 'Le partage n’a pas abouti. Vous pouvez envoyer le lien par WhatsApp.' })).toBeVisible();
   const whatsapp = page.getByRole('link', { name: 'Partager sur WhatsApp' });
   expect(new URL((await whatsapp.getAttribute('href'))!).searchParams.get('text'))
-    .toBe(`Je suis le parcours gratuit « ${course.title} » sur Juvanga. http://127.0.0.1:4173${coursePath}`);
+    .toBe(`Je suis le parcours gratuit «\u00a0${course.title}\u00a0» sur Juvanga. http://127.0.0.1:4173${coursePath}`);
 });
 
 test('the install invitation needs consent and two lessons read, and "Non merci" is remembered', async ({ page }) => {
@@ -225,6 +225,8 @@ for (const width of [360, 1280]) {
     // Owner review, 2026-12-13: before it is available, the page says how the attestation is earned.
     await expect(page.locator('.attestation-hint p')).toHaveText(`Une attestation de parcours peut être créée quand les ${lessons.length} leçons sont lues sur cet appareil. Seules les leçons lues après votre accord pour enregistrer la progression comptent.`);
     await expect(page.locator('.attestation-hint').getByRole('button', { name: 'Enregistrer ma progression sur cet appareil' })).toBeVisible();
+    // JUV-136: this block is known only in the browser; below the objectives, its arrival moves nothing on the first screen.
+    expect(await page.evaluate(() => Boolean(document.querySelector('.course-details')!.compareDocumentPosition(document.querySelector('.attestation-hint')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
     await store(page, record(lessons.slice(0, -1)));
     await expect(page.getByText(`${lessons.length - 1} leçons lues sur ${lessons.length}`)).toBeVisible();
     await expect(page.locator('.attestation')).toHaveCount(0);
@@ -304,7 +306,7 @@ test('the attestation focuses an empty name, fits a long name and offers WhatsAp
   await expect(section.getByRole('status').filter({ hasText: 'Le partage n’a pas abouti. Vous pouvez envoyer le lien par WhatsApp.' })).toBeVisible();
   const whatsapp = section.getByRole('link', { name: 'Partager sur WhatsApp' });
   expect(new URL((await whatsapp.getAttribute('href'))!).searchParams.get('text'))
-    .toBe(`J’ai lu les ${lessons.length} leçons du parcours gratuit « ${course.title} » sur Juvanga. http://127.0.0.1:4173${coursePath}`);
+    .toBe(`J’ai lu les ${lessons.length} leçons du parcours gratuit «\u00a0${course.title}\u00a0» sur Juvanga. http://127.0.0.1:4173${coursePath}`);
   expect((await axe(page)).violations).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: test.info().outputPath('attestation-share-failed-360.png'), fullPage: true });

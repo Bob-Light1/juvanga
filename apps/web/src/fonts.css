@@ -1,18 +1,20 @@
 /* Local Latin subsets cover French accents, ligatures and punctuation. */
+/* The fallbacks take the width of the real fonts, measured on the site's own texts (bold headings, regular body text), so
+   that a title keeps its number of lines when its font arrives (JUV-136). */
 @font-face {
   font-family: 'Inter Fallback';
   src: local('Arial');
-  size-adjust: 105.2731%;
-  ascent-override: 92.0226%;
-  descent-override: 22.9129%;
+  size-adjust: 106.5258%;
+  ascent-override: 90.9404%;
+  descent-override: 22.6434%;
   line-gap-override: 0%;
 }
 @font-face {
   font-family: 'Fraunces Fallback';
   src: local('Georgia');
-  size-adjust: 100.1152%;
-  ascent-override: 97.6875%;
-  descent-override: 25.4707%;
+  size-adjust: 109.5461%;
+  ascent-override: 89.2776%;
+  descent-override: 23.2779%;
   line-gap-override: 0%;
 }
 @font-face {

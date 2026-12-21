@@ -2,14 +2,14 @@
 
 Generated from `backlog.json`. Edit the source, then run `npm run backlog:generate`. Do not edit this view.
 
-108 tasks. Estimates are indicative person-days, excluding waiting, validation and provider costs. An estimate is not a delivery date.
+109 tasks. Estimates are indicative person-days, excluding waiting, validation and provider costs. An estimate is not a delivery date.
 
 Usage: `npm run next` for ready tasks; `npm run task -- JUV-101` for a ticket. Status and owner are in JSON. `done` requires evidence; an unchecked box in this generated view is a reference criterion, not a second tracker.
 
 | Milestone | Tasks | Total estimated person-days |
 | --- | ---: | ---: |
 | F0 | 7 | 6–12.5 |
-| M0 | 33 | 46.5–86 |
+| M0 | 34 | 47.5–88 |
 | M1 | 23 | 40–79 |
 | M2 | 30 | 78–152 |
 | P1 | 9 | 27–52 |
@@ -73,6 +73,7 @@ Usage: `npm run next` for ready tasks; `npm run task -- JUV-101` for a ticket. S
 | [JUV-131](epics/public-learning.md#juv-131) | M0 | Give the app rounded and maskable icons for phones and computers | JUV-112 | done |
 | [JUV-132](epics/learning-editorial.md#juv-132) | M0 | Write the Juvanga course design guide and create the /juv-course skill | JUV-127 | done |
 | [JUV-133](epics/public-learning.md#juv-133) | M0 | Make the course attestation easy to find and to earn | JUV-121 | in_review |
+| [JUV-135](epics/public-learning.md#juv-135) | M0 | Brighten the light scheme with the owner's chosen variant | JUV-124 | in_review |
 | [JUV-201](epics/identity-platform.md#juv-201) | M1 | Initialize PostgreSQL, migrations and local environment | JUV-006 | done |
 | [JUV-202](epics/identity-platform.md#juv-202) | M1 | Create Hono API, OpenAPI and same-origin routing | JUV-201, JUV-114 | todo |
 | [JUV-203](epics/identity-platform.md#juv-203) | M1 | Configure provider email, identity and MFA | JUV-202 | todo |

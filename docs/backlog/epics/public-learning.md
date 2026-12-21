@@ -1017,3 +1017,40 @@ References: [docs/reviews/M0-ACCEPTANCE.md](../../../docs/reviews/M0-ACCEPTANCE.
 Owner: Claude ; branch: feat/JUV-133-attestation-access.
 
 Evidence: docs/delivery/VALIDATION-JUV-133.md ; docs/sessions/2026-12-17-tester-feedback-and-attestation.md.
+
+---
+
+<a id="juv-135"></a>
+
+## JUV-135 — Brighten the light scheme with the owner's chosen variant
+
+Milestone **M0** · Frontend/design · 1–2 person-days · status **in_review**
+
+Dependencies: JUV-124.
+
+### Work
+
+- Owner choice, 2026-12-19: light variant B, dark scheme unchanged (DEC-37)
+- Move variant B into shared tokens, with the dark value of each new role equal to the current one
+- Extend the same treatment to the pages and components the comparison did not show
+- Extend the contrast pairs and browser tests, then compare the dark scheme before and after
+- Owner reviews the result before merge
+
+### Acceptance criteria
+
+- [ ] The light scheme matches variant B on the home page, lessons and exercises, and is consistent on every public page
+- [ ] The dark scheme is identical to the previous one
+- [ ] Every contrast pair passes in both schemes, and automated accessibility checks find no violation on public pages
+- [ ] The owner approves the result
+
+### Verification
+
+- npm run verify; npm run test:e2e; npm run test:reader; before/after captures of the dark scheme
+
+Requirements: USR-05.
+
+References: [docs/design/BRAND.md](../../../docs/design/BRAND.md) ; [docs/architecture/decisions/018-appearance-choice.md](../../../docs/architecture/decisions/018-appearance-choice.md).
+
+Owner: Claude ; branch: feat/JUV-135-brighter-light-scheme.
+
+Evidence: docs/delivery/VALIDATION-JUV-135.md.

@@ -6,7 +6,7 @@ import fs from 'node:fs';
 // Pages are served with the production content security policy, which the preview server does not send itself.
 const csp = /Content-Security-Policy: (.+)/.exec(fs.readFileSync(new URL('../../apps/web/public/_headers', import.meta.url), 'utf8'))![1].trim();
 const baseURL = 'http://127.0.0.1:4173';
-const background = { light: 'rgb(251, 243, 228)', dark: 'rgb(14, 24, 48)' } as const;
+const background = { light: 'rgb(255, 255, 255)', dark: 'rgb(14, 24, 48)' } as const;
 const lockup = { light: 'juvanga-lockup.svg', dark: 'juvanga-lockup-dark.svg' } as const;
 const label = { auto: 'Automatique', light: 'Clair', dark: 'Sombre' } as const;
 type Scheme = 'light' | 'dark';

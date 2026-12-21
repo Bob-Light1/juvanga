@@ -1,7 +1,7 @@
 {
   "$schema": "./backlog.schema.json",
   "schema_version": 1,
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-19",
   "estimate_unit": "indicative person-days, excluding waiting time and provider costs",
   "milestones": [
     "F0",
@@ -1992,6 +1992,52 @@
       "evidence": [
         "docs/delivery/VALIDATION-JUV-133.md",
         "docs/sessions/2026-12-17-tester-feedback-and-attestation.md"
+      ],
+      "estimate_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "JUV-135",
+      "milestone": "M0",
+      "epic": "public-learning",
+      "title": "Brighten the light scheme with the owner's chosen variant",
+      "role": "Frontend/design",
+      "priority": "P1",
+      "status": "in_review",
+      "updated_at": "2026-12-19",
+      "owner": "Claude",
+      "branch": "feat/JUV-135-brighter-light-scheme",
+      "blocker": null,
+      "depends_on": [
+        "JUV-124"
+      ],
+      "steps": [
+        "Owner choice, 2026-12-19: light variant B, dark scheme unchanged (DEC-37)",
+        "Move variant B into shared tokens, with the dark value of each new role equal to the current one",
+        "Extend the same treatment to the pages and components the comparison did not show",
+        "Extend the contrast pairs and browser tests, then compare the dark scheme before and after",
+        "Owner reviews the result before merge"
+      ],
+      "acceptance": [
+        "The light scheme matches variant B on the home page, lessons and exercises, and is consistent on every public page",
+        "The dark scheme is identical to the previous one",
+        "Every contrast pair passes in both schemes, and automated accessibility checks find no violation on public pages",
+        "The owner approves the result"
+      ],
+      "verification": [
+        "npm run verify; npm run test:e2e; npm run test:reader; before/after captures of the dark scheme"
+      ],
+      "requirements": [
+        "USR-05"
+      ],
+      "references": [
+        "docs/design/BRAND.md",
+        "docs/architecture/decisions/018-appearance-choice.md"
+      ],
+      "evidence": [
+        "docs/delivery/VALIDATION-JUV-135.md"
       ],
       "estimate_days": [
         1,

@@ -4,7 +4,7 @@
 - Session objective: record the first tester feedback and sessions, prepare the appearance choice, then fix the attestation block.
 - Completed / evidence:
   - [Feedback R1, the 2026-12-16 sessions and the reproduction](../reviews/M0-ACCEPTANCE.md#sessions-of-2026-12-16-owners-summary).
-  - [Owner action 6](../operations/OWNER-ACTIONS.md#6-choose-the-appearance-pending): colour variants A, B and C on a private comparison page; nothing decided.
+  - [Owner action 6](../operations/OWNER-ACTIONS.md#6-choose-the-appearance-decided): colour variants A, B and C on a private comparison page; nothing decided.
   - [JUV-133 evidence](../delivery/VALIDATION-JUV-133.md).
 - Commands actually run and results: see the JUV-133 evidence.
 - Not verified: tester retest; real devices and non-Chromium browsers; screen readers.

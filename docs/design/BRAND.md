@@ -30,12 +30,15 @@ Do not combine earlier PDF palette variants. Technical source: `packages/design/
 
 | Token | Hex | Usage |
 | --- | --- | --- |
-| night | #14213D | Primary text, navigation, primary button |
-| sand | #FBF3E4 | Main background and text on night |
+| night | #14213D | Primary text, navigation, night panels |
+| sand | #FFFFFF | Page background and text on night panels. The role kept its name when the light page became white (DEC-37) |
+| brand-sand | #FBF3E4 | Brand cream: logo lettering, app icons, attestation image. Never an interface role |
 | white | #FFFFFF | Form surfaces, text on dark semantic colors |
-| gold | #F5B82E | Solar accent, decorative progress, badge background with night text |
-| dawn | #E8590C | Decorative accent, never small text on sand |
-| action | #C2410C | Accented secondary action / underlined link |
+| highlight | #FFF3D1 | Home loop, duration pill, active tab |
+| tint, inset | #FFF6E0 | Blocks without a full border; quiet areas inside a white card |
+| gold | #F5B82E | Solar accent, decorative progress, course card edge, marker or badge background with night text |
+| dawn | #E8590C | Decorative accent, completed progress, note edge; never small text |
+| action | #C2410C | Buttons with white text, section labels, focus outline |
 | leaf | #1F7A5C | Success, with explicit text and icon |
 | muted | #4B5563 | Secondary text on white/sand |
 | border | #7A746A | Interactive borders on white/sand |
@@ -48,7 +51,7 @@ Body text: contrast ≥4.5:1. Large text: ≥3:1. Meaningful control/focus: ≥3
 
 Fraunces for large headings (600/700), Inter for interface and reading (400/600). Local fonts and Latin subsets, `font-display: swap`, with SIL OFL licenses in `apps/web/public/fonts/`. JUV-105 adds two preloaded Latin WOFF2 files (84,876 bytes combined), metric-adjusted Arial/Georgia fallbacks, then system fallbacks when those faces are unavailable. See the font manifest for source URLs and SHA-256 hashes. Interface weights 400/600/700 and heading weights 600/700 are available.
 
-Body 17–18 px, minimum 16 px for mobile fields; line height 1.55–1.65; reading width 65–72 characters. Fluid headings with `clamp`, no text in images. Spacing scale 4/8/12/16/24/32/48/64 px; corner radii 8/16/24 px; product target touch controls at least 44 × 44 px. Subtle shadows; predominantly sand background, light surfaces and sparse accents.
+Body 17–18 px, minimum 16 px for mobile fields; line height 1.55–1.65; reading width 65–72 characters. Fluid headings with `clamp`, no text in images. Spacing scale 4/8/12/16/24/32/48/64 px; corner radii 8/16/24 px; product target touch controls at least 44 × 44 px. Subtle shadows; predominantly white background in the light scheme, light gold surfaces and warm accents.
 
 ## Orientation visuals — 2026-11-26
 
@@ -75,3 +78,12 @@ The owner approved the JUV-118 plan on 2026-12-10. It adds a dark scheme and reu
 ## Tone
 
 One primary action per screen. Concrete verbs: “Resume the lesson”, “Submit my exercise”, “View my payment” (localized into French for launch). Explain the next step after an error. No false counters, fictional testimonials, autonomous-AI promises or misleading certificates.
+
+## Light scheme — 2026-12-19
+
+The owner chose variant B of the [comparison](../operations/OWNER-ACTIONS.md#6-choose-the-appearance-decided) for the light scheme and kept the dark scheme as it was ([DEC-37](../product/DECISIONS.md#dec-37-appearance-light-variant-b-dark-unchanged--2026-12-19), JUV-135). This replaces the cream page and night buttons of the light palette.
+
+- **What differs between schemes is a role in `tokens.css`:** button, section label, marker, card edge, note edge, progress and active tab. The dark blocks give each role its JUV-118 value.
+- **White on white:** cards with a full border stay white. Blocks without one use `tint`, and quiet areas inside a white card use `inset`.
+- **Notes keep their meaning:** orange edge for « À retenir », brown for « Attention », gold for « Astuce », night for a practice note.
+- **On night panels** the section label takes the panel's text colour, because orange is too dark there.

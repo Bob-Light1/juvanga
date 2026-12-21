@@ -343,3 +343,12 @@ The owner answered on the follow-up workshops and the complete N1 plan (JUV-330)
 
 - **Plan approved.** The [N1 plan](N1-COURSE.md) is the approved outline: principles, programme, four modules, six workshops, attestation and offered subscription. French learner materials are still to write.
 - **Workshops in person.** The six follow-up workshops run in person. Learners who bought N1 online therefore attend them in person, as the offer includes the group sessions.
+
+## DEC-37 Appearance: light variant B, dark unchanged — 2026-12-19
+
+The owner chose from the [comparison](../operations/OWNER-ACTIONS.md#6-choose-the-appearance-decided): "Mode claire : B", "Mode sombre : Actuel", and asked Claude to implement it (JUV-135). It answers tester feedback R1, which asked for more brightness and livelier colours.
+
+- **Light scheme.** White page, light gold surfaces, gold markers, orange buttons and section labels. [BRAND.md](../design/BRAND.md#light-scheme--2026-12-19) lists the values.
+- **Dark scheme.** Unchanged. Variant C is not retained.
+- **Brand.** The logo, app icons and attestation image keep the brand's cream.
+- DEC-35 and DEC-36 are recorded on the JUV-331 and JUV-134 branches, not yet merged when this entry was written.

@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { ActionLink, Button, More } from './components/ui';
 import { Icon } from './components/icons';
 import { haptic, haptics } from './components/haptic';
+import { LearnerScene } from './components/illustrations';
 import { CourseEnd, LessonBlocks } from './LessonReader';
 import { lessonPath, readingLessons, type ReadingCourse, type ReadingLesson } from './content/reader.ts';
 import { offerFor } from './content/offers.ts';
@@ -55,16 +56,16 @@ export function ExercisePage({ course, lesson, exercise }: { course: ReadingCour
   // JUV-126: "Point essentiel" carries information only when some criteria are not essential.
   const mixed = exercise.rubric.criteria.some(criterion => criterion.critical) && exercise.rubric.criteria.some(criterion => !criterion.critical);
   return <article className="exercise-page lesson-body" aria-labelledby="exercise-title">
-    <Link className="text-link" to={lessonPath(course, lesson)}>{copy.backToLesson}</Link>
-    <header><p className="eyebrow eyebrow-icon"><Icon name="exercise" />{copy.eyebrow}</p><h1 id="exercise-title">{lesson.title}</h1>
+    <Link className="text-link back-link" to={lessonPath(course, lesson)}>{copy.backToLesson}</Link>
+    <header className="lesson-header exercise-header"><span className="header-glow" aria-hidden="true" /><LearnerScene size={176} className="exercise-header-art" /><p className="eyebrow eyebrow-icon"><Icon name="exercise" />{copy.eyebrow}</p><h1 id="exercise-title">{lesson.title}</h1>
       <p className="intro">{copy.introduction}</p>
       <More><p>{copy.noCertification}</p></More>
     </header>
-    <section aria-labelledby="exercise-instructions"><h2 id="exercise-instructions">{copy.instructions}</h2><p className="lesson-prose">{exercise.prompt}</p>
+    <section className="exercise-instructions" aria-labelledby="exercise-instructions"><h2 id="exercise-instructions">{copy.instructions}</h2><p className="lesson-prose">{exercise.prompt}</p>
       <ol>{exercise.instructions.map((instruction, index) => <li key={index}>{instruction}</li>)}</ol>
       {exercise.activity && <LessonBlocks blocks={exercise.activity} />}
     </section>
-    <div className="field"><label htmlFor="exercise-response">{copy.response}</label><p id="exercise-response-hint" className="field-hint">{copy.responseHint}</p>
+    <div className="field exercise-draft"><label htmlFor="exercise-response">{copy.response}</label><p id="exercise-response-hint" className="field-hint">{copy.responseHint}</p>
       <textarea ref={response} id="exercise-response" className="field-input" rows={9} maxLength={20000} autoComplete="off" aria-describedby="exercise-response-hint"
         placeholder={copy.responsePlaceholder}
         onChange={event => { setReset(false); setCopyState('idle'); setHasDraft(event.target.value.length > 0); }} />
@@ -90,7 +91,7 @@ export function ExercisePage({ course, lesson, exercise }: { course: ReadingCour
     </div></details>
     <noscript><p>{copy.noScript}</p></noscript>
     {next
-      ? <p><ActionLink internal href={lessonPath(course, next)} variant={feedback === 'declared' ? 'primary' : 'secondary'} className="button-stack">{copy.nextLesson}<span>{next.title}</span></ActionLink></p>
+      ? <p><ActionLink internal href={lessonPath(course, next)} variant={feedback === 'declared' ? 'primary' : 'secondary'} className="button-stack" arrow>{copy.nextLesson}<span>{next.title}</span></ActionLink></p>
       : feedback === 'declared' && offer && <CourseEnd course={course} offer={offer} from={exercisePath(course, lesson)} />}
     {/* Point 4 of the owner's review: resetting is optional, quiet, and confirmed before anything is erased. */}
     {(hasDraft || checked.size > 0) && <div className="exercise-reset">
@@ -100,6 +101,6 @@ export function ExercisePage({ course, lesson, exercise }: { course: ReadingCour
       </div> : <button type="button" className="link-button" onClick={() => setConfirming(true)}>{copy.retry}</button>}
     </div>}
     <p role="status">{reset ? copy.reset : ''}</p>
-    <Link className="text-link" to={lessonPath(course, lesson)}>{copy.backToLesson}</Link>
+    <Link className="text-link back-link" to={lessonPath(course, lesson)}>{copy.backToLesson}</Link>
   </article>;
 }

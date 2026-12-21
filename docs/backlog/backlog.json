@@ -1,7 +1,7 @@
 {
   "$schema": "./backlog.schema.json",
   "schema_version": 1,
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-21",
   "estimate_unit": "indicative person-days, excluding waiting time and provider costs",
   "milestones": [
     "F0",
@@ -2006,7 +2006,7 @@
       "role": "Frontend/design",
       "priority": "P1",
       "status": "in_review",
-      "updated_at": "2026-12-19",
+      "updated_at": "2026-12-21",
       "owner": "Claude",
       "branch": "feat/JUV-135-brighter-light-scheme",
       "blocker": null,
@@ -2018,7 +2018,7 @@
         "Move variant B into shared tokens, with the dark value of each new role equal to the current one",
         "Extend the same treatment to the pages and components the comparison did not show",
         "Extend the contrast pairs and browser tests, then compare the dark scheme before and after",
-        "Owner reviews the result before merge"
+        "Owner reviews the result before merge: on 2026-12-20 the owner adopted JUV-136, which builds on these changes (DEC-38); merged into main and pushed with it on 2026-12-21"
       ],
       "acceptance": [
         "The light scheme matches variant B on the home page, lessons and exercises, and is consistent on every public page",
@@ -2042,6 +2042,55 @@
       "estimate_days": [
         1,
         2
+      ]
+    },
+    {
+      "id": "JUV-136",
+      "milestone": "M0",
+      "epic": "public-learning",
+      "title": "Raise the visual design with the approved colours",
+      "role": "Frontend/design",
+      "priority": "P1",
+      "status": "in_review",
+      "updated_at": "2026-12-21",
+      "owner": "Claude",
+      "branch": "feat/JUV-136-visual-upgrade",
+      "blocker": null,
+      "depends_on": [
+        "JUV-124"
+      ],
+      "steps": [
+        "Owner review of JUV-135, 2026-12-19: clear and airy as the testers asked, but too dull and not engaging enough; propose a much more professional, richer design with the same colours",
+        "Work from the JUV-135 changes in a separate folder, so that both versions can be compared",
+        "Use the approved colours as areas, light and relief on every public page, in both schemes, without changing course content",
+        "Check tablet and very small phone widths, contrast, accessibility, motion preferences and page weight",
+        "Owner compares both versions, then decides: the owner adopted this design on 2026-12-20 (DEC-38)",
+        "Audit after adoption, as the owner asked: fix every gap found without creating new ones; merged into main and pushed on 2026-12-21 at the owner's request"
+      ],
+      "acceptance": [
+        "The approved colour values, the logo and the course text are unchanged, and the page background stays white in the light scheme",
+        "Every public page works from 320 to 1920 px without sideways scroll, cut words or overlapping content",
+        "Every contrast pair passes in both schemes, and automated accessibility checks find no violation on public pages",
+        "Initial JavaScript stays under 250 KiB compressed, and no image, font or dependency is added",
+        "The owner approves the result"
+      ],
+      "verification": [
+        "npm run verify; npm run test:e2e; npm run test:reader; before/after captures at phone, tablet and desktop widths in both schemes"
+      ],
+      "requirements": [
+        "USR-05"
+      ],
+      "references": [
+        "docs/design/BRAND.md",
+        "docs/design/MOTION.md",
+        "docs/design/COMPONENTS.md"
+      ],
+      "evidence": [
+        "docs/delivery/VALIDATION-JUV-136.md"
+      ],
+      "estimate_days": [
+        2,
+        4
       ]
     },
     {

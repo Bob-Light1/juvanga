@@ -9,6 +9,14 @@ export function siteOrigin(value = '') {
   return url.origin;
 }
 
+// A prerendered page shows without its script: the stylesheet is requested first, the script last (JUV-136).
+export function requestOrder(template) {
+  const theme = '<script src="/theme.js"></script>';
+  const style = template.match(/<link rel="stylesheet"[^>]*>/)?.[0];
+  if (!style || !template.includes(theme)) return template;
+  return template.replace(style, '').replace(theme, `${style}\n    ${theme}`).replace('<script type="module"', '<script type="module" fetchpriority="low"');
+}
+
 export function pageDocument(template, rendered, origin) {
   const { page, html } = rendered;
   const indexable = Boolean(origin && page.indexable);
@@ -21,7 +29,7 @@ export function pageDocument(template, rendered, origin) {
     `<meta property="og:description" content="${escape(page.description)}" />`,
     ...(indexable ? [`<link rel="canonical" href="${escape(origin + page.path)}" />`, `<meta property="og:url" content="${escape(origin + page.path)}" />`] : []),
   ].join('\n    ');
-  return template.replace(/<title>.*?<\/title>/s, '').replace(/<meta name="(?:description|robots)"[^>]*>/g, '')
+  return requestOrder(template).replace(/<title>.*?<\/title>/s, '').replace(/<meta name="(?:description|robots)"[^>]*>/g, '')
     .replace('</head>', `    ${head}\n  </head>`).replace('<div id="root"></div>', () => `<div id="root">${html}</div>`);
 }
 

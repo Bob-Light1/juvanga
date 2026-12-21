@@ -19,7 +19,7 @@ test('home states who the course is for and drops the repeated approach section'
   await page.goto(`/courses/${course.id}`);
   await expect(page.getByText('Débutant · Sans inscription sur Juvanga')).toBeVisible();
   await expect(page.getByText('Aucun outil payant nécessaire.')).toHaveCount(0);
-  await expect(page.locator('.notice .course-progress-facts')).toContainText(/Environ \d+ h(?: \d\d)?$/m);
+  await expect(page.locator('.notice .course-progress-facts')).toContainText(/Environ \d+\sh(?:\s\d\d)?$/m);
 });
 
 test('the lesson save prompt asks one question and shows no status before a choice', async ({ page }) => {

@@ -26,6 +26,12 @@ Run on 2026-12-19 with Node 24 and Chrome:
 
 New browser tests check the light colours, that the dark ones are kept, and that ten public routes have no accessibility violation or sideways scroll at 360 and 1280 px.
 
+## Owner review — 2026-12-19
+
+The owner finds the application clear and airy, as the testers wanted, but too dull: it does not make people want to stay. The owner asked for a richer design with the same colours, proposed in [JUV-136](VALIDATION-JUV-136.md). JUV-135 stays `in_review` until the owner chooses.
+
+On 2026-12-20 the owner adopted JUV-136, which builds on these changes ([DEC-38](../product/DECISIONS.md#dec-38-visual-design-the-juv-136-proposal-is-adopted--2026-12-20)). At the owner's request, both tickets were merged into `main` and pushed on 2026-12-21; they stay `in_review` until the live check on a real phone and a tester retest.
+
 ## Not verified
 
 Physical phones, Safari, Firefox and Opera; screen brightness outdoors; testers' opinion of the new colours.

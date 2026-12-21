@@ -5,7 +5,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { loadOverviews } from '../scripts/discovery.mjs';
 import { getPage, publicPaths } from '../apps/web/src/routing.ts';
-import { pageDocument, siteOrigin, sitemap, robots, headers } from '../scripts/site-output.mjs';
+import { pageDocument, requestOrder, siteOrigin, sitemap, robots, headers } from '../scripts/site-output.mjs';
 
 const fixture = JSON.parse(fs.readFileSync(new URL('./fixtures/content/valid-course.json', import.meta.url), 'utf8'));
 fixture.locale = 'fr';
@@ -94,6 +94,17 @@ test('release origin must be an HTTPS origin, preview has no invented canonical 
   for (const value of ['http://juvanga.example', 'https://user:secret@juvanga.example', 'https://juvanga.example/path', 'https://juvanga.example/?a=1', 'https://juvanga.example/#x']) assert.throws(() => siteOrigin(value));
   assert.equal(sitemap(['/', '/courses'], '').includes('<loc>'), false);
   assert.equal(robots(''), 'User-agent: *\nDisallow: /\n');
+});
+
+test('a page requests its stylesheet first and its script last, and keeps both', () => {
+  const style = '<link rel="stylesheet" crossorigin href="/assets/index.css">';
+  const built = `<head><script src="/theme.js"></script><link rel="preload" href="/fonts/a.woff2" as="font" /><script type="module" crossorigin src="/assets/index.js"></script>${style}</head>`;
+  const html = requestOrder(built);
+  assert.equal(html.split(style).length, 2);
+  assert.ok(html.indexOf(style) < html.indexOf('/theme.js') && html.indexOf('/theme.js') < html.indexOf('/fonts/'));
+  assert.match(html, /<script type="module" fetchpriority="low" crossorigin src="\/assets\/index\.js"><\/script>/);
+  // Without a stylesheet or the appearance script, as in development, nothing is moved or lost.
+  for (const other of [built.replace(style, ''), built.replace('<script src="/theme.js"></script>', '')]) assert.equal(requestOrder(other), other);
 });
 
 test('HTML metadata is escaped and sitemap, robots and headers share the release policy', () => {

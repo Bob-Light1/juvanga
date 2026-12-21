@@ -1034,7 +1034,7 @@ Dependencies: JUV-124.
 - Move variant B into shared tokens, with the dark value of each new role equal to the current one
 - Extend the same treatment to the pages and components the comparison did not show
 - Extend the contrast pairs and browser tests, then compare the dark scheme before and after
-- Owner reviews the result before merge
+- Owner reviews the result before merge: on 2026-12-20 the owner adopted JUV-136, which builds on these changes (DEC-38); merged into main and pushed with it on 2026-12-21
 
 ### Acceptance criteria
 
@@ -1054,3 +1054,42 @@ References: [docs/design/BRAND.md](../../../docs/design/BRAND.md) ; [docs/archit
 Owner: Claude ; branch: feat/JUV-135-brighter-light-scheme.
 
 Evidence: docs/delivery/VALIDATION-JUV-135.md.
+
+---
+
+<a id="juv-136"></a>
+
+## JUV-136 — Raise the visual design with the approved colours
+
+Milestone **M0** · Frontend/design · 2–4 person-days · status **in_review**
+
+Dependencies: JUV-124.
+
+### Work
+
+- Owner review of JUV-135, 2026-12-19: clear and airy as the testers asked, but too dull and not engaging enough; propose a much more professional, richer design with the same colours
+- Work from the JUV-135 changes in a separate folder, so that both versions can be compared
+- Use the approved colours as areas, light and relief on every public page, in both schemes, without changing course content
+- Check tablet and very small phone widths, contrast, accessibility, motion preferences and page weight
+- Owner compares both versions, then decides: the owner adopted this design on 2026-12-20 (DEC-38)
+- Audit after adoption, as the owner asked: fix every gap found without creating new ones; merged into main and pushed on 2026-12-21 at the owner's request
+
+### Acceptance criteria
+
+- [ ] The approved colour values, the logo and the course text are unchanged, and the page background stays white in the light scheme
+- [ ] Every public page works from 320 to 1920 px without sideways scroll, cut words or overlapping content
+- [ ] Every contrast pair passes in both schemes, and automated accessibility checks find no violation on public pages
+- [ ] Initial JavaScript stays under 250 KiB compressed, and no image, font or dependency is added
+- [ ] The owner approves the result
+
+### Verification
+
+- npm run verify; npm run test:e2e; npm run test:reader; before/after captures at phone, tablet and desktop widths in both schemes
+
+Requirements: USR-05.
+
+References: [docs/design/BRAND.md](../../../docs/design/BRAND.md) ; [docs/design/MOTION.md](../../../docs/design/MOTION.md) ; [docs/design/COMPONENTS.md](../../../docs/design/COMPONENTS.md).
+
+Owner: Claude ; branch: feat/JUV-136-visual-upgrade.
+
+Evidence: docs/delivery/VALIDATION-JUV-136.md.

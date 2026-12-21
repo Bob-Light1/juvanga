@@ -1,6 +1,7 @@
 import { useId, type ButtonHTMLAttributes, type ComponentProps, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Icon, type IconName } from './icons';
+import { HorizonSun } from './illustrations';
 import { messages } from '../i18n/index.ts';
 
 // Native disclosure whose summary reads "En savoir plus" when closed and "Réduire" when open.
@@ -31,9 +32,17 @@ export function Button({ type = 'button', variant = 'primary', busy = false, dis
   );
 }
 
-export function ActionLink({ variant = 'primary', className = '', internal = false, href, state, ...props }: ComponentProps<'a'> & { href: string; variant?: ActionVariant; internal?: boolean; state?: unknown }) {
-  if (internal) return <Link {...props} to={href} state={state} className={`button button-${variant} ${className}`} />;
-  return <a {...props} href={href} className={`button button-${variant} ${className}`} />;
+/** Decorative: says "this leads somewhere" next to the words that say where. */
+export function Arrow() {
+  return <svg className="button-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
+}
+
+export function ActionLink({ variant = 'primary', className = '', internal = false, arrow = false, href, state, children, ...props }: ComponentProps<'a'> & { href: string; variant?: ActionVariant; internal?: boolean; arrow?: boolean; state?: unknown }) {
+  const classes = `button button-${variant} ${className}`;
+  // A new label brings its own arrow: the home button changes its words when a returning learner is recognized.
+  const content = <>{children}{arrow && <Arrow key={typeof children === 'string' ? children : 'arrow'} />}</>;
+  if (internal) return <Link {...props} to={href} state={state} className={classes}>{content}</Link>;
+  return <a {...props} href={href} className={classes}>{content}</a>;
 }
 
 type TextFieldProps = Omit<ComponentProps<'input'>, 'type'> & {
@@ -83,17 +92,23 @@ type CourseCardProps = {
   actionLabel: string;
   internal?: boolean;
   icon?: IconName;
+  /** JUV-136: what the course contains, shown beside the cover on wide screens and under it on phones. */
+  children?: ReactNode;
 };
 
-export function CourseCard({ title, description, badge, meta, href, actionLabel, internal = false, icon }: CourseCardProps) {
+export function CourseCard({ title, description, badge, meta, href, actionLabel, internal = false, icon, children }: CourseCardProps) {
   const titleId = useId();
   return (
-    <article className="course-card" aria-labelledby={titleId}>
-      <div className="course-card-top">{icon && <Icon name={icon} size={40} />}<span className="pill">{badge}</span></div>
-      <h3 id={titleId}>{title}</h3>
-      <p className="course-meta">{meta}</p>
-      <p>{description}</p>
-      <ActionLink href={href} variant="secondary" internal={internal}>{actionLabel}</ActionLink>
+    <article className={`course-card${children ? ' course-card-split' : ''}`} aria-labelledby={titleId}>
+      <div className="course-cover">
+        <HorizonSun className="course-cover-sun" />
+        <div className="course-card-top">{icon && <span className="medallion"><Icon name={icon} /></span>}<span className="pill">{badge}</span></div>
+        <h3 id={titleId}>{title}</h3>
+        <p className="course-meta">{meta}</p>
+        <p>{description}</p>
+        <ActionLink href={href} internal={internal} className="button-on-gold" arrow>{actionLabel}</ActionLink>
+      </div>
+      {children && <div className="course-card-side">{children}</div>}
     </article>
   );
 }

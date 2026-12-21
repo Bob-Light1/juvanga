@@ -19,16 +19,26 @@
   --color-highlight: #FFF3D1;
   --color-tint: #FFF6E0;
   --color-inset: #FFF6E0;
+  /* JUV-136 areas: the palette's own hues used as surfaces instead of thin lines. Blush: warnings and wrong
+     answers. Mint: right answers and lessons read. Stage: the night areas (home demo, course summary, footer). */
+  --color-blush: #FFF0E7;
+  --color-mint: #E8F4EF;
+  --color-stage: #14213D;
+  --color-on-stage: #FFFFFF;
+  --color-on-stage-muted: #C9D0DE;
   /* The brand's cream (logo, app icons, attestation image): the same in both schemes, never an interface role. */
   --brand-sand: #FBF3E4;
   /* Illustration-only tones (JUV-115 learner, owner-approved 2026-11-26); never for interface text or controls. */
   --illustration-skin: #8D5A3B;
   --illustration-hair: #2B1B14;
+  /* JUV-136: the two ends of the sun's gradient around --color-gold; decorative only. */
+  --sun-light: #FFE08A;
+  --sun-deep: #F2A21F;
   --font-display: 'Fraunces', 'Fraunces Fallback', Georgia, serif;
   --font-body: 'Inter', 'Inter Fallback', system-ui, sans-serif;
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
   --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
-  --radius-sm: 8px; --radius-md: 16px; --radius-lg: 24px;
+  --radius-sm: 8px; --radius-md: 16px; --radius-lg: 24px; --radius-xl: 32px;
   --duration-fast: 120ms; --duration-normal: 200ms; --duration-slow: 300ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   /* Scheme-dependent roles (JUV-124): components use these instead of their own dark-scheme rules,
@@ -40,18 +50,28 @@
   --button-background: var(--color-action);
   --button-text: var(--color-white);
   --button-secondary-text: var(--color-action);
-  --eyebrow-color: var(--color-action);
-  --marker-background: var(--color-gold);
-  --marker-text: var(--color-on-gold);
-  --card-edge: 2px solid var(--color-gold);
-  --pill-edge: var(--color-gold);
-  --note-edge: var(--color-dawn);
+  /* Slightly deeper than the action colour: this small text also sits on the light behind the first screen. */
+  --eyebrow-color: color-mix(in srgb, var(--color-action) 86%, var(--color-night));
   --progress-done: var(--color-dawn);
-  --progress-current-edge: var(--color-gold);
   --nav-active: var(--color-highlight);
-  --loop-shadow: none;
   --image-filter: none;
-  --card-hover-shadow: 0 10px 28px rgb(20 33 61 / 0.1);
+  /* JUV-136 relief: a hairline plus a soft shadow replaces the grey outlines; light comes from the top of the page. */
+  --hairline: rgb(20 33 61 / 0.1);
+  --shadow-sm: 0 1px 2px rgb(20 33 61 / 0.05), 0 4px 12px -4px rgb(20 33 61 / 0.1);
+  --shadow-md: 0 1px 2px rgb(20 33 61 / 0.05), 0 18px 36px -18px rgb(20 33 61 / 0.22);
+  --shadow-lg: 0 2px 4px rgb(20 33 61 / 0.05), 0 32px 56px -26px rgb(20 33 61 / 0.32);
+  --shadow-action: 0 14px 26px -12px rgb(194 65 12 / 0.6);
+  --card-hover-shadow: 0 2px 4px rgb(20 33 61 / 0.05), 0 30px 52px -24px rgb(20 33 61 / 0.34);
+  --glow-gold: rgb(245 184 46 / 0.36);
+  --glow-dawn: rgb(232 89 12 / 0.12);
+  /* The light behind a first screen and around the suns: gold by day, the blue of the sky by night. */
+  --sky-glow: rgb(245 184 46 / 0.36);
+  --sun-halo: rgb(245 184 46 / 0.18);
+  --sun-ray-rest: #FFFFFF;
+  --stage-depth: #0E1830;
+  --stage-light: rgb(84 110 172 / 0.55);
+  --medallion: var(--color-highlight);
+  --focus-ring: var(--color-action);
   --lockup-light-display: block;
   --lockup-dark-display: none;
 }
@@ -73,6 +93,11 @@
   --color-highlight: #1A2847;
   --color-tint: #1A2847;
   --color-inset: #0E1830;
+  --color-blush: #333142;
+  --color-mint: #1F3A4C;
+  --color-stage: #1A2847;
+  --color-on-stage: #F4EBDB;
+  --color-on-stage-muted: #B9C0CD;
   /* Night panels would turn into glaring sand blocks: they become raised surfaces with a gold top edge. */
   --panel-background: var(--color-white);
   --panel-text: var(--color-night);
@@ -81,17 +106,24 @@
   --button-text: var(--color-sand);
   --button-secondary-text: var(--color-night);
   --eyebrow-color: currentColor;
-  --marker-background: var(--color-night);
-  --marker-text: var(--color-sand);
-  --card-edge: 1px solid var(--color-border);
-  --pill-edge: var(--color-border);
-  --note-edge: var(--color-night);
   --progress-done: var(--color-night);
-  --progress-current-edge: var(--color-night);
   --nav-active: var(--color-sand);
-  --loop-shadow: 0 1px 2px rgb(20 33 61 / 0.06), 0 12px 32px rgb(20 33 61 / 0.06);
   --image-filter: brightness(.9);
+  --hairline: rgb(244 235 219 / 0.16);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 14px 30px -14px rgb(0 0 0 / 0.55);
+  --shadow-lg: 0 26px 48px -22px rgb(0 0 0 / 0.7);
+  --shadow-action: none;
   --card-hover-shadow: 0 10px 28px rgb(0 0 0 / .35);
+  --glow-gold: rgb(245 184 46 / 0.12);
+  --glow-dawn: rgb(255 159 102 / 0.06);
+  --sky-glow: rgb(84 110 172 / 0.34);
+  --sun-halo: rgb(122 148 214 / 0.17);
+  --sun-ray-rest: rgb(244 235 219 / 0.24);
+  --stage-depth: #14213D;
+  --stage-light: rgb(84 110 172 / 0.32);
+  --medallion: rgb(122 148 214 / 0.2);
+  --focus-ring: var(--color-action);
   --lockup-light-display: none;
   --lockup-dark-display: block;
 }
@@ -110,6 +142,11 @@
     --color-highlight: #1A2847;
     --color-tint: #1A2847;
     --color-inset: #0E1830;
+    --color-blush: #333142;
+    --color-mint: #1F3A4C;
+    --color-stage: #1A2847;
+    --color-on-stage: #F4EBDB;
+    --color-on-stage-muted: #B9C0CD;
     /* Night panels would turn into glaring sand blocks: they become raised surfaces with a gold top edge. */
     --panel-background: var(--color-white);
     --panel-text: var(--color-night);
@@ -118,17 +155,24 @@
     --button-text: var(--color-sand);
     --button-secondary-text: var(--color-night);
     --eyebrow-color: currentColor;
-    --marker-background: var(--color-night);
-    --marker-text: var(--color-sand);
-    --card-edge: 1px solid var(--color-border);
-    --pill-edge: var(--color-border);
-    --note-edge: var(--color-night);
     --progress-done: var(--color-night);
-    --progress-current-edge: var(--color-night);
     --nav-active: var(--color-sand);
-    --loop-shadow: 0 1px 2px rgb(20 33 61 / 0.06), 0 12px 32px rgb(20 33 61 / 0.06);
     --image-filter: brightness(.9);
+    --hairline: rgb(244 235 219 / 0.16);
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-md: 0 14px 30px -14px rgb(0 0 0 / 0.55);
+    --shadow-lg: 0 26px 48px -22px rgb(0 0 0 / 0.7);
+    --shadow-action: none;
     --card-hover-shadow: 0 10px 28px rgb(0 0 0 / .35);
+    --glow-gold: rgb(245 184 46 / 0.12);
+    --glow-dawn: rgb(255 159 102 / 0.06);
+    --sky-glow: rgb(84 110 172 / 0.34);
+    --sun-halo: rgb(122 148 214 / 0.17);
+    --sun-ray-rest: rgb(244 235 219 / 0.24);
+    --stage-depth: #14213D;
+    --stage-light: rgb(84 110 172 / 0.32);
+    --medallion: rgb(122 148 214 / 0.2);
+    --focus-ring: var(--color-action);
     --lockup-light-display: none;
     --lockup-dark-display: block;
   }

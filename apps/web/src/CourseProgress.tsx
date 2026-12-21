@@ -48,5 +48,5 @@ export function CourseProgress({ course, state, current, size, studyDays = true 
 }
 
 export function ReadMark() {
-  return <span className="read-mark"><Icon name="solution" size={18} sun={false} /><span className="visually-hidden"> {copy.readMark}</span></span>;
+  return <span className="read-mark"><Icon name="check" size={14} sun={false} /><span className="visually-hidden"> {copy.readMark}</span></span>;
 }

@@ -43,23 +43,28 @@ export function ProgressPage({ courses }: { courses: ReadingCourse[] }) {
   // DEC-19: courses with at least one lesson read in that exact version.
   const started = courses.map(course => ({ course, reading: courseReading(course, state) })).filter(({ reading }) => reading.readCount > 0);
   const days = state.record?.study?.days;
-  return <div className="page-intro progress-page"><Icon name="progress" size={48} className="page-icon" /><h1>{copy.title}</h1><p className="intro">{copy.description}</p>
-    <ProgressControls />
-    {state.status === 'enabled' && <section aria-labelledby="saved-reading-title"><h2 id="saved-reading-title">{copy.savedTitle}</h2>
-      {!saved ? <div className="state-scene state-scene-inline"><LearnerScene pose="notebook" size={128} /><p>{copy.empty}</p></div> : found ? <>
-        <p>{found.course.title}</p><h3>{found.lesson.title}</h3><p>{copy.savedAt.split('{date}').map((part, index) => index ? [<time key="date" dateTime={saved.updatedAt}>{formatDateTime(saved.updatedAt)}</time>, part] : part)}</p>
-        <ActionLink internal href={lessonPath(found.course, found.lesson)}>{copy.resume}</ActionLink>
-      </> : <p role="status">{copy.missingVersion}</p>}
-    </section>}
-    {state.status === 'enabled' && (started.length > 0 || days) ? <section className="progress-overview" aria-labelledby="course-progress-title"><h2 id="course-progress-title">{copy.coursesTitle}</h2>
-      {days ? <p>{plural(copy.studyDaysDevice, days)}</p> : null}
-      {started.map(({ course, reading }) => <div key={`${course.id}-${course.version}`} className="progress-course">
-        <h3>{course.title}</h3>
-        <CourseProgress course={course} state={state} studyDays={false} />
-        <ActionLink internal href={lessonPath(course, reading.firstUnread ?? reading.lessons[0])} variant="secondary">
-          {reading.firstUnread ? copy.continue.replace('{number}', String(reading.lessons.indexOf(reading.firstUnread) + 1)) : copy.reread}</ActionLink>
-      </div>)}
-    </section> : null}
-    <p><ActionLink internal href="/courses" variant="secondary">{messages.pages.backToCatalogue}</ActionLink></p>
+  return <div className="progress-page">
+    <div className="page-hero"><div className="page-intro"><span className="medallion medallion-large"><Icon name="progress" size={32} /></span><h1>{copy.title}</h1><p className="intro">{copy.description}</p></div><LearnerScene size={280} className="page-hero-art" /></div>
+    <div className={`progress-layout${state.status === 'enabled' ? ' progress-layout-saved' : ''}`}>
+      <ProgressControls />
+      {state.status === 'enabled' && <div className="progress-main">
+        <section className="progress-saved" aria-labelledby="saved-reading-title"><h2 id="saved-reading-title">{copy.savedTitle}</h2>
+          {!saved ? <div className="state-scene state-scene-inline"><LearnerScene pose="notebook" size={128} /><p>{copy.empty}</p></div> : found ? <>
+            <p>{found.course.title}</p><h3>{found.lesson.title}</h3><p>{copy.savedAt.split('{date}').map((part, index) => index ? [<time key="date" dateTime={saved.updatedAt}>{formatDateTime(saved.updatedAt)}</time>, part] : part)}</p>
+            <ActionLink internal href={lessonPath(found.course, found.lesson)} arrow>{copy.resume}</ActionLink>
+          </> : <p role="status">{copy.missingVersion}</p>}
+        </section>
+        {started.length > 0 || days ? <section className="progress-overview" aria-labelledby="course-progress-title"><h2 id="course-progress-title">{copy.coursesTitle}</h2>
+          {days ? <p>{plural(copy.studyDaysDevice, days)}</p> : null}
+          {started.map(({ course, reading }) => <div key={`${course.id}-${course.version}`} className="progress-course">
+            <h3>{course.title}</h3>
+            <CourseProgress course={course} state={state} studyDays={false} size={96} />
+            <ActionLink internal href={lessonPath(course, reading.firstUnread ?? reading.lessons[0])} variant="secondary">
+              {reading.firstUnread ? copy.continue.replace('{number}', String(reading.lessons.indexOf(reading.firstUnread) + 1)) : copy.reread}</ActionLink>
+          </div>)}
+        </section> : null}
+      </div>}
+    </div>
+    <p className="progress-more"><ActionLink internal href="/courses" variant="secondary" arrow>{messages.pages.backToCatalogue}</ActionLink></p>
   </div>;
 }

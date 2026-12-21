@@ -1,6 +1,6 @@
 # Owner actions to unblock M0
 
-Updated: 2026-12-17. This guide distinguishes owner-reported preparation from pending configuration and acceptance. M1 local database preparation in JUV-201 is independent of these gates. No account creation, invitation, message or deployment has been executed by this checklist.
+Updated: 2026-12-21. This guide distinguishes owner-reported preparation from pending configuration and acceptance. M1 local database preparation in JUV-201 is independent of these gates. No account creation, invitation, message or deployment has been executed by this checklist.
 
 ## 1. Operate the verified support mailbox
 
@@ -67,6 +67,10 @@ Claude computed the main contrast ratios; `npm run check:contrast` has not been 
 2. Dark scheme: current or C.
 
 After the choice, Claude records the decision, opens a ticket, updates [BRAND.md](../design/BRAND.md#canonical-palette), the tokens and the contrast pairs, and checks every page in both schemes.
+
+## 7. Check the new design live
+
+The owner adopted the JUV-136 design on 2026-12-20 ([DEC-38](../product/DECISIONS.md#dec-38-visual-design-the-juv-136-proposal-is-adopted--2026-12-20)) and asked on 2026-12-21 to merge it into `main` and push; it includes JUV-135. Still to do: open the live site on a real phone, in light and dark, and retest with a tester. The audit done after the adoption is in [the evidence](../delivery/VALIDATION-JUV-136.md#audit-after-adoption--2026-12-21).
 
 ## Later M1 gates
 

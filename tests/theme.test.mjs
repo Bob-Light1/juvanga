@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { applyTheme, appliedTheme, readStoredTheme, storeTheme, themeChoices, themeKey } from '../apps/web/src/theme/theme.ts';
-import { schemes } from '../scripts/contrast.mjs';
+import { ratio, schemes } from '../scripts/contrast.mjs';
 
 // JUV-124 (DEC-20, ADR-018): one stored appearance value, applied before the first paint.
 const memory = (initial = {}) => {
@@ -85,4 +85,19 @@ test('the chosen and automatic dark token blocks must match, or the contrast che
   assert.doesNotThrow(() => schemes(spaced));
   // The automatic copy must stay inside the device media query.
   assert.throws(() => schemes(tokens.replace('@media (prefers-color-scheme: dark)', '@media (min-width: 1px)')), /directly inside/);
+});
+
+// JUV-136 audit (DEC-38): small orange headings also sit on the light behind the first screen, at its strongest on phones.
+test('light eyebrows keep 4.5:1 on the strongest point of the first-screen light', () => {
+  const tokens = fs.readFileSync(new URL('../packages/design/tokens.css', import.meta.url), 'utf8');
+  const { light } = schemes(tokens);
+  const mix = tokens.match(/--eyebrow-color: color-mix\(in srgb, var\(--color-([a-z-]+)\) (\d+)%, var\(--color-([a-z-]+)\)\);/);
+  const glow = tokens.match(/--sky-glow: rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\);/);
+  assert.ok(mix && glow, 'the light eyebrow is a mix of two palette colours and the glow is one rgb value');
+  const rgb = hex => hex.slice(1).match(/../g).map(part => parseInt(part, 16));
+  const hex = values => '#' + values.map(value => Math.round(value).toString(16).padStart(2, '0')).join('');
+  const share = Number(mix[2]) / 100, alpha = Number(glow[4]);
+  const eyebrow = hex(rgb(light[mix[1]]).map((value, i) => value * share + rgb(light[mix[3]])[i] * (1 - share)));
+  const behind = hex(rgb(light.white).map((value, i) => value * (1 - alpha) + Number(glow[i + 1]) * alpha));
+  assert.ok(ratio(eyebrow, behind) >= 4.5, `${eyebrow} on ${behind} is ${ratio(eyebrow, behind).toFixed(2)}:1`);
 });

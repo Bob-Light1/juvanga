@@ -11,10 +11,10 @@ const demos = lessons.flatMap(lesson => [...lesson.blocks, ...lesson.example].fi
 const lessonPath = (id: string) => `/learn/${course.id}/v/${course.version}/${id}`;
 
 // Added once per page: every film on that page runs eight times faster.
-const fast = (page: Page) => page.addInitScript(() => {
+const fast = (page: Page, speed = 8) => page.addInitScript(speed => {
   const original = window.setTimeout;
-  window.setTimeout = ((handler: TimerHandler, delay?: number, ...rest: unknown[]) => original(handler, (delay ?? 0) / 8, ...rest)) as typeof window.setTimeout;
-});
+  window.setTimeout = ((handler: TimerHandler, delay?: number, ...rest: unknown[]) => original(handler, (delay ?? 0) / speed, ...rest)) as typeof window.setTimeout;
+}, speed);
 async function open(page: Page, lesson: string, id: string) {
   await page.goto(lessonPath(lesson));
   const figure = page.locator(`#block-${id}`);
@@ -69,7 +69,8 @@ test('every published demo keeps one phone height from "Afficher" to the end of 
 for (const width of [360, 1280]) {
   test(`a demo scrolls inside its phone, lets the reader reread and hides on request at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 860 });
-    await fast(page);
+    // Slower than the other films: on a busy computer it ended before the last steps of this test.
+    await fast(page, 3);
     const figure = await open(page, 'write-a-clear-request', 'demo-vague-clear');
     const screen = figure.locator('.demo-screen');
     await figure.getByText('Lire la démo en entier').click();

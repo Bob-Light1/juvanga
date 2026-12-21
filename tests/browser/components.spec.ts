@@ -50,7 +50,7 @@ test('complete keyboard journey validates, recovers and preserves focus', async 
   await page.keyboard.press('Enter');
   await expect(input).toBeFocused();
   await expect(input).toHaveAttribute('aria-invalid', 'true');
-  await expect(input).toHaveAccessibleDescription(/sans information personnelle.*Erreur : indiquez votre objectif/);
+  await expect(input).toHaveAccessibleDescription(/sans information personnelle.*Erreur\s: indiquez votre objectif/u);
   await checkAccessibility(page);
   await page.keyboard.type('Rendre une consigne plus claire');
   await expect(input).not.toHaveAttribute('aria-invalid', 'true');

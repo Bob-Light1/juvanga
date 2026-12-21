@@ -1,7 +1,8 @@
 :root {
   color-scheme: light;
   --color-night: #14213D;
-  --color-sand: #FBF3E4;
+  /* JUV-135 (DEC-37): the light page is white. The role keeps its name; the brand's cream is --brand-sand. */
+  --color-sand: #FFFFFF;
   --color-white: #FFFFFF;
   --color-gold: #F5B82E;
   --color-dawn: #E8590C;
@@ -13,6 +14,13 @@
   --color-warning: #854D0E;
   /* Text on gold surfaces: night in both schemes, because gold stays gold in the dark scheme. */
   --color-on-gold: #14213D;
+  /* JUV-135 surfaces. Highlight: home loop, duration pill, active tab. Tint: raised blocks without a full border.
+     Inset: quiet areas inside a white card. They need their own tones because page and cards are both white. */
+  --color-highlight: #FFF3D1;
+  --color-tint: #FFF6E0;
+  --color-inset: #FFF6E0;
+  /* The brand's cream (logo, app icons, attestation image): the same in both schemes, never an interface role. */
+  --brand-sand: #FBF3E4;
   /* Illustration-only tones (JUV-115 learner, owner-approved 2026-11-26); never for interface text or controls. */
   --illustration-skin: #8D5A3B;
   --illustration-hair: #2B1B14;
@@ -28,6 +36,20 @@
   --panel-background: var(--color-night);
   --panel-text: var(--color-sand);
   --panel-edge: none;
+  /* JUV-135: warm accents in the light scheme only; the dark scheme keeps its JUV-118 values. */
+  --button-background: var(--color-action);
+  --button-text: var(--color-white);
+  --button-secondary-text: var(--color-action);
+  --eyebrow-color: var(--color-action);
+  --marker-background: var(--color-gold);
+  --marker-text: var(--color-on-gold);
+  --card-edge: 2px solid var(--color-gold);
+  --pill-edge: var(--color-gold);
+  --note-edge: var(--color-dawn);
+  --progress-done: var(--color-dawn);
+  --progress-current-edge: var(--color-gold);
+  --nav-active: var(--color-highlight);
+  --loop-shadow: none;
   --image-filter: none;
   --card-hover-shadow: 0 10px 28px rgb(20 33 61 / 0.1);
   --lockup-light-display: block;
@@ -48,10 +70,26 @@
   --color-border: #8C95A8;
   --color-danger: #FF8F85;
   --color-warning: #F2C46D;
+  --color-highlight: #1A2847;
+  --color-tint: #1A2847;
+  --color-inset: #0E1830;
   /* Night panels would turn into glaring sand blocks: they become raised surfaces with a gold top edge. */
   --panel-background: var(--color-white);
   --panel-text: var(--color-night);
   --panel-edge: inset 0 4px 0 var(--color-gold);
+  --button-background: var(--color-night);
+  --button-text: var(--color-sand);
+  --button-secondary-text: var(--color-night);
+  --eyebrow-color: currentColor;
+  --marker-background: var(--color-night);
+  --marker-text: var(--color-sand);
+  --card-edge: 1px solid var(--color-border);
+  --pill-edge: var(--color-border);
+  --note-edge: var(--color-night);
+  --progress-done: var(--color-night);
+  --progress-current-edge: var(--color-night);
+  --nav-active: var(--color-sand);
+  --loop-shadow: 0 1px 2px rgb(20 33 61 / 0.06), 0 12px 32px rgb(20 33 61 / 0.06);
   --image-filter: brightness(.9);
   --card-hover-shadow: 0 10px 28px rgb(0 0 0 / .35);
   --lockup-light-display: none;
@@ -69,10 +107,26 @@
     --color-border: #8C95A8;
     --color-danger: #FF8F85;
     --color-warning: #F2C46D;
+    --color-highlight: #1A2847;
+    --color-tint: #1A2847;
+    --color-inset: #0E1830;
     /* Night panels would turn into glaring sand blocks: they become raised surfaces with a gold top edge. */
     --panel-background: var(--color-white);
     --panel-text: var(--color-night);
     --panel-edge: inset 0 4px 0 var(--color-gold);
+    --button-background: var(--color-night);
+    --button-text: var(--color-sand);
+    --button-secondary-text: var(--color-night);
+    --eyebrow-color: currentColor;
+    --marker-background: var(--color-night);
+    --marker-text: var(--color-sand);
+    --card-edge: 1px solid var(--color-border);
+    --pill-edge: var(--color-border);
+    --note-edge: var(--color-night);
+    --progress-done: var(--color-night);
+    --progress-current-edge: var(--color-night);
+    --nav-active: var(--color-sand);
+    --loop-shadow: 0 1px 2px rgb(20 33 61 / 0.06), 0 12px 32px rgb(20 33 61 / 0.06);
     --image-filter: brightness(.9);
     --card-hover-shadow: 0 10px 28px rgb(0 0 0 / .35);
     --lockup-light-display: none;

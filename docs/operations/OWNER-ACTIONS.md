@@ -45,9 +45,11 @@ Decided on 2026-12-13 ([DEC-25](../product/DECISIONS.md#dec-25-rive-integration-
 
 Claude then integrates it as [ADR-017](../architecture/decisions/017-rive-animation.md) describes, records the licence, and asks for review before any merge.
 
-## 6. Choose the appearance (pending)
+## 6. Choose the appearance (decided)
 
-Recorded on 2026-12-17. Nothing is decided. A tester asked for more brightness and livelier colours in both schemes ([feedback R1](../reviews/M0-ACCEPTANCE.md#feedback-reported-outside-sessions)). Claude made three variants for comparison only. The site code is unchanged. The owner will show them to other people and choose later.
+**Decided on 2026-12-19:** light variant B, dark scheme unchanged ([DEC-37](../product/DECISIONS.md#dec-37-appearance-light-variant-b-dark-unchanged--2026-12-19)), implemented by JUV-135. The record below dates from 2026-12-17, before the choice.
+
+A tester asked for more brightness and livelier colours in both schemes ([feedback R1](../reviews/M0-ACCEPTANCE.md#feedback-reported-outside-sessions)). Claude made three variants for comparison only. The owner planned to show them to other people before choosing.
 
 The comparison is a [private page](https://claude.ai/artifact/BZ2wBFoUasM1kbB5x7wLXv) owned by the owner: phone screenshots of the home page, a lesson and an exercise, taken from `main` at `0e83339`. Each variant only overrides colour tokens:
 
@@ -59,12 +61,12 @@ The comparison is a [private page](https://claude.ai/artifact/BZ2wBFoUasM1kbB5x7
 | Dark | Current | Page `#0E1830`, raised surfaces `#1A2847` |
 | Dark | C · Lighter dark | Page `#243457`, raised surfaces `#31436A`, error text `#FFA39B` |
 
-Claude computed the main contrast ratios; `npm run check:contrast` has not been run on any variant. The owner's choices are:
+Claude computed the main contrast ratios; `npm run check:contrast` has not been run on any variant. The owner's choices were:
 
 1. Light scheme: current, A or B.
 2. Dark scheme: current or C.
 
-Then Claude records the decision, opens a ticket, updates [BRAND.md](../design/BRAND.md#canonical-palette), the tokens and the contrast pairs, and checks every page in both schemes.
+After the choice, Claude records the decision, opens a ticket, updates [BRAND.md](../design/BRAND.md#canonical-palette), the tokens and the contrast pairs, and checks every page in both schemes.
 
 ## Later M1 gates
 

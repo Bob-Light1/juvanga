@@ -73,7 +73,7 @@ test('the boot script applies the same key before the application loads, and nev
 test('the chosen and automatic dark token blocks must match, or the contrast check refuses to run', () => {
   const tokens = fs.readFileSync(new URL('../packages/design/tokens.css', import.meta.url), 'utf8');
   const { light, dark } = schemes(tokens);
-  assert.equal(light.sand, '#FBF3E4');
+  assert.equal(light.sand, '#FFFFFF');
   assert.equal(dark.sand, '#0E1830');
   assert.equal(dark.gold, light.gold);
   // Changing one value in only one of the two dark blocks is refused.

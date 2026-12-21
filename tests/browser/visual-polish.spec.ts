@@ -26,12 +26,34 @@ for (const width of [360, 1280]) {
   });
 }
 
-test('light scheme keeps the original lockup and sand background', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'light' });
+// JUV-135 (DEC-37): white page with gold and orange accents in the light scheme; the dark scheme keeps its own buttons.
+test('light scheme has a white page, orange buttons and the original lockup', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
   await page.goto('/');
-  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(251, 243, 228)');
+  const background = (selector: string) => page.locator(selector).first().evaluate(element => getComputedStyle(element).backgroundColor);
+  expect(await background('body')).toBe('rgb(255, 255, 255)');
+  expect(await background('.public-hero .button')).toBe('rgb(194, 65, 12)');
+  expect(await background('.learning-loop')).toBe('rgb(255, 243, 209)');
   expect(await page.locator('.brand-link img:visible').evaluate(image => (image as HTMLImageElement).currentSrc)).toMatch(/juvanga-lockup\.svg$/);
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+  await expect.poll(() => background('.public-hero .button')).toBe('rgb(244, 235, 219)');
+  await expect.poll(() => background('.learning-loop')).toBe('rgb(26, 40, 71)');
 });
+
+for (const width of [360, 1280]) {
+  test(`light scheme keeps every public page readable at ${width}px`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height: 900 });
+    const lessons = course.modules[0].lessons;
+    const lastLesson = `/learn/${course.id}/v/${course.version}/${lessons[lessons.length - 1].id}`;
+    for (const route of ['/', '/courses', detail, firstLesson, lastLesson, `${firstLesson}/exercise`, '/progress', '/offers/n1', '/privacy', '/does-not-exist']) {
+      await page.goto(route);
+      await page.evaluate(() => document.fonts.ready);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      expect((await axe(page)).violations).toEqual([]);
+    }
+  });
+}
 
 for (const reducedMotion of ['no-preference', 'reduce'] as const) {
   test(`page changes keep focus, scroll and history with ${reducedMotion} motion`, async ({ page }) => {

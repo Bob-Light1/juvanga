@@ -16,7 +16,7 @@ A unit test ties these values to the page colours in `tokens.css`.
 
 ## Tests
 
-On this branch, 2026-12-24, Node 24, Chrome: `npm run verify` passed (155 unit tests); browser suite 85/85, `pwa.spec.ts` alone 6/6, reader suite 33/33.
+On this branch, 2026-12-24, Node 24, Playwright's bundled Chromium: `npm run verify` passed (155 unit tests); browser suite 85/85, `pwa.spec.ts` alone 6/6, reader suite 33/33.
 
 ## Not verified
 

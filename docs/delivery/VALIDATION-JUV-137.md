@@ -37,6 +37,7 @@ Run on 2026-12-24 with Node 24.22.3 and Playwright's bundled Chromium, on the fi
 - `npm run verify`: passed, on the final colours.
 - Main browser suite: 93 of 94 passed. The 200% zoom test exceeded its 60 s limit while three workers were running; alone, it then passed three times out of three, in 9 to 16 s.
 - `npm run test:reader`: 33 passed.
+- After merging `main` (`9f942be`) and JUV-139: `npm run verify` passed (155 unit tests), main browser suite 88 of 88, `pwa.spec.ts` alone 6 of 6, reader suite 33 of 33.
 
 New scenarios: the challenge solved without JavaScript; from the keyboard; with everything ticked, which does not succeed; an answer given before the script arrives, then kept; its place in the first phone screen; quiz feedback quoted once.
 

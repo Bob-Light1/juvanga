@@ -117,10 +117,11 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
 }
 
 test('exercise shows its activity and links to the next lesson', async ({ page }) => {
-  await page.goto(`${lesson(1)}/exercise`);
+  await page.goto(`${lesson(1)}/exercise#tache-2`);
   await page.getByRole('group', { name: 'Résumer la note fournie.' }).getByLabel('Utile').check();
   await expect(page.getByText('Il travaille sur votre texte.').first()).toBeVisible();
-  await expect(page.getByRole('link', { name: /Continuer : leçon suivante/ })).toHaveAttribute('href', lesson(2));
+  await page.goto(`${lesson(1)}/exercise#corrige`);
+  await expect(page.getByRole('link', { name: 'Leçon suivante' })).toHaveAttribute('href', lesson(2));
 });
 
 test('N1 page presents the offer honestly at 360px, with a waitlist e-mail and no indexing', async ({ page }) => {

@@ -46,7 +46,7 @@ Exercises are the largest block of text and have almost no visual. They come fir
 | Stage | Content | New course version? | Estimate |
 | --- | --- | --- | --- |
 | 0. Done in JUV-143 | Home in steps, lesson tiles, realistic phone for all seven demos and the lesson 1 diagram | No | — |
-| 1. Exercises as cards | Exercise page in steps, document visuals, copy button; same words, one task at a time | No | 3–5 days |
+| 1. Exercises as cards ([JUV-144](../delivery/VALIDATION-JUV-144.md), in review) | Exercise page in steps, document visuals, copy button; same words, one task at a time | No | 3–5 days |
 | 2. Pilot lesson | Lesson 4, « Vérifier et améliorer la réponse », rewritten with these rules, shown to three newcomers | Yes, draft only | 2–3 days |
 | 3. Whole course | The other seven lessons, if the pilot works | Yes, version 3 | 6–10 days |
 | 4. Other pages | Help, course page and N1 offer; the privacy page gets an icon summary above its full text | No | 2–3 days |

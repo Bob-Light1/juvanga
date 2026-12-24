@@ -23,7 +23,7 @@ import { useProgress } from './progress/use-progress.ts';
 import { findExcerpt, showcase, showcaseCourse } from './content/showcase.ts';
 import { HomeChallenge } from './home/HomeChallenge';
 import { CourseStep, DemoStep, HeroNext, StepFinish } from './home/HomeSections';
-import { HomeSteps, type HomeStep } from './home/HomeSteps';
+import { Steps, type Step } from './components/Steps';
 import { TitleScene } from './home/TitleScene';
 import type { CourseOverview } from './content/overview.ts';
 import { coursePath } from './content/overview.ts';
@@ -54,7 +54,7 @@ function Home() {
   const demo = findExcerpt(featured, showcase.demo, 'demo');
   const [start, end] = copy.homeTitle;
   const [tryName, seeName, startName] = messages.home.stepNames;
-  const steps: HomeStep[] = [
+  const steps: Step[] = [
     { id: 'essayer', name: tryName, titleId: 'home-title', className: 'hero public-hero', content: <>
       {/* Flat children: computers place the challenge in its own column; phones keep it in the first screen, under the title. */}
       <div className="home-title"><h1 id="home-title" tabIndex={-1}>{start} <span className="title-end">{end}</span></h1><TitleScene /></div>
@@ -66,7 +66,7 @@ function Home() {
     { id: 'commencer', name: startName, titleId: 'featured-title', className: 'home-featured',
       content: featured ? <CourseStep course={featured} /> : <><h2 id="featured-title" tabIndex={-1}>{copy.featured}</h2><OverviewCards /></> },
   ];
-  return <HomeSteps title={copy.homeTitle.join(' ')} steps={steps} finish={<StepFinish courses={readers} featured={featured} />} />;
+  return <Steps title={copy.homeTitle.join(' ')} label={messages.home.stepsLabel} steps={steps} finish={<StepFinish courses={readers} featured={featured} />} />;
 }
 
 function Catalogue() {

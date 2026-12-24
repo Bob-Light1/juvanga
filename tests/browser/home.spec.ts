@@ -33,9 +33,15 @@ function recordShifts() {
   }).observe({ type: 'layout-shift', buffered: true });
 }
 const shifts = (page: Page) => page.evaluate(() => (window as unknown as ShiftWindow).shifts);
-const hydrated = (page: Page) => expect(page.locator('.home-steps')).toHaveAttribute('data-ready');
+const hydrated = (page: Page) => expect(page.locator('.step-flow')).toHaveAttribute('data-ready');
 const bar = (page: Page) => page.getByRole('navigation', { name: 'Étapes de la visite' });
-const next = (page: Page) => bar(page).getByRole('link', { name: 'Suivant' }).click();
+// The step changes a moment after its address. A second click sent in between would wait for ever on the hidden step.
+const next = async (page: Page) => {
+  const link = bar(page).getByRole('link', { name: 'Suivant' });
+  const target = (await link.getAttribute('href'))!.split('#')[1];
+  await link.click();
+  await expect(page.locator(`#${target}`)).toBeVisible();
+};
 const pick = (page: Page, name: string) => page.locator('.hero-challenge').getByRole('checkbox', { name, exact: true });
 async function store(page: Page, record: object | null) {
   await page.evaluate(value => value ? localStorage.setItem('juvanga.reading-progress', value) : localStorage.removeItem('juvanga.reading-progress'), record && JSON.stringify(record));
@@ -235,7 +241,7 @@ test('next, previous and the browser history move one step at a time, with the t
   await hydrated(page);
   const heading = (index: number) => page.getByRole('heading', { name: titles[index] }).last();
   const only = async (index: number) => {
-    await expect(page.locator('.home-step:visible')).toHaveCount(1);
+    await expect(page.locator('.step-page:visible')).toHaveCount(1);
     await expect(heading(index)).toBeVisible();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(titles[0]);
     await expect(bar(page).locator('[aria-current="step"]')).toContainText(String(index + 1));
@@ -277,10 +283,10 @@ test('the steps already work while the script is still loading, and keep their p
   const gate = new Promise<void>(resolve => { release = resolve; });
   await page.route('**/assets/*.js', async route => { await gate; await route.continue(); });
   await page.goto('/', { waitUntil: 'commit' });
-  await expect(page.locator('.home-step:visible')).toHaveCount(1);
+  await expect(page.locator('.step-page:visible')).toHaveCount(1);
   await expect(page.locator('#essayer')).toBeVisible();
   await next(page);
-  await expect(page.locator('.home-step:visible')).toHaveCount(1);
+  await expect(page.locator('.step-page:visible')).toHaveCount(1);
   await expect(page.locator('#voir')).toBeVisible();
   await next(page);
   await expect(page.locator('#commencer')).toBeVisible();
@@ -288,7 +294,7 @@ test('the steps already work while the script is still loading, and keep their p
   await expect(page.locator('#voir')).toBeVisible();
   release();
   await hydrated(page);
-  await expect(page.locator('.home-step:visible')).toHaveCount(1);
+  await expect(page.locator('.step-page:visible')).toHaveCount(1);
   await expect(page.locator('#voir')).toBeVisible();
   await expect(bar(page).locator('[aria-current="step"]')).toContainText('2');
 });

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { nextCards } from './cards';
 
 const lesson = '/learn/fixture-course/v/2/fixture-lesson-1';
 test('published exact lessons and exercises reload offline without persisting a response', async ({ page, context }) => {
@@ -17,10 +18,11 @@ test('published exact lessons and exercises reload offline without persisting a 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Lire les notes');
   await expect.poll(() => page.evaluate(() => scrollY / (document.documentElement.scrollHeight - innerHeight))).toBeGreaterThan(0.4);
   await page.getByRole('link', { name: 'Faire l’exercice' }).click();
+  await nextCards(page, ['tache-1', 'tache-2']);
   await page.getByRole('textbox').fill('Offline response must stay ephemeral');
   await page.reload();
   await expect(page.getByRole('textbox')).toHaveValue('');
-  await page.getByText('Comparer avec le corrigé', { exact: true }).click();
+  await nextCards(page, ['cocher', 'corrige']);
   await expect(page.getByText('Tâche : vérifier l’invitation. Responsable : le facilitateur.', { exact: true })).toBeVisible();
   const values = await page.evaluate(async () => {
     const results: string[] = [];

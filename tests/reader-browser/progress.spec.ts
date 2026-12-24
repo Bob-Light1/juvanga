@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { nextCards } from './cards';
 
 const key = 'juvanga.reading-progress';
 const lesson = '/learn/fixture-course/v/2/fixture-lesson-1';
@@ -28,7 +29,9 @@ for (const width of [360, 1280]) test(`refuse, opt in, resume after reload and e
   await page.getByRole('link', { name: 'Reprendre la lecture', exact: true }).click();
   await expect(page).toHaveURL(lesson);
   await page.getByRole('link', { name: 'Faire l’exercice' }).click();
+  await nextCards(page, ['tache-1', 'tache-2']);
   await page.getByRole('textbox').fill('Réponse de test qui ne doit jamais être conservée');
+  await nextCards(page, ['cocher']);
   await page.getByRole('checkbox').first().check();
   const raw = (await page.evaluate(key => localStorage.getItem(key), key))!;
   expect(raw).not.toMatch(/Réponse|criteria|answer|exercise|checked/);
@@ -97,9 +100,11 @@ for (const operation of ['getItem', 'setItem', 'removeItem']) test(`storage ${op
     expect(await page.evaluate(key => localStorage.getItem(key), key)).not.toBeNull();
   } else await expect(page.locator('.progress-controls [role="status"]')).toContainText(operation === 'getItem' ? 'Ce navigateur ne permet pas d’enregistrer votre progression' : 'Votre progression n’a pas pu être enregistrée');
   await page.getByRole('link', { name: 'Faire l’exercice' }).click();
+  await nextCards(page, ['tache-1', 'tache-2']);
   await page.getByRole('textbox').fill('Essai toujours possible');
-  await page.locator('.worked-solution summary').click();
-  await expect(page.getByRole('heading', { name: 'Un exemple de corrigé' })).toBeVisible();
+  await nextCards(page, ['cocher', 'corrige']);
+  await expect(page.locator('.worked-solution')).toHaveAttribute('open');
+  await expect(page.getByText('Essai toujours possible')).toBeVisible();
 });
 
 // JUV-119 (DEC-19): lessons read and study days, stored only after opt-in and shown with text equivalents.

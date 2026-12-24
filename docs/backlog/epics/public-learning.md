@@ -1176,6 +1176,44 @@ Evidence: docs/delivery/VALIDATION-JUV-143.md ; docs/sessions/2026-12-24-home-st
 
 ---
 
+<a id="juv-144"></a>
+
+## JUV-144 — Exercises as cards, one instruction at a time
+
+Milestone **M0** · Frontend/design · 3–5 person-days · status **in_review**
+
+Dependencies: JUV-109.
+
+### Work
+
+- Owner request, 2026-12-24 (DEC-41): start stage 1 of the visual strategy
+- Share the step navigation of the home page with the exercise page
+- Show one instruction per card with a pictured action; draw the material to use as a message, a document or a list of facts with a copy button
+- Keep the published words, the course versions and the rule that no answer is stored
+
+### Acceptance criteria
+
+- [ ] Every published instruction appears once, with all its words, on its own card
+- [ ] Next, previous and the browser's Back button move by one card and keep the draft and the ticked criteria
+- [ ] The material is copied exactly; a refused clipboard falls back or says so
+- [ ] The original text of the anonymisation exercise is not offered on the card that sends the anonymous version
+- [ ] Without JavaScript the whole exercise is readable and usable
+- [ ] The owner approves the result and the new French words
+
+### Verification
+
+- npm run verify; main and reader browser suites; captures at 360 and 1280 px
+
+Requirements: USR-04, USR-07, USR-08.
+
+References: [docs/design/VISUAL-STRATEGY.md](../../../docs/design/VISUAL-STRATEGY.md) ; [docs/architecture/decisions/011-practice.md](../../../docs/architecture/decisions/011-practice.md).
+
+Owner: Claude ; branch: feat/JUV-144-exercise-cards.
+
+Evidence: docs/delivery/VALIDATION-JUV-144.md ; docs/sessions/2026-12-24-exercise-cards.md.
+
+---
+
 <a id="juv-138"></a>
 
 ## JUV-138 — Keep the site usable on a very weak connection

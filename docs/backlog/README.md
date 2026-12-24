@@ -2,14 +2,14 @@
 
 Generated from `backlog.json`. Edit the source, then run `npm run backlog:generate`. Do not edit this view.
 
-112 tasks. Estimates are indicative person-days, excluding waiting, validation and provider costs. An estimate is not a delivery date.
+115 tasks. Estimates are indicative person-days, excluding waiting, validation and provider costs. An estimate is not a delivery date.
 
 Usage: `npm run next` for ready tasks; `npm run task -- JUV-101` for a ticket. Status and owner are in JSON. `done` requires evidence; an unchecked box in this generated view is a reference criterion, not a second tracker.
 
 | Milestone | Tasks | Total estimated person-days |
 | --- | ---: | ---: |
 | F0 | 7 | 6–12.5 |
-| M0 | 37 | 53–99 |
+| M0 | 40 | 57–107 |
 | M1 | 23 | 40–79 |
 | M2 | 30 | 78–152 |
 | P1 | 9 | 27–52 |
@@ -145,6 +145,9 @@ Usage: `npm run next` for ready tasks; `npm run task -- JUV-101` for a ticket. S
 | [JUV-504](epics/growth.md#juv-504) | P2 | Study and secure offline private content | JUV-329, JUV-112 | todo |
 | [JUV-505](epics/growth.md#juv-505) | P2 | Size media and real-time services from measurements | JUV-329 | todo |
 | [JUV-506](epics/growth.md#juv-506) | P2 | Test scaling and possible service separation | JUV-505 | todo |
+| [JUV-140](epics/growth.md#juv-140) | M0 | Test short vertical videos that bring newcomers to the free course | — | todo |
+| [JUV-141](epics/public-learning.md#juv-141) | M0 | Test an audio version of lesson 1, read by the owner | — | todo |
+| [JUV-142](epics/pilot-operations.md#juv-142) | M0 | Test a WhatsApp group and one live session with the N0 testers | — | todo |
 
 ## Tracking
 

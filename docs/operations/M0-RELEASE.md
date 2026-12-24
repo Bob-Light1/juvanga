@@ -213,6 +213,18 @@ This supersedes the earlier artifact. The owner asked: "fusionne et pousse vers 
 
 Not verified: a real phone, Safari and Firefox. Any later merge to `main` replaces this artifact.
 
+## JUV-135, JUV-136 and JUV-138 deployment evidence — 2026-12-24
+
+This supersedes the `e5f186c` artifact above. On 2026-12-21 the owner asked: "Enregistre, commite, puis fais le merge et push sur main".
+
+- `feat/JUV-135-brighter-light-scheme` and `feat/JUV-136-visual-upgrade` were merged into `main`, one merge commit each, and pushed as `6785e69` on 2026-12-21. Cloudflare Pages deployed it and all 97 served public files matched its local build; `verify` failed in `test:e2e`.
+- Three JUV-136 fixes followed, merged and pushed one by one as `808dddd`, `fc735a1` and `7cb137a` ([causes and fixes](../delivery/VALIDATION-JUV-136.md#ci-failure-after-the-merge--2026-12-21-to-2026-12-24)). Another session merged JUV-138 into `main` in between (`a7586a7`); `7cb137a` contains it.
+- On `7cb137a`, GitHub reported Cloudflare Pages, `database` and `verify` as successful on 2026-12-24, read through the public API without account access.
+
+Read-only check from this workstation at about 2026-12-24T05:00Z, against the local Node 24 build of `7cb137a`: all 97 served public files matched by SHA-256. HTML pages were fetched by their extensionless route, and `_headers` was excluded.
+
+This record's own merge changes no served file. Not verified: provider deployment ID, real phones, Safari, screen readers and real testers. Any later merge to `main` replaces this artifact.
+
 ## Official-release entry checklist (not executed)
 
 1. Complete JUV-111 and JUV-113; record the five real consenting tester sessions, resolved defects and named acceptance review. Select the actual accepted course and code versions. Do not use synthetic reader fixtures in a deployment.

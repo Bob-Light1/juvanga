@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { entranceAnimationsDone } from './animations';
 import fs from 'node:fs';
 
 const course = JSON.parse(fs.readFileSync(new URL('../../content/public/premiers-pas-ia/v2.json', import.meta.url), 'utf8'));
@@ -44,6 +45,7 @@ for (const width of [360, 1280]) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       const targets = await page.locator('main a:visible, header a:visible').evaluateAll(links => links.map(link => ({ width: link.getBoundingClientRect().width, height: link.getBoundingClientRect().height })));
       expect(targets.every(target => target.width >= 44 && target.height >= 44)).toBe(true);
+      await entranceAnimationsDone(page);
       expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
       await page.screenshot({ path: testInfo.outputPath(`${route === '/' ? 'home' : route === '/courses' ? 'catalogue' : 'course'}.png`), fullPage: true });
     }

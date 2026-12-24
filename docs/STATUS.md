@@ -8,7 +8,7 @@ Juvanga; symbol B (J + sun); night/sand/gold; React/TypeScript/Vite/Motion. M0 i
 
 ## Repository
 
-Latest deployment: JUV-122, JUV-130 and JUV-131 merged and pushed on 2026-12-13; `e5f186c` passed CI and all 97 live files match its build ([evidence](operations/M0-RELEASE.md#juv-122-juv-130-and-juv-131-deployment-evidence--2026-12-13)). Use isolated Node 24/npm 11. Pages serves `main` with automatic deployments, so every merge to `main` republishes the public nonindexable technical site.
+Latest deployment: JUV-135, JUV-136 and JUV-138 on `main`; `7cb137a` passed CI on 2026-12-24 and all 97 live files match its build ([evidence](operations/M0-RELEASE.md#juv-135-juv-136-and-juv-138-deployment-evidence--2026-12-24)). Use isolated Node 24/npm 11. Pages serves `main` with automatic deployments, so every merge to `main` republishes the public nonindexable technical site.
 
 ## Current work and evidence
 
@@ -42,6 +42,6 @@ No business backend, hosted database, real accounts, SMTP, synchronization or En
 
 Commands: `npm run context`, `npm run next`, `npm run verify`, `node scripts/preview-draft.mjs content/drafts/premiers-pas-ia 4180 v2.json` (phone preview), `npm run db:start`, `npm run test:db`, `npm run db:stop`, `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`, `PLAYWRIGHT_CHANNEL=chrome npm run test:reader`. Run browser suites sequentially.
 
-**Next:** retest JUV-138 on Android; JUV-137 owner review, then an unassisted retest; a tester retests JUV-133 (copy approved); remaining JUV-113 sessions; JUV-330 done: [N1 plan](product/N1-COURSE.md) approved ([DEC-34](product/DECISIONS.md#dec-34-n1-plan-approved-workshops-in-person--2026-12-17)); its French materials need a ticket. JUV-409 (P1) plans notifications ([DEC-29](product/DECISIONS.md#dec-29-notifications-limited-to-new-courses-and-course-promotions--2026-12-13)). JUV-202 depends on JUV-114.
+**Next:** [DEC-40](product/DECISIONS.md#dec-40-three-proposals-adopted-for-a-first-test-acquisition-videos-lesson-audio-a-visible-human-side--2026-12-24) tests JUV-140–142 (P0); retest JUV-138 on Android; JUV-137: copy approval, then an unassisted retest; a tester retests JUV-133 (copy approved); remaining JUV-113 sessions; [N1 plan](product/N1-COURSE.md) approved ([DEC-34](product/DECISIONS.md#dec-34-n1-plan-approved-workshops-in-person--2026-12-17)); its French materials need a ticket. JUV-409 (P1) plans notifications ([DEC-29](product/DECISIONS.md#dec-29-notifications-limited-to-new-courses-and-course-promotions--2026-12-13)). JUV-202 depends on JUV-114.
 
 Latest handoff: [home challenge](sessions/2026-12-24-home-challenge.md).

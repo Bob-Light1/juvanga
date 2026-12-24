@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { entranceAnimationsDone } from './animations';
 
 for (const width of [360, 1280]) test(`French catalogue and expanded text reflow at ${width}px`, async ({ page }, testInfo) => {
   await page.setViewportSize({ width, height: 900 });
@@ -11,6 +12,7 @@ for (const width of [360, 1280]) test(`French catalogue and expanded text reflow
     if (process.env.JUVANGA_PSEUDO_LOCALE === '1') await expect(page.locator('.skip-link')).toContainText('[');
     await expect(page.getByRole('option', { name: /english|anglais/i })).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await entranceAnimationsDone(page);
     expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
     if (route === '/workshop') {
       await page.getByRole('button', { name: /Découvrir le principe/ }).click();

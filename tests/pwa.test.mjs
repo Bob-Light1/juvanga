@@ -59,7 +59,11 @@ function worker({ fail = false, lost = [], changed = [], headers = {}, denyOpen 
     events.message({ data: { type: 'keep-public-pages', path, media }, source: { url }, waitUntil: value => { promise = value; } });
     await promise;
   }
-  const kept = () => [...stores.get(config.cacheName).keys()];
+  // Core files download in parallel, so their order is not a promise: they are listed as configured. Pages keep the order received.
+  const kept = () => {
+    const urls = [...stores.get(config.cacheName).keys()];
+    return [...config.core.filter(url => urls.includes(url)), ...urls.filter(url => !config.core.includes(url))];
+  };
   return { lifecycle, fetchPath, keep, kept, stores, requests, network, registration, config, events, activated: () => activated };
 }
 

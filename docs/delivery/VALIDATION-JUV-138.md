@@ -45,8 +45,14 @@ New scenarios: a cut during the offline download, then a reload offline and a re
 
 The first complete runs found two defects of this change, both fixed: an enlarged image was requested again once the worker took control early, and an image that had failed to load was requested once too often.
 
+## CI failure after the merge — 2026-12-24
+
+`verify` failed on `1639463` two seconds after it started, in the unit tests or the short checks before them; the log needs an account and was not read. Claude reproduced a cause: three of the new worker tests expected the installed files in a fixed order, although they now download in parallel. They failed in 10 of 120 local repetitions under load. The order means nothing to the reader, so the tests no longer depend on it: 0 failures in 400 repetitions. The published site is not affected.
+
+Before this ticket, `verify` already failed later, in `test:e2e`, on `6785e69`, `808dddd` and `fc735a1`; another session handles that under JUV-136.
+
 ## Not verified
 
 - A real Android phone on a weak connection, and the student's own case: these measurements do not prove what blocked them.
 - Safari and Firefox; storage limits and eviction on real devices.
-- Behaviour on Cloudflare Pages: see the [release record](../operations/M0-RELEASE.md) once the deployment is checked.
+- Other browsers and devices on the live site; what was checked is in the [release record](../operations/M0-RELEASE.md#juv-138-deployment-evidence--2026-12-24).

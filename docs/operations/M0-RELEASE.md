@@ -203,6 +203,16 @@ Read-only checks from this workstation at about 2026-12-13T16:27Z, against the l
 
 This record's own merge changes no served file. Not verified: provider deployment ID, installed icons on real phones and computers, screen readers and real testers. Any later merge to `main` replaces this artifact.
 
+## JUV-138 deployment evidence — 2026-12-24
+
+This supersedes the earlier artifact. The owner asked: "fusionne et pousse vers main quand c'est prêt". `feat/JUV-138-weak-connection`, with the JUV-113 feedback records, was merged into `main` and pushed as `1639463`.
+
+- GitHub reported Cloudflare Pages and `database` as successful, and `verify` as failed in `npm run verify` ([cause and fix](../delivery/VALIDATION-JUV-138.md#ci-failure-after-the-merge--2026-12-24)). The browser suite therefore did not run in CI for this commit.
+- Read-only checks at about 2026-12-24T04:18Z: PWA cache `juvanga-public-78e1a7494b5308801a5f` is live, and the 85 files listed by the worker matched the tested build by SHA-256.
+- Headless Chromium at 390 px kept 31 files after one visit to a lesson. With the network blocked, that lesson, the final exercise and the catalogue opened with status 200.
+
+Not verified: a real phone, Safari and Firefox. Any later merge to `main` replaces this artifact.
+
 ## Official-release entry checklist (not executed)
 
 1. Complete JUV-111 and JUV-113; record the five real consenting tester sessions, resolved defects and named acceptance review. Select the actual accepted course and code versions. Do not use synthetic reader fixtures in a deployment.

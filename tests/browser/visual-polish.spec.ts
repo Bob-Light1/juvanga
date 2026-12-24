@@ -1,12 +1,13 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { entranceAnimationsDone } from './animations';
 import fs from 'node:fs';
 
 // JUV-118: dark scheme, page transitions and illustrated states.
 const course = JSON.parse(fs.readFileSync(new URL('../../content/public/premiers-pas-ia/v2.json', import.meta.url), 'utf8'));
 const detail = `/courses/${course.id}`;
 const firstLesson = `/learn/${course.id}/v/${course.version}/${course.modules[0].lessons[0].id}`;
-const axe = (page: import('@playwright/test').Page) => new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+const axe = async (page: import('@playwright/test').Page) => { await entranceAnimationsDone(page); return new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze(); };
 
 for (const width of [360, 1280]) {
   test(`dark scheme keeps every public page readable at ${width}px`, async ({ page }, testInfo) => {

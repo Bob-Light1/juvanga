@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { entranceAnimationsDone } from './animations';
 import fs from 'node:fs';
 
 // JUV-120: the home page convinces with the free course's own figures and excerpts.
@@ -20,7 +21,7 @@ function laterDuration(index: number) {
 const lessonPath = (id: string) => `/learn/${course.id}/v/${course.version}/${id}`;
 const ref = (id: string) => ({ courseId: course.id, courseVersion: course.version, lessonId: id });
 const reading = (id: string) => ({ ...ref(id), position: 400, updatedAt: '2026-12-10T08:00:00.000Z' });
-const axe = (page: Page) => new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+const axe = async (page: Page) => { await entranceAnimationsDone(page); return new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze(); };
 
 type ShiftWindow = Window & { shifts: number };
 function recordShifts() {

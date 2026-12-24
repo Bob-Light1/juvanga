@@ -1,0 +1,54 @@
+{
+  "account-steps": [
+    "Un : ouvrez chatgpt.com ou claude, point a i dans votre navigateur, ou l’application officielle.",
+    "Deux : choisissez l’inscription avec une adresse e-mail. Sur ChatGPT, saisissez-la, puis touchez Continuer. Sur Claude, le bouton est écrit en anglais : il propose de continuer avec une adresse e-mail. Vous pouvez utiliser une adresse personnelle.",
+    "Trois : confirmez votre adresse. Sur ChatGPT, saisissez le code reçu par e-mail. Sur Claude, touchez le lien reçu, qui peut aussi contenir un code.",
+    "Quatre : restez sur l’offre gratuite. Aucun paiement n’est nécessaire pour ce cours.",
+    "Cinq : répondez aux questions d’accueil : votre nom, votre âge sur ChatGPT, votre métier sur Claude. Lisez chaque écran : l’un d’eux contient un réglage de confidentialité."
+  ],
+  "account-signup-training": [
+    "Attention : dans les deux outils, l’option qui autorise l’utilisation de vos conversations pour entraîner les modèles est déjà activée. Sur Claude, vous pouvez la désactiver dès l’inscription. Dans les deux outils, vous la retrouverez dans les paramètres."
+  ],
+  "intro-independence": [
+    "À retenir : Juvanga n’est affilié ni à OpenAI, qui édite ChatGPT, ni à Anthropic, qui édite Claude. Nous présentons ces outils parce qu’ils sont disponibles au Cameroun et utilisables gratuitement."
+  ],
+  "account-english-ui": [
+    "À retenir : l’interface peut s’afficher dans une autre langue. Les emplacements restent les mêmes."
+  ],
+  "account-privacy-paths": [
+    "Sur ChatGPT : cliquez sur votre nom, en bas à gauche, puis sur Paramètres. Ouvrez la rubrique Gestion des données, et cherchez l’interrupteur : améliorer le modèle au profit de tous.",
+    "Sur Claude : cliquez sur votre nom, en bas à gauche, puis ouvrez les paramètres, et la rubrique de confidentialité. L’interrupteur y est écrit en anglais : il propose d’aider à améliorer les modèles."
+  ],
+  "protect-chart": [
+    "Protéger les informations.",
+    "Ne collez jamais : des mots de passe ou des codes d’accès. Des données personnelles : noms, téléphones, numéros de carte d’identité, salaires. Des documents confidentiels ou classifiés. Des dossiers de clients ou d’usagers.",
+    "Remplacez par : des rôles, comme le chef de service. Des repères entre crochets : nom, montant, date. Ou des exemples fictifs."
+  ],
+  "protect-method": [
+    "Un : repérez chaque information qui permet d’identifier une personne ou de révéler un dossier.",
+    "Deux : remplacez-la par un rôle, ou par un repère entre crochets : nom, matricule, montant.",
+    "Trois : relisez. Une personne extérieure pourrait-elle reconnaître quelqu’un ? Si oui, continuez."
+  ],
+  "final-reminder": [
+    "À retenir. Rappel des quatre éléments. Le contexte : qui écrit, et à qui. La demande : le texte à produire. Le format : longueur, ton, forme. Et les limites : ce qu’il ne faut pas inventer, comme un nom de responsable, une heure de fin ou un motif."
+  ],
+  "hook:write-a-clear-request": [
+    "Écris un mail pour reporter la réunion. Pourquoi cette demande donne-t-elle une réponse médiocre ?"
+  ],
+  "request-card": [
+    "Une demande en quatre éléments.",
+    "Un : le contexte. Qui vous êtes, et la situation. Par exemple : je travaille au secrétariat de direction d’un office public à Douala.",
+    "Deux : la demande. Ce que vous voulez, avec un verbe d’action. Par exemple : rédigez un e-mail qui reporte la réunion de lundi.",
+    "Trois : le format. La longueur, le ton, la présentation. Par exemple : cinq phrases au maximum, sur un ton courtois.",
+    "Quatre : les limites. Ce qu’il ne doit pas inventer. Par exemple : n’inventez pas de date, écrivez « date à confirmer », entre crochets."
+  ],
+  "best-context-request": [
+    "Vérifiez votre compréhension : choisissez la meilleure demande.",
+    "Première demande : « Résume. »",
+    "Deuxième demande : « Résumez ce compte rendu en cinq points pour le directeur. »",
+    "Troisième demande : « Voici le compte rendu de la réunion de lundi. Résumez-le en cinq points pour le directeur, uniquement à partir du document, en citant la phrase qui justifie chaque décision. »",
+    "Vous avez joint le compte rendu d’une réunion. Laquelle choisir ?",
+    2.2,
+    "Réponse : la troisième. Elle dit ce qu’est le document, ce qu’il faut en faire, et oblige l’assistant à s’appuyer sur le texte."
+  ]
+}

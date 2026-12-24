@@ -1214,6 +1214,48 @@ Evidence: docs/delivery/VALIDATION-JUV-144.md ; docs/sessions/2026-12-24-exercis
 
 ---
 
+<a id="juv-145"></a>
+
+## JUV-145 — N0 course: a narrated video and an audio reading for every lesson
+
+Milestone **M0** · Frontend/education/design · 5–10 person-days · status **in_review**
+
+Dependencies: JUV-109.
+
+### Work
+
+- Owner request, 2026-12-24 (DEC-42): produce all the videos and sounds of the free course without the owner's intervention, with free tools, and raise the media weight limits where needed
+- ADR-019: local studio, synthetic voices that may be used commercially, file formats, weights, hosting and playback; amend ADR-016
+- Write eight short narrations and eight spoken versions of the published lessons, with no new fact
+- Compose, narrate, score and render one video for each lesson; speak each lesson in full
+- Show both at the top of the lesson page: nothing plays or downloads before a request, weights are written, and the passage being read is marked in the page
+- After the owner's first viewing on 2026-12-24, and at their request: correct five words that sound wrong and the presenter's hands, only where the result is surely better
+- After the owner's report on 2026-12-24 that nothing plays in Opera on their Linux computer: add a copy in open formats for the browsers without H.264 and AAC, and say it plainly when a browser reads neither
+- After the owner's answer on 2026-12-25 (words and films approved): give the presenter of the pages the same arms and hands as in the films
+
+### Acceptance criteria
+
+- [ ] Each lesson of N0 v2 offers a video with burnt-in captions and a transcript, and an audio reading
+- [ ] Nothing is requested and nothing plays before the learner asks; the weight is written next to each choice
+- [ ] Playback works with a host that answers without byte ranges, with the public security policy, and offline reading is unchanged
+- [ ] The page states that the voices are synthetic; no real product screen is presented as genuine
+- [ ] Published course documents are unchanged
+- [ ] The owner watches and listens to the result, then decides to publish, change or stop
+
+### Verification
+
+- npm run verify; main and reader browser suites; captures of every scene; loudness, duration and speech-recognition checks; playback on a real Android phone and in Safari
+
+Requirements: USR-04, DATA-03.
+
+References: [docs/architecture/decisions/016-living-lessons.md](../../../docs/architecture/decisions/016-living-lessons.md) ; [docs/architecture/decisions/013-public-offline.md](../../../docs/architecture/decisions/013-public-offline.md) ; [docs/product/COURSE-DESIGN.md](../../../docs/product/COURSE-DESIGN.md) ; [docs/design/MOTION.md](../../../docs/design/MOTION.md).
+
+Owner: Claude ; branch: feat/JUV-145-course-media.
+
+Evidence: docs/delivery/VALIDATION-JUV-145.md ; docs/sessions/2026-12-24-course-media.md.
+
+---
+
 <a id="juv-138"></a>
 
 ## JUV-138 — Keep the site usable on a very weak connection
@@ -1300,6 +1342,7 @@ Dependencies: none.
 - Claude adapts the lesson text into a reading script; the owner records it on a phone in a quiet room; this workstation had no audio encoder on 2026-12-24, so the ADR names the tool
 - Native audio player with French labels in the i18n catalogue, no autoplay, keyboard operable; the lesson text stays the full transcript
 - Test with at least three testers, on a weak connection where possible
+- Note, 2026-12-24: JUV-145 delivers the ADR (ADR-019), the player and a synthetic reading of every lesson (DEC-42); what remains is the test with three testers and, if the owner still wants it, their own voice in the same player
 
 ### Acceptance criteria
 

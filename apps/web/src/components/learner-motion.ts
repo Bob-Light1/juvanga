@@ -1,6 +1,6 @@
 import { useAnimateMini } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
-import type { LearnerPose } from './illustrations';
+import { armPoses, type LearnerPose } from './illustrations';
 
 // JUV-122 (DEC-26): the learner comes alive with Motion, which the site already loads, instead of a Rive file.
 // Prerendered and no-JavaScript pages show her at rest. Each movement is short, has a visible cause and never
@@ -16,18 +16,32 @@ const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce
 // followed by other browsers, also reports it as soon as one pixel shows. Comparing the ratio gives one behavior.
 const shown = (entries: IntersectionObserverEntry[], ratio: number) => entries.some(entry => entry.intersectionRatio >= ratio);
 
-// The right hand leaves the notebook, the arm swings up from the side, the forearm waves twice around the
-// elbow while she blinks, then the arm drops back. One animation per part, so none competes with another.
-// Durations are in seconds; `times` places each keyframe within its animation.
-const greeting = 1.6;
+// The right hand leaves the notebook and opens on its way up, the forearm waves twice around the elbow with the wrist
+// following a little late, she blinks, then the arm comes back to the notebook. One animation per part, so none competes
+// with another. Durations are in seconds; `times` places each keyframe within its animation.
+const greeting = 1.9;
 const at = (...seconds: number[]) => seconds.map(second => second / greeting);
 type Step = Parameters<ReturnType<typeof useAnimateMini>[1]>;
+/** Moves one part through [second, value] keyframes, easing between each two of them. */
+const move = (selector: string, keyframes: readonly (readonly [second: number, transform: string])[]): Step => [selector,
+  { transform: keyframes.map(([, transform]) => transform) },
+  { duration: greeting, times: at(...keyframes.map(([second]) => second)), ease: keyframes.slice(1).map(() => 'easeInOut' as const) }];
+const change = (selector: string, rest: number): Step => [selector, { opacity: [rest, rest, 1 - rest, 1 - rest, rest, rest] }, { duration: greeting, times: at(0, 0.2, 0.26, 1.66, 1.72, greeting), ease: 'linear' }];
+const { hold, wave: up } = armPoses;
+const joint = ([distance, turn]: readonly [number, number], swing = 0) => `translateY(${distance}px) rotate(${turn + swing}deg)`;
+const swings = [-13, 13, -13, 13, 0];
+// A joint moves away exactly as the part before it gets longer: both need the same moments, or the hand leaves its sleeve.
+// The forearm stays turned towards the viewer until it points up: otherwise the arm would stretch out to the side.
+const raised = 0.42, lowering = 1.5, unfolding = 0.2, folded = 1.72;
 const wave: Step[] = [
-  ['.learner-hand-right', { opacity: [1, 0, 0, 1] }, { duration: greeting, times: at(0, 0.1, 1.5, 1.6) }],
-  ['.learner-wave', { opacity: [0, 1, 1, 0] }, { duration: greeting, times: at(0, 0.1, 1.5, 1.6) }],
-  ['.learner-wave', { transform: ['rotate(50deg)', 'rotate(0deg)', 'rotate(0deg)', 'rotate(50deg)'] }, { duration: greeting, times: at(0, 0.3, 1.35, 1.6), ease: ['easeOut', 'linear', 'easeIn'] }],
-  ['.learner-forearm', { transform: ['rotate(0deg)', 'rotate(-18deg)', 'rotate(6deg)', 'rotate(-18deg)', 'rotate(6deg)', 'rotate(0deg)'] }, { duration: 1, delay: 0.3, ease: 'easeInOut' }],
-  ['.learner-eyes', { transform: ['scaleY(1)', 'scaleY(0.1)', 'scaleY(1)'] }, { duration: 0.2, delay: 0.8 }],
+  change('.learner-hand-right', 1),
+  change('.learner-wave', 0),
+  move('.learner-arm-right', [[0, `rotate(${hold.shoulder}deg)`], [raised, `rotate(${up.shoulder}deg)`], [lowering, `rotate(${up.shoulder}deg)`], [greeting, `rotate(${hold.shoulder}deg)`]]),
+  move('.learner-arm-right .learner-upper', [[0, `scaleY(${hold.upper})`], [raised, `scaleY(${up.upper})`], [lowering, `scaleY(${up.upper})`], [greeting, `scaleY(${hold.upper})`]]),
+  move('.learner-arm-right .learner-elbow', [[0, joint(hold.elbow)], [raised, joint(up.elbow)], ...swings.map((angle, index) => [0.6 + index * 0.2, joint(up.elbow, angle)] as const), [lowering, joint(up.elbow)], [greeting, joint(hold.elbow)]]),
+  move('.learner-arm-right .learner-fore', [[0, `scaleY(${hold.fore})`], [unfolding, `scaleY(${hold.fore})`], [raised, `scaleY(${up.fore})`], [lowering, `scaleY(${up.fore})`], [folded, `scaleY(${hold.fore})`], [greeting, `scaleY(${hold.fore})`]]),
+  move('.learner-arm-right .learner-wrist', [[0, joint(hold.wrist)], [unfolding, joint(hold.wrist)], [raised, joint(up.wrist)], ...swings.map((angle, index) => [0.65 + index * 0.2, joint(up.wrist, angle * 0.7)] as const), [lowering, joint(up.wrist)], [folded, joint(hold.wrist)], [greeting, joint(hold.wrist)]]),
+  ['.learner-eyes', { transform: ['scaleY(1)', 'scaleY(0.1)', 'scaleY(1)'] }, { duration: 0.2, delay: 0.9 }],
 ];
 
 // The automatic greeting happens once per page load: coming back to the home page during the visit does not

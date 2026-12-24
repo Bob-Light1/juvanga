@@ -19,6 +19,7 @@ import { messages } from './i18n/index.ts';
 import { Diagram } from './lesson/Diagram';
 import { Demo } from './lesson/Demo';
 import { Quiz } from './lesson/Quiz';
+import { LessonMediaPanel } from './lesson/LessonMedia';
 import { useImageZoom } from './lesson/ImageViewer';
 import { useHydrated } from './lesson/use-hydrated.ts';
 import { InstallInvite, LessonAttestation, LessonReturn } from './sharing/Sharing';
@@ -171,6 +172,8 @@ export function LessonReader({ course, lesson }: { course: ReadingCourse; lesson
         <div className="lesson-steps" aria-hidden="true">{lessons.map((item, position) => <span key={item.id} data-state={position === index ? 'current' : (read ? read.has(item.id) : position < index) ? 'done' : undefined} />)}</div>
         <h1 id="lesson-title">{lesson.title}</h1>
       </header>
+      {/* JUV-145: the lesson to watch or to hear, before the text. */}
+      <LessonMediaPanel course={course} lesson={lesson} />
       <ProgressControls compact />
       <section className="lesson-objectives" aria-labelledby="lesson-objectives"><h2 id="lesson-objectives">{copy.objectives}</h2><ul>{lesson.objectives.map(item => <li key={item}>{item}</li>)}</ul></section>
       <LessonBlocks blocks={lesson.blocks} />

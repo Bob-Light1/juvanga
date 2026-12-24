@@ -1,12 +1,50 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import fs from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
+
+const keptPaths = (page: Page) => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async key => (await (await caches.open(key)).keys()).map(request => new URL(request.url).pathname)))).flat());
+const currentLessons = (paths: string[]) => paths.filter(path => /^\/learn\/premiers-pas-ia\/v\/2\/[a-z-]+(\/exercise)?$/.test(path));
+
+test('a cut keeps the pages already received, and the next visit asks only for the missing ones', async ({ page, context }) => {
+  test.setTimeout(120000);
+  const lesson = '/learn/premiers-pas-ia/v/2/give-context';
+  const served: string[] = [];
+  let cut = false;
+  // The line drops once the lesson being read and its exercise have been kept.
+  await context.route('**/*', async route => {
+    const { pathname } = new URL(route.request().url());
+    if (route.request().serviceWorker() && pathname.endsWith('/second-opinion')) cut = true;
+    if (cut) return route.abort('internetdisconnected');
+    if (route.request().serviceWorker()) served.push(pathname);
+    await route.continue();
+  });
+  await page.goto(lesson);
+  await expect.poll(() => cut, { timeout: 30000 }).toBe(true);
+  await expect.poll(async () => currentLessons(await keptPaths(page))).toEqual([lesson, `${lesson}/exercise`]);
+  expect((await page.reload())?.status()).toBe(200);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  // Back online: nothing already kept is requested again.
+  await context.unroute('**/*');
+  const again: string[] = [];
+  context.on('request', request => { if (request.serviceWorker()) again.push(new URL(request.url()).pathname); });
+  await page.reload();
+  await expect.poll(async () => currentLessons(await keptPaths(page)).length, { timeout: 60000 }).toBe(16);
+  expect(again.filter(path => served.includes(path) && path !== '/sw.js')).toEqual([]);
+});
+
+test('a lesson can be read before its script arrives', async ({ page }) => {
+  await page.route('**/assets/*.js', () => { /* Never answered: the line is too slow. */ });
+  await page.goto('/learn/premiers-pas-ia/v/2/write-a-clear-request', { waitUntil: 'commit' });
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Écrire une demande claire');
+  await expect(page.getByText('La qualité de la réponse dépend surtout de la qualité de votre demande', { exact: false })).toBeVisible();
+});
 
 test('public snapshot works offline; unknown/private documents stay outside cache', async ({ page, context }, testInfo) => {
   test.setTimeout(120000);
   await page.goto('/');
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+  await expect.poll(async () => currentLessons(await keptPaths(page)).length, { timeout: 60000 }).toBe(16);
   // Apply failure to worker-originated fetches as well as the page's network target.
   await context.route('**/*', route => route.abort('internetdisconnected'));
   await context.setOffline(true);
@@ -18,19 +56,14 @@ test('public snapshot works offline; unknown/private documents stay outside cach
   expect(missing?.status()).toBe(503);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cette page nécessite une connexion');
   await expect(page.locator('script')).toHaveCount(0);
-  const paths = await page.evaluate(async () => {
-    const keys = await caches.keys();
-    return (await Promise.all(keys.map(async key => (await (await caches.open(key)).keys()).map(request => new URL(request.url).pathname)))).flat();
-  });
+  const paths = await keptPaths(page);
   expect(paths).not.toContain('/progress');
   expect(paths).not.toContain('/workshop');
   expect(paths).not.toContain('/account');
-  // Only the published course is precached: its exact versions 1 and 2 (DEC-22) and latest-version aliases.
+  // JUV-138: only the current version is kept by itself; version 1 (DEC-22) and aliases are kept once opened.
   const lessons = paths.filter(path => path.includes('/learn/'));
-  expect(lessons).toContain('/learn/premiers-pas-ia/v/1/check-and-improve');
   expect(lessons).toContain('/learn/premiers-pas-ia/v/2/check-and-improve');
-  expect(lessons).toContain('/learn/premiers-pas-ia/check-and-improve');
-  expect(lessons.every(path => /^\/learn\/premiers-pas-ia\/(v\/[12]\/)?[a-z0-9-]+(\/exercise)?$/.test(path))).toBe(true);
+  expect(currentLessons(lessons)).toEqual(lessons);
   expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
   await page.screenshot({ path: testInfo.outputPath('offline-fallback.png'), fullPage: true });
   await context.setOffline(false);
@@ -39,7 +72,7 @@ test('public snapshot works offline; unknown/private documents stay outside cach
   await expect(page.getByText('Hors connexion :', { exact: false })).toHaveCount(0);
 });
 
-test('waiting release offers explicit reload and preserves consented reading storage', async ({ page }) => {
+test('waiting release offers explicit reload and preserves consented reading storage', async ({ page, context }) => {
   test.setTimeout(120000);
   const file = new URL('../../apps/web/dist/sw.js', import.meta.url);
   const original = fs.readFileSync(file, 'utf8');
@@ -48,6 +81,7 @@ test('waiting release offers explicit reload and preserves consented reading sto
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
     await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
     await page.getByRole('button', { name: 'Enregistrer ma progression sur cet appareil' }).click();
+    await expect.poll(async () => currentLessons(await keptPaths(page)).length, { timeout: 60000 }).toBe(16);
     const record = JSON.stringify({ schemaVersion: 1, consent: true, reading: { courseId: 'fixture-course', courseVersion: 1, lessonId: 'fixture-lesson', position: 635, updatedAt: '2026-11-07T12:00:00.000Z' } });
     await page.evaluate(record => { localStorage.setItem('juvanga.reading-progress', record); localStorage.setItem('unrelated', 'preserve'); Object.assign(window, { releaseMarker: 'old-page' }); }, record);
     await page.evaluate(async () => (await caches.open('unrelated-cache')).put('/unrelated', new Response('keep')));
@@ -60,9 +94,15 @@ test('waiting release offers explicit reload and preserves consented reading sto
     await page.waitForFunction(() => !(window as unknown as { releaseMarker?: string }).releaseMarker);
     expect(await page.evaluate(() => localStorage.getItem('juvanga.reading-progress'))).toBe(record);
     expect(await page.evaluate(() => localStorage.getItem('unrelated'))).toBe('preserve');
-    const keys = await page.evaluate(() => caches.keys());
-    expect(keys.filter(key => key.startsWith('juvanga-public-'))).toHaveLength(1);
-    expect(keys).toContain('unrelated-cache');
+    // JUV-138: right after the update, lessons still open without a connection, from the new copy or the previous one.
+    await context.route('**/*', route => route.abort('internetdisconnected'));
+    expect((await page.goto('/learn/premiers-pas-ia/v/2/final-exercise'))?.status()).toBe(200);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await context.unroute('**/*');
+    await page.goto('/courses');
+    // The previous copy goes once the new one is complete.
+    await expect.poll(() => page.evaluate(async () => (await caches.keys()).filter(key => key.startsWith('juvanga-public-')).length), { timeout: 60000 }).toBe(1);
+    expect(await page.evaluate(() => caches.keys())).toContain('unrelated-cache');
   } finally { fs.writeFileSync(file, original); }
 });
 

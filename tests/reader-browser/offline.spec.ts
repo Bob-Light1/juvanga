@@ -9,6 +9,7 @@ test('published exact lessons and exercises reload offline without persisting a 
   await page.getByRole('button', { name: 'Oui, sur cet appareil' }).click();
   await page.evaluate(() => window.scrollTo({ top: (document.documentElement.scrollHeight - innerHeight) * 0.6, behavior: 'instant' }));
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('juvanga.reading-progress')!).reading?.position)).toBeGreaterThan(450);
+  await expect.poll(() => page.evaluate(async path => Boolean(await caches.match(path)), `${lesson}/exercise`), { timeout: 30000 }).toBe(true);
   // Apply failure to worker-originated fetches as well as the page's network target.
   await context.route('**/*', route => route.abort('internetdisconnected'));
   await context.setOffline(true);

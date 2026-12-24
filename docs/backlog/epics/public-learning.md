@@ -432,9 +432,9 @@ Requirements: USR-04, USR-08.
 
 References: [docs/delivery/QUALITY.md](../../../docs/delivery/QUALITY.md).
 
-Owner: Claude ; branch: docs/JUV-113-tester-feedback.
+Owner: Claude ; branch: docs/JUV-113-entry-and-network-feedback.
 
-Evidence: docs/reviews/M0-ACCEPTANCE.md ; docs/sessions/2026-11-07-acceptance-preparation.md ; docs/sessions/2026-11-26-course-publication.md ; docs/operations/M0-RELEASE.md#acceptance-candidate-deployment-evidence--2026-11-27 ; docs/sessions/2026-11-27-acceptance-artifact.md ; docs/product/DECISIONS.md#dec-30-m0-acceptance-testers-facilitator-and-participant-records--2026-12-14 ; docs/sessions/2026-12-14-acceptance-session-tasks.md.
+Evidence: docs/reviews/M0-ACCEPTANCE.md ; docs/sessions/2026-11-07-acceptance-preparation.md ; docs/sessions/2026-11-26-course-publication.md ; docs/operations/M0-RELEASE.md#acceptance-candidate-deployment-evidence--2026-11-27 ; docs/sessions/2026-11-27-acceptance-artifact.md ; docs/product/DECISIONS.md#dec-30-m0-acceptance-testers-facilitator-and-participant-records--2026-12-14 ; docs/sessions/2026-12-14-acceptance-session-tasks.md ; docs/sessions/2026-12-24-entry-and-network-feedback.md.
 
 ---
 
@@ -1093,3 +1093,82 @@ References: [docs/design/BRAND.md](../../../docs/design/BRAND.md) ; [docs/design
 Owner: Claude ; branch: feat/JUV-136-visual-upgrade.
 
 Evidence: docs/delivery/VALIDATION-JUV-136.md.
+
+---
+
+<a id="juv-137"></a>
+
+## JUV-137 — Let a newcomer understand and act within two minutes
+
+Milestone **M0** · Frontend/design · 2–4 person-days · status **todo**
+
+Dependencies: JUV-120.
+
+### Work
+
+- Found in JUV-113 feedback R2 and R3 (2026-12-24): two young professionals in the target audience failed at the entry; one stopped because it felt too formal, the other understood nothing and could do nothing
+- Before designing, the owner watches the R3 person for about ten minutes without helping, and asks R2 which screen ended the visit; adjust this ticket to what is observed
+- Home: one plain sentence saying what the visitor can do here, one main button, and a short challenge on the first screen that needs no account; the current challenge sits several screens down
+- Shorten the path from the home page to the first lesson, now three buttons
+- Explain before the first exercise that it is done in ChatGPT or Claude, and how to come back
+- Propose warmer French copy that keeps the formal address (vouvoiement); the owner approves it before merge
+- List separately what would need a new course version, such as showing a result before account creation in lesson 1; published version 2 stays unchanged and version 3 needs an owner decision
+- Consider asking to save progress at the end of the first lesson; this changes DEC-19 and needs an owner decision
+
+### Acceptance criteria
+
+- [ ] On a 360px phone, the first screen of the home page says what the visitor can do and offers an action that needs no account
+- [ ] The first lesson opens in at most two taps from the home page
+- [ ] At least three people from the target audience, alone and on their own phone, say correctly what the site is for and complete a first action without help; every failure is recorded
+- [ ] Keyboard, reduced motion, no-JavaScript output and 360px width keep working
+- [ ] The owner approves the copy and the result
+
+### Verification
+
+- npm run verify; PLAYWRIGHT_CHANNEL=chrome npm run test:e2e, then PLAYWRIGHT_CHANNEL=chrome npm run test:reader; phone captures before and after; anonymous notes of the unassisted retest in M0-ACCEPTANCE
+
+Requirements: USR-04, USR-08.
+
+References: [docs/reviews/M0-ACCEPTANCE.md](../../../docs/reviews/M0-ACCEPTANCE.md) ; [docs/product/DECISIONS.md](../../../docs/product/DECISIONS.md) ; [docs/design/UX.md](../../../docs/design/UX.md).
+
+Owner: unassigned ; branch: —.
+
+Evidence: none — task not delivered.
+
+---
+
+<a id="juv-138"></a>
+
+## JUV-138 — Keep the site usable on a very weak connection
+
+Milestone **M0** · Frontend · 1.5–3 person-days · status **in_review**
+
+Dependencies: JUV-112.
+
+### Work
+
+- Found in JUV-113 feedback R5 (2026-12-24): on a very weak connection in Cameroon, a student reloaded the page several times and waited a few minutes
+- Reproduce with the service worker active: slow connection, a cut during installation, then a reload; record what the reader sees
+- Amend ADR-013: compare a smaller first download (page shell and current lesson), resuming with the files already received, and leaving out older course versions
+- Start the offline download only once the page is usable, and do not fetch again what the page has just loaded
+- Reduce the JavaScript and fonts needed before the first lesson can be read, where the measurements justify it
+
+### Acceptance criteria
+
+- [ ] Before and after figures are recorded under the same conditions: 400 kbit/s with 400 ms latency, and 100 kbit/s with 800 ms latency
+- [ ] A cut during the offline download does not discard the files already received, and pages never mix two releases
+- [ ] The offline download does not delay the page being read
+- [ ] Lesson text can be read before JavaScript has finished loading
+- [ ] Offline reading, the update notice and the privacy limits of ADR-013 keep working
+
+### Verification
+
+- npm run verify; PLAYWRIGHT_CHANNEL=chrome npm run test:e2e, then PLAYWRIGHT_CHANNEL=chrome npm run test:reader; a browser scenario that cuts the connection during installation; a retest on a real Android phone with a weak connection
+
+Requirements: USR-04, USR-07.
+
+References: [docs/architecture/decisions/013-public-offline.md](../../../docs/architecture/decisions/013-public-offline.md) ; [docs/reviews/M0-ACCEPTANCE.md](../../../docs/reviews/M0-ACCEPTANCE.md) ; [docs/delivery/QUALITY.md](../../../docs/delivery/QUALITY.md).
+
+Owner: Claude ; branch: feat/JUV-138-weak-connection.
+
+Evidence: docs/delivery/VALIDATION-JUV-138.md ; docs/architecture/decisions/013-public-offline.md ; docs/sessions/2026-12-24-weak-connection.md.

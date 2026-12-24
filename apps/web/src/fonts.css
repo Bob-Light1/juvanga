@@ -3,7 +3,8 @@
    that a title keeps its number of lines when its font arrives (JUV-136). */
 @font-face {
   font-family: 'Inter Fallback';
-  src: local('Arial');
+  /* Liberation Sans and Arimo have Arial's metrics: Linux and ChromeOS get the same fallback. */
+  src: local('Arial'), local('Liberation Sans'), local('Arimo');
   size-adjust: 106.5258%;
   ascent-override: 90.9404%;
   descent-override: 22.6434%;
@@ -15,6 +16,16 @@
   size-adjust: 109.5461%;
   ascent-override: 89.2776%;
   descent-override: 23.2779%;
+  line-gap-override: 0%;
+}
+/* Where Georgia is missing (Linux), Liberation Serif or Tinos takes Fraunces' width instead: Georgia's adjustment scaled by
+   the width ratio of the two fonts on the site's headings. */
+@font-face {
+  font-family: 'Fraunces Fallback Liberation';
+  src: local('Liberation Serif'), local('Tinos');
+  size-adjust: 120.2705%;
+  ascent-override: 81.3168%;
+  descent-override: 21.2022%;
   line-gap-override: 0%;
 }
 @font-face {

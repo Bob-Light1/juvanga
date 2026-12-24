@@ -1172,3 +1172,43 @@ References: [docs/architecture/decisions/013-public-offline.md](../../../docs/ar
 Owner: Claude ; branch: feat/JUV-138-weak-connection.
 
 Evidence: docs/delivery/VALIDATION-JUV-138.md ; docs/architecture/decisions/013-public-offline.md ; docs/sessions/2026-12-24-weak-connection.md.
+
+---
+
+<a id="juv-141"></a>
+
+## JUV-141 — Test an audio version of lesson 1, read by the owner
+
+Milestone **M0** · Frontend/education · 2–4 person-days · status **todo**
+
+Dependencies: none.
+
+### Work
+
+- Owner decision, 2026-12-24 (DEC-40): an optional audio reading of each lesson in the owner's voice; the first test covers lesson 1 of the N0 course
+- Write an ADR before any code, amending ADR-016: file format and bitrate that play on Android Chrome and Safari, size per minute, where the file lives, Content-Security-Policy media source, and whether adding audio to a published course version needs a new version (DATA-03)
+- In the ADR, keep audio out of the first offline download (ADR-013, JUV-138): it is fetched only when the learner presses play or asks to keep it offline
+- Claude adapts the lesson text into a reading script; the owner records it on a phone in a quiet room; this workstation had no audio encoder on 2026-12-24, so the ADR names the tool
+- Native audio player with French labels in the i18n catalogue, no autoplay, keyboard operable; the lesson text stays the full transcript
+- Test with at least three testers, on a weak connection where possible
+
+### Acceptance criteria
+
+- [ ] The ADR is accepted by the owner before the player is built
+- [ ] Lesson 1 offers the owner's recording at no more than 300 KB per minute of speech, unless the ADR justifies another figure
+- [ ] The audio never starts on its own and nothing of it is downloaded before the learner asks
+- [ ] Offline reading and the JUV-138 weak-connection figures do not get worse
+- [ ] For each tester: lesson finished or not, quiz result, preference between reading and listening, and the connection used; no names stored
+- [ ] The owner decides to continue, change or stop, and the decision is recorded
+
+### Verification
+
+- npm run verify; PLAYWRIGHT_CHANNEL=chrome npm run test:e2e, then PLAYWRIGHT_CHANNEL=chrome npm run test:reader; playback checked on a real Android phone and in Safari
+
+Requirements: DATA-03, USR-04.
+
+References: [docs/architecture/decisions/016-living-lessons.md](../../../docs/architecture/decisions/016-living-lessons.md) ; [docs/architecture/decisions/013-public-offline.md](../../../docs/architecture/decisions/013-public-offline.md) ; [docs/product/COURSE-DESIGN.md](../../../docs/product/COURSE-DESIGN.md).
+
+Owner: unassigned ; branch: —.
+
+Evidence: none — task not delivered.

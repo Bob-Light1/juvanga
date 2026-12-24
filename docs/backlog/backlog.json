@@ -5044,6 +5044,142 @@
       ],
       "evidence": [],
       "blocker": null
+    },
+    {
+      "id": "JUV-140",
+      "epic": "growth",
+      "title": "Test short vertical videos that bring newcomers to the free course",
+      "role": "Product/marketing",
+      "milestone": "M0",
+      "priority": "P0",
+      "status": "todo",
+      "updated_at": "2026-12-24",
+      "owner": null,
+      "branch": null,
+      "blocker": null,
+      "depends_on": [],
+      "steps": [
+        "Owner decision, 2026-12-24 (DEC-40): short vertical videos made for acquisition and hosted on social platforms, not inside the courses; start with a first test",
+        "Claude writes three scripts of 30 to 60 seconds, each showing one real gain from the N0 course with fictional data, and no time-saving or result claim that has not been demonstrated (DEC-16)",
+        "The owner chooses the platforms (for example TikTok, WhatsApp status, Facebook) and records with their own face and voice; accounts stay with the owner and are marked not configured until verified",
+        "Each video carries captions and a link to the free course; whether it lands on the home page or the course page depends on JUV-137's state at the time",
+        "Measure with each platform's own statistics only; any measurement on the site needs a separate decision (DATA-07)"
+      ],
+      "acceptance": [
+        "The owner approves three scripts; each claim is checked against the course and every example uses fictional data",
+        "The three videos are published on at least one platform, with captions and the course link",
+        "After 14 days, views, average watch time and link clicks per video are recorded with the owner's reading; Juvanga collects no viewer data",
+        "The owner decides to continue, change or stop, and the decision is recorded"
+      ],
+      "verification": [
+        "Owner review of the scripts; platform statistics recorded in docs/delivery/VALIDATION-JUV-140.md; npm run check:docs"
+      ],
+      "requirements": [
+        "DATA-07",
+        "USR-04"
+      ],
+      "references": [
+        "docs/product/DECISIONS.md",
+        "docs/product/OFFERS.md",
+        "docs/reviews/M0-ACCEPTANCE.md"
+      ],
+      "evidence": [],
+      "estimate_days": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "JUV-141",
+      "epic": "public-learning",
+      "title": "Test an audio version of lesson 1, read by the owner",
+      "role": "Frontend/education",
+      "milestone": "M0",
+      "priority": "P0",
+      "status": "todo",
+      "updated_at": "2026-12-24",
+      "owner": null,
+      "branch": null,
+      "blocker": null,
+      "depends_on": [],
+      "steps": [
+        "Owner decision, 2026-12-24 (DEC-40): an optional audio reading of each lesson in the owner's voice; the first test covers lesson 1 of the N0 course",
+        "Write an ADR before any code, amending ADR-016: file format and bitrate that play on Android Chrome and Safari, size per minute, where the file lives, Content-Security-Policy media source, and whether adding audio to a published course version needs a new version (DATA-03)",
+        "In the ADR, keep audio out of the first offline download (ADR-013, JUV-138): it is fetched only when the learner presses play or asks to keep it offline",
+        "Claude adapts the lesson text into a reading script; the owner records it on a phone in a quiet room; this workstation had no audio encoder on 2026-12-24, so the ADR names the tool",
+        "Native audio player with French labels in the i18n catalogue, no autoplay, keyboard operable; the lesson text stays the full transcript",
+        "Test with at least three testers, on a weak connection where possible"
+      ],
+      "acceptance": [
+        "The ADR is accepted by the owner before the player is built",
+        "Lesson 1 offers the owner's recording at no more than 300 KB per minute of speech, unless the ADR justifies another figure",
+        "The audio never starts on its own and nothing of it is downloaded before the learner asks",
+        "Offline reading and the JUV-138 weak-connection figures do not get worse",
+        "For each tester: lesson finished or not, quiz result, preference between reading and listening, and the connection used; no names stored",
+        "The owner decides to continue, change or stop, and the decision is recorded"
+      ],
+      "verification": [
+        "npm run verify; PLAYWRIGHT_CHANNEL=chrome npm run test:e2e, then PLAYWRIGHT_CHANNEL=chrome npm run test:reader; playback checked on a real Android phone and in Safari"
+      ],
+      "requirements": [
+        "DATA-03",
+        "USR-04"
+      ],
+      "references": [
+        "docs/architecture/decisions/016-living-lessons.md",
+        "docs/architecture/decisions/013-public-offline.md",
+        "docs/product/COURSE-DESIGN.md"
+      ],
+      "evidence": [],
+      "estimate_days": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "JUV-142",
+      "epic": "pilot-operations",
+      "title": "Test a WhatsApp group and one live session with the N0 testers",
+      "role": "Operations/education",
+      "milestone": "M0",
+      "priority": "P0",
+      "status": "todo",
+      "updated_at": "2026-12-24",
+      "owner": null,
+      "branch": null,
+      "blocker": null,
+      "depends_on": [],
+      "steps": [
+        "Owner decision, 2026-12-24 (DEC-40): make the human side visible with a WhatsApp group per cohort and a short live session; start with a first test",
+        "Claude compares a WhatsApp group, a community and a channel on what each member sees of the others, phone numbers included, from WhatsApp's own help pages read that day and recorded in docs/SOURCES.md",
+        "The owner chooses the format and the number that runs it (personal or business; DEC-16 declined a WhatsApp contact without a published business number)",
+        "Claude drafts the group rules for the owner: purpose, no personal or confidential data, fictional data in exercises, how to leave; members are told what others will see before they join",
+        "The owner runs one live session of 30 to 45 minutes on an N0 exercise; the tool is chosen for the data it costs participants; no recording by default"
+      ],
+      "acceptance": [
+        "The owner chooses the format and number after the comparison; every member is told before joining what the others will see",
+        "The group rules are approved by the owner and posted in the group",
+        "One live session is held with at least three testers; attendance, connection problems and questions are recorded without names",
+        "After 14 days, the number of questions asked, the testers' opinion and the owner's time spent are recorded",
+        "No member data is stored in the repository; the owner decides to continue, change or stop"
+      ],
+      "verification": [
+        "Owner review of the comparison and the rules; results recorded in docs/delivery/VALIDATION-JUV-142.md; npm run check:docs"
+      ],
+      "requirements": [
+        "DATA-06",
+        "DATA-07"
+      ],
+      "references": [
+        "docs/product/DECISIONS.md",
+        "docs/reviews/M0-ACCEPTANCE.md",
+        "docs/operations/OWNER-ACTIONS.md"
+      ],
+      "evidence": [],
+      "estimate_days": [
+        1,
+        2
+      ]
     }
   ]
 }

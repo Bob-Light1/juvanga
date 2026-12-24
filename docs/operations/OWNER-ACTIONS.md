@@ -72,6 +72,12 @@ After the choice, Claude records the decision, opens a ticket, updates [BRAND.md
 
 The owner adopted the JUV-136 design on 2026-12-20 ([DEC-38](../product/DECISIONS.md#dec-38-visual-design-the-juv-136-proposal-is-adopted--2026-12-20)) and asked on 2026-12-21 to merge it into `main` and push; it includes JUV-135. Still to do: open the live site on a real phone, in light and dark, and retest with a tester. The audit done after the adoption is in [the evidence](../delivery/VALIDATION-JUV-136.md#audit-after-adoption--2026-12-21).
 
+## 8. Run the three first tests (DEC-40)
+
+- **[JUV-140](../backlog/epics/growth.md#juv-140):** approve the three scripts, choose the platforms, record and publish the videos, then send the platform statistics after 14 days.
+- **[JUV-141](../backlog/epics/public-learning.md#juv-141):** accept the audio ADR, then record lesson 1 on a phone in a quiet room.
+- **[JUV-142](../backlog/epics/pilot-operations.md#juv-142):** choose the WhatsApp format and number after the comparison, approve the rules, then run the live session.
+
 ## Later M1 gates
 
 JUV-201 needs only the local runtime, Docker and fictional fixtures. A hosted Supabase account, SMTP delivery, a sender domain and acceptance of the managed-auth password deviation are later ticket gates. They are not prerequisites for this local database work and remain unconfigured. No real accounts should be accepted from local SQL test success.

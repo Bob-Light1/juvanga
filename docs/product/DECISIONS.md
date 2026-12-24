@@ -361,3 +361,13 @@ The owner compared the JUV-136 proposal with the current version and answered: "
 - **Audit.** The findings and their corrections are in [VALIDATION-JUV-136.md](../delivery/VALIDATION-JUV-136.md#audit-after-adoption--2026-12-21).
 - **Known cost.** The first display on a slow phone remains about 0.2 s later than before. Splitting the stylesheet by page type would recover it; that changes the build, needs an ADR and is proposed as a follow-up, not decided.
 - **Published.** On 2026-12-21 the owner asked to commit, merge into `main` and push; JUV-135 and JUV-136 were merged and pushed that day.
+
+## DEC-40 Three proposals adopted for a first test: acquisition videos, lesson audio, a visible human side — 2026-12-24
+
+The owner asked for Claude's expert opinion on six ideas: motion design throughout each course, narrated videos, coded 3D animations, 3D animations made with Unity or a similar engine, a 3D mini-game where each room holds a course, and a 3D guide character. Claude recommended against the 3D ideas and against video inside the courses, because of data cost, weak connections (JUV-113 R5), the JavaScript budget and the speed at which AI and office tools change. It proposed six alternatives. The owner answered: "Cree des tickets urgents pour tes propositions : Nous adopterons les points 1, 2 et 6... Nous ferons un premier test".
+
+- **Adopted, as a first test each:** short vertical videos for acquisition, hosted on social platforms ([JUV-140](../backlog/epics/growth.md#juv-140)); an audio reading of lesson 1 in the owner's voice ([JUV-141](../backlog/epics/public-learning.md#juv-141)); a WhatsApp group and one live session with the N0 testers ([JUV-142](../backlog/epics/pilot-operations.md#juv-142)).
+- **Not taken up in this decision:** light interactive simulations of the real tools, a less formal tone, and an entry that makes newcomers act at once. The last two overlap JUV-137 (DEC-39 on its branch).
+- **Not chosen:** the six original ideas as stated. Video and autoplay stay out of self-paced courses (ADR-016) until JUV-141's ADR amends it for optional audio only.
+- **Effect:** every test ends with the owner's decision to continue, change or stop. No provider account is configured until it is verified.
+

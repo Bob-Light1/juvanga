@@ -22,10 +22,12 @@ export const appIcons = [192, 512].flatMap(size => [
 ]);
 export function writePwa(out, routes) {
   const copy = fr.pwa;
-  const manifest = { id: '/', name: 'Juvanga', short_name: 'Juvanga', lang: 'fr', start_url: '/', scope: '/', display: 'standalone', background_color: '#FFFFFF', theme_color: '#14213D', icons: appIcons };
+  // JUV-139: Android paints its status and navigation bars with theme_color. The page's white keeps the phone's dark icons
+  // readable; the theme-color tags of the pages give the night colour to phones set to dark.
+  const manifest = { id: '/', name: 'Juvanga', short_name: 'Juvanga', lang: 'fr', start_url: '/', scope: '/', display: 'standalone', background_color: '#FFFFFF', theme_color: '#FFFFFF', icons: appIcons };
   fs.writeFileSync(path.join(out, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2) + '\n');
   const styles = files(out, 'assets').filter(file => file.endsWith('.css'));
-  const offline = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark"><title>${escape(copy.offlineTitle)} — Juvanga</title>${styles.map(file => `<link rel="stylesheet" href="/${file}">`).join('')}</head><body class="static-page"><main class="shell page-intro support-page state-scene">${routes.offlineArt ?? ''}<h1>${escape(copy.offlineTitle)}</h1><p>${escape(copy.offlineDetail)}</p><p><a class="button" href="/courses">${escape(copy.catalogue)}</a></p><p><a class="text-link" href="/">${escape(copy.home)}</a></p></main></body></html>`;
+  const offline = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1830"><meta name="color-scheme" content="light dark"><title>${escape(copy.offlineTitle)} — Juvanga</title>${styles.map(file => `<link rel="stylesheet" href="/${file}">`).join('')}</head><body class="static-page"><main class="shell page-intro support-page state-scene">${routes.offlineArt ?? ''}<h1>${escape(copy.offlineTitle)}</h1><p>${escape(copy.offlineDetail)}</p><p><a class="button" href="/courses">${escape(copy.catalogue)}</a></p><p><a class="text-link" href="/">${escape(copy.home)}</a></p></main></body></html>`;
   fs.writeFileSync(path.join(out, 'offline.html'), offline);
   const fileOf = url => path.join(out, url === '/' ? 'index.html' : path.extname(url) ? url.slice(1) : `${url.slice(1)}.html`);
   const pageHtml = routes.pages.map(fileOf).filter(file => fs.existsSync(file)).map(file => fs.readFileSync(file, 'utf8')).join('');

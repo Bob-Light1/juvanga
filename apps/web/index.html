@@ -4,7 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#14213D" />
+    <!-- JUV-139: the phone's own bars. They follow the phone, not the in-page appearance choice, because the phone picks
+         the colour of its icons from its own setting. -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1830" />
     <meta name="color-scheme" content="light dark" />
     <script src="/theme.js"></script>
     <meta name="description" content="Atelier de marque et socle technique Juvanga." />

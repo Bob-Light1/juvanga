@@ -86,3 +86,14 @@ test('the chosen and automatic dark token blocks must match, or the contrast che
   // The automatic copy must stay inside the device media query.
   assert.throws(() => schemes(tokens.replace('@media (prefers-color-scheme: dark)', '@media (min-width: 1px)')), /directly inside/);
 });
+
+test('the phone bars take the page colour of the device scheme, so their icons stay readable (JUV-139)', () => {
+  const read = file => fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+  const css = read('packages/design/tokens.css');
+  const [light, dark] = [...css.matchAll(/--color-sand: (#[0-9A-F]{6});/gu)].map(match => match[1]);
+  for (const file of ['apps/web/index.html', 'scripts/pwa.mjs']) {
+    const tags = [...read(file).matchAll(/<meta name="theme-color" media="\(prefers-color-scheme: (light|dark)\)" content="(#[0-9A-F]{6})"/gu)].map(match => [match[1], match[2]]);
+    assert.deepEqual(tags, [['light', light], ['dark', dark]], file);
+  }
+  assert.match(read('scripts/pwa.mjs'), new RegExp(`theme_color: '${light}'`, 'u'));
+});

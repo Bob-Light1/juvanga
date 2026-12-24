@@ -1176,6 +1176,38 @@ Evidence: docs/delivery/VALIDATION-JUV-138.md ; docs/architecture/decisions/013-
 
 ---
 
+<a id="juv-139"></a>
+
+## JUV-139 — Keep the phone's bar icons visible in the installed app
+
+Milestone **M0** · Frontend · 0.25–0.5 person-days · status **in_review**
+
+Dependencies: JUV-112.
+
+### Work
+
+- Reported by the owner on 2026-12-24 with a screenshot: in the installed app, the time, battery and Back/Home buttons are black on night-blue bars
+- Give the bars the page colour of the phone's own light or dark setting
+
+### Acceptance criteria
+
+- [ ] In the installed Android app, the phone's status icons and navigation buttons stay readable in its light and dark settings
+- [ ] The owner confirms on the phone that showed the problem
+
+### Verification
+
+- npm run verify; the installed app on the owner's phone, in both settings
+
+Requirements: USR-04.
+
+References: [docs/architecture/decisions/013-public-offline.md](../../../docs/architecture/decisions/013-public-offline.md) ; [docs/design/BRAND.md](../../../docs/design/BRAND.md).
+
+Owner: Claude ; branch: feat/JUV-139-system-bars.
+
+Evidence: docs/delivery/VALIDATION-JUV-139.md.
+
+---
+
 <a id="juv-141"></a>
 
 ## JUV-141 — Test an audio version of lesson 1, read by the owner

@@ -1,8 +1,8 @@
 # Handoff — 2026-12-24 — Claude
 
-- Ticket(s), branch and commit if any: JUV-137 (`in_progress`), branch `feat/JUV-137-home-challenge`, in the worktree `../juvanga-juv-137`. Committed at the owner's request, not merged or pushed. Merge `main` (`141e063`) first and run the suites again.
+- Ticket(s), branch and commit if any: JUV-137 (`in_progress`), branch `feat/JUV-137-home-challenge`, in the worktree `../juvanga-juv-137`. Merged into `main` with JUV-139 (`feat/JUV-139-system-bars`, `in_review`) at the owner's request.
 - Session objective: put a challenge on the first screen of the home page; then the owner's review: shorter title, one action colour.
-- Completed / evidence: [changes, copy to approve and tests](../delivery/VALIDATION-JUV-137.md).
+- Completed / evidence: [changes, copy and tests](../delivery/VALIDATION-JUV-137.md).
 - Commands actually run and results: see the evidence.
 - Not verified: real phones, other browsers, any newcomer.
 - New decisions (ADR/DEC links): [DEC-39](../product/DECISIONS.md#dec-39-shorter-home-title-one-minute-challenge-and-one-action-colour--2026-12-24); the remaining copy and the removal of the four home steps await the owner.

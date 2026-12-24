@@ -1,6 +1,6 @@
 # JUV-137 — Let a newcomer understand and act within two minutes
 
-Owner: Claude · Branch: `feat/JUV-137-home-challenge`, from `main` at `a7586a7` · Date: 2026-12-24 · Status: `in_progress`. This record covers the first part, requested by the owner on 2026-12-24: the challenge on the first screen of the home page. It also holds the title and colours of the owner's review (DEC-39). Committed at the owner's request, not merged; part of the French copy awaits explicit approval.
+Owner: Claude · Branch: `feat/JUV-137-home-challenge`, from `main` at `a7586a7` · Date: 2026-12-24 · Status: `in_progress`. This record covers the first part, requested by the owner on 2026-12-24: the challenge on the first screen of the home page. It also holds the title and colours of the owner's review (DEC-39). Merged into `main` on 2026-12-24 at the owner's request, with JUV-139.
 
 ## Changes
 
@@ -20,7 +20,7 @@ The challenge uses native checkboxes and CSS, so it works before the script arri
 
 Requested in the owner's review and chosen from three versions ([DEC-39](../product/DECISIONS.md#dec-39-shorter-home-title-one-minute-challenge-and-one-action-colour--2026-12-24)). Share of white and light grey on the first three phone screens of each public home page, 2026-12-24: Khan Academy 89%, Duolingo 87%, Brilliant 87%, edX 62%, OpenClassrooms 60%, Coursera 51%, Codecademy 7% (dark by design); Juvanga before 29%, chosen version 78%. Cookie notices and sale banners affect some figures. Udemy and DataCamp refuse automated visits.
 
-## French copy to approve
+## French copy
 
 - Title, chosen by the owner on 2026-12-24: « Utilisez l'IA au bureau » (amends DEC-21 D3).
 - Introduction: « Des leçons gratuites pour écrire avec ChatGPT ou Claude, et repérer leurs erreurs. »
@@ -28,7 +28,7 @@ Requested in the owner's review and chosen from three versions ([DEC-39](../prod
 - Faithful passage touched: « Non : « jeudi » figure bien dans vos informations. Touchez-le à nouveau pour le retirer. »
 - End: « Bravo, vous avez trouvé les deux. L'IA écrit bien, mais elle peut se tromper avec assurance. La leçon 4 vous apprend à la vérifier et à la corriger. »
 
-The owner likes the one-minute challenge on the first page (2026-12-24). Still to approve: the texts below the title, and the four steps around the learner (JUV-115) leaving the home page. « Pour le travail de bureau » is removed: the shorter title already says it.
+The owner likes the one-minute challenge on the first page (2026-12-24). Shown the page and its texts, the owner commented on the title and colours only, then asked for the merge; the texts below the title, and the four steps around the learner (JUV-115) leaving the home page, received no separate remark. « Pour le travail de bureau » is removed: the shorter title already says it.
 
 ## Evidence
 

@@ -101,3 +101,14 @@ test('light eyebrows keep 4.5:1 on the strongest point of the first-screen light
   const behind = hex(rgb(light.white).map((value, i) => value * (1 - alpha) + Number(glow[i + 1]) * alpha));
   assert.ok(ratio(eyebrow, behind) >= 4.5, `${eyebrow} on ${behind} is ${ratio(eyebrow, behind).toFixed(2)}:1`);
 });
+
+test('the phone bars take the page colour of the device scheme, so their icons stay readable (JUV-139)', () => {
+  const read = file => fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+  const css = read('packages/design/tokens.css');
+  const [light, dark] = [...css.matchAll(/--color-sand: (#[0-9A-F]{6});/gu)].map(match => match[1]);
+  for (const file of ['apps/web/index.html', 'scripts/pwa.mjs']) {
+    const tags = [...read(file).matchAll(/<meta name="theme-color" media="\(prefers-color-scheme: (light|dark)\)" content="(#[0-9A-F]{6})"/gu)].map(match => [match[1], match[2]]);
+    assert.deepEqual(tags, [['light', light], ['dark', dark]], file);
+  }
+  assert.match(read('scripts/pwa.mjs'), new RegExp(`theme_color: '${light}'`, 'u'));
+});

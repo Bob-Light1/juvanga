@@ -2196,6 +2196,47 @@
       ]
     },
     {
+      "id": "JUV-139",
+      "milestone": "M0",
+      "epic": "public-learning",
+      "title": "Keep the phone's bar icons visible in the installed app",
+      "role": "Frontend",
+      "priority": "P1",
+      "status": "in_progress",
+      "updated_at": "2026-12-24",
+      "owner": "Claude",
+      "branch": "feat/JUV-139-system-bars",
+      "blocker": null,
+      "depends_on": [
+        "JUV-112"
+      ],
+      "steps": [
+        "Reported by the owner on 2026-12-24 with a screenshot: in the installed app, the time, battery and Back/Home buttons are black on night-blue bars",
+        "Give the bars the page colour of the phone's own light or dark setting"
+      ],
+      "acceptance": [
+        "In the installed Android app, the phone's status icons and navigation buttons stay readable in its light and dark settings",
+        "The owner confirms on the phone that showed the problem"
+      ],
+      "verification": [
+        "npm run verify; the installed app on the owner's phone, in both settings"
+      ],
+      "requirements": [
+        "USR-04"
+      ],
+      "references": [
+        "docs/architecture/decisions/013-public-offline.md",
+        "docs/design/BRAND.md"
+      ],
+      "evidence": [
+        "docs/delivery/VALIDATION-JUV-139.md"
+      ],
+      "estimate_days": [
+        0.25,
+        0.5
+      ]
+    },
+    {
       "id": "JUV-201",
       "milestone": "M1",
       "epic": "identity-platform",

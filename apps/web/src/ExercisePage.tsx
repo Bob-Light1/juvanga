@@ -13,6 +13,9 @@ import { messages } from './i18n/index.ts';
 
 const copy = messages.practice;
 
+// JUV-137: the official sites named by lesson 1; imitations exist, so the learner should not have to search for them.
+const assistants = [{ name: 'ChatGPT', href: 'https://chatgpt.com/' }, { name: 'Claude', href: 'https://claude.ai/' }];
+
 export function ExercisePage({ course, lesson, exercise }: { course: ReadingCourse; lesson: ReadingLesson; exercise: Exercise }) {
   const [checked, setChecked] = useState<Set<string>>(new Set());
   const [reset, setReset] = useState(false);
@@ -63,6 +66,12 @@ export function ExercisePage({ course, lesson, exercise }: { course: ReadingCour
     </header>
     <section className="exercise-instructions" aria-labelledby="exercise-instructions"><h2 id="exercise-instructions">{copy.instructions}</h2><p className="lesson-prose">{exercise.prompt}</p>
       <ol>{exercise.instructions.map((instruction, index) => <li key={index}>{instruction}</li>)}</ol>
+      <section className="exercise-assistant" aria-labelledby="exercise-assistant"><h3 id="exercise-assistant">{copy.assistantTitle}</h3>
+        <p>{copy.assistantText}</p>
+        <div className="exercise-assistant-links">{assistants.map(({ name, href }) => <ActionLink key={name} variant="secondary" href={href} target="_blank" rel="noopener noreferrer">
+          {copy.assistantOpen.replace('{name}', name)}<span className="visually-hidden"> {copy.assistantNewTab}</span></ActionLink>)}</div>
+        <p>{copy.assistantReturn}</p>
+      </section>
       {exercise.activity && <LessonBlocks blocks={exercise.activity} />}
     </section>
     <div className="field exercise-draft"><label htmlFor="exercise-response">{copy.response}</label><p id="exercise-response-hint" className="field-hint">{copy.responseHint}</p>

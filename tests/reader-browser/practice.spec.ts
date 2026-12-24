@@ -12,7 +12,7 @@ for (const width of [360, 1280]) test(`attempt, compare, self-assess and retry a
   await page.getByRole('link', { name: 'Faire l’exercice' }).click();
   await expect(page).toHaveURL(exercise);
   await expect(page.locator('#main')).toBeFocused();
-  await expect(page.getByText('Faites l’exercice dans votre assistant', { exact: false })).toBeVisible();
+  await expect(page.getByText('Cet exercice se fait dans ChatGPT ou Claude', { exact: false })).toBeVisible();
   await expect(page.getByText('ni un certificat', { exact: false })).not.toBeVisible();
   await expect(page.getByText('La tâche et la personne correspondent à la note.', { exact: false })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Un exemple de corrigé' })).not.toBeVisible();
@@ -75,4 +75,35 @@ test('exercise is usable without JavaScript; short and retained-version routes w
     expect((await request.get('/learn/fixture-course/v/99/fixture-lesson-1/exercise')).status()).toBe(404);
     expect((await (await request.get('/sitemap.xml')).text())).not.toContain('/exercise');
   } finally { await context.close(); }
+});
+
+// JUV-137: feedback R3 — a newcomer has to learn that the exercise happens elsewhere, where to go and how to come back.
+test('the exercise opens the official assistant beside Juvanga and keeps the draft', async ({ page, context }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  // The test never reaches the real assistants.
+  await context.route(/^https:\/\/(chatgpt\.com|claude\.ai)\//, route => route.fulfill({ contentType: 'text/html', body: '<title>Assistant</title>' }));
+  await page.goto(exercise);
+  const box = page.getByRole('region', { name: 'À vous : ouvrez ChatGPT ou Claude' });
+  await expect(box.getByText('Pour revenir : rouvrez l’onglet Juvanga', { exact: false })).toBeVisible();
+  const response = page.getByRole('textbox', { name: 'Votre brouillon (facultatif)' });
+  await response.fill('Brouillon fictif');
+  for (const [name, url] of [['Ouvrir ChatGPT (nouvel onglet)', 'https://chatgpt.com/'], ['Ouvrir Claude (nouvel onglet)', 'https://claude.ai/']]) {
+    const opened = context.waitForEvent('page');
+    await box.getByRole('link', { name }).click();
+    const assistant = await opened;
+    await expect(assistant).toHaveURL(url);
+    expect(await assistant.evaluate(() => [window.opener, document.referrer])).toEqual([null, '']);
+    await assistant.close();
+    await expect(page).toHaveURL(exercise);
+    await expect(response).toHaveValue('Brouillon fictif');
+  }
+});
+
+test('without JavaScript the exercise still says where it happens and links there', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(exercise);
+  await expect(page.getByText('Cet exercice se fait dans ChatGPT ou Claude', { exact: false })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Ouvrir ChatGPT' })).toHaveAttribute('href', 'https://chatgpt.com/');
+  await context.close();
 });

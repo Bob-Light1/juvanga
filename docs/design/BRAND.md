@@ -108,7 +108,7 @@ Adopted by the owner on 2026-12-20 ([DEC-38](../product/DECISIONS.md#dec-38-visu
 
 - **White page, flat neutral areas.** No gradient or light layer, no night or gold area, no curved horizon, no marker before labels and headings.
 - **One action colour per scheme:** blue `#1D4ED8` with white text by day, `#93B4FF` with night text in the dark scheme.
-- **Gold is the sun:** its drawings, the learner, reading progress and the line under the home title.
+- **Gold is the sun:** its drawings, the learner, reading progress and ~~the line under the home title~~ (removed by [DEC-41](../product/DECISIONS.md#dec-41-home-page-in-steps-no-line-under-the-title-realistic-demo-phones--2026-12-24)).
 - **Green and red only say right and wrong;** the warning note keeps its light orange surface.
 - **Labels** are plain muted text, not small orange capitals.
 - **Dark scheme:** same composition. Neutral areas `#16233F`, cards `#1A2847`, page `#0E1830`.

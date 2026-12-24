@@ -53,6 +53,7 @@ ADR-010 excludes SVG from content because an SVG file or markup string can carry
     - "Masquer la démo" stays available during a film; it hides the phone and stops the film.
     - A film pauses when its demo leaves the screen or the tab is hidden.
     - Print still shows the whole transcript.
+13. **Realistic demo phone (owner request, 2026-12-24, JUV-143).** The phone gains a status bar, an app bar, a two-row message box, answer icons and a keyboard while a request is typed. E-mails appear as cards, and a source in a demo with an attachment looks like a letter. All of it is drawn by the app from the existing fields, so published documents and the schema are unchanged. The layout follows what the published ChatGPT and Claude captures have in common, without a vendor's name, logo or colours, and the label says « écran reconstitué ». Imitating one vendor's screen was rejected: a scripted answer would look like that vendor's real output.
 
 ## Alternatives and reasons for choosing
 

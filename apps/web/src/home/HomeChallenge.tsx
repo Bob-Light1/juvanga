@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { Icon } from '../components/icons';
 import { HeroLearner } from '../components/HeroLearner';
 import { haptic, haptics } from '../components/haptic';
 import { lessonPath, readingLessons, type ReadingCourse } from '../content/reader.ts';
@@ -22,7 +23,7 @@ export function HomeChallenge({ course }: { course?: ReadingCourse }) {
         <p className="eyebrow">{copy.challengeEyebrow}</p>
         <h2 id="challenge-title">{copy.challengeTitle}</h2>
       </div>
-      <p className="challenge-source"><strong>{`${source.label}\u00a0:`}</strong> {source.text}</p>
+      <p className="challenge-source"><Icon name="calendar" /><span><strong>{`${source.label}\u00a0:`}</strong> {source.text}</span></p>
       <fieldset className="challenge-reply">
         <legend>{copy.challengeInstruction}</legend>
         <div className="challenge-text"><strong>{copy.challengeReply}</strong> {challenge.segments.map((segment, index) => typeof segment === 'string' ? segment

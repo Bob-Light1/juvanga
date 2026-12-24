@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { ContentBlock, DemoStep } from '../content/schema.ts';
 import { messages } from '../i18n/index.ts';
+import { FileThumb, LetterHead, PhoneAnswerTools, PhoneAppBar, PhoneKeyboard, PhoneStatusBar } from './Phone';
 import { useHydrated } from './use-hydrated.ts';
 
 type DemoBlock = Extract<ContentBlock, { type: 'demo' }>;
@@ -221,13 +222,19 @@ export function Demo({ block, autoplay = false }: { block: DemoBlock; autoplay?:
 
   const typing = frame && block.steps[frame.step].kind === 'user' && (frame.phase === 'attach' || frame.phase === 'type') ? block.steps[frame.step] as Extract<DemoStep, { kind: 'user' }> : null;
 
-  // The composer keeps room for attachments only in demos that attach a file, so it never grows while typing.
+  // A source in a demo that attaches a file is that document: it looks like a letter instead of notes.
   const withFiles = block.steps.some(step => step.kind === 'user' && step.attachments?.length);
+  // The keyboard is up while a request is being typed. Without movement the text appears at once, so it stays down.
+  const keyboard = Boolean(typing && !reduced);
+  // The second assistant is another app: the bar at the top of the screen says so once it answers.
+  const lastShown = block.steps.filter((step, i) => state(i).visible && step.kind === 'assistant').at(-1);
+  const second = lastShown?.kind === 'assistant' && Boolean(lastShown.second);
   const body = <div className="demo-body">
-    {sources.length > 0 && <div className="demo-sources">{sources.map(({ step, i }) => step.kind === 'source' && <div key={i} className="demo-source">
-      <p className="demo-source-label">{step.label}</p><p className="demo-text">{highlightSource(step.text, sourceQuotes)}</p>
+    {sources.length > 0 && <div className="demo-sources">{sources.map(({ step, i }) => step.kind === 'source' && <div key={i} className={`demo-source${withFiles ? ' demo-source-letter' : ''}`}>
+      {withFiles && <LetterHead />}<p className="demo-source-label">{step.label}</p><p className="demo-text">{highlightSource(step.text, sourceQuotes)}</p>
     </div>)}</div>}
-    <div className="demo-phone">
+    <div className="demo-phone" data-keyboard={keyboard || undefined}>
+      <PhoneStatusBar /><PhoneAppBar second={second} />
       <div className="demo-viewport">
       {/* The screen scrolls inside a fixed height, so keyboard users can focus it to scroll. */}
       <div ref={screen} className="demo-screen" aria-busy={frame ? true : undefined} tabIndex={0} role="region"
@@ -242,18 +249,21 @@ export function Demo({ block, autoplay = false }: { block: DemoBlock; autoplay?:
             if (!current.complete && (current.phase === 'attach' || current.phase === 'type')) return null;
             const shown = marksShown(i, step.marks?.length ?? 0);
             return <li key={i} className={`demo-message demo-user${step.draft ? ' demo-draft' : ''}`}>
-              <p className="demo-speaker">{step.draft ? copy.demoDraft : copy.demoYou}</p>
-              {step.attachments && <ul className="demo-attachments">{step.attachments.map(name => <li key={name} className="demo-file"><FileIcon />{name}</li>)}</ul>}
+              <p className={step.draft ? 'demo-speaker' : 'visually-hidden'}>{step.draft ? copy.demoDraft : copy.demoYou}</p>
+              {step.attachments && <ul className="demo-attachments">{step.attachments.map(name => <li key={name} className="demo-file"><FileThumb name={name} />{name}</li>)}</ul>}
               <p className="demo-bubble demo-text"><Marked text={step.text} marks={step.marks} shown={shown} active={activeMark(i)} /></p>
               <Notes marks={step.marks} shown={shown} active={activeMark(i)} />
             </li>;
           }
           const shown = marksShown(i, step.marks?.length ?? 0);
+          // Real assistants show an e-mail as a card of its own.
+          const mail = step.text.startsWith('Objet');
           return <li key={i} className={`demo-message demo-assistant${step.second ? ' demo-second' : ''}`}>
-            <p className="demo-speaker">{step.second ? copy.demoSecond : copy.demoAssistant}</p>
+            <p className="demo-speaker"><svg className="demo-avatar" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" /><path d="M12 5.5l1.6 4.9 4.9 1.6-4.9 1.6L12 18.5l-1.6-4.9L5.5 12l4.9-1.6z" /></svg>{step.second ? copy.demoSecond : copy.demoAssistant}</p>
             {!current.complete && current.phase === 'think'
               ? <p className="demo-bubble demo-thinking"><span className="visually-hidden">{copy.demoThinking}</span><span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" /></p>
-              : <p className="demo-bubble demo-text">{!current.complete && current.phase === 'stream' ? words(step.text).slice(0, current.n).join('') : <Marked text={step.text} marks={step.marks} shown={shown} active={activeMark(i)} />}</p>}
+              : <p className={`demo-bubble demo-text${mail ? ' demo-mail' : ''}`} data-label={mail ? copy.phoneMail : undefined}>{!current.complete && current.phase === 'stream' ? words(step.text).slice(0, current.n).join('') : <Marked text={step.text} marks={step.marks} shown={shown} active={activeMark(i)} />}</p>}
+            {(current.complete || current.phase === 'enter' || current.phase === 'mark') && <PhoneAnswerTools />}
             <Notes marks={step.marks} shown={shown} active={activeMark(i)} />
           </li>;
         })}</ol>
@@ -261,10 +271,18 @@ export function Demo({ block, autoplay = false }: { block: DemoBlock; autoplay?:
       {frame && !following && <button type="button" className="demo-jump" onClick={jump}>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6" /></svg>{copy.demoJump}</button>}
       </div>
-      <div className={`demo-composer${withFiles ? ' demo-composer-files' : ''}`} aria-hidden="true">
-        {typing?.attachments && <span className="demo-attachments">{typing.attachments.map(name => <span key={name} className="demo-file"><FileIcon />{name}</span>)}</span>}
-        <span className={`demo-input${typing && frame?.phase === 'type' ? ' is-typing' : ''}`}><span className="demo-typed">{typing && frame?.phase === 'type' ? typing.text.slice(0, frame.n) : copy.demoComposer}</span></span>
-        <span className="demo-send" />
+      {/* The dock slides over the screen with the keyboard; the phone and the conversation keep their size. */}
+      <div className="demo-dock" aria-hidden="true">
+        <div className="demo-composer">
+          {typing?.attachments && <span className="demo-attachments">{typing.attachments.map(name => <span key={name} className="demo-file"><FileThumb name={name} />{name}</span>)}</span>}
+          <span className={`demo-input${typing && frame?.phase === 'type' ? ' is-typing' : ''}`}><span className="demo-typed">{typing && frame?.phase === 'type' ? typing.text.slice(0, frame.n) : copy.demoComposer}</span></span>
+          <span className="demo-composer-tools">
+            <svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M12 5v14M5 12h14" /></svg>
+            <svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M12 4a2.5 2.5 0 0 0-2.5 2.5v5a2.5 2.5 0 0 0 5 0v-5A2.5 2.5 0 0 0 12 4zM6.5 11.5a5.5 5.5 0 0 0 11 0M12 17v3" /></svg>
+            <span className="demo-send" />
+          </span>
+        </div>
+        <PhoneKeyboard />
       </div>
     </div>
   </div>;
@@ -301,8 +319,4 @@ export function Demo({ block, autoplay = false }: { block: DemoBlock; autoplay?:
 function StableLabel({ current, all }: { current: string; all: string[] }) {
   return <span className="stable-label"><span>{current}</span>
     {all.filter(label => label !== current).map(label => <span key={label} className="stable-label-spare" aria-hidden="true">{label}</span>)}</span>;
-}
-
-function FileIcon() {
-  return <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 3h7l4 4v14H7z" /><path d="M14 3v4h4" /></svg>;
 }

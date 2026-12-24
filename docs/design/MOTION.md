@@ -60,7 +60,7 @@ Tests: normal and reduced modes; keyboard and focus changes; 360 px width; throt
 
 Still the "lively" level. Nothing plays without a page opening, a scroll or a gesture, and nothing loops except the typing caret and the thinking dots while a demo plays (JUV-117).
 
-- **Home page, once when it opens:** the learner fades in, and the gold line under the title draws from left to right (700 ms).
+- **Home page, once when it opens:** the learner fades in. ~~The gold line under the title draws from left to right (700 ms).~~ Replaced by JUV-143 below.
 - **On scroll,** where the browser supports scroll timelines: cards slide up by 40 px as they enter the screen. Cards move without fading, so their text is readable at every moment. Other browsers show everything in place.
 - **Header (from 701 px wide and 560 px tall):** it stays at the top, and its white background appears with the first 72 px scrolled. In a lower window, such as a phone held sideways, it scrolls away with the page. It has its own view-transition layer (`juv-header`), like the phone tab bar, so incoming pages are painted under it.
 - **Mouse only:** buttons and course cards rise by 2–3 px, and arrows move by 4 px.
@@ -78,3 +78,10 @@ The learner is animated with Motion's small WAAPI animator (`useAnimateMini`), n
 - **Reduced motion:** nothing moves; the recap learner takes the celebrate pose without movement. The preference is read when each movement starts, so switching it on during a visit takes effect at once.
 - **No JavaScript and prerendered HTML:** she is at rest. The raised arm is hidden by a class, not an inline style.
 - **Cost:** about 2 KB gzip of initial JavaScript.
+
+## Home steps and demo phones (JUV-143, 2026-12-24, DEC-41)
+
+- **Title:** four office papers (mail, document, calendar, chat) fly in around the home title, settle, and get a green tick one after the other. It takes about two seconds, plays each time the first step is shown, and never moves the title.
+- **Steps:** a new step slides 8 px from the side it sits on (220 ms), without fading. The page returns to its top and the step's title takes focus.
+- **Demo keyboard:** it slides in (200 ms) while a request is typed and leaves when it is sent. Only the dock moves; the phone and the conversation keep their size. Windows under 600 px tall have no keyboard.
+- **Reduced motion:** the papers and their ticks are in place, steps change at once and the keyboard stays down.

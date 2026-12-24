@@ -1,5 +1,6 @@
 import { test, expect, type Browser, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { entranceAnimationsDone } from './animations';
 import fs from 'node:fs';
 
 // JUV-124 (DEC-20, ADR-018): an Automatique / Clair / Sombre choice in the footer of every public page.
@@ -57,6 +58,7 @@ for (const [device, width] of [['light', 360], ['dark', 1280]] as const) {
 
     await page.getByRole('radio', { name: label[chosen], exact: true }).check();
     await expect.poll(() => state(page)).toEqual({ theme: chosen, background: background[chosen], lockup: [lockup[chosen]], stored: [`juvanga.theme=${chosen}`], violations: [] });
+    await entranceAnimationsDone(page);
     expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
 
     // A page change inside the application keeps the choice.

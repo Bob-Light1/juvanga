@@ -117,6 +117,8 @@ for (const width of [1280, 360]) {
 }
 
 test('actual 200% browser zoom preserves reflow and keyboard controls', async ({}, testInfo) => {
+  // Starting a second, complete browser took 58 s on a busy machine, before the page was even opened.
+  test.setTimeout(150_000);
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'juvanga-component-zoom-'));
   fs.mkdirSync(path.join(profile, 'Default'));
   fs.writeFileSync(path.join(profile, 'Default', 'Preferences'), JSON.stringify({

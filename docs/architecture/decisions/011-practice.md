@@ -24,3 +24,17 @@ Worked solutions are public instructional material and are included in public ex
 No schema, published course or persisted data changes. Add a separate exercise module, eligible static routes and a reader practice action; the reader projection contract remains intact. Remove the feature commit and rebuild to roll back. Versioned content stays immutable.
 
 Unit tests cover projection/publication boundaries, exact-version routes/aliases and declaration-only feedback. Browser tests cover attempt/compare/retry, no submission or storage, reload reset, paper/no-JavaScript use, keyboard, responsive layout and axe. Technical semantic review checks that no result claims review or competence. [Validation](../../delivery/VALIDATION-JUV-109.md).
+
+## Amendment — exercise cards (JUV-144, 2026-12-24, DEC-41)
+
+The exercise page shows one card at a time: a start card, one card per instruction, the criteria, then the worked solution. It uses the same step component as the home page (`components/Steps.tsx`): each card has an address in the hash, so Back works and nothing about the attempt enters the URL.
+
+- **Published words stay unchanged.** `content/exercise-cards.ts` holds a presentation plan per lesson ID: the pictured action, whether the assistant is needed, where the draft goes. It also cuts a sentence around the material it quotes. A test checks that every published instruction keeps all its words. An exercise without a plan gets plain cards, so a new course does not depend on this file.
+- **Storage rules are unchanged.** The draft and the ticked criteria live in the page only. They now survive a change of card, and the draft is shown again beside the solution.
+- **The solution card opens the solution when it is reached with scripts.** Moving to that card is the request; the learner can still fold it. No answer is required first.
+- **Retry returns to the start card** and focuses its title, instead of the response field.
+- **Without JavaScript** all cards follow each other; the copy buttons and step controls are absent.
+
+Rejected: storing the plan in the course JSON, which would need a new schema and new immutable versions to change an icon; a separate route per card, which would multiply prerendered and offline pages and lose the draft on a reload of the route.
+
+Rollback: revert the JUV-144 commit. No content or stored data is involved.

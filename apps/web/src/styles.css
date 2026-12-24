@@ -177,7 +177,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .public-hero .intro { margin: 0 0 var(--space-8); font-size: 1.19rem; }
 /* JUV-143: office papers fly in around the title, settle and are ticked off (TitleScene). The title itself never moves. */
 .home-title { position: relative; }
-.home-title h1:focus, .home-step h2:focus { outline: none; }
+.home-title h1:focus, .step-page h2:focus { outline: none; }
 .title-end { display: inline-block; }
 .title-scene { display: flex; gap: 18px; margin-bottom: var(--space-4); }
 .title-object { position: relative; display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid var(--hairline); border-radius: 16px; background: var(--color-white); box-shadow: var(--shadow-md); }
@@ -261,18 +261,22 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 /* Steps (JUV-143): one at a time as soon as scripts can run; all of them, one under the other, without scripts and on paper.
    Until the page is ready the address decides (#voir), so the first taps already work on a slow connection. */
 @media screen {
-  .home-steps[data-ready] > .home-step:not([data-current]) { display: none; }
+  .step-flow[data-ready] > .step-page:not([data-current]) { display: none; }
   @media (scripting: enabled) {
-    .home-steps:not([data-ready]) > .home-step:not([data-current], :target) { display: none; }
-    .home-steps:not([data-ready]):has(> .home-step:target) > .home-step:not(:target) { display: none; }
+    .step-flow:not([data-ready]) > .step-page:not([data-current], :target) { display: none; }
+    .step-flow:not([data-ready]):has(> .step-page:target) > .step-page:not(:target) { display: none; }
   }
 }
-.home-step { scroll-margin-top: var(--sticky-top, 90px); }
-.home-step > div > h2 { margin: var(--space-6) 0; font-size: clamp(1.75rem, 3.6vw, 2.9rem); }
+.step-page { scroll-margin-top: var(--sticky-top, 90px); }
+.step-page > div > h2 { margin: var(--space-6) 0; font-size: clamp(1.75rem, 3.6vw, 2.9rem); }
 .home-featured > .hero-facts { margin-bottom: var(--space-6); min-block-size: 0; }
 .step-bar { position: sticky; bottom: 16px; z-index: 12; box-sizing: border-box; width: min(100%, 46rem); margin: 0 auto var(--space-8); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-3); padding: 7px; border: 1px solid var(--hairline); border-radius: 999px; background: var(--color-white); box-shadow: 0 1px 2px rgb(20 33 61 / .08), 0 16px 36px -10px rgb(20 33 61 / .3); }
 @media (scripting: none) { .step-bar { display: none; } }
 @media print { .step-bar { display: none; } }
+.step-count { grid-column: 2; display: none; margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.step-bar[data-many] li { gap: 5px; }
+.step-bar[data-many] li + li::before { width: 8px; margin-left: 5px; }
+.step-bar[data-many] li:not([aria-current]) .step-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .step-bar .button { min-height: 48px; padding: 0 22px; white-space: nowrap; }
 .step-previous { grid-column: 1; justify-self: start; }
 .step-next { grid-column: 3; justify-self: end; }
@@ -289,10 +293,12 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
   .step-bar { bottom: calc(82px + env(safe-area-inset-bottom, 0px)); gap: 2px; padding: 5px; margin-bottom: 0; }
   .step-bar .button { min-height: 44px; padding: 0 13px; font-size: .93rem; }
   .step-bar .button-arrow { display: none; }
+  .step-bar[data-many] ol { display: none; }
+  .step-bar[data-many] .step-count { display: block; }
   .step-bar li { gap: 3px; }
   .step-bar li + li::before { width: 5px; margin-left: 3px; }
   .step-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .home-step > div > h2 { margin: var(--space-2) 0 var(--space-3); font-size: 1.6rem; }
+  .step-page > div > h2 { margin: var(--space-2) 0 var(--space-3); font-size: 1.6rem; }
   /* A phone shows the letter as a slip above the assistant, so both fit in one screen. */
   .home-demo .demo-actions { gap: var(--space-2); }
   .home-demo .demo-source { padding: var(--space-3) var(--space-4); font-size: .9rem; line-height: 1.4; }
@@ -1058,20 +1064,42 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
   .exercise-header .intro { max-width: none; }
   .exercise-header-art { right: 16px; top: 12px; translate: none; width: 64px; height: 64px; }
 }
-.exercise-instructions { margin-block: var(--space-12); }
-.exercise-instructions > h2 { margin-top: 0; }
-.exercise-instructions > ol { display: grid; gap: var(--space-3); }
-.exercise-instructions > ol > li { min-height: 66px; padding: 18px 22px 18px 72px; border: 1px solid var(--hairline); border-radius: 20px; background: var(--color-white); box-shadow: var(--shadow-sm); }
-.exercise-instructions > ol > li::before { left: 20px; top: 16px; }
+/* Exercise cards (JUV-144): one instruction per screen, its picture first. */
+.exercise-loop { list-style: none; margin: var(--space-3) 0 var(--space-6); padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.exercise-loop li { position: relative; display: grid; justify-items: center; align-content: start; gap: var(--space-2); padding: 0; font-weight: 600; font-size: .95rem; line-height: 1.35; text-align: center; }
+.exercise-loop li + li::before { content: ''; position: absolute; top: 30px; right: calc(50% + 42px); left: auto; width: calc(100% - 84px + var(--space-3)); height: 2px; margin: 0; border-radius: 0; background: var(--color-line); }
+.exercise-where { margin: var(--space-4) 0 0; text-align: center; color: var(--color-muted); max-width: none; }
+.card-icon { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; background: var(--color-highlight); }
+.card-head { display: flex; align-items: center; gap: var(--space-4); margin: var(--space-2) 0 var(--space-4); }
+.exercise-page .card-head h2 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.2rem); }
+.card-text { margin: 0 0 var(--space-4); font-size: 1.1rem; }
+.exercise-card { padding-bottom: var(--space-6); }
+.passage { margin: 0 0 var(--space-6); }
+.passage blockquote { margin: 0; padding: 0; border: 0; background: none; font-style: normal; white-space: pre-line; overflow-wrap: anywhere; }
+.passage-label { margin: 0 0 var(--space-2); font-weight: 700; }
+.passage-message { display: grid; justify-items: end; }
+.passage-message .passage-label, .passage-message .passage-actions { justify-self: stretch; }
+.passage-message blockquote { max-width: 92%; padding: 12px 18px; border-radius: 22px 22px 6px; background: var(--color-highlight); }
+/* In the dark scheme the bubble and the solution panel share a colour: the outline keeps the message visible. */
+.worked-solution .passage-message blockquote { box-shadow: inset 0 0 0 1.5px var(--color-line); }
+.passage-document, .passage-facts { position: relative; padding: var(--space-4) var(--space-6) var(--space-3); border: 1px solid var(--hairline); border-radius: 4px; background: var(--color-white); box-shadow: var(--shadow-md); }
+.passage-facts { border-radius: 14px; }
+.passage-facts ul { margin: 0; }
+.passage-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); min-height: 48px; margin-top: var(--space-3); }
+.passage-message .passage-actions { justify-content: flex-end; }
+.passage-actions .button { min-height: 44px; padding: 0 18px; font-size: .95rem; gap: var(--space-2); }
+.passage-actions svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.passage-actions p { margin: 0; font-size: .92rem; }
+.passage-actions p:empty { display: none; }
+.passage-reference { margin-bottom: var(--space-4); }
+.passage-reference summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
 .exercise-draft { padding: clamp(18px, 3vw, 32px); border-radius: var(--radius-xl); background: var(--color-highlight); }
 .exercise-draft label { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
-.exercise-draft [role="status"]:empty { display: none; }
 .exercise-assistant { margin-block: var(--space-8); padding: clamp(20px, 3vw, 32px); border-radius: var(--radius-lg); background: var(--color-highlight); }
 .exercise-assistant h3 { margin: 0; }
 .exercise-assistant p { margin: var(--space-2) 0 0; }
 .exercise-assistant-links { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-block: var(--space-4); }
 .exercise-page textarea { resize: vertical; line-height: 1.65; border-radius: 20px; }
-.draft-actions { margin-top: var(--space-3); }
 .assessment-criteria { min-width: 0; margin: var(--space-8) 0 var(--space-4); padding: clamp(18px, 3vw, 32px); border: 1px solid var(--hairline); border-radius: var(--radius-xl); background: var(--color-white); box-shadow: var(--shadow-md); }
 .assessment-criteria legend { float: left; width: 100%; max-width: 100%; padding: 0; font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
 .assessment-criteria > p { clear: both; margin: 0; padding-top: var(--space-2); color: var(--color-muted); }
@@ -1092,8 +1120,6 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .worked-solution > div { padding: 0 clamp(18px, 3vw, 32px) clamp(18px, 3vw, 32px); }
 .worked-solution > div > h2 { margin-top: var(--space-2); }
 .worked-solution[open] summary .icon-detail { stroke-dasharray: 1; animation: juv-draw var(--duration-slow) var(--ease-standard) both; }
-.exercise-page p:has(> .button-stack) { max-width: none; }
-.exercise-page .button-stack { width: 100%; }
 .exercise-reset { margin-block: var(--space-6); }
 .exercise-reset p { margin-bottom: var(--space-3); font-weight: 600; }
 
@@ -1201,8 +1227,8 @@ html.viewer-open { overflow: hidden; }
   .title-object:nth-child(3) .title-tick { animation-delay: 1610ms; } .title-object:nth-child(3) .title-tick path { animation-delay: 1810ms; }
   .title-object:nth-child(4) .title-tick { animation-delay: 1790ms; } .title-object:nth-child(4) .title-tick path { animation-delay: 1990ms; }
   /* A new step comes in from the side it sits on. Position only: its text is readable at every moment. */
-  .home-steps[data-ready] > .home-step[data-current]:not(:first-of-type) > div { animation: juv-step 220ms var(--ease-standard); }
-  .home-steps[data-direction="previous"] > .home-step[data-current]:not(:first-of-type) > div { animation-name: juv-step-back; }
+  .step-flow[data-ready] > .step-page[data-current]:not(:first-of-type) > div { animation: juv-step 220ms var(--ease-standard); }
+  .step-flow[data-direction="previous"] > .step-page[data-current]:not(:first-of-type) > div { animation-name: juv-step-back; }
   .learner-scene { animation: juv-pop 500ms var(--ease-standard) backwards; }
   .learner-scene-celebrate .learner-arms { animation: juv-cheer 640ms 360ms var(--ease-standard) 2; }
   .scene-sparkle { animation: juv-twinkle 900ms var(--ease-standard) backwards; }

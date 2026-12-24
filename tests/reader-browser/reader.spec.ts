@@ -133,27 +133,31 @@ test('requested illustration survives slow network, failure and keyboard retry',
 });
 
 // ADR-015: automatic lightweight illustrations and icon callouts.
-test('automatic illustration is prerendered, shown without action and recovers from failure', async ({ page, context, request }) => {
-  const html = await (await request.get(lesson(1))).text();
-  expect(html).toMatch(/<img[^>]+src="\/media\/reader-auto\.png"[^>]+loading="lazy"|<img[^>]+loading="lazy"[^>]+src="\/media\/reader-auto\.png"/);
-  let requests = 0;
-  await context.route('**/media/reader-auto.png', async route => {
-    requests++;
-    if (requests === 1) await route.abort();
-    else await route.fulfill({ contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aWZkAAAAASUVORK5CYII=', 'base64') });
+test.describe('without the offline worker', () => {
+  // The worker also asks for the image, for its offline copy; only the page's own requests are counted here.
+  test.use({ serviceWorkers: 'block' });
+  test('automatic illustration is prerendered, shown without action and recovers from failure', async ({ page, context, request }) => {
+    const html = await (await request.get(lesson(1))).text();
+    expect(html).toMatch(/<img[^>]+src="\/media\/reader-auto\.png"[^>]+loading="lazy"|<img[^>]+loading="lazy"[^>]+src="\/media\/reader-auto\.png"/);
+    let requests = 0;
+    await context.route('**/media/reader-auto.png', async route => {
+      requests++;
+      if (requests === 1) await route.abort();
+      else await route.fulfill({ contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aWZkAAAAASUVORK5CYII=', 'base64') });
+    });
+    await page.goto(lesson(1));
+    const figure = page.locator('#block-reader-auto-illustration');
+    await figure.scrollIntoViewIfNeeded();
+    await expect(figure.getByText('Schéma fictif affiché automatiquement.', { exact: true })).toBeVisible();
+    await expect(figure.getByRole('status')).toContainText('L’image n’a pas pu se charger');
+    const retry = figure.getByRole('button', { name: 'Réessayer', exact: true });
+    await retry.focus();
+    await page.keyboard.press('Enter');
+    await expect(figure.getByRole('img')).toHaveAttribute('alt', 'Schéma fictif affiché automatiquement.');
+    await expect.poll(() => figure.locator('img').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    await expect(figure).toBeFocused();
+    expect(requests).toBe(2);
   });
-  await page.goto(lesson(1));
-  const figure = page.locator('#block-reader-auto-illustration');
-  await figure.scrollIntoViewIfNeeded();
-  await expect(figure.getByText('Schéma fictif affiché automatiquement.', { exact: true })).toBeVisible();
-  await expect(figure.getByRole('status')).toContainText('L’image n’a pas pu se charger');
-  const retry = figure.getByRole('button', { name: 'Réessayer', exact: true });
-  await retry.focus();
-  await page.keyboard.press('Enter');
-  await expect(figure.getByRole('img')).toHaveAttribute('alt', 'Schéma fictif affiché automatiquement.');
-  await expect.poll(() => figure.locator('img').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-  await expect(figure).toBeFocused();
-  expect(requests).toBe(2);
 });
 
 test('automatic illustration displays without JavaScript and callouts keep their labels', async ({ browser }) => {

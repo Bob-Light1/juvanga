@@ -48,7 +48,7 @@ test('an image description is for screen readers until loading fails, and visibl
 
 test('"Point essentiel" shows only when a rubric mixes essential and other criteria', async ({ page }) => {
   await page.goto(`${lessonPath(allEssential)}/exercise`);
-  await expect(page.getByRole('heading', { name: 'Consignes' })).toBeVisible();
+  await expect(page.locator('.criterion-choice').first()).toBeAttached();
   await expect(page.locator('.criterion-critical')).toHaveCount(0);
   await page.goto(`${lessonPath(mixed)}/exercise`);
   await expect(page.locator('.criterion-critical')).toHaveCount(mixed.exercise.rubric.criteria.filter(criterion => criterion.critical).length);

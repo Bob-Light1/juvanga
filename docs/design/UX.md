@@ -12,7 +12,7 @@ Every screen describes initial, loading, empty, success, error, access-denied an
 | `/courses` | Choose a course | Open a course | No filter results, loading |
 | `/courses/:slug` | Learn objectives/prerequisites | Start | Archived, not found |
 | `/learn/:slug/:lesson` | Read and practise | Do the exercise | Missing lesson, unavailable content |
-| `/learn/:slug/:lesson/exercise` | Apply and self-assess | Compare with worked solution | No certification of mastery |
+| `/learn/:slug/:lesson/exercise` | Apply and self-assess, one card at a time (JUV-144, [ADR-011](../architecture/decisions/011-practice.md#amendment--exercise-cards-juv-144-2026-12-24-dec-41)) | « Suivant », then compare with the worked solution | No certification of mastery |
 | `/progress` | Resume locally | Continue | No consent, unavailable storage, erase all |
 | `/help`, `/privacy`, `/accessibility` | Understand and ask for help | Access support | Actually configured channel |
 

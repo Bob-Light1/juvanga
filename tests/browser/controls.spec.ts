@@ -196,7 +196,7 @@ test('quiz feedback quotes the expected answer once when the option carries its 
 });
 
 test('choice controls keep the learner\'s choice and the storage retry reads storage again', async ({ page }) => {
-  await page.goto(`${lessonPath(lessons[5].id)}/exercise`);
+  await page.goto(`${lessonPath(lessons[5].id)}/exercise#cocher`);
   await settled(page);
   const boxes = page.getByRole('checkbox');
   expect(await boxes.count()).toBeGreaterThan(0);

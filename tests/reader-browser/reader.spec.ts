@@ -37,7 +37,7 @@ for (const width of [360, 1280]) test(`entire course by keyboard, exact versions
     expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await expect(page.locator('audio, video, iframe')).toHaveCount(0);
-    await expect(page.getByText('Lire ne suffit pas : faites l’exercice dans votre assistant', { exact: false })).toBeVisible();
+    await expect(page.getByText('Lire ne suffit pas : faites l’exercice dans ChatGPT ou Claude', { exact: false })).toBeVisible();
     await page.screenshot({ path: testInfo.outputPath(`lesson-${number}.png`), fullPage: true });
     const pagination = page.getByRole('navigation', { name: 'Passer à une autre leçon' });
     if (number === 1) await expect(pagination.locator('[rel="prev"]')).toHaveCount(0);

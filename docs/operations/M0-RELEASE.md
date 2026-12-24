@@ -225,6 +225,15 @@ Read-only check from this workstation at about 2026-12-24T05:00Z, against the lo
 
 This record's own merge changes no served file. Not verified: provider deployment ID, real phones, Safari, screen readers and real testers. Any later merge to `main` replaces this artifact.
 
+## JUV-137 and JUV-139 deployment evidence — 2026-12-24
+
+This supersedes the `7cb137a` artifact above. The owner asked: "oui, fusionne et pousse vers main quand les tests sont réussis". `feat/JUV-137-home-challenge`, containing `feat/JUV-139-system-bars`, was merged into `main` and pushed as `1af160e`.
+
+- On `1af160e`, GitHub reported Cloudflare Pages, `database` and `verify` as successful, read through the public API without account access.
+- Read-only check at about 2026-12-24T06:43Z, against the local Node 24 build of `1af160e`: all 97 served public files matched by SHA-256, `_headers` excluded.
+
+Not verified: the installed app's bars on a real phone, Safari, screen readers and newcomers. Any later merge to `main` replaces this artifact.
+
 ## Official-release entry checklist (not executed)
 
 1. Complete JUV-111 and JUV-113; record the five real consenting tester sessions, resolved defects and named acceptance review. Select the actual accepted course and code versions. Do not use synthetic reader fixtures in a deployment.

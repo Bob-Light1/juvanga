@@ -11,6 +11,8 @@ const pages = ['/', '/courses', `/courses/${course.id}`, ...lessons.flatMap(less
   '/progress', '/help', '/privacy', '/feedback', '/offers/n1', '/offline', '/page-introuvable'];
 // External links are reviewed one by one: the e-mail provider's privacy policy is part of the JUV-111 notice.
 const externalLinks = new Set(['https://policies.google.com/privacy?hl=fr']);
+// JUV-137, approved by the owner on 2026-12-24: exercise pages only, the two official assistants named by lesson 1.
+const assistantLinks = new Set(['https://chatgpt.com/', 'https://claude.ai/']);
 // JUV-121: where Web Share is missing, lessons offer WhatsApp with only the prepared text and this site's course address.
 function isWhatsappShare(href: string, origin: string) {
   if (!href.startsWith('https://wa.me/?')) return false;
@@ -93,7 +95,7 @@ for (const width of [360, 1280]) {
       for (const href of await page.locator('a[href]').evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute('href') ?? ''))) {
         if (href.startsWith('/')) links.add(href.split('#')[0]);
         else if (href.startsWith('mailto:')) expect(href, `${path} mail link`).toMatch(/^mailto:[^@\s]+@[^@\s]+\.[a-z]{2,}(\?.*)?$/u);
-        else if (!href.startsWith('#') && !externalLinks.has(href) && !isWhatsappShare(href, new URL(page.url()).origin)
+        else if (!href.startsWith('#') && !externalLinks.has(href) && !(path.endsWith('/exercise') && assistantLinks.has(href)) && !isWhatsappShare(href, new URL(page.url()).origin)
           && !isGoogleCalendarReminder(href, new URL(page.url()).origin)) problems.push(`${path}: unexpected link ${href}`);
       }
       const names = await new AxeBuilder({ page }).withRules(['button-name', 'link-name', 'label', 'summary-name', 'nested-interactive', 'target-size', 'scrollable-region-focusable']).analyze();

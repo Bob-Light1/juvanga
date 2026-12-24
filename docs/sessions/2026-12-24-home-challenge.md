@@ -9,4 +9,4 @@
 - Blockers / owner / next action: the owner reinstalls the app and checks the phone's bars; then an unassisted retest by newcomers.
 - Files in progress and conflict risks: none known; another session works on JUV-140 to JUV-142.
 - Trap: `pwa.spec.ts` rewrites the built `sw.js` to simulate an update. Never run it in parallel with other specs: they then show the update notice.
-- Next task and first command: `npm run --silent task -- JUV-137`; explain the first exercise before the learner leaves for ChatGPT or Claude.
+- Next task and first command: `npm run --silent task -- JUV-137`; three newcomers try the site alone; the exercise page now explains where to go and how to come back.

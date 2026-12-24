@@ -50,8 +50,22 @@ At 360 × 800 px all four passages sit above the tab bar; at 360 × 640 px, clos
 - Real phones, Safari, Firefox and screen readers.
 - Any newcomer. The ticket needs three target people alone on their own phone; none has seen this version.
 
+## Second part: leaving for the assistant and coming back
+
+Feedback R3: a newcomer "could do nothing". The exercise page said « Faites l'exercice dans votre assistant » without naming it, saying that it is outside Juvanga, or how to return. All eight exercises of the published course happen in an assistant, so the interface can say it; the course is unchanged.
+
+French copy, approved by the owner on 2026-12-24 ("je valide les textes"):
+
+- Lesson page: « Lire ne suffit pas : faites l'exercice dans ChatGPT ou Claude, puis revenez ici comparer avec le corrigé. »
+- Top of the exercise: « Cet exercice se fait dans ChatGPT ou Claude. Lisez les consignes, essayez là-bas, puis revenez ici comparer avec le corrigé. »
+- After the instructions: « À vous : ouvrez ChatGPT ou Claude », « Un seul des deux suffit. Cette page reste ouverte pendant ce temps. », the buttons « Ouvrir ChatGPT » and « Ouvrir Claude », then « Pour revenir : rouvrez l'onglet Juvanga, ou l'application Juvanga si vous l'avez installée. »
+
+The buttons open `chatgpt.com` and `claude.ai`, the official sites named by lesson 1, in a new tab without referrer. The draft stays on the page; a phone short of memory may still reload the tab and lose it, as the existing hint says.
+
+Checks on 2026-12-24, Node 24: `npm run verify` passed (155 unit tests); reader suite 35 of 35, with two new scenarios (both links open beside Juvanga and keep the draft; the same information without JavaScript); `pwa.spec.ts` alone 6 of 6. The main browser suite passed 86 of 88: the two control inventories refused the new external addresses, as designed. The two approved addresses were added to that list, for exercise pages only, and `controls.spec.ts` then passed 6 of 6.
+
 ## Remaining in this ticket
 
-- Say before the first exercise that it happens in ChatGPT or Claude, and how to come back.
+- The unassisted retest by three newcomers.
 - The rest of the warmer copy.
-- What needs a course version 3, and the consent question after lesson 1 (changes DEC-19): owner decisions.
+- Owner decisions, not started: a course version 3 whose first lesson shows a result before the 15-minute account creation; the consent question moved to the end of lesson 1 (changes DEC-19).

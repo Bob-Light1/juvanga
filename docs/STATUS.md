@@ -8,11 +8,11 @@ Juvanga; symbol B (J + sun); night/sand/gold; React/TypeScript/Vite/Motion. M0 i
 
 ## Repository
 
-Latest deployment: JUV-135, JUV-136 and JUV-138 on `main`; `7cb137a` passed CI on 2026-12-24 and all 97 live files match its build ([evidence](operations/M0-RELEASE.md#juv-135-juv-136-and-juv-138-deployment-evidence--2026-12-24)). Use isolated Node 24/npm 11. Pages serves `main` with automatic deployments, so every merge to `main` republishes the public nonindexable technical site.
+Latest deployment: JUV-137 and JUV-139 on `main`; `1af160e` passed CI on 2026-12-24 and all 97 live files match its build ([evidence](operations/M0-RELEASE.md#juv-137-and-juv-139-deployment-evidence--2026-12-24)). Use isolated Node 24/npm 11. Pages serves `main` with automatic deployments, so every merge to `main` republishes the public nonindexable technical site.
 
 ## Current work and evidence
 
-**JUV-137** (Claude, `feat/JUV-137-home-challenge`, 2026-12-24, `in_progress`): "find the two AI errors" challenge on the first home screen; shorter title and one blue action colour ([DEC-39](product/DECISIONS.md#dec-39-shorter-home-title-one-minute-challenge-and-one-action-colour--2026-12-24)); merged into `main` at the owner's request ([evidence](delivery/VALIDATION-JUV-137.md)). JUV-139: the installed app's bars follow the phone's light or dark setting ([evidence](delivery/VALIDATION-JUV-139.md)).
+**JUV-137** (Claude, `feat/JUV-137-home-challenge`, 2026-12-24, `in_progress`): "find the two AI errors" challenge on the first home screen; shorter title and one blue action colour ([DEC-39](product/DECISIONS.md#dec-39-shorter-home-title-one-minute-challenge-and-one-action-colour--2026-12-24)); live; the exercise page links to ChatGPT and Claude and says how to come back ([evidence](delivery/VALIDATION-JUV-137.md)). JUV-139: the installed app's bars follow the phone's light or dark setting ([evidence](delivery/VALIDATION-JUV-139.md)).
 
 **JUV-136** (Claude, `feat/JUV-136-visual-upgrade`, 2026-12-21, `in_review`): richer design; its colours are superseded by DEC-39; adopted on 2026-12-20 ([DEC-38](product/DECISIONS.md#dec-38-visual-design-the-juv-136-proposal-is-adopted--2026-12-20)), audited, live since 2026-12-21; real-phone check and tester retest remain ([evidence](delivery/VALIDATION-JUV-136.md)).
 

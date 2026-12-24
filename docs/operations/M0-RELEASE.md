@@ -234,6 +234,15 @@ This supersedes the `7cb137a` artifact above. The owner asked: "oui, fusionne et
 
 Not verified: the installed app's bars on a real phone, Safari, screen readers and newcomers. Any later merge to `main` replaces this artifact.
 
+## JUV-143 and JUV-144 deployment evidence — 2026-12-24
+
+This supersedes the `1af160e` artifact above. `feat/JUV-143-home-steps` was merged into `main` at the owner's request and pushed as `74fd91e`: Cloudflare Pages and `database` passed, `verify` failed in `test:e2e`. The owner then asked: "Commite, fusionne dans main et pousse quand les tests passent". `feat/JUV-144-exercise-cards`, which also repairs the browser tests ([causes](../delivery/VALIDATION-JUV-144.md#browser-tests-made-reliable)), was merged and pushed as `31291b0`.
+
+- On `31291b0`, GitHub reported Cloudflare Pages, `database` and `verify` as successful, with 105 browser tests passed and none retried, read through the public API without account access.
+- Read-only check at 2026-12-24T09:48Z, against the local Node 24 build of the same tree: all 97 served public files matched by SHA-256, `_headers` excluded.
+
+Not verified: real phones, Safari, Firefox, screen readers and newcomers. Any later merge to `main` replaces this artifact.
+
 ## Official-release entry checklist (not executed)
 
 1. Complete JUV-111 and JUV-113; record the five real consenting tester sessions, resolved defects and named acceptance review. Select the actual accepted course and code versions. Do not use synthetic reader fixtures in a deployment.

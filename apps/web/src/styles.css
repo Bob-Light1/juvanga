@@ -1,10 +1,7 @@
 /* Juvanga interface styles. Colours, spacing, relief and light come from packages/design/tokens.css.
-   JUV-136 (adopted by the owner, DEC-38): the same palette, used as areas instead of thin lines.
-   - Bands: full-width areas of one flat colour (white, gold tint, night). Flat, so text contrast stays measurable;
-     light is a separate decorative layer (.band-glow, .page-glow). Small labels may sit on the page light: their
-     colour keeps 4.5:1 on its strongest point (tests/theme.test.mjs).
-   - Relief: a hairline plus a soft shadow. Grey outlines and grey rules between sections are gone.
-   - The sun: it rises behind the learner on the home page, on course covers, and at the end of every page. */
+   DEC-39 (2026-12-24): a white page, one action colour, neutral areas. Gold belongs to the sun, the learner and progress;
+   green and red only say right and wrong. Areas are flat, so text contrast stays measurable (contrast.json).
+   Relief is a hairline plus a soft shadow. */
 
 /* 1. Base --------------------------------------------------------------------------------------------------- */
 * { box-sizing: border-box; }
@@ -30,20 +27,15 @@ p, li { text-wrap: pretty; }
 .skip-link { position: fixed; left: 16px; top: -100px; background: var(--color-white); padding: 12px; z-index: 40; border-radius: var(--radius-sm); }
 .skip-link:focus { top: 16px; }
 
-/* Light behind the first screen: it never receives the pointer and never carries text of its own. */
-.page-glow { position: absolute; inset: 0 0 auto; z-index: -1; height: min(60rem, 100%); pointer-events: none;
-  background: radial-gradient(44rem 34rem at 84% 9rem, var(--sky-glow), transparent 72%), radial-gradient(34rem 26rem at -4% 30rem, var(--glow-dawn), transparent 72%); }
-
-/* offline.html has no React root: its body holds the light. */
+/* offline.html has no React root: its body is the page. */
 .static-page { position: relative; min-height: 100vh; overflow-x: clip; }
 
 /* 2. Bands and sections ------------------------------------------------------------------------------------- */
 .section { padding-block: clamp(3.5rem, 8vw, 7rem); scroll-margin-top: 24px; }
 .band { position: relative; isolation: isolate; margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%); }
 .band-tint { background: var(--color-inset); }
-.band-stage { background: var(--color-stage); color: var(--color-on-stage); --eyebrow-color: var(--color-gold); --focus-ring: var(--color-gold); }
+.band-stage { background: var(--color-stage); color: var(--color-on-stage); }
 .band-stage .intro { color: var(--color-on-stage-muted); }
-.band-glow { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; }
 .section-head { margin-bottom: clamp(1.75rem, 4vw, 3.25rem); }
 .section-head h2 { margin: 0; }
 .section-head .intro { margin: var(--space-4) 0 0; }
@@ -54,18 +46,13 @@ p, li { text-wrap: pretty; }
 }
 
 /* 3. Shared pieces ------------------------------------------------------------------------------------------- */
-/* The dot of light before a label is the sun of the J. */
-.eyebrow { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-3); font-size: .78rem; text-transform: uppercase; letter-spacing: .11em; font-weight: 700; color: var(--eyebrow-color); }
-.eyebrow::before { content: ''; flex: none; width: 9px; height: 9px; margin-left: 4px; border-radius: 50%; background: var(--color-gold); box-shadow: 0 0 0 4px var(--glow-gold); }
-.eyebrow-icon::before, .lesson-step::before { content: none; }
+.eyebrow { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-3); font-size: .92rem; letter-spacing: .01em; font-weight: 600; color: var(--eyebrow-color); }
 .eyebrow-icon .icon { width: 28px; height: 28px; }
 
-.button { display: inline-flex; gap: 10px; justify-content: center; align-items: center; min-width: 44px; min-height: 52px; max-width: 100%; padding: 12px 26px; background-color: var(--button-background); color: var(--button-text); border: 2px solid var(--button-background); border-radius: 26px; box-shadow: var(--shadow-action); text-decoration: none; font-weight: 650; line-height: 1.4; text-align: center; overflow-wrap: anywhere;
+.button { display: inline-flex; gap: 10px; justify-content: center; align-items: center; min-width: 44px; min-height: 52px; max-width: 100%; padding: 12px 26px; background-color: var(--button-background); color: var(--button-text); border: 2px solid var(--button-background); border-radius: 26px; text-decoration: none; font-weight: 650; line-height: 1.4; text-align: center; overflow-wrap: anywhere;
   transition: box-shadow var(--duration-normal) var(--ease-standard), transform var(--duration-fast) var(--ease-standard); }
 .button-arrow { flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--duration-normal) var(--ease-standard); }
 .button-secondary { background-color: var(--color-white); color: var(--button-secondary-text); border-color: color-mix(in srgb, var(--button-secondary-text) 42%, transparent); box-shadow: var(--shadow-sm); }
-.button-gold { background-color: var(--color-gold); color: var(--color-on-gold); border-color: var(--color-gold); box-shadow: 0 14px 30px -14px rgb(245 184 46 / .7); }
-.button-on-gold { background-color: var(--color-on-gold); color: var(--color-on-stage); border-color: var(--color-on-gold); box-shadow: 0 14px 28px -14px rgb(20 33 61 / .7); }
 .button:disabled, .button[aria-disabled="true"] { cursor: default; border-style: dashed; box-shadow: none; }
 .button:disabled { color: var(--color-muted); border-color: var(--color-border); background-color: var(--color-white); }
 @media (hover: hover) {
@@ -85,7 +72,7 @@ p, li { text-wrap: pretty; }
 @media (hover: hover) { .back-link:hover { color: var(--color-night); text-decoration: underline; } }
 .link-button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--color-muted); text-decoration: underline; text-underline-offset: var(--space-1); }
 
-.pill { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 14px; border-radius: 999px; background: var(--color-mint); color: var(--color-leaf); font-size: .82rem; font-weight: 700; line-height: 1.4; }
+.pill { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 14px; border-radius: 999px; background: var(--color-highlight); color: var(--color-night); font-size: .82rem; font-weight: 700; line-height: 1.4; }
 .medallion { flex: none; display: inline-grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--hairline); border-radius: 50%; background: var(--medallion); }
 .medallion-large { width: 64px; height: 64px; }
 
@@ -121,7 +108,7 @@ input.field-input:read-only { background: var(--color-inset); }
 .icon-inline { margin-right: var(--space-2); vertical-align: -0.3em; }
 .status-with-icon { display: flex; align-items: start; gap: var(--space-3); margin: 0; }
 
-.notice { position: relative; isolation: isolate; padding: var(--space-6) var(--space-8); border-radius: var(--radius-lg); background: var(--panel-background); color: var(--panel-text); box-shadow: var(--panel-edge); --eyebrow-color: var(--color-gold); --focus-ring: var(--color-gold); }
+.notice { position: relative; isolation: isolate; padding: var(--space-6) var(--space-8); border-radius: var(--radius-lg); background: var(--panel-background); color: var(--panel-text); }
 .notice p { margin: 8px 0 0; }
 
 /* Disclosure labels: "En savoir plus" while closed, "Réduire" once open. */
@@ -190,13 +177,12 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 64px; align-items: center; padding-block: 24px clamp(5rem, 9vw, 8rem); }
 .hero > * { min-width: 0; }
 /* Flat children: the 1fr rows centre the text beside the taller window. */
-.public-hero { grid-template-rows: 1fr auto auto auto auto 1fr; }
+.public-hero { grid-template-rows: 1fr auto auto auto 1fr; }
 .public-hero > * { grid-column: 1; }
-.public-hero > .hero-eyebrow { grid-row: 2; }
-.public-hero > h1 { grid-row: 3; }
-.public-hero > .intro { grid-row: 4; }
-.public-hero > .hero-next { grid-row: 5; }
-.public-hero > .learning-loop { grid-column: 2; grid-row: 1 / -1; }
+.public-hero > h1 { grid-row: 2; }
+.public-hero > .intro { grid-row: 3; }
+.public-hero > .hero-next { grid-row: 4; }
+.public-hero > .hero-challenge { grid-column: 2; grid-row: 1 / -1; }
 .public-hero h1 { font-size: clamp(2.1rem, 4.75vw, 4.25rem); line-height: 1.06; margin: var(--space-2) 0 var(--space-6); }
 .public-hero .intro { margin: 0 0 var(--space-8); font-size: 1.19rem; }
 /* The promise sits on the gold line: the page's horizon, drawn once when the page opens. */
@@ -205,52 +191,54 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M3 15C70 6 160 3 250 5c60 1 105 4 147 8-50-1-100-2-150-1C160 12 80 15 12 22 6 22 1 18 3 15z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M3 15C70 6 160 3 250 5c60 1 105 4 147 8-50-1-100-2-150-1C160 12 80 15 12 22 6 22 1 18 3 15z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 
-/* The window: the sun rises behind the learner, the four steps stand around her. */
-.learning-loop { position: relative; justify-self: center; width: min(100% - 2rem, 27.5rem); aspect-ratio: 440 / 560; margin: 0; border-radius: 50% 50% 9.1% 9.1% / 39.3% 39.3% 7.15% 7.15%; background-color: var(--color-highlight); box-shadow: var(--shadow-lg); }
-/* The sun and its halos stay inside the arch; her waving hand may pass in front of the frame. */
-.loop-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* The challenge (JUV-137): the learner rises behind the card, as the sun does behind the horizon. */
+.hero-challenge { position: relative; display: grid; justify-items: center; }
+.hero-learner { width: min(62%, 17rem); margin-bottom: -10px; }
+.loop-art { display: block; width: 100%; height: auto; overflow: visible; }
 .loop-halo { fill: var(--sun-halo); }
-.loop-ring { fill: none; stroke: var(--color-night); stroke-width: 2.5; stroke-dasharray: 1 11; stroke-linecap: round; opacity: .55; }
-.loop-arrow { fill: none; stroke: var(--color-dawn); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-.learning-loop .eyebrow { position: absolute; left: 50%; bottom: -19px; width: max-content; max-width: 92%; margin: 0; padding: 9px 20px; transform: translateX(-50%); border-radius: 999px; background: var(--color-stage); color: var(--color-on-stage); font-size: min(.72rem, 14px); line-height: 1.4; text-wrap: balance; box-shadow: var(--shadow-md); }
-.loop-steps { list-style: none; counter-reset: loop; margin: 0; padding: 0; }
-.loop-steps li { counter-increment: loop; display: flex; align-items: center; gap: var(--space-3); min-width: 0; border: 1px solid var(--hairline); border-radius: 20px; background: var(--color-white); box-shadow: var(--shadow-md); font-weight: 650; line-height: 1.25; animation: juv-rise 360ms var(--ease-standard) backwards; }
-.loop-steps li::before { content: counter(loop); flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--color-gold); color: var(--color-on-gold); font-size: .78rem; font-weight: 700; }
-.loop-steps li:nth-child(1) { animation-delay: 60ms; } .loop-steps li:nth-child(2) { animation-delay: 140ms; }
-.loop-steps li:nth-child(3) { animation-delay: 220ms; } .loop-steps li:nth-child(4) { animation-delay: 300ms; }
 .loop-learner { animation: juv-fade 260ms var(--ease-standard) backwards; }
-@media (min-width: 701px) {
-  /* Two facing steps never meet, whatever the reader's text size. */
-  .loop-steps li { position: absolute; width: max-content; max-width: min(12.5rem, 59%); padding: 10px 18px 10px 10px; }
-  .loop-steps li::before { position: absolute; left: -9px; top: -9px; box-shadow: 0 0 0 3px var(--color-white); }
-  .loop-steps li:nth-child(1) { left: -11%; top: 23%; } .loop-steps li:nth-child(2) { right: -11%; top: 14%; }
-  .loop-steps li:nth-child(3) { right: -12%; bottom: 19%; } .loop-steps li:nth-child(4) { left: -10%; bottom: 13%; }
-}
-@media (min-width: 701px) and (max-width: 1279px) {
-  /* The steps stand outside the window: keep them inside the page margins where there is no spare width. */
-  .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 48px; }
-  .loop-steps li:nth-child(2) { right: -8%; } .loop-steps li:nth-child(3) { right: -8%; }
-}
-@media (min-width: 701px) and (max-width: 1099px) {
-  .loop-steps li { gap: var(--space-2); max-width: min(9.4rem, 59%); padding: 7px 12px 7px 7px; border-radius: 16px; font-size: min(.85rem, 20px); }
-  .loop-steps .medallion { width: 36px; height: 36px; }
-}
+.challenge-card { position: relative; box-sizing: border-box; width: 100%; padding: var(--space-6) var(--space-8) var(--space-4); border: 1px solid var(--hairline); border-radius: var(--radius-xl); background: var(--color-white); box-shadow: var(--shadow-lg); }
+.challenge-head .eyebrow { margin-bottom: var(--space-2); }
+.challenge-head h2 { margin: 0 0 var(--space-4); font-size: 1.6rem; line-height: 1.15; }
+.challenge-source { margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--color-inset); font-size: .97rem; line-height: 1.5; }
+.challenge-reply { min-width: 0; margin: 0; padding: 0; border: 0; }
+.challenge-reply legend { padding: 0; margin-bottom: var(--space-1); font-weight: 700; }
+.challenge-text { line-height: 1.7; }
+/* The checkbox covers its passage; the passage itself shows the state, so it also works in browsers without :has(). */
+.challenge-pick { position: relative; display: inline-block; margin: 3px 1px; vertical-align: middle; }
+.challenge-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.challenge-pick span { display: flex; align-items: center; box-sizing: border-box; min-height: 44px; padding: 6px 12px; border: 1.5px dashed var(--color-border); border-radius: 14px; background: var(--color-white); font-weight: 600; line-height: 1.3; }
+@media (hover: hover) { .challenge-pick input:hover + span { border-color: var(--color-action); background: var(--color-inset); } }
+.challenge-pick input:focus-visible + span { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.challenge-pick input:checked + span { border-style: solid; border-color: var(--color-night); background: var(--color-inset); }
+.challenge-pick[data-wrong] input:checked + span { border-color: var(--color-leaf); background: var(--color-mint); text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--color-danger); }
+.challenge-notes { scroll-margin-bottom: 7rem; }
+.challenge-notes > * { display: none; margin: var(--space-3) 0 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--color-inset); }
+.challenge-notes > [data-wrong] { background: var(--color-mint); }
+.challenge-notes > [data-wrong] strong, .challenge-done strong { color: var(--color-leaf); }
+.challenge-card:has([data-pick="0"] input:checked) [data-note="0"], .challenge-card:has([data-pick="1"] input:checked) [data-note="1"],
+.challenge-card:has([data-pick="2"] input:checked) [data-note="2"], .challenge-card:has([data-pick="3"] input:checked) [data-note="3"] { display: block; }
+/* Ticking everything is not finding the errors. */
+.challenge-card:not(:has([data-wrong] input:not(:checked))):not(:has(.challenge-pick:not([data-wrong]) input:checked)) .challenge-done { display: block; }
+.challenge-done p { margin: 0; }
+.challenge-done .text-link { display: inline-block; padding-block: 10px; font-weight: 600; }
+.challenge-answers summary { min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 5px; }
+.challenge-answers ul { margin-top: 0; padding-left: var(--space-6); }
+@media (forced-colors: active) { .challenge-pick input:checked + span { border-width: 4px; } }
+@media (min-width: 701px) and (max-width: 1279px) { .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 48px; } }
 @media (max-width: 700px) {
   .hero { grid-template-columns: 1fr; padding: var(--space-1) 0 var(--space-16); }
   .public-hero { grid-template-rows: none; }
-  .public-hero > *, .public-hero > :is(.hero-eyebrow, h1, .intro, .hero-next, .learning-loop) { grid-column: 1; grid-row: auto; }
-  .public-hero h1 { font-size: clamp(1.9rem, 9.7vw, 2.6rem); margin: 0 0 var(--space-4); }
-  .public-hero .intro { font-size: 1.02rem; margin: var(--space-4) 0; }
-  /* Phones: the window lies down, the learner on the left and the steps beside her, in the first screen. */
-  .learning-loop { width: 100%; aspect-ratio: auto; display: grid; grid-template-columns: 40% minmax(0, 1fr); overflow: hidden; border-radius: var(--radius-xl); box-shadow: var(--shadow-md); }
-  .loop-art { inset: 0 auto 0 0; width: 41%; }
-  .loop-backdrop { clip-path: none; }
-  .loop-ring, .loop-arrow { display: none; }
-  .learning-loop figcaption { grid-column: 2; padding: 10px 10px 10px 4px; }
-  .learning-loop .eyebrow { left: auto; bottom: auto; width: 1px; height: 1px; max-width: none; margin: -1px; padding: 0; transform: none; overflow: hidden; clip-path: inset(50%); white-space: nowrap; box-shadow: none; }
-  .loop-steps { display: grid; gap: 6px; }
-  .loop-steps li { gap: var(--space-2); min-height: 40px; padding: 5px 10px 5px 8px; border-radius: 14px; box-shadow: var(--shadow-sm); font-size: .86rem; }
-  .loop-steps .medallion { display: none; }
+  .public-hero > *, .public-hero > :is(h1, .intro, .hero-next, .hero-challenge) { grid-column: 1; grid-row: auto; }
+  .public-hero h1 { font-size: clamp(1.9rem, 9.7vw, 2.6rem); margin: 0 0 var(--space-3); }
+  .public-hero .intro { font-size: 1.02rem; line-height: 1.5; margin: 0 0 var(--space-3); }
+  .challenge-source { margin-bottom: var(--space-3); padding: var(--space-2) var(--space-3); line-height: 1.45; }
+  .hero-challenge { margin-bottom: var(--space-6); }
+  /* Phones: she stands beside the title, inside the card, so that the challenge starts in the first screen. */
+  .hero-learner { position: absolute; z-index: 1; top: 10px; right: 10px; width: 96px; margin: 0; }
+  .challenge-card { padding: var(--space-4) var(--space-4) var(--space-2); }
+  .challenge-head { min-height: 84px; padding-right: 100px; }
+  .challenge-head h2 { margin-bottom: var(--space-3); font-size: 1.3rem; }
 }
 
 /* One fixed-height row holds the course facts or a returning learner's resume: the swap never moves the page. */
@@ -264,9 +252,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .hero-action { min-height: 58px; padding-inline: 32px; border-radius: 29px; font-size: 1.08rem; }
 @media (max-width: 700px) { .hero-next { gap: var(--space-4); } .hero-action { justify-self: stretch; min-height: 54px; padding-inline: 20px; } .hero-facts { font-size: .95rem; } }
 
-/* Night falls behind the demo: the band's curved edge is the horizon, with the light of the hero still on it. */
-.home-demo { padding-top: clamp(5rem, 10vw, 8.5rem); border-radius: 50% 50% 0 0 / clamp(2rem, 7vw, 6.5rem) clamp(2rem, 7vw, 6.5rem) 0 0; box-shadow: 0 -2px 0 var(--color-gold), 0 -26px 80px -6px var(--glow-gold); }
-.home-demo .band-glow { background: radial-gradient(70rem 30rem at 50% -8rem, var(--stage-light), transparent 72%), radial-gradient(46rem 38rem at 88% 72%, rgb(232 89 12 / .2), transparent 70%); }
+/* The demo sits on a flat neutral area. */
 .home-demo .demo { margin: 0; padding: 0; background: none; border-radius: 0; box-shadow: none; }
 .section-link { margin: var(--space-8) 0 0; }
 /* The arrow follows the last word when the title wraps. */
@@ -285,44 +271,14 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
   .home-demo .demo-screen { height: clamp(16rem, 52vh, 27rem); }
 }
 
-.home-challenge .quiz { margin: 0; }
-.home-challenge .challenge-art { width: 112px; }
-.home-challenge .scene-halo { fill: var(--color-white); }
-.home-challenge > .button { margin-top: var(--space-8); }
-@media (max-width: 899px) {
-  .home-challenge { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
-  .home-challenge .section-head { grid-column: 1; margin-bottom: var(--space-6); }
-  .home-challenge .challenge-art { grid-column: 2; grid-row: 1; align-self: start; }
-  .home-challenge .quiz, .home-challenge > .button { grid-column: 1 / -1; }
-}
-@media (min-width: 701px) { .home-challenge > .button { justify-self: start; } }
-@media (max-width: 520px) {
-  .home-challenge .section-head { display: contents; }
-  .home-challenge .eyebrow, .home-challenge .intro { grid-column: 1 / -1; }
-  .home-challenge .eyebrow { grid-row: 1; } .home-challenge h2 { grid-row: 2; align-self: center; } .home-challenge .challenge-art { grid-row: 1 / span 2; width: 104px; }
-  .home-challenge .eyebrow { grid-column: 1; align-self: end; }
-  .home-challenge .intro { grid-row: 3; margin: var(--space-4) 0 var(--space-6); }
-}
-@media (min-width: 900px) {
-  .home-challenge { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); grid-template-rows: auto 1fr auto; column-gap: var(--space-16); }
-  .home-challenge .section-head { display: block; margin: 0; }
-  .home-challenge .section-head .intro { margin-top: var(--space-4); }
-  .home-challenge .challenge-art { grid-column: 1; grid-row: 2; align-self: center; width: min(100%, 17rem); margin-block: var(--space-6); }
-  .home-challenge .quiz { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
-  .home-challenge > .button { grid-column: 1; grid-row: 3; justify-self: start; margin: 0; }
-}
-.home-challenge .quiz-options { flex-direction: column; align-items: stretch; }
-
 /* 6. Course card and lesson path --------------------------------------------------------------------------------- */
 .overview-grid { display: grid; gap: var(--space-8); }
 .overview-grid > * { min-width: 0; }
 .course-card { position: relative; display: grid; overflow: hidden; border: 1px solid var(--hairline); border-radius: var(--radius-xl); background: var(--color-white); box-shadow: var(--shadow-lg); transition: transform var(--duration-normal) var(--ease-standard), box-shadow var(--duration-normal) var(--ease-standard); }
-.course-cover { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(24px, 4vw, 52px); padding-bottom: clamp(32px, 5vw, 64px); background: var(--color-gold); color: var(--color-on-gold); --focus-ring: var(--color-on-gold); }
+.course-cover { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(24px, 4vw, 52px); padding-bottom: clamp(32px, 5vw, 64px); background: var(--color-highlight); color: var(--color-night); }
 .course-cover-sun { position: absolute; z-index: -1; right: -8.75rem; bottom: -10.5rem; width: 25rem; height: 25rem; }
-.course-cover .horizon-halo { fill: var(--sun-light); opacity: .5; }
-.course-cover .horizon-ray { stroke: var(--sun-light); opacity: .85; }
 .course-card-top { align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
-.course-cover .medallion, .course-cover .pill { border: 0; background: var(--color-on-stage); color: var(--color-on-gold); }
+.course-cover .medallion, .course-cover .pill { border: 0; background: var(--color-sand); }
 .course-cover h3 { max-width: 15ch; margin: var(--space-8) 0 var(--space-3); font-size: clamp(1.75rem, 3.3vw, 2.6rem); letter-spacing: -.025em; }
 .course-cover p { max-width: 37ch; margin: 0 0 var(--space-4); }
 .course-cover .course-meta { color: inherit; font-weight: 650; }
@@ -338,7 +294,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .lesson-outline li { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 0 var(--space-4); align-items: start; padding-block: 8px; }
 .path-step { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--medallion); box-shadow: 0 0 0 1px var(--hairline); color: var(--color-night); font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; line-height: 1; }
 /* The gold thread from one lesson to the next. */
-.lesson-outline li:not(:last-child)::before { content: ''; position: absolute; left: 19px; top: 52px; bottom: -4px; width: 2px; border-radius: 1px; background: var(--color-gold); }
+.lesson-outline li:not(:last-child)::before { content: ''; position: absolute; left: 19px; top: 52px; bottom: -4px; width: 2px; border-radius: 1px; background: var(--color-line); }
 .lesson-outline li[data-read] .path-step { background: var(--color-leaf); color: var(--color-white); box-shadow: none; }
 .path-text { min-width: 0; }
 .path-link { display: inline-flex; align-items: center; min-height: 40px; font-weight: 600; line-height: 1.35; text-decoration: none; }
@@ -355,7 +311,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .lesson-outline-linked .path-link::after { content: ''; position: absolute; inset: 0; border-radius: 22px; }
 .lesson-outline-linked .path-link:focus-visible { outline: none; }
 .lesson-outline-linked .path-link:focus-visible::after { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
-@media (hover: hover) { .lesson-outline-linked li:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); } .lesson-outline-linked li:hover .path-link { text-decoration: underline; text-decoration-color: var(--color-gold); text-decoration-thickness: 3px; text-underline-offset: 6px; } }
+@media (hover: hover) { .lesson-outline-linked li:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); } .lesson-outline-linked li:hover .path-link { text-decoration: underline; text-decoration-color: var(--color-action); text-decoration-thickness: 2px; text-underline-offset: 6px; } }
 @media (max-width: 700px) {
   .lesson-outline-linked li { grid-template-columns: 40px minmax(0, 1fr); padding: 14px 16px 16px 14px; }
   .lesson-outline-linked li:not(:last-child)::before { left: 33px; }
@@ -395,8 +351,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .course-intro .eyebrow { margin-top: var(--space-4); }
 /* The departure: tonight's eight rays, lit one by one by the lessons read. */
 .course-departure { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-8) var(--space-8) var(--space-8); border-radius: var(--radius-xl); background: var(--color-stage); color: var(--color-on-stage); box-shadow: var(--shadow-lg); text-align: center; }
-.course-departure .band-glow { background: radial-gradient(24rem 18rem at 50% 0, var(--stage-light), transparent 72%), radial-gradient(26rem 13rem at 50% 108%, rgb(232 89 12 / .5), transparent 72%); }
-.course-departure .pill { justify-self: center; background: var(--color-gold); color: var(--color-on-gold); }
+.course-departure .pill { justify-self: center; background: var(--color-night); color: var(--color-sand); }
 .course-departure .course-progress { flex-direction: column; gap: var(--space-4); margin-block: var(--space-4) var(--space-2); }
 .course-departure .course-progress-facts { font-size: 1.1rem; justify-items: center; }
 .course-departure .course-progress-facts li:first-child { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.25; }
@@ -413,7 +368,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .course-objectives li::after { content: ''; position: absolute; left: 25px; top: 23px; width: 13px; height: 6px; border: solid var(--color-white); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
 .course-prerequisites { padding: clamp(24px, 3vw, 36px); border-radius: var(--radius-xl); background: var(--color-highlight); }
 .course-prerequisites li { position: relative; padding-left: 26px; }
-.course-prerequisites li::before { content: ''; position: absolute; left: 3px; top: .58em; width: 10px; height: 10px; border-radius: 50%; background: var(--color-gold); box-shadow: 0 0 0 4px var(--glow-gold); }
+.course-prerequisites li::before { content: ''; position: absolute; left: 3px; top: .58em; width: 10px; height: 10px; border-radius: 50%; background: var(--color-action); }
 .programme h2 { margin: 0; }
 .programme-art { width: 260px; margin-top: var(--space-8); }
 .programme-art .scene-halo { fill: var(--color-white); }
@@ -438,7 +393,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
   .course-departure { grid-template-columns: minmax(0, 1fr) auto; justify-items: stretch; gap: var(--space-4) var(--space-2); padding: 20px; text-align: left; }
   .course-departure .pill { grid-column: 2; grid-row: 1; align-self: start; }
   .course-departure .course-progress { grid-column: 1; grid-row: 1; flex-direction: row; gap: var(--space-4); margin: 0; }
-  .course-departure > :not(.band-glow, .pill, .course-progress) { grid-column: 1 / -1; }
+  .course-departure > :not(.pill, .course-progress) { grid-column: 1 / -1; }
   .course-departure .course-progress-facts { justify-items: start; text-align: left; font-size: 1rem; }
   .course-departure .course-progress-facts li:first-child { font-size: 1.4rem; }
   .course-departure .course-sun { width: 84px; height: 84px; }
@@ -488,7 +443,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
   .progress-main > :first-child { margin-top: 0; }
 }
 .progress-saved, .progress-overview { margin-top: var(--space-6); padding: clamp(20px, 3vw, 36px); border-radius: var(--radius-xl); background: var(--color-highlight); }
-.progress-overview { background: var(--color-mint); }
+.progress-overview { background: var(--color-stage); }
 .progress-saved h3 { margin: 0; }
 .progress-course { display: grid; justify-items: start; margin-top: var(--space-6); }
 .progress-course h3 { margin: 0; }
@@ -504,13 +459,11 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .support-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-8); max-width: none; margin-top: var(--space-8); padding-top: var(--space-4); border-top: 1px solid var(--hairline); }
 .support-sections-help { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--space-4); }
 .support-sections-help section { padding: 28px; border: 1px solid var(--hairline); border-radius: var(--radius-lg); background: var(--color-white); box-shadow: var(--shadow-sm); }
-.support-sections-help section::before { content: ''; display: block; width: 36px; height: 5px; margin-bottom: var(--space-4); border-radius: 3px; background: var(--color-gold); }
 .support-sections-privacy { display: grid; gap: var(--space-8); }
-.support-sections-privacy section { padding-left: var(--space-6); border-left: 3px solid var(--color-gold); }
+.support-sections-privacy section { padding-left: var(--space-6); border-left: 3px solid var(--color-line); }
 
 .offer-page > section { margin-block: var(--space-16); }
 .offer-page > section > h2 { margin-bottom: var(--space-6); }
-.offer-page .band-glow { background: radial-gradient(30rem 14rem at 90% 0, var(--stage-light), transparent 72%), radial-gradient(22rem 9rem at 100% 120%, rgb(232 89 12 / .5), transparent 72%); }
 .offer-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--space-4); }
 .offer-list li { display: flex; gap: var(--space-4); align-items: center; padding: 22px 24px; border: 1px solid var(--hairline); border-radius: var(--radius-lg); background: var(--color-white); box-shadow: var(--shadow-sm); font-weight: 500; }
 .offer-pricing { padding: clamp(22px, 3.4vw, 40px); border-radius: var(--radius-xl); background: var(--color-highlight); }
@@ -529,9 +482,8 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .state-scene-inline > .learner-scene { margin: 0; }
 .state-scene-inline p { margin: 0; flex: 1 1 16rem; }
 
-/* 8. End of every page: the sun rises behind the night horizon. ------------------------------------------------------ */
-.footer { position: relative; margin-top: clamp(9rem, 18vw, 14rem); padding-block: clamp(4rem, 8vw, 7rem) var(--space-12); border-radius: 50% 50% 0 0 / clamp(2rem, 7vw, 6.5rem) clamp(2rem, 7vw, 6.5rem) 0 0; background: var(--color-stage); color: var(--color-on-stage); box-shadow: 0 -2px 0 var(--color-gold), 0 -26px 80px -6px var(--glow-gold); --focus-ring: var(--color-gold); }
-.footer-sun { position: absolute; z-index: -1; left: 50%; top: 0; width: clamp(15rem, 30vw, 24rem); height: clamp(15rem, 30vw, 24rem); translate: -50% -50%; }
+/* 8. End of every page ----------------------------------------------------------------------------------------- */
+.footer { margin-top: clamp(3rem, 6vw, 5rem); padding-block: clamp(3rem, 6vw, 5rem) var(--space-12); border-top: 1px solid var(--hairline); background: var(--color-sand); }
 .footer-inner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-6) var(--space-12); }
 .footer-tagline { grid-column: 1 / -1; max-width: none; margin: 0 0 var(--space-8); font-family: var(--font-display); font-size: clamp(1.9rem, 5vw, 3.8rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; text-align: center; text-wrap: balance; }
 .footer img { width: 168px; height: auto; }
@@ -541,11 +493,11 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 /* JUV-124 appearance choice (DEC-20), drawn as a pill of options. Hidden but in place until React runs, so the footer never moves. */
 .theme-switch { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); min-inline-size: 0; margin: 0; padding: 0; border: 0; }
 .theme-switch:not([data-ready]) { visibility: hidden; }
-.theme-switch legend { float: left; padding: 0; font-weight: 600; font-size: .9rem; color: var(--color-on-stage-muted); }
-.theme-options { display: inline-flex; flex-wrap: wrap; padding: 4px; gap: 2px; border: 1.5px solid var(--color-on-stage-muted); border-radius: 999px; }
+.theme-switch legend { float: left; padding: 0; font-weight: 600; font-size: .9rem; color: var(--color-muted); }
+.theme-options { display: inline-flex; flex-wrap: wrap; padding: 4px; gap: 2px; border: 1.5px solid var(--color-border); border-radius: 999px; }
 .theme-options label { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 var(--space-3); white-space: nowrap; border-radius: 999px; cursor: pointer; }
 .theme-options input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-.theme-options label:has(input:checked) { background: var(--color-gold); color: var(--color-on-gold); }
+.theme-options label:has(input:checked) { background: var(--color-night); color: var(--color-sand); }
 .theme-options label:has(input:focus-visible) { outline: 3px solid var(--focus-ring); outline-offset: 4px; }
 .theme-options .icon-theme-auto .icon-detail { fill: currentColor; }
 @media (max-width: 900px) {
@@ -553,12 +505,6 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
   .footer-tagline { margin-bottom: var(--space-2); }
 }
 @media (max-width: 700px) { .footer { padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px)); } .footer nav { gap: 0 var(--space-6); } }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .footer-sun { animation: juv-sunrise linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
-  }
-}
-@keyframes juv-sunrise { from { transform: translateY(46%); } to { transform: none; } }
 
 /* 9. Lessons ------------------------------------------------------------------------------------------------------ */
 .reader-layout { display: grid; grid-template-columns: minmax(220px, 17rem) minmax(0, 50rem); gap: var(--space-16); justify-content: space-between; align-items: start; padding-block: var(--space-6) var(--space-12); }
@@ -571,7 +517,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .reader-outline li::before { content: counter(lesson); display: grid; place-items: center; width: 32px; height: 32px; margin-top: 6px; border-radius: 50%; background: var(--color-inset); box-shadow: 0 0 0 1px var(--hairline); font-size: .85rem; font-weight: 700; }
 .reader-outline li:not(:last-child)::after { content: ''; position: absolute; left: 15px; top: 46px; bottom: -4px; width: 2px; background: var(--hairline); }
 .reader-outline li .text-link { align-items: center; padding-block: 6px; line-height: 1.35; font-size: .95rem; text-decoration: none; }
-.reader-outline li:has([aria-current])::before { background: var(--color-gold); color: var(--color-on-gold); box-shadow: 0 0 0 4px var(--glow-gold); }
+.reader-outline li:has([aria-current])::before { background: var(--color-action); color: var(--button-text); }
 .reader-outline a[aria-current] { font-weight: 700; }
 @media (hover: hover) { .reader-outline li .text-link:hover { text-decoration: underline; } }
 .read-mark { position: absolute; left: 22px; top: 2px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--color-leaf); color: var(--color-white); box-shadow: 0 0 0 2px var(--color-sand); }
@@ -591,7 +537,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 }
 
 .lesson-body { min-width: 0; font-size: 1.04rem; line-height: 1.7; }
-/* The lesson opens on a cover in the light of the sun; its ray for this lesson is orange. The title and the step bar
+/* The lesson opens on a cover with the course sun; its ray for this lesson has the action colour. The title and the step bar
    always stop before the sun. */
 .lesson-header { --cover-sun: clamp(96px, 16vw, 176px); position: relative; isolation: isolate; overflow: hidden; padding: clamp(22px, 4vw, 48px); border-radius: var(--radius-xl); background: var(--color-highlight); }
 .lesson-header h1 { max-width: min(14.5ch, 100% - var(--cover-sun) - 12px); margin: var(--space-6) 0 0; font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.08; }
@@ -600,13 +546,13 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 @media (min-width: 801px) and (max-width: 959px) { .lesson-header { --cover-sun: 100px; } }
 .lesson-header-sun .sun-ray { stroke: var(--sun-ray-rest); stroke-opacity: 1; }
 .lesson-header-sun .sun-ray[data-read] { stroke: var(--color-gold); }
-.lesson-header-sun .sun-ray[data-current] { stroke: var(--color-dawn); stroke-opacity: 1; }
+.lesson-header-sun .sun-ray[data-current] { stroke: var(--color-action); stroke-opacity: 1; }
 .lesson-step { flex-wrap: wrap; gap: var(--space-3); margin: 0 0 var(--space-4); font-variant-numeric: tabular-nums; }
 .lesson-minutes { min-height: 30px; text-transform: none; letter-spacing: 0; background: var(--color-sand); color: var(--color-night); font-variant-numeric: tabular-nums; }
 .lesson-steps { display: flex; gap: 6px; max-width: min(28rem, 100% - var(--cover-sun, 0px) - 20px); }
 .lesson-steps span { flex: 1; height: 8px; border-radius: 4px; background: var(--color-white); box-shadow: inset 0 0 0 1px var(--hairline); }
-.lesson-steps [data-state="done"] { background: var(--progress-done); box-shadow: none; }
-.lesson-steps [data-state="current"] { background: var(--color-gold); box-shadow: none; transform-origin: left; animation: juv-grow 600ms var(--ease-standard) backwards; }
+.lesson-steps [data-state="done"] { background: var(--color-gold); box-shadow: none; }
+.lesson-steps [data-state="current"] { background: var(--color-action); box-shadow: none; transform-origin: left; animation: juv-grow 600ms var(--ease-standard) backwards; }
 @media (max-width: 700px) {
   .lesson-header { border-radius: 28px; }
   .lesson-header h1 { max-width: 14.5ch; margin-top: var(--space-4); }
@@ -618,16 +564,15 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .lesson-body h2 { font-size: clamp(1.55rem, 2.8vw, 2.1rem); margin: var(--space-16) 0 var(--space-4); line-height: 1.16; }
 .lesson-body h3 { font-size: 1.4rem; margin: var(--space-12) 0 var(--space-3); }
 /* A short stroke of light opens each part of the lesson. */
-.lesson-body > h2::before, .lesson-example > h2::before, .exercise-instructions > h2::before { content: ''; display: block; width: 44px; height: 5px; margin-bottom: var(--space-4); border-radius: 3px; background: var(--color-gold); }
 .lesson-body [id] { scroll-margin-block: var(--space-6); }
 .lesson-prose { white-space: pre-line; }
 /* Plain lists of the course text. Class names mark lists that have their own drawing. */
 :where(.lesson-body) ul:where(:not([class])) { list-style: none; margin: var(--space-4) 0; padding: 0; }
 :where(.lesson-body) ol:where(:not([class])) { list-style: none; counter-reset: item; margin: var(--space-6) 0; padding: 0; }
 :where(.lesson-body) ul:where(:not([class])) > li { position: relative; padding: 6px 0 6px 28px; }
-:where(.lesson-body) ul:where(:not([class])) > li::before { content: ''; position: absolute; left: 6px; top: 1.12em; width: 9px; height: 9px; border-radius: 50%; background: var(--color-gold); }
+:where(.lesson-body) ul:where(:not([class])) > li::before { content: ''; position: absolute; left: 6px; top: 1.12em; width: 9px; height: 9px; border-radius: 50%; background: var(--color-action); }
 :where(.lesson-body) ol:where(:not([class])) > li { counter-increment: item; position: relative; min-height: 36px; padding: 5px 0 11px 52px; }
-:where(.lesson-body) ol:where(:not([class])) > li::before { content: counter(item); position: absolute; left: 0; top: 2px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--color-gold); color: var(--color-on-gold); font-weight: 700; font-size: .95rem; }
+:where(.lesson-body) ol:where(:not([class])) > li::before { content: counter(item); position: absolute; left: 0; top: 2px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--color-night); color: var(--color-sand); font-weight: 700; font-size: .95rem; }
 
 .lesson-objectives { margin-block: var(--space-8); padding: clamp(20px, 3vw, 32px); border: 1px solid var(--hairline); border-radius: var(--radius-lg); background: var(--color-white); box-shadow: var(--shadow-sm); }
 .lesson-body .lesson-objectives h2 { margin: 0 0 var(--space-2); font-size: 1.35rem; }
@@ -637,7 +582,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .lesson-example > .lesson-prose { max-width: none; padding: 22px clamp(18px, 3vw, 28px); border-radius: var(--radius-lg); background: var(--color-inset); }
 
 /* The save prompt: one question, its answers beside it where there is room. */
-.progress-controls-compact { margin-block: var(--space-6); padding: var(--space-4) var(--space-6); border-radius: var(--radius-lg); box-shadow: none; background: var(--color-mint); border-color: transparent; }
+.progress-controls-compact { margin-block: var(--space-6); padding: var(--space-4) var(--space-6); border-radius: var(--radius-lg); box-shadow: none; background: var(--color-stage); border-color: transparent; }
 .lesson-body .progress-controls-compact h2 { font-family: var(--font-body); font-size: 1.02rem; letter-spacing: 0; line-height: 1.4; margin: 0 0 var(--space-1); }
 .progress-controls-compact h2 + p { font-size: .95rem; margin: 0; color: var(--color-muted); }
 .progress-controls-compact .more { font-size: .95rem; }
@@ -657,7 +602,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 
 .reading-progress { display: none; }
 @supports (animation-timeline: scroll()) {
-  .reading-progress { display: block; position: fixed; inset: 0 0 auto; z-index: 30; height: 4px; background: var(--color-gold); transform-origin: left; transform: scaleX(0); animation: juv-reading linear both; animation-timeline: scroll(root); }
+  .reading-progress { display: block; position: fixed; inset: 0 0 auto; z-index: 30; height: 4px; background: var(--color-action); transform-origin: left; transform: scaleX(0); animation: juv-reading linear both; animation-timeline: scroll(root); }
   @keyframes juv-reading { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @media (prefers-reduced-motion: no-preference) {
     .lesson-body > .lesson-note, .lesson-body > .lesson-image, .lesson-body > .quiz, .lesson-body > h2, .lesson-body > h3 { animation: juv-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
@@ -672,9 +617,9 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .lesson-note-information .lesson-note-label { color: var(--color-action); }
 .lesson-note-warning { background: var(--color-blush); }
 .lesson-note-warning .medallion, .lesson-note-warning .lesson-note-label { color: var(--color-warning); }
-.lesson-note-tip { background: var(--color-mint); }
+.lesson-note-tip { background: var(--color-stage); }
 .lesson-note-tip .lesson-note-label { color: var(--color-leaf); }
-.lesson-note-try { background: var(--color-inset); box-shadow: inset 0 0 0 2px var(--color-gold); }
+.lesson-note-try { background: var(--color-stage); }
 @media (max-width: 520px) { .lesson-note { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); } .lesson-note .medallion { width: 42px; height: 42px; } }
 
 /* An image on request: the button keeps its place, its caption sits beside it, the picture opens below. */
@@ -699,7 +644,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 
 .diagram { margin: var(--space-8) 0; padding: clamp(18px, 3.4vw, 36px); border: 1px solid var(--hairline); border-radius: var(--radius-xl); background: var(--color-white); box-shadow: var(--shadow-md); }
 .diagram-title { font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; line-height: 1.2; margin: 0 0 var(--space-6); }
-.diagram-badge { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--color-gold); color: var(--color-on-gold); font-weight: 700; line-height: 1; }
+.diagram-badge { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--color-night); color: var(--color-sand); font-weight: 700; line-height: 1; }
 .diagram ul, .diagram ol { list-style: none; margin: 0; padding: 0; }
 .diagram li { min-height: 0; padding-block: 0; }
 .diagram li::before { content: none; }
@@ -722,7 +667,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .diagram-legend li, .diagram-checklist li { display: flex; gap: var(--space-3); align-items: flex-start; padding-block: var(--space-2); }
 .diagram-cards { display: grid; gap: var(--space-4); }
 .diagram-card { padding: 20px 24px; border-radius: 20px; background: var(--color-highlight); }
-.diagram-card-good { background: var(--color-mint); }
+.diagram-card-good { background: var(--color-inset); }
 .diagram-card-avoid { background: var(--color-blush); }
 .diagram-card-title { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-2); font-weight: 700; font-size: 1.12rem; }
 .diagram-card li { position: relative; padding: var(--space-1) 0 var(--space-1) var(--space-6); }
@@ -733,7 +678,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .diagram-tone-icon-avoid { stroke: var(--color-danger); }
 .diagram-steps li { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: var(--space-3) var(--space-4); padding: 0 0 var(--space-6); }
 .diagram-steps li:last-child { padding-bottom: 0; }
-.diagram-steps li:not(:last-child)::after { content: ''; position: absolute; left: 15.5px; top: 40px; bottom: 6px; width: 3px; border-radius: 2px; background: var(--color-gold); transform-origin: top; }
+.diagram-steps li:not(:last-child)::after { content: ''; position: absolute; left: 15.5px; top: 40px; bottom: 6px; width: 3px; border-radius: 2px; background: var(--color-line); transform-origin: top; }
 .diagram-step-text { padding-top: 3px; }
 .diagram-step-text strong { display: block; font-size: 1.1rem; }
 .diagram-step-text span { display: block; color: var(--color-muted); }
@@ -767,7 +712,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .quiz-item legend { float: left; width: 100%; padding: 0; font-weight: 650; margin-bottom: var(--space-3); }
 .quiz-options { clear: both; display: flex; flex-wrap: wrap; gap: 10px; }
 .quiz-option { display: inline-flex; align-items: center; gap: var(--space-3); min-height: 48px; padding: 10px 18px 10px 12px; border: 1.5px solid color-mix(in srgb, var(--color-border) 55%, transparent); border-radius: 18px; cursor: pointer; background: var(--color-white); line-height: 1.45; transition: border-color var(--duration-fast), background-color var(--duration-fast), transform var(--duration-fast) var(--ease-standard); }
-@media (hover: hover) { .quiz-option:hover { border-color: var(--color-gold); background: var(--color-inset); } }
+@media (hover: hover) { .quiz-option:hover { border-color: var(--color-action); background: var(--color-inset); } }
 .quiz-option:has(input:focus-visible) { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
 .quiz-option input:focus-visible { outline: none; }
 .quiz-option input { scroll-margin-block: 28px; }
@@ -788,11 +733,11 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .quiz-answers ul { padding-left: var(--space-6); }
 @media (max-width: 700px) { .quiz, .diagram { border-radius: 26px; } .quiz-option { font-size: .97rem; } .diagram-phone { max-width: 220px; } }
 
-/* ADR-016 demos: a scripted conversation played like a short silent film (owner review, 2026-12-03), on a night stage.
+/* ADR-016 demos: a scripted conversation played like a short silent film (owner review, 2026-12-03), on a neutral stage since DEC-39.
    Folded at rest (owner review, 2026-12-04): the reader chooses to watch or to read; nothing is shown before. */
-.demo { margin: var(--space-8) 0; padding: clamp(18px, 3.6vw, 40px); border-radius: var(--radius-xl); background: var(--color-stage); color: var(--color-on-stage); box-shadow: var(--shadow-lg); --focus-ring: var(--color-gold); }
+.demo { margin: var(--space-8) 0; padding: clamp(18px, 3.6vw, 40px); border-radius: var(--radius-xl); background: var(--color-stage); color: var(--color-on-stage); }
 .demo-title { margin: 0 0 var(--space-4); font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1.2; text-wrap: balance; }
-.demo-eyebrow { display: block; margin-bottom: var(--space-2); font-family: var(--font-body); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--color-gold); }
+.demo-eyebrow { display: block; margin-bottom: var(--space-2); font-family: var(--font-body); font-size: .92rem; font-weight: 600; color: var(--color-muted); }
 .demo-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-3); }
 /* JUV-123: the transcript always starts its own row, so "Afficher / Masquer la démo" stays under the pointer when it opens. */
 .demo-transcript { flex: 1 1 100%; }
@@ -811,15 +756,14 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .stable-label-spare { visibility: hidden; }
 .demo-button { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 48px; padding: var(--space-2) 22px var(--space-2) 18px; border: 1.5px solid var(--color-on-stage-muted); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; transition: transform var(--duration-fast) var(--ease-standard); }
 .demo-button svg { fill: currentColor; }
-.demo-controls .demo-button { border-color: var(--color-gold); background: var(--color-gold); color: var(--color-on-gold); box-shadow: 0 14px 30px -14px rgb(245 184 46 / .7); }
+.demo-controls .demo-button { border-color: var(--color-action); background: var(--color-white); color: var(--color-action); }
 .demo-sources { display: grid; gap: var(--space-3); margin-bottom: var(--space-4); }
-/* The letter: a sheet of paper on the night stage. */
-.demo-source { position: relative; padding: var(--space-4) var(--space-6) var(--space-6); border-radius: 6px 24px 18px 18px; background: var(--color-inset); color: var(--color-night); box-shadow: 0 18px 34px -18px rgb(0 0 0 / .55); }
-.demo-source::before { content: ''; display: block; width: 44px; height: 4px; margin-bottom: var(--space-3); border-radius: 2px; background: var(--color-gold); }
+/* The letter: a sheet of paper on the stage. */
+.demo-source { position: relative; padding: var(--space-4) var(--space-6) var(--space-6); border-radius: 6px 24px 18px 18px; background: var(--color-white); color: var(--color-night); box-shadow: var(--shadow-md); }
 .demo-source-label { margin: 0 0 var(--space-1); font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-muted); }
 .demo-source .demo-text { margin: 0; }
 .demo-source .demo-mark { padding-inline: 0; }
-.demo-phone { max-width: 34rem; margin-inline: auto; border: 9px solid var(--stage-depth); border-radius: 42px; background: var(--color-sand); color: var(--color-night); overflow: hidden; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--color-on-stage) 26%, transparent), 0 40px 70px -30px rgb(0 0 0 / .7); --focus-ring: var(--color-action); }
+.demo-phone { max-width: 34rem; margin-inline: auto; border: 9px solid var(--stage-depth); border-radius: 42px; background: var(--color-sand); color: var(--color-night); overflow: hidden; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--color-on-stage) 26%, transparent), var(--shadow-lg); }
 .demo-phone::before { content: ''; display: block; width: 72px; height: 5px; margin: 10px auto 6px; border-radius: 3px; background: color-mix(in srgb, var(--color-night) 20%, transparent); }
 .demo-viewport { position: relative; }
 /* JUV-123: one fixed height whether the transcript is shown, playing or finished; the text scrolls inside.
@@ -857,7 +801,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .demo-note-avoid { background: var(--color-blush); }
 .demo-note-good { background: var(--color-mint); }
 .demo-note-n { flex: none; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--color-night); color: var(--color-white); font-size: .75rem; font-weight: 700; }
-.demo-callout { justify-self: center; display: flex; gap: var(--space-2); align-items: flex-start; max-width: 92%; padding: var(--space-3) var(--space-4); border-radius: 18px; background: var(--color-gold); color: var(--color-on-gold); font-weight: 600; line-height: 1.4; }
+.demo-callout { justify-self: center; display: flex; gap: var(--space-2); align-items: flex-start; max-width: 92%; padding: var(--space-3) var(--space-4); border-radius: 18px; background: var(--color-night); color: var(--color-sand); font-weight: 600; line-height: 1.4; }
 .demo-callout svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 .demo-new-chat { display: flex; align-items: center; gap: var(--space-3); color: var(--color-muted); font-size: .85rem; font-weight: 700; }
 .demo-new-chat::before, .demo-new-chat::after { content: ''; flex: 1; height: 1px; background: var(--color-border); opacity: .5; }
@@ -895,7 +839,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 }
 
 /* 10. End of a lesson ------------------------------------------------------------------------------------------------ */
-.lesson-recap { margin-block: var(--space-16) var(--space-8); padding: clamp(20px, 3.6vw, 40px); border-radius: var(--radius-xl); background: var(--color-mint); }
+.lesson-recap { margin-block: var(--space-16) var(--space-8); padding: clamp(20px, 3.6vw, 40px); border-radius: var(--radius-xl); background: var(--color-stage); }
 /* Below 360 px the recap keeps 16 px side padding: its title then stays on two lines in every Chromium measured (2026-12-13). */
 @media (max-width: 359px) { .lesson-recap { padding-inline: var(--space-4); } }
 /* The learner sits beside the recap title. Where the title would get narrower than its basis (phones),
@@ -931,14 +875,14 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .reminder-choices { display: grid; gap: var(--space-2); width: 0; min-width: 100%; margin-top: var(--space-2); }
 .return-actions [role="status"] { flex-basis: 100%; margin: 0; }
 .install-slot:focus:not(:focus-visible) { outline: none; }
-.install-invite { margin-top: var(--space-6); padding: var(--space-6); border-radius: var(--radius-lg); background: var(--panel-background); color: var(--panel-text); box-shadow: var(--panel-edge); --focus-ring: var(--color-gold); }
+.install-invite { margin-top: var(--space-6); padding: var(--space-6); border-radius: var(--radius-lg); background: var(--panel-background); color: var(--panel-text); }
 .install-invite p { margin: 0 0 var(--space-3); }
 .install-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 
-/* The exercise is the lesson's main call: the gold area. */
-.lesson-practice { position: relative; margin-block: var(--space-8); padding: clamp(22px, 3.8vw, 44px); border-radius: var(--radius-xl); background: var(--color-gold); color: var(--color-on-gold); box-shadow: 0 28px 50px -30px rgb(245 184 46 / .9); --focus-ring: var(--color-on-gold); }
+/* The exercise is the lesson's main call: the coloured surface. */
+.lesson-practice { position: relative; margin-block: var(--space-8); padding: clamp(22px, 3.8vw, 44px); border-radius: var(--radius-xl); background: var(--color-highlight); }
 .lesson-practice-title { display: flex; align-items: center; gap: var(--space-4); font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 700; line-height: 1.15; margin: 0; }
-.lesson-practice .medallion { width: 56px; height: 56px; border: 0; background: var(--color-on-stage); }
+.lesson-practice .medallion { width: 56px; height: 56px; border: 0; background: var(--color-sand); }
 .lesson-practice p:not(.lesson-practice-title) { max-width: 52ch; margin: var(--space-4) 0 var(--space-6); font-size: 1.08rem; }
 .offer-bridge { margin-block: var(--space-8); padding: clamp(20px, 3vw, 32px); border: 1px solid var(--hairline); border-radius: var(--radius-xl); background: var(--color-white); box-shadow: var(--shadow-sm); }
 .offer-bridge p:not(.eyebrow) { margin: 0 0 var(--space-2); }
@@ -947,12 +891,11 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .lesson-pagination { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-block: var(--space-8) var(--space-12); }
 .lesson-pagination > .button { flex: 1 1 240px; border-color: var(--hairline); color: var(--color-muted); }
 .lesson-pagination > .button > span { color: var(--color-night); }
-@media (hover: hover) { .lesson-pagination > .button:hover { border-color: var(--color-gold); } }
+@media (hover: hover) { .lesson-pagination > .button:hover { border-color: var(--color-action); } }
 .lesson-next { flex: 1 1 100%; padding: clamp(20px, 3.4vw, 36px); border-radius: var(--radius-xl); background: var(--color-highlight); }
 .lesson-next-hook { max-width: 30ch; margin: 0; font-family: var(--font-display); font-size: clamp(1.35rem, 2.6vw, 1.8rem); font-weight: 700; line-height: 1.22; letter-spacing: -.015em; text-wrap: balance; }
 .lesson-next .button { width: 100%; margin-top: var(--space-6); }
-.course-end { position: relative; isolation: isolate; margin-block: var(--space-12); padding: clamp(28px, 5vw, 64px) clamp(20px, 4vw, 56px); text-align: center; border-radius: var(--radius-xl); background: var(--color-stage); color: var(--color-on-stage); box-shadow: var(--shadow-lg); --focus-ring: var(--color-gold); --eyebrow-color: var(--color-gold); }
-.course-end .band-glow { background: radial-gradient(34rem 22rem at 50% 0, var(--stage-light), transparent 72%), radial-gradient(36rem 14rem at 50% 108%, rgb(232 89 12 / .5), transparent 72%); }
+.course-end { position: relative; isolation: isolate; margin-block: var(--space-12); padding: clamp(28px, 5vw, 64px) clamp(20px, 4vw, 56px); text-align: center; border-radius: var(--radius-xl); background: var(--color-stage); color: var(--color-on-stage); }
 .course-end p { margin-inline: auto; max-width: 54ch; }
 .course-end .eyebrow { justify-content: center; max-width: none; text-wrap: balance; }
 .course-end .eyebrow::before { content: none; }
@@ -988,10 +931,10 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 /* JUV-133: unread lessons named with their links; the consent button sits under the sentence. */
 .attestation-unread { list-style: none; margin: 0; padding: 0; }
 .attestation-unread li { position: relative; padding: 0 0 0 24px; }
-.attestation-unread li::before { content: ''; position: absolute; left: 4px; top: 18px; width: 9px; height: 9px; border-radius: 50%; background: var(--color-gold); }
+.attestation-unread li::before { content: ''; position: absolute; left: 4px; top: 18px; width: 9px; height: 9px; border-radius: 50%; background: var(--color-action); }
 .attestation-callout { margin-block: var(--space-8); padding: clamp(22px, 3.6vw, 40px); border-radius: var(--radius-xl); background: var(--color-highlight); }
 .lesson-body .attestation-callout h2 { margin: 0 0 var(--space-3); }
-.attestation-pointer { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); margin: 0 0 var(--space-4); padding: 4px 20px; border-radius: 24px; background: var(--color-mint); }
+.attestation-pointer { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); margin: 0 0 var(--space-4); padding: 4px 20px; border-radius: 24px; background: var(--color-stage); }
 @media (max-width: 700px) { .attestation-pointer { gap: 0 var(--space-2); padding-inline: var(--space-4); font-size: .95rem; } }
 @media (max-width: 620px) { .attestation-teaser { display: flow-root; } .attestation-art { float: right; width: 92px; margin: 2px 2px var(--space-2) var(--space-4); } }
 
@@ -1005,7 +948,6 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
   .exercise-header .intro { max-width: none; }
   .exercise-header-art { right: 16px; top: 12px; translate: none; width: 64px; height: 64px; }
 }
-.header-glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(24rem 18rem at 100% 0, var(--glow-gold), transparent 72%); }
 .exercise-instructions { margin-block: var(--space-12); }
 .exercise-instructions > h2 { margin-top: 0; }
 .exercise-instructions > ol { display: grid; gap: var(--space-3); }
@@ -1061,7 +1003,7 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .learner-knuckle { fill: none; stroke: var(--illustration-hair); stroke-width: 1.6; stroke-linecap: round; opacity: .35; }
 .learner-paper { fill: #FFFFFF; }
 .learner-cover { fill: var(--sun-deep); }
-.learner-accent { fill: var(--color-dawn); }
+.learner-accent { fill: var(--color-action); }
 .learner-lines { fill: none; stroke: var(--color-on-gold); stroke-width: 4; stroke-linecap: round; opacity: .22; }
 .learner-check { fill: none; stroke: #1F7A5C; stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round; }
 .learner-stop-shade { stop-color: var(--illustration-hair); stop-opacity: .3; } .learner-stop-clear { stop-color: var(--illustration-hair); stop-opacity: 0; } .learner-stop-light { stop-color: var(--sun-light); stop-opacity: .16; }
@@ -1073,10 +1015,10 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .learner-scene { display: block; max-width: 100%; height: auto; overflow: visible; }
 .scene-halo { fill: var(--color-highlight); }
 .scene-sparkle { fill: var(--color-gold); }
-.scene-sparkle:nth-child(even) { fill: var(--color-dawn); }
+.scene-sparkle:nth-child(even) { fill: var(--color-action); }
 .scene-bubble-shape { fill: var(--color-white); stroke: var(--color-night); stroke-width: 5; stroke-linejoin: round; }
-.scene-bubble-mark { fill: none; stroke: var(--color-dawn); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
-.scene-dot { fill: var(--color-dawn); }
+.scene-bubble-mark { fill: none; stroke: var(--color-action); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.scene-dot { fill: var(--color-action); }
 .scene-slash { fill: none; stroke: var(--color-danger); stroke-width: 7; stroke-linecap: round; }
 
 /* 13. Image viewer (JUV-123, owner request, 2026-12-11): a displayed image can be enlarged to full screen.
@@ -1140,7 +1082,7 @@ html.viewer-open { overflow: hidden; }
   /* Areas of the home and course pages slide into place as they enter. Position only, never opacity: text keeps its
      contrast at every moment of the scroll. */
   @supports (animation-timeline: view()) {
-    .home-demo .demo, .home-challenge .quiz, .course-card, .lesson-outline-linked li, .course-objectives li, .attestation-teaser { animation: juv-lift linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    .home-demo .demo, .course-card, .lesson-outline-linked li, .course-objectives li, .attestation-teaser { animation: juv-lift linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
   }
 }
 
@@ -1159,7 +1101,7 @@ html.viewer-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  .loop-steps li, .loop-learner { animation: none; }
+  .loop-learner { animation: none; }
   .worked-solution[open] summary .icon-detail { animation: none; stroke-dasharray: none; }
   .lesson-steps [data-state="current"], .quiz-feedback, .quiz-score-icon, .assessment-celebrate { animation: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
@@ -1207,9 +1149,8 @@ html.viewer-open { overflow: hidden; }
   .example-card { padding: 24px; }
 }
 
-/* Forced colours drop our backgrounds: the footer mark keeps its night field, and a current choice uses the system's own highlight. */
+/* Forced colours drop our backgrounds: a current choice uses the system's own highlight. */
 @media (forced-colors: active) {
-  .footer img { forced-color-adjust: none; box-sizing: content-box; padding: 8px 14px; border-radius: 14px; background: var(--color-stage); }
   .main-nav a[aria-current], .theme-options label:has(input:checked) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   .main-nav a[aria-current] { outline-color: HighlightText; }
   .theme-options label:has(input:checked) { outline-color: CanvasText; }
@@ -1218,14 +1159,12 @@ html.viewer-open { overflow: hidden; }
 @media print {
   :root, :root[data-theme], :root:not([data-theme="light"]) { --color-stage: var(--color-white); --color-on-stage: var(--color-night); --color-on-stage-muted: var(--color-muted);
     --panel-background: var(--color-white); --panel-text: var(--color-night); --button-text: var(--button-background); }
-  .skip-link, .page-glow, .band-glow, .main-nav, .footer { display: none; }
-  .band-stage, .notice, .demo, .course-end { --eyebrow-color: var(--color-action); }
-  .demo-eyebrow { color: var(--color-action); }
+  .skip-link, .main-nav, .footer { display: none; }
   .course-cover .medallion, .course-cover .pill, .lesson-practice .medallion { background: var(--color-white); }
   *, ::before, ::after { animation: none !important; }
-  .quiz, .course-card, .lesson-outline-linked li, .learning-loop, .lesson-practice, .demo-message { break-inside: avoid; }
+  .quiz, .course-card, .lesson-outline-linked li, .challenge-card, .lesson-practice, .demo-message { break-inside: avoid; }
   h2, h3, .section-head { break-after: avoid; }
   .button { background-color: var(--color-white); box-shadow: none; }
-  .button-on-gold, .demo-user .demo-bubble { background: var(--color-white); color: var(--color-night); }
+  .demo-user .demo-bubble { background: var(--color-white); color: var(--color-night); }
   .demo-user .demo-bubble { border: 1px solid var(--hairline); }
 }

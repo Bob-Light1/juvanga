@@ -1,11 +1,9 @@
 import { Link } from 'react-router';
-import { LearnerScene } from '../components/illustrations';
 import { ActionLink, Arrow } from '../components/ui';
 import { CourseProgress, courseReading } from '../CourseProgress';
 import { readingLessons, lessonPath, type ReadingCourse } from '../content/reader.ts';
 import { findExcerpt, showcase } from '../content/showcase.ts';
 import { Demo } from '../lesson/Demo';
-import { Quiz } from '../lesson/Quiz';
 import { formatDuration, messages, plural } from '../i18n/index.ts';
 import type { ProgressState } from '../progress/progress.ts';
 import { useProgress } from '../progress/use-progress.ts';
@@ -38,10 +36,12 @@ export function HeroNext({ courses, featured }: { courses: ReadingCourse[]; feat
   const state = useProgress();
   const resume = resumeTarget(courses, state);
   const facts = featured && courseReading(featured, state);
+  // JUV-137: one tap from the home page to the first lesson; the catalogue stays in the navigation.
+  const first = featured && readingLessons(featured)[0];
   return <div className="hero-next">
     {resume
       ? <ActionLink internal href={lessonPath(resume.course, resume.lesson)} className="hero-action" arrow>{resume.label}</ActionLink>
-      : <ActionLink internal href="/courses" className="hero-action" arrow>{messages.pages.discover}</ActionLink>}
+      : <ActionLink internal href={first ? lessonPath(featured, first) : '/courses'} className="hero-action" arrow>{first ? messages.pages.start : messages.pages.discover}</ActionLink>}
     {resume
       ? <div className="hero-resume" role="group" aria-label={copy.resumeLabel.replace('{course}', resume.course.title)}>
         <CourseProgress course={resume.course} state={state} size={52} studyDays={false} current={resume.byPosition ? resume.lesson.id : undefined} />
@@ -59,7 +59,6 @@ export function DemoSection({ course }: { course?: ReadingCourse }) {
   const excerpt = findExcerpt(course, showcase.demo, 'demo');
   if (!course || !excerpt) return null;
   return <section className="section band band-stage home-demo" aria-labelledby="home-demo-title">
-    <span className="band-glow" aria-hidden="true" />
     <div className="section-head">
       <p className="eyebrow">{copy.demoEyebrow}</p>
       <h2 id="home-demo-title">{copy.demoTitle}</h2>
@@ -67,21 +66,5 @@ export function DemoSection({ course }: { course?: ReadingCourse }) {
     </div>
     <Demo block={excerpt.block} autoplay />
     <p className="section-link"><Link className="text-link" to={lessonPath(course, excerpt.lesson)}>{copy.lessonLink.replace('{number}', String(excerpt.number)).replace('{title}', excerpt.lesson.title)}<Arrow /></Link></p>
-  </section>;
-}
-
-export function ChallengeSection({ course }: { course?: ReadingCourse }) {
-  const excerpt = findExcerpt(course, showcase.challenge, 'quiz');
-  const first = course && readingLessons(course)[0];
-  if (!course || !excerpt || !first) return null;
-  return <section className="section band band-tint home-challenge" aria-labelledby="challenge-title">
-    <div className="section-head">
-      <p className="eyebrow">{copy.challengeEyebrow}</p>
-      <h2 id="challenge-title">{copy.challengeTitle}</h2>
-      <p className="intro">{copy.challengeIntro.replace('{number}', String(excerpt.number))}</p>
-    </div>
-    <LearnerScene pose="search" size={260} className="challenge-art" />
-    <Quiz block={excerpt.block} />
-    <ActionLink internal href={lessonPath(course, first)} arrow>{messages.pages.start}</ActionLink>
   </section>;
 }

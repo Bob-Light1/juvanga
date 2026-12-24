@@ -19,7 +19,7 @@ Orientation motion (JUV-115, owner-selected "lively" level, 2026-11-26): the hom
 Living lessons ([ADR-016](../architecture/decisions/016-living-lessons.md), owner review 2026-12-03):
 
 - Diagram parts rise in sequence (320 ms, 120 ms stagger, markers pop, check marks draw) when they first scroll into view. Diagrams already on screen at hydration stay at rest.
-- Headings, notes and figures rise in through a CSS scroll timeline, and a 4 px gold bar shows reading progress. Browsers without scroll timelines show static content.
+- Headings, notes and figures rise in through a CSS scroll timeline, and a 4 px bar shows reading progress. Browsers without scroll timelines show static content.
 - Quiz feedback rises in (220 ms), the current step bar grows (600 ms), and the completion sun pops (500 ms).
 - ~~On request, "Voir l’animation" spotlights one diagram part at a time.~~ Superseded on 2026-12-03 by demos: on request, a scripted conversation types, streams, highlights errors in the answer and the source, and clears on a new chat (typing ≈35 ms per chunk, streaming ≈55 ms, notes held 1.4–4.5 s by length). New messages rise in (260 ms) and the active mark flashes twice. Reduced motion skips typing, streaming and movement but keeps the order. Since 2026-12-04 a demo stays folded until the reader chooses to watch or to read it.
 - Reduced motion removes all of it.
@@ -35,7 +35,9 @@ Visual polish (JUV-118, owner-approved plan, 2026-12-10):
 
 Local reading history (JUV-119, 2026-12-11): when a lesson becomes read on this device, its ray on the course sun turns gold over 300 ms (`--duration-slow`) and a 12 ms vibration confirms it. Nothing else moves. Reduced motion makes the change instant and removes the vibration.
 
-Home page (JUV-120, 2026-12-11):
+Home page (JUV-120, 2026-12-11; hero since JUV-137, 2026-12-24):
+- The learner still greets once, now above the challenge card (inside it on phones). The four loop steps and their stagger are gone.
+- Challenge answers appear at once, without movement. A found error gives the 12 ms success vibration.
 - The home demo is the one exception to folded demos. Its transcript is open at rest and the film starts once, by itself, when 40% of the demo is in view. Pause, "Tout afficher" and "Revoir la démo" stay available, and the film never starts again by itself.
 - With reduced motion, or without JavaScript, the home demo never starts by itself and shows the complete transcript.
 - The home demo's control row has a fixed height, and, as in every demo since JUV-123, its screen and composer keep one size, so playing never moves the page.
@@ -58,8 +60,8 @@ Tests: normal and reduced modes; keyboard and focus changes; 360 px width; throt
 
 Still the "lively" level. Nothing plays without a page opening, a scroll or a gesture, and nothing loops except the typing caret and the thinking dots while a demo plays (JUV-117).
 
-- **Home page, once when it opens:** the learner fades in, the four steps rise one after the other (360 ms, 80 ms apart), and the gold line under the promise draws from left to right (700 ms).
-- **On scroll,** where the browser supports scroll timelines: cards slide up by 40 px as they enter the screen, and the sun at the page end rises behind its horizon. Cards move without fading, so their text is readable at every moment. Other browsers show everything in place.
+- **Home page, once when it opens:** the learner fades in, and the gold line under the title draws from left to right (700 ms).
+- **On scroll,** where the browser supports scroll timelines: cards slide up by 40 px as they enter the screen. Cards move without fading, so their text is readable at every moment. Other browsers show everything in place.
 - **Header (from 701 px wide and 560 px tall):** it stays at the top, and its white background appears with the first 72 px scrolled. In a lower window, such as a phone held sideways, it scrolls away with the page. It has its own view-transition layer (`juv-header`), like the phone tab bar, so incoming pages are painted under it.
 - **Mouse only:** buttons and course cards rise by 2–3 px, and arrows move by 4 px.
 - **Reduced motion** removes all of it: everything is in place from the first frame.

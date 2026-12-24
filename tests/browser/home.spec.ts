@@ -33,6 +33,7 @@ function recordShifts() {
 }
 const shifts = (page: Page) => page.evaluate(() => (window as unknown as ShiftWindow).shifts);
 const hydrated = (page: Page) => expect(page.locator('.home-demo').getByRole('button', { name: /Lancer la démo/ })).toBeVisible();
+const pick = (page: Page, name: string) => page.locator('.hero-challenge').getByRole('checkbox', { name, exact: true });
 const showDemo = (page: Page) => page.locator('.home-demo .demo').evaluate(element => window.scrollTo(0, element.getBoundingClientRect().top + window.scrollY - 60));
 async function store(page: Page, record: object | null) {
   await page.evaluate(value => value ? localStorage.setItem('juvanga.reading-progress', value) : localStorage.removeItem('juvanga.reading-progress'), record && JSON.stringify(record));
@@ -47,16 +48,24 @@ test('static home states the course facts and shows the demo and the challenge w
     .toHaveText([`${lessons.length} leçons`, `environ ${duration}`, 'gratuit', 'sans compte Juvanga']);
   // DEC-23: the owner removed the before/after section; the home goes from the hero to the demo.
   await expect(page.getByRole('main').getByRole('heading', { level: 2 }))
-    .toHaveText(['Une réponse que vous pouvez vérifier.', 'À vous de choisir.', 'Un premier pas concret.']);
+    .toHaveText(['Trouvez les deux erreurs de l’IA.', 'Une réponse que vous pouvez vérifier.', 'Un premier pas concret.']);
   await expect(page.getByText('[DATE À CONFIRMER]')).toHaveCount(0);
   const demo = page.locator('.home-demo');
   await expect(demo.getByText(/réceptionner la livraison/u)).toBeVisible();
   await expect(demo.getByRole('button')).toHaveCount(0);
-  const challenge = page.locator('.home-challenge');
-  await expect(challenge.getByRole('radio')).toHaveCount(3);
+  // JUV-137: the challenge is native checkboxes and CSS, so it answers without JavaScript too.
+  const challenge = page.locator('.hero-challenge');
+  await expect(challenge.getByRole('checkbox')).toHaveCount(4);
+  await pick(page, '16 h').check();
+  await expect(challenge.getByText('Faux : vos informations disent 15 h.').first()).toBeVisible();
+  await expect(challenge.getByText('Bravo, vous avez trouvé les deux.')).toBeHidden();
+  await pick(page, 'La présence de tous est obligatoire.').check();
+  await expect(challenge.getByText('Bravo, vous avez trouvé les deux.')).toBeVisible();
   await challenge.getByText('Voir toutes les réponses').click();
-  await expect(challenge.locator('.quiz-answers li')).toHaveCount(1);
-  await expect(challenge.getByRole('link', { name: 'Commencer le parcours' })).toHaveAttribute('href', lessonPath(lessons[0].id));
+  await expect(challenge.locator('.challenge-answers li')).toHaveCount(2);
+  // One tap from the home page to the first lesson, from the hero button or from the solved challenge.
+  await expect(page.locator('.hero-action')).toHaveAttribute('href', lessonPath(lessons[0].id));
+  await expect(challenge.getByRole('link')).toHaveAttribute('href', lessonPath(lessons[0].id));
   await context.close();
 });
 
@@ -102,7 +111,7 @@ test('the hero row becomes a resume only with consented progress, in the same bo
   await page.addInitScript(recordShifts);
   await page.goto('/');
   await hydrated(page);
-  await expect(page.getByRole('link', { name: 'Découvrir les parcours' })).toBeVisible();
+  await expect(page.locator('.hero-action', { hasText: 'Commencer le parcours' })).toBeVisible();
   const facts = await page.locator('.hero-facts').boundingBox();
 
   await store(page, { schemaVersion: 2, consent: true, reading: reading(lessons[2].id), completed: lessons.slice(0, 3).map(lesson => ref(lesson.id)), study: { days: 4, last: '2026-12-10' } });
@@ -127,19 +136,60 @@ test('the hero row becomes a resume only with consented progress, in the same bo
   expect(JSON.parse((await page.evaluate(() => localStorage.getItem('juvanga.reading-progress')))!).schemaVersion).toBe(1);
 
   await store(page, null);
-  await expect(page.getByRole('link', { name: 'Découvrir les parcours' })).toBeVisible();
+  await expect(page.locator('.hero-action', { hasText: 'Commencer le parcours' })).toBeVisible();
   await expect(page.locator('.hero-resume')).toHaveCount(0);
 });
 
-test('the challenge answers in place and stores nothing', async ({ page }) => {
+test('the challenge can be played in the first phone screen, above the tab bar', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const bar = (await page.getByRole('navigation').first().boundingBox())!.y;
+  for (const box of await page.locator('.challenge-pick').all()) {
+    const { y, width, height } = (await box.boundingBox())!;
+    expect(y + height).toBeLessThanOrEqual(bar);
+    expect(Math.min(width, height)).toBeGreaterThanOrEqual(44);
+  }
+  // On a shorter visible area, as with the browser's own bars, the title and the instruction still show.
+  await page.setViewportSize({ width: 360, height: 640 });
+  const shorter = (await page.getByRole('navigation').first().boundingBox())!.y;
+  const instruction = (await page.getByText('Touchez ce qui est faux ou inventé.').boundingBox())!;
+  expect(instruction.y + instruction.height).toBeLessThanOrEqual(shorter);
+});
+
+test('the challenge answers from the keyboard, refuses "tick everything" and stores nothing', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/');
   await hydrated(page);
-  const challenge = page.locator('.home-challenge');
-  await challenge.getByRole('radio').first().check();
-  await expect(challenge.locator('.quiz-feedback')).toContainText('Pas tout à fait');
-  await challenge.getByRole('radio').nth(2).check();
-  await expect(challenge.locator('.quiz-feedback')).toContainText('Bien vu.');
+  const done = page.getByText('Bravo, vous avez trouvé les deux.');
+  const faithful = page.getByText('Non : « jeudi » figure bien dans vos informations.');
+  await pick(page, 'jeudi').focus();
+  for (let index = 0; index < 4; index += 1) { await page.keyboard.press('Space'); if (index < 3) await page.keyboard.press('Tab'); }
+  await expect(page.locator('.hero-challenge').getByRole('checkbox', { checked: true })).toHaveCount(4);
+  await expect(faithful).toBeVisible();
+  await expect(done).toBeHidden();
+  await pick(page, 'jeudi').uncheck();
+  await expect(faithful).toBeHidden();
+  await expect(done).toBeHidden();
+  await pick(page, 'salle de conférence').uncheck();
+  await expect(done).toBeVisible();
+  expect((await axe(page)).violations).toEqual([]);
   expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0]);
+});
+
+test('an answer given while the script is still loading is kept once it runs', async ({ page }) => {
+  let release = () => {};
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/assets/*.js', async route => { await gate; await route.continue(); });
+  await page.goto('/', { waitUntil: 'commit' });
+  await pick(page, '16 h').check();
+  await expect(page.locator('.challenge-notes').getByText('Faux : vos informations disent 15 h.')).toBeVisible();
+  release();
+  await hydrated(page);
+  await expect(pick(page, '16 h')).toBeChecked();
+  await expect(page.locator('.challenge-notes').getByText('Faux : vos informations disent 15 h.')).toBeVisible();
 });
 
 for (const width of [360, 1280]) {

@@ -26,18 +26,18 @@ for (const width of [360, 1280]) {
   });
 }
 
-// JUV-135 (DEC-37): white page with gold and orange accents in the light scheme; the dark scheme keeps its own buttons.
-test('light scheme has a white page, orange buttons and the original lockup', async ({ page }) => {
+// DEC-39: a white page, neutral areas and one blue action colour, lighter in the dark scheme.
+test('light scheme has a white page, blue buttons and the original lockup', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
   await page.goto('/');
   const background = (selector: string) => page.locator(selector).first().evaluate(element => getComputedStyle(element).backgroundColor);
   expect(await background('body')).toBe('rgb(255, 255, 255)');
-  expect(await background('.public-hero .button')).toBe('rgb(194, 65, 12)');
-  expect(await background('.learning-loop')).toBe('rgb(255, 243, 209)');
+  expect(await background('.public-hero .button')).toBe('rgb(29, 78, 216)');
+  expect(await background('.challenge-source')).toBe('rgb(245, 247, 251)');
   expect(await page.locator('.brand-link img:visible').evaluate(image => (image as HTMLImageElement).currentSrc)).toMatch(/juvanga-lockup\.svg$/);
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
-  await expect.poll(() => background('.public-hero .button')).toBe('rgb(244, 235, 219)');
-  await expect.poll(() => background('.learning-loop')).toBe('rgb(26, 40, 71)');
+  await expect.poll(() => background('.public-hero .button')).toBe('rgb(147, 180, 255)');
+  await expect.poll(() => background('.challenge-source')).toBe('rgb(14, 24, 48)');
 });
 
 for (const width of [360, 1280]) {
@@ -78,7 +78,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto('/');
     await page.evaluate(() => window.scrollTo(0, 400));
-    await page.getByRole('link', { name: 'Découvrir les parcours' }).click();
+    await page.getByRole('navigation').getByRole('link', { name: 'Parcours', exact: true }).click();
     await expect(page).toHaveURL('/courses');
     await expect(page.locator('#main')).toBeFocused();
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
@@ -130,10 +130,9 @@ test('print keeps every lesson block and turns night areas into ink', async ({ p
   expect({ footer: printed.footer, faded: printed.faded, demo: printed.demo }).toEqual({ footer: 'none', faded: 0, demo: 'rgb(20, 33, 61)' });
 });
 
-test('forced colours keep the footer lockup on night and draw the current tab with the system highlight', async ({ page }) => {
+test('forced colours draw the current tab with the system highlight', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active' });
   await page.goto('/');
-  expect(await page.locator('.footer img').evaluate(image => getComputedStyle(image).backgroundColor)).toBe('rgb(20, 33, 61)');
   expect(await page.locator('.main-nav a[aria-current]').evaluate(link => getComputedStyle(link).forcedColorAdjust)).toBe('none');
 });
 
@@ -155,7 +154,7 @@ test('text enlarged to 200 % stays on screen and never covers itself', async ({ 
     await page.evaluate(() => { const sheet = new CSSStyleSheet(); sheet.replaceSync('html { font-size: 200% !important; }'); document.adoptedStyleSheets = [sheet]; });
     const layout = await page.evaluate(() => {
       const box = (selector: string) => document.querySelector(selector)?.getBoundingClientRect();
-      const steps = [...document.querySelectorAll('.loop-steps li')].map(step => step.getBoundingClientRect());
+      const steps = [...document.querySelectorAll('.challenge-pick')].map(step => step.getBoundingClientRect());
       const touching = steps.flatMap((a, i) => steps.slice(i + 1).filter(b => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2)).length;
       const action = box('.hero-action'), facts = box('.hero-facts'), title = box('.programme-head h2');
       return { overflow: document.documentElement.scrollWidth > innerWidth, touching, factsUnderAction: !action || !facts || facts.top >= action.bottom, titleInside: !title || title.right <= innerWidth };

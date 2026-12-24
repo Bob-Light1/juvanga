@@ -2101,10 +2101,10 @@
       "title": "Let a newcomer understand and act within two minutes",
       "role": "Frontend/design",
       "priority": "P0",
-      "status": "todo",
+      "status": "in_progress",
       "updated_at": "2026-12-24",
-      "owner": null,
-      "branch": null,
+      "owner": "Claude",
+      "branch": "feat/JUV-137-home-challenge",
       "blocker": null,
       "depends_on": [
         "JUV-120"
@@ -2117,7 +2117,8 @@
         "Explain before the first exercise that it is done in ChatGPT or Claude, and how to come back",
         "Propose warmer French copy that keeps the formal address (vouvoiement); the owner approves it before merge",
         "List separately what would need a new course version, such as showing a result before account creation in lesson 1; published version 2 stays unchanged and version 3 needs an owner decision",
-        "Consider asking to save progress at the end of the first lesson; this changes DEC-19 and needs an owner decision"
+        "Consider asking to save progress at the end of the first lesson; this changes DEC-19 and needs an owner decision",
+        "Owner review, 2026-12-24 (DEC-39): shorter title; fewer colours, one blue action colour"
       ],
       "acceptance": [
         "On a 360px phone, the first screen of the home page says what the visitor can do and offers an action that needs no account",
@@ -2138,7 +2139,10 @@
         "docs/product/DECISIONS.md",
         "docs/design/UX.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/delivery/VALIDATION-JUV-137.md",
+        "docs/sessions/2026-12-24-home-challenge.md"
+      ],
       "estimate_days": [
         2,
         4

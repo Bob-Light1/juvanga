@@ -184,6 +184,15 @@ test('mouse clicks leave no focus ring, move no control and select no control la
   expect(checked).toBeGreaterThan(20);
 });
 
+test('quiz feedback quotes the expected answer once when the option carries its own quotation marks', async ({ page }) => {
+  await page.goto(lessonPath(lessons[5].id));
+  await settled(page);
+  const quiz = page.locator('#block-best-context-request');
+  await quiz.getByRole('radio').first().check();
+  await expect(quiz.locator('.quiz-feedback')).toContainText('la réponse attendue est « Voici le compte rendu');
+  await expect(quiz.locator('.quiz-feedback')).not.toContainText(/«\s*«|»\s*»/u);
+});
+
 test('choice controls keep the learner\'s choice and the storage retry reads storage again', async ({ page }) => {
   await page.goto(`${lessonPath(lessons[5].id)}/exercise`);
   await settled(page);

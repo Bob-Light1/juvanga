@@ -361,3 +361,14 @@ The owner compared the JUV-136 proposal with the current version and answered: "
 - **Audit.** The findings and their corrections are in [VALIDATION-JUV-136.md](../delivery/VALIDATION-JUV-136.md#audit-after-adoption--2026-12-21).
 - **Known cost.** The first display on a slow phone remains about 0.2 s later than before. Splitting the stylesheet by page type would recover it; that changes the build, needs an ADR and is proposed as a follow-up, not decided.
 - **Published.** On 2026-12-21 the owner asked to commit, merge into `main` and push; JUV-135 and JUV-136 were merged and pushed that day.
+
+## DEC-39 Shorter home title, one-minute challenge and one action colour — 2026-12-24
+
+The owner reviewed the JUV-137 home page: "Je propose : << Utilisez l'IA au bureau >>", "J'aime bien ton idee de defi d'une minute des la premiere page", and about the colours: "je n'aime pas l'agencement des couleurs, et meme leurs nombre, leur utilisation et leur dosage. Fais un tour dans les meilleures plateformes de cours au monde et propose-moi quelque chose de mieux."
+
+- **Title.** « Utilisez l'IA au bureau » replaces the DEC-21 D3 title. « Pour le travail de bureau » above it is removed as a repetition.
+- **Challenge.** It opens the home page.
+- **Colours.** Claude measured seven platforms ([figures](../delivery/VALIDATION-JUV-137.md#colours)) and built three versions with the same white, neutral composition and a different action colour: bright blue, the current orange, night. The owner chose: "je choisis la version avec les boutons bleu vif." [BRAND.md](../design/BRAND.md#one-action-colour--2026-12-24-juv-137-dec-39) has the rules.
+- **Dark scheme.** The comparison showed the light scheme only. Claude applied the same rules to the dark one, and gave the learner's hairband and earrings the blue. Asked about both, the owner answered "oui" the same day.
+
+Effect: supersedes the colours of DEC-37, the coloured areas and light of DEC-38, and DEC-21 D3.

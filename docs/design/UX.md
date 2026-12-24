@@ -8,7 +8,7 @@ Every screen describes initial, loading, empty, success, error, access-denied an
 
 | Target route | Goal | Primary action | Specific states |
 | --- | --- | --- | --- |
-| `/` | Understand the promise | Discover the free course | Honest description, no fictional offer; figures computed from the published course; excerpts from its lessons only; resume row only with consented progress (JUV-120) |
+| `/` | Understand the promise and try it at once | Find the two errors of an AI reply, then start lesson 1 | Challenge playable in the first phone screen, without an account or JavaScript, its text, errors and explanations taken from a published lesson (JUV-137); honest description, no fictional offer; figures computed from the published course; excerpts from its lessons only; resume row only with consented progress (JUV-120) |
 | `/courses` | Choose a course | Open a course | No filter results, loading |
 | `/courses/:slug` | Learn objectives/prerequisites | Start | Archived, not found |
 | `/learn/:slug/:lesson` | Read and practise | Do the exercise | Missing lesson, unavailable content |

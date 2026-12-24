@@ -188,7 +188,7 @@ export function LessonReader({ course, lesson }: { course: ReadingCourse; lesson
       <aside className="lesson-practice" aria-labelledby="lesson-practice-title">
         <p className="lesson-practice-title" id="lesson-practice-title"><span className="medallion"><Icon name="exercise" size={28} /></span>{copy.practiceTitle}</p>
         <p>{copy.readingNotice}</p>
-        <ActionLink internal href={exercisePath(course, lesson)} className="button-on-gold" arrow>{copy.practice}</ActionLink>
+        <ActionLink internal href={exercisePath(course, lesson)} arrow>{copy.practice}</ActionLink>
       </aside>
       {bridge !== undefined && offer && <aside className="offer-bridge" aria-labelledby="offer-bridge-title">
         <p className="eyebrow" id="offer-bridge-title">{messages.offer.bridgeLabel}</p>
@@ -218,13 +218,12 @@ function RecapLearner() {
 export function CourseEnd({ course, offer, from }: { course: Pick<ReadingCourse, 'title'>; offer: string; from: string }) {
   const end = messages.offer;
   return <aside className="course-end" aria-labelledby="course-end-title">
-    <span className="band-glow" aria-hidden="true" />
     <LearnerScene pose="celebrate" size={152} className="course-end-scene" />
     <p className="eyebrow">{course.title}</p>
     <h2 id="course-end-title">{end.endTitle}</h2>
     <p>{end.endText}</p>
     <p><strong>{end.endNext}</strong></p>
-    <ActionLink internal href={offer} state={returnState(from)} className="button-gold" arrow>{end.endAction}</ActionLink>
+    <ActionLink internal href={offer} state={returnState(from)} arrow>{end.endAction}</ActionLink>
   </aside>;
 }
 

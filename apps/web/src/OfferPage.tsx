@@ -22,7 +22,7 @@ export function OfferPage({ backTo }: { backTo?: string }) {
     <p className="eyebrow eyebrow-icon"><Icon name="course" />{copy.eyebrow}</p>
     <h1 id="offer-title">{copy.title}</h1>
     <p className="intro">{copy.intro}</p>
-    <aside className="notice"><span className="band-glow" aria-hidden="true" /><p>{copy.status}</p></aside>
+    <aside className="notice"><p>{copy.status}</p></aside>
     <section aria-labelledby="offer-what"><h2 id="offer-what">{copy.whatTitle}</h2><ul className="offer-list">{copy.what.map(item => <li key={item}><span className="medallion"><Icon name="solution" /></span>{item}</li>)}</ul></section>
     <section aria-labelledby="offer-format"><h2 id="offer-format">{copy.formatTitle}</h2><ul className="check-list">{copy.format.map(item => <li key={item}>{item}</li>)}</ul></section>
     <section className="offer-pricing" aria-labelledby="offer-prices"><h2 id="offer-prices">{copy.pricesTitle}</h2>

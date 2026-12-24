@@ -175,16 +175,6 @@
     "minimum": 4.5
   },
   {
-    "foreground": "gold",
-    "background": "stage",
-    "minimum": 4.5
-  },
-  {
-    "foreground": "on-stage",
-    "background": "on-gold",
-    "minimum": 4.5
-  },
-  {
     "foreground": "night",
     "background": "blush",
     "minimum": 4.5
@@ -212,6 +202,41 @@
   {
     "foreground": "muted",
     "background": "mint",
+    "minimum": 4.5
+  },
+  {
+    "foreground": "action",
+    "background": "stage",
+    "minimum": 4.5
+  },
+  {
+    "foreground": "leaf",
+    "background": "stage",
+    "minimum": 4.5
+  },
+  {
+    "foreground": "danger",
+    "background": "stage",
+    "minimum": 4.5
+  },
+  {
+    "foreground": "warning",
+    "background": "stage",
+    "minimum": 4.5
+  },
+  {
+    "foreground": "border",
+    "background": "stage",
+    "minimum": 3
+  },
+  {
+    "foreground": "sand",
+    "background": "action",
+    "minimum": 4.5
+  },
+  {
+    "foreground": "leaf",
+    "background": "highlight",
     "minimum": 4.5
   }
 ]

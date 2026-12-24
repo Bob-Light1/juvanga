@@ -1100,7 +1100,7 @@ Evidence: docs/delivery/VALIDATION-JUV-136.md.
 
 ## JUV-137 — Let a newcomer understand and act within two minutes
 
-Milestone **M0** · Frontend/design · 2–4 person-days · status **todo**
+Milestone **M0** · Frontend/design · 2–4 person-days · status **in_progress**
 
 Dependencies: JUV-120.
 
@@ -1114,6 +1114,7 @@ Dependencies: JUV-120.
 - Propose warmer French copy that keeps the formal address (vouvoiement); the owner approves it before merge
 - List separately what would need a new course version, such as showing a result before account creation in lesson 1; published version 2 stays unchanged and version 3 needs an owner decision
 - Consider asking to save progress at the end of the first lesson; this changes DEC-19 and needs an owner decision
+- Owner review, 2026-12-24 (DEC-39): shorter title; fewer colours, one blue action colour
 
 ### Acceptance criteria
 
@@ -1131,9 +1132,9 @@ Requirements: USR-04, USR-08.
 
 References: [docs/reviews/M0-ACCEPTANCE.md](../../../docs/reviews/M0-ACCEPTANCE.md) ; [docs/product/DECISIONS.md](../../../docs/product/DECISIONS.md) ; [docs/design/UX.md](../../../docs/design/UX.md).
 
-Owner: unassigned ; branch: —.
+Owner: Claude ; branch: feat/JUV-137-home-challenge.
 
-Evidence: none — task not delivered.
+Evidence: docs/delivery/VALIDATION-JUV-137.md ; docs/sessions/2026-12-24-home-challenge.md.
 
 ---
 

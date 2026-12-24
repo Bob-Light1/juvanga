@@ -6,6 +6,8 @@ import { messages, plural } from '../i18n/index.ts';
 
 type QuizBlock = Extract<ContentBlock, { type: 'quiz' }>;
 const copy = messages.reader;
+// The feedback puts the expected answer in quotation marks; some options already carry their own.
+const unquoted = (option: string) => option.replace(/^«\s*([^«»]*?)\s*»$/u, '$1');
 
 // ADR-016: immediate feedback for retrieval practice. Choices live in memory only and are never
 // stored, scored or sent. Without JavaScript, the answers remain readable in the details element.
@@ -33,7 +35,7 @@ export function Quiz({ block }: { block: QuizBlock }) {
         </label>)}</div>
         <p className="quiz-feedback" aria-live="polite">{chosen === undefined ? '' : correct
           ? <><strong>{copy.quizRight}</strong> {item.explanation}</>
-          : <><strong>{copy.quizWrong.replace('{answer}', block.options[item.answer])}</strong> {item.explanation}</>}</p>
+          : <><strong>{copy.quizWrong.replace('{answer}', unquoted(block.options[item.answer]))}</strong> {item.explanation}</>}</p>
       </fieldset>;
     })}
     {block.items.length > 1 && answered > 0 && <p className="quiz-score" data-complete={complete || undefined}>

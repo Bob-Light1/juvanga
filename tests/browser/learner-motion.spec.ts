@@ -150,7 +150,7 @@ test('the greeting plays once per visit, and mouse hovers replay it at most ever
   expect(await peakArm(page, 800)).toBeGreaterThan(0.5);
   await atRest(page);
   // Coming back to the home page during the visit does not greet again.
-  await page.getByRole('link', { name: 'Découvrir les parcours' }).click();
+  await page.getByRole('navigation').getByRole('link', { name: 'Parcours', exact: true }).click();
   await expect(page).toHaveURL('/courses');
   await page.goBack();
   await expect(page).toHaveURL('/');

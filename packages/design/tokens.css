@@ -6,7 +6,7 @@
   --color-white: #FFFFFF;
   --color-gold: #F5B82E;
   --color-dawn: #E8590C;
-  --color-action: #C2410C;
+  --color-action: #1D4ED8;
   --color-leaf: #1F7A5C;
   --color-muted: #4B5563;
   --color-border: #7A746A;
@@ -14,18 +14,19 @@
   --color-warning: #854D0E;
   /* Text on gold surfaces: night in both schemes, because gold stays gold in the dark scheme. */
   --color-on-gold: #14213D;
-  /* JUV-135 surfaces. Highlight: home loop, duration pill, active tab. Tint: raised blocks without a full border.
-     Inset: quiet areas inside a white card. They need their own tones because page and cards are both white. */
-  --color-highlight: #FFF3D1;
-  --color-tint: #FFF6E0;
-  --color-inset: #FFF6E0;
-  /* JUV-136 areas: the palette's own hues used as surfaces instead of thin lines. Blush: warnings and wrong
-     answers. Mint: right answers and lessons read. Stage: the night areas (home demo, course summary, footer). */
+  /* DEC-39 surfaces. Highlight: the one coloured surface (covers, notes to remember, active tab). Tint and inset: quiet
+     neutral areas. They need their own tones because page and cards are both white. */
+  --color-highlight: #EAF0FE;
+  --color-tint: #F5F7FB;
+  --color-inset: #F5F7FB;
+  /* Quiet threads between numbered steps. */
+  --color-line: #CBD7F5;
+  /* Blush: warnings and wrong answers only. Mint: right answers only. Stage: neutral areas of the page (demos, recap). */
   --color-blush: #FFF0E7;
   --color-mint: #E8F4EF;
-  --color-stage: #14213D;
-  --color-on-stage: #FFFFFF;
-  --color-on-stage-muted: #C9D0DE;
+  --color-stage: #F5F7FB;
+  --color-on-stage: #14213D;
+  --color-on-stage-muted: #4B5563;
   /* The brand's cream (logo, app icons, attestation image): the same in both schemes, never an interface role. */
   --brand-sand: #FBF3E4;
   /* Illustration-only tones (JUV-115 learner, owner-approved 2026-11-26); never for interface text or controls. */
@@ -42,34 +43,25 @@
   --duration-fast: 120ms; --duration-normal: 200ms; --duration-slow: 300ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   /* Scheme-dependent roles (JUV-124): components use these instead of their own dark-scheme rules,
-     so the scheme is decided in this file only. Night panels: notice, practice call, course end. */
-  --panel-background: var(--color-night);
-  --panel-text: var(--color-sand);
-  --panel-edge: none;
-  /* JUV-135: warm accents in the light scheme only; the dark scheme keeps its JUV-118 values. */
+     so the scheme is decided in this file only. Panels: notices and the install invitation. */
+  --panel-background: var(--color-highlight);
+  --panel-text: var(--color-night);
+  /* DEC-39: one action colour in each scheme, for buttons, links to act on and the current step. */
   --button-background: var(--color-action);
   --button-text: var(--color-white);
   --button-secondary-text: var(--color-action);
-  /* Slightly deeper than the action colour: this small text also sits on the light behind the first screen. */
-  --eyebrow-color: color-mix(in srgb, var(--color-action) 86%, var(--color-night));
-  --progress-done: var(--color-dawn);
+  --eyebrow-color: var(--color-muted);
   --nav-active: var(--color-highlight);
   --image-filter: none;
   /* JUV-136 relief: a hairline plus a soft shadow replaces the grey outlines; light comes from the top of the page. */
   --hairline: rgb(20 33 61 / 0.1);
   --shadow-sm: 0 1px 2px rgb(20 33 61 / 0.05), 0 4px 12px -4px rgb(20 33 61 / 0.1);
-  --shadow-md: 0 1px 2px rgb(20 33 61 / 0.05), 0 18px 36px -18px rgb(20 33 61 / 0.22);
-  --shadow-lg: 0 2px 4px rgb(20 33 61 / 0.05), 0 32px 56px -26px rgb(20 33 61 / 0.32);
-  --shadow-action: 0 14px 26px -12px rgb(194 65 12 / 0.6);
-  --card-hover-shadow: 0 2px 4px rgb(20 33 61 / 0.05), 0 30px 52px -24px rgb(20 33 61 / 0.34);
-  --glow-gold: rgb(245 184 46 / 0.36);
-  --glow-dawn: rgb(232 89 12 / 0.12);
-  /* The light behind a first screen and around the suns: gold by day, the blue of the sky by night. */
-  --sky-glow: rgb(245 184 46 / 0.36);
-  --sun-halo: rgb(245 184 46 / 0.18);
+  --shadow-md: 0 1px 2px rgb(20 33 61 / 0.05), 0 8px 20px -14px rgb(20 33 61 / 0.18);
+  --shadow-lg: 0 1px 2px rgb(20 33 61 / 0.05), 0 12px 28px -16px rgb(20 33 61 / 0.2);
+  --card-hover-shadow: 0 1px 2px rgb(20 33 61 / 0.05), 0 16px 32px -18px rgb(20 33 61 / 0.26);
+  --sun-halo: rgb(245 184 46 / 0.14);
   --sun-ray-rest: #FFFFFF;
-  --stage-depth: #0E1830;
-  --stage-light: rgb(84 110 172 / 0.55);
+  --stage-depth: #14213D;
   --medallion: var(--color-highlight);
   --focus-ring: var(--color-action);
   --lockup-light-display: block;
@@ -84,7 +76,7 @@
   --color-night: #F4EBDB;
   --color-sand: #0E1830;
   --color-white: #1A2847;
-  --color-action: #FF9F66;
+  --color-action: #93B4FF;
   --color-leaf: #5FD0A5;
   --color-muted: #B9C0CD;
   --color-border: #8C95A8;
@@ -93,37 +85,29 @@
   --color-highlight: #1A2847;
   --color-tint: #1A2847;
   --color-inset: #0E1830;
+  --color-line: #33446B;
   --color-blush: #333142;
   --color-mint: #1F3A4C;
-  --color-stage: #1A2847;
+  --color-stage: #16233F;
   --color-on-stage: #F4EBDB;
   --color-on-stage-muted: #B9C0CD;
-  /* Night panels would turn into glaring sand blocks: they become raised surfaces with a gold top edge. */
-  --panel-background: var(--color-white);
+  --panel-background: var(--color-highlight);
   --panel-text: var(--color-night);
-  --panel-edge: inset 0 4px 0 var(--color-gold);
-  --button-background: var(--color-night);
+  --button-background: var(--color-action);
   --button-text: var(--color-sand);
-  --button-secondary-text: var(--color-night);
-  --eyebrow-color: currentColor;
-  --progress-done: var(--color-night);
+  --button-secondary-text: var(--color-action);
+  --eyebrow-color: var(--color-muted);
   --nav-active: var(--color-sand);
   --image-filter: brightness(.9);
   --hairline: rgb(244 235 219 / 0.16);
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
   --shadow-md: 0 14px 30px -14px rgb(0 0 0 / 0.55);
   --shadow-lg: 0 26px 48px -22px rgb(0 0 0 / 0.7);
-  --shadow-action: none;
   --card-hover-shadow: 0 10px 28px rgb(0 0 0 / .35);
-  --glow-gold: rgb(245 184 46 / 0.12);
-  --glow-dawn: rgb(255 159 102 / 0.06);
-  --sky-glow: rgb(84 110 172 / 0.34);
-  --sun-halo: rgb(122 148 214 / 0.17);
+  --sun-halo: rgb(245 184 46 / 0.12);
   --sun-ray-rest: rgb(244 235 219 / 0.24);
-  --stage-depth: #14213D;
-  --stage-light: rgb(84 110 172 / 0.32);
+  --stage-depth: #33446B;
   --medallion: rgb(122 148 214 / 0.2);
-  --focus-ring: var(--color-action);
   --lockup-light-display: none;
   --lockup-dark-display: block;
 }
@@ -133,7 +117,7 @@
     --color-night: #F4EBDB;
     --color-sand: #0E1830;
     --color-white: #1A2847;
-    --color-action: #FF9F66;
+    --color-action: #93B4FF;
     --color-leaf: #5FD0A5;
     --color-muted: #B9C0CD;
     --color-border: #8C95A8;
@@ -142,37 +126,29 @@
     --color-highlight: #1A2847;
     --color-tint: #1A2847;
     --color-inset: #0E1830;
+    --color-line: #33446B;
     --color-blush: #333142;
     --color-mint: #1F3A4C;
-    --color-stage: #1A2847;
+    --color-stage: #16233F;
     --color-on-stage: #F4EBDB;
     --color-on-stage-muted: #B9C0CD;
-    /* Night panels would turn into glaring sand blocks: they become raised surfaces with a gold top edge. */
-    --panel-background: var(--color-white);
+    --panel-background: var(--color-highlight);
     --panel-text: var(--color-night);
-    --panel-edge: inset 0 4px 0 var(--color-gold);
-    --button-background: var(--color-night);
+    --button-background: var(--color-action);
     --button-text: var(--color-sand);
-    --button-secondary-text: var(--color-night);
-    --eyebrow-color: currentColor;
-    --progress-done: var(--color-night);
+    --button-secondary-text: var(--color-action);
+    --eyebrow-color: var(--color-muted);
     --nav-active: var(--color-sand);
     --image-filter: brightness(.9);
     --hairline: rgb(244 235 219 / 0.16);
     --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
     --shadow-md: 0 14px 30px -14px rgb(0 0 0 / 0.55);
     --shadow-lg: 0 26px 48px -22px rgb(0 0 0 / 0.7);
-    --shadow-action: none;
     --card-hover-shadow: 0 10px 28px rgb(0 0 0 / .35);
-    --glow-gold: rgb(245 184 46 / 0.12);
-    --glow-dawn: rgb(255 159 102 / 0.06);
-    --sky-glow: rgb(84 110 172 / 0.34);
-    --sun-halo: rgb(122 148 214 / 0.17);
+    --sun-halo: rgb(245 184 46 / 0.12);
     --sun-ray-rest: rgb(244 235 219 / 0.24);
-    --stage-depth: #14213D;
-    --stage-light: rgb(84 110 172 / 0.32);
+    --stage-depth: #33446B;
     --medallion: rgb(122 148 214 / 0.2);
-    --focus-ring: var(--color-action);
     --lockup-light-display: none;
     --lockup-dark-display: block;
   }

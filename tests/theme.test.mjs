@@ -87,17 +87,13 @@ test('the chosen and automatic dark token blocks must match, or the contrast che
   assert.throws(() => schemes(tokens.replace('@media (prefers-color-scheme: dark)', '@media (min-width: 1px)')), /directly inside/);
 });
 
-// JUV-136 audit (DEC-38): small orange headings also sit on the light behind the first screen, at its strongest on phones.
-test('light eyebrows keep 4.5:1 on the strongest point of the first-screen light', () => {
-  const tokens = fs.readFileSync(new URL('../packages/design/tokens.css', import.meta.url), 'utf8');
-  const { light } = schemes(tokens);
-  const mix = tokens.match(/--eyebrow-color: color-mix\(in srgb, var\(--color-([a-z-]+)\) (\d+)%, var\(--color-([a-z-]+)\)\);/);
-  const glow = tokens.match(/--sky-glow: rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\);/);
-  assert.ok(mix && glow, 'the light eyebrow is a mix of two palette colours and the glow is one rgb value');
-  const rgb = hex => hex.slice(1).match(/../g).map(part => parseInt(part, 16));
-  const hex = values => '#' + values.map(value => Math.round(value).toString(16).padStart(2, '0')).join('');
-  const share = Number(mix[2]) / 100, alpha = Number(glow[4]);
-  const eyebrow = hex(rgb(light[mix[1]]).map((value, i) => value * share + rgb(light[mix[3]])[i] * (1 - share)));
-  const behind = hex(rgb(light.white).map((value, i) => value * (1 - alpha) + Number(glow[i + 1]) * alpha));
-  assert.ok(ratio(eyebrow, behind) >= 4.5, `${eyebrow} on ${behind} is ${ratio(eyebrow, behind).toFixed(2)}:1`);
+test('the phone bars take the page colour of the device scheme, so their icons stay readable (JUV-139)', () => {
+  const read = file => fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+  const css = read('packages/design/tokens.css');
+  const [light, dark] = [...css.matchAll(/--color-sand: (#[0-9A-F]{6});/gu)].map(match => match[1]);
+  for (const file of ['apps/web/index.html', 'scripts/pwa.mjs']) {
+    const tags = [...read(file).matchAll(/<meta name="theme-color" media="\(prefers-color-scheme: (light|dark)\)" content="(#[0-9A-F]{6})"/gu)].map(match => [match[1], match[2]]);
+    assert.deepEqual(tags, [['light', light], ['dark', dark]], file);
+  }
+  assert.match(read('scripts/pwa.mjs'), new RegExp(`theme_color: '${light}'`, 'u'));
 });

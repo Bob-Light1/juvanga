@@ -1100,7 +1100,7 @@ Evidence: docs/delivery/VALIDATION-JUV-136.md.
 
 ## JUV-137 — Let a newcomer understand and act within two minutes
 
-Milestone **M0** · Frontend/design · 2–4 person-days · status **todo**
+Milestone **M0** · Frontend/design · 2–4 person-days · status **in_progress**
 
 Dependencies: JUV-120.
 
@@ -1114,6 +1114,7 @@ Dependencies: JUV-120.
 - Propose warmer French copy that keeps the formal address (vouvoiement); the owner approves it before merge
 - List separately what would need a new course version, such as showing a result before account creation in lesson 1; published version 2 stays unchanged and version 3 needs an owner decision
 - Consider asking to save progress at the end of the first lesson; this changes DEC-19 and needs an owner decision
+- Owner review, 2026-12-24 (DEC-39): shorter title; fewer colours, one blue action colour
 
 ### Acceptance criteria
 
@@ -1131,9 +1132,9 @@ Requirements: USR-04, USR-08.
 
 References: [docs/reviews/M0-ACCEPTANCE.md](../../../docs/reviews/M0-ACCEPTANCE.md) ; [docs/product/DECISIONS.md](../../../docs/product/DECISIONS.md) ; [docs/design/UX.md](../../../docs/design/UX.md).
 
-Owner: unassigned ; branch: —.
+Owner: Claude ; branch: feat/JUV-137-home-challenge.
 
-Evidence: none — task not delivered.
+Evidence: docs/delivery/VALIDATION-JUV-137.md ; docs/sessions/2026-12-24-home-challenge.md.
 
 ---
 
@@ -1172,6 +1173,38 @@ References: [docs/architecture/decisions/013-public-offline.md](../../../docs/ar
 Owner: Claude ; branch: feat/JUV-138-weak-connection.
 
 Evidence: docs/delivery/VALIDATION-JUV-138.md ; docs/architecture/decisions/013-public-offline.md ; docs/sessions/2026-12-24-weak-connection.md.
+
+---
+
+<a id="juv-139"></a>
+
+## JUV-139 — Keep the phone's bar icons visible in the installed app
+
+Milestone **M0** · Frontend · 0.25–0.5 person-days · status **in_review**
+
+Dependencies: JUV-112.
+
+### Work
+
+- Reported by the owner on 2026-12-24 with a screenshot: in the installed app, the time, battery and Back/Home buttons are black on night-blue bars
+- Give the bars the page colour of the phone's own light or dark setting
+
+### Acceptance criteria
+
+- [ ] In the installed Android app, the phone's status icons and navigation buttons stay readable in its light and dark settings
+- [ ] The owner confirms on the phone that showed the problem
+
+### Verification
+
+- npm run verify; the installed app on the owner's phone, in both settings
+
+Requirements: USR-04.
+
+References: [docs/architecture/decisions/013-public-offline.md](../../../docs/architecture/decisions/013-public-offline.md) ; [docs/design/BRAND.md](../../../docs/design/BRAND.md).
+
+Owner: Claude ; branch: feat/JUV-139-system-bars.
+
+Evidence: docs/delivery/VALIDATION-JUV-139.md.
 
 ---
 

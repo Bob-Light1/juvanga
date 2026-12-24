@@ -57,7 +57,7 @@ export function ExercisePage({ course, lesson, exercise }: { course: ReadingCour
   const mixed = exercise.rubric.criteria.some(criterion => criterion.critical) && exercise.rubric.criteria.some(criterion => !criterion.critical);
   return <article className="exercise-page lesson-body" aria-labelledby="exercise-title">
     <Link className="text-link back-link" to={lessonPath(course, lesson)}>{copy.backToLesson}</Link>
-    <header className="lesson-header exercise-header"><span className="header-glow" aria-hidden="true" /><LearnerScene size={176} className="exercise-header-art" /><p className="eyebrow eyebrow-icon"><Icon name="exercise" />{copy.eyebrow}</p><h1 id="exercise-title">{lesson.title}</h1>
+    <header className="lesson-header exercise-header"><LearnerScene size={176} className="exercise-header-art" /><p className="eyebrow eyebrow-icon"><Icon name="exercise" />{copy.eyebrow}</p><h1 id="exercise-title">{lesson.title}</h1>
       <p className="intro">{copy.introduction}</p>
       <More><p>{copy.noCertification}</p></More>
     </header>

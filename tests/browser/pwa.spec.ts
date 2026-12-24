@@ -128,7 +128,7 @@ test('slow 4G and reduced motion measurements', async ({ page, context }, testIn
   await testInfo.attach('slow-4g-measurements', { body: JSON.stringify({ ...metrics, profile: { latencyMs: 150, downloadBitsPerSecond: 1600000, uploadBitsPerSecond: 750000, cpuSlowdown: 4, width: 360 } }, null, 2), contentType: 'application/json' });
   console.log('Slow 4G measurements:', JSON.stringify(metrics));
   expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
-  expect(await page.getByRole('link', { name: 'Découvrir les parcours' }).evaluate(element => parseFloat(getComputedStyle(element).transitionDuration))).toBeLessThan(0.001);
+  expect(await page.locator('.hero-action').evaluate(element => parseFloat(getComputedStyle(element).transitionDuration))).toBeLessThan(0.001);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('slow-4g-home.png'), fullPage: true });
 });
@@ -138,7 +138,7 @@ test('a refused worker leaves online reading usable without a status notice', as
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.locator('.pwa-status')).toBeEmpty();
-  await page.getByRole('link', { name: 'Découvrir les parcours' }).click();
+  await page.getByRole('navigation').getByRole('link', { name: 'Parcours', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choisir un parcours.');
   expect(await page.evaluate(() => caches.keys())).toEqual([]);
 });

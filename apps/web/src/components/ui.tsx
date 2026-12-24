@@ -106,7 +106,7 @@ export function CourseCard({ title, description, badge, meta, href, actionLabel,
         <h3 id={titleId}>{title}</h3>
         <p className="course-meta">{meta}</p>
         <p>{description}</p>
-        <ActionLink href={href} internal={internal} className="button-on-gold" arrow>{actionLabel}</ActionLink>
+        <ActionLink href={href} internal={internal} arrow>{actionLabel}</ActionLink>
       </div>
       {children && <div className="course-card-side">{children}</div>}
     </article>

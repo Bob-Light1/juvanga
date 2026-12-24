@@ -20,7 +20,7 @@ for (const width of [360, 1280]) {
     await page.keyboard.press('Enter');
     await expect(page.locator('#main')).toBeFocused();
     await page.evaluate(() => Object.assign(window, { navigationMarker: 'same-document' }));
-    await page.getByRole('link', { name: 'Découvrir les parcours' }).click();
+    await page.getByRole('navigation').getByRole('link', { name: 'Parcours', exact: true }).click();
     await expect(page).toHaveURL('/courses');
     await expect(page.locator('#main')).toBeFocused();
     await expect(page.getByRole('navigation').getByRole('link', { name: 'Parcours', exact: true })).toHaveAttribute('aria-current', 'page');
@@ -43,7 +43,7 @@ for (const width of [360, 1280]) {
       await page.goto(route);
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      const targets = await page.locator('main a, header a').evaluateAll(links => links.map(link => ({ width: link.getBoundingClientRect().width, height: link.getBoundingClientRect().height })));
+      const targets = await page.locator('main a:visible, header a:visible').evaluateAll(links => links.map(link => ({ width: link.getBoundingClientRect().width, height: link.getBoundingClientRect().height })));
       expect(targets.every(target => target.width >= 44 && target.height >= 44)).toBe(true);
       await entranceAnimationsDone(page);
       expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);

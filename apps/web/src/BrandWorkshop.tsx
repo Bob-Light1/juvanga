@@ -2,7 +2,6 @@ import { messages } from './i18n/index.ts';
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ComponentWorkshop } from './components/ComponentWorkshop';
-import { HorizonSun } from './components/illustrations';
 import { ActionLink, Button } from './components/ui';
 
 const copy = messages.workshop;
@@ -61,7 +60,7 @@ export function BrandWorkshop() {
         <ComponentWorkshop />
         <aside className="notice"><strong>{copy.noticeTitle}</strong><p>{copy.notice}</p></aside>
       </main>
-      <footer className="footer"><HorizonSun className="footer-sun" /><div className="shell footer-inner"><p className="footer-tagline">{messages.pages.tagline}</p></div></footer>
+      <footer className="footer"><div className="shell footer-inner"><p className="footer-tagline">{messages.pages.tagline}</p></div></footer>
     </>
   );
 }

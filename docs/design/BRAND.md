@@ -34,30 +34,30 @@ Do not combine earlier PDF palette variants. Technical source: `packages/design/
 | sand | #FFFFFF | Page background and text on night panels. The role kept its name when the light page became white (DEC-37) |
 | brand-sand | #FBF3E4 | Brand cream: logo lettering, app icons, attestation image. Never an interface role |
 | white | #FFFFFF | Form surfaces, text on dark semantic colors |
-| highlight | #FFF3D1 | Home loop, duration pill, active tab |
-| tint, inset | #FFF6E0 | Blocks without a full border; quiet areas inside a white card |
-| gold | #F5B82E | Solar accent, decorative progress, course card edge, marker or badge background with night text |
-| dawn | #E8590C | Decorative accent, completed progress, note edge; never small text |
-| action | #C2410C | Buttons with white text, focus outline. Section labels mix it with 14% night (`#AA3D13`): they also sit on the light behind the first screen |
-| leaf | #1F7A5C | Success, with explicit text and icon |
+| highlight | #EAF0FE | The one coloured surface: covers, exercise call, « À retenir », active tab |
+| tint, inset, stage | #F5F7FB | Neutral areas: demos, recap, tips, quiet areas inside a white card |
+| gold | #F5B82E | The sun, the learner, progress and the line under the home title. Not a button, area or marker (DEC-39) |
+| dawn | #E8590C | Brand colour kept in the palette; the interface no longer uses it (DEC-39) |
+| action | #1D4ED8 | The only action colour: buttons with white text, links to act on, current step, focus outline |
+| leaf | #1F7A5C | Right answers and success, with explicit text and icon |
 | muted | #4B5563 | Secondary text on white/sand |
 | border | #7A746A | Interactive borders on white/sand |
 | danger | #B42318 | Error; helpful message associated with the field |
 | warning | #854D0E | Warning, light background, never color alone |
 
-Body text: contrast ≥4.5:1. Large text: ≥3:1. Meaningful control/focus: ≥3:1. Gold on sand and white on gold are prohibited for text. For a gold button, use night text. Do not use decorative orange as a button with small white text. `npm run check:contrast` calculates ratios; do not estimate visually.
+Body text: contrast ≥4.5:1. Large text: ≥3:1. Meaningful control/focus: ≥3:1. Gold on sand and white on gold are prohibited for text. Buttons use the action colour. `npm run check:contrast` calculates ratios; do not estimate visually.
 
 ## Typography and composition
 
 Fraunces for large headings (600/700), Inter for interface and reading (400/600). Local fonts and Latin subsets, `font-display: swap`, with SIL OFL licenses in `apps/web/public/fonts/`. JUV-105 adds two preloaded Latin WOFF2 files (84,876 bytes combined), metric-adjusted Arial/Georgia fallbacks (Liberation Sans or Arimo with Arial's adjustment, and Liberation Serif or Tinos with its own, where Arial or Georgia is missing; JUV-136, 2026-12-24), then system fallbacks when those faces are unavailable. Android phones have none of these and keep unadjusted fallbacks. See the font manifest for source URLs and SHA-256 hashes. Interface weights 400/600/700 and heading weights 600/700 are available.
 
-Body 17–18 px, minimum 16 px for mobile fields; line height 1.55–1.65; reading width 65–72 characters. Fluid headings with `clamp`, no text in images. Spacing scale 4/8/12/16/24/32/48/64 px; corner radii 8/16/24 px; product target touch controls at least 44 × 44 px. Subtle shadows; predominantly white background in the light scheme, light gold surfaces and warm accents.
+Body 17–18 px, minimum 16 px for mobile fields; line height 1.55–1.65; reading width 65–72 characters. Fluid headings with `clamp`, no text in images. Spacing scale 4/8/12/16/24/32/48/64 px; corner radii 8/16/24 px; product target touch controls at least 44 × 44 px. Subtle shadows; white background in the light scheme, neutral areas and one action colour.
 
 ## Orientation visuals — 2026-11-26
 
 The project owner selected these JUV-115 options from a proposal sheet: home illustration **A, the learning loop**; icon style **3, line + sun**; motion level **lively**. Rejected options: B (worksheet scene), C (path on night background); icon styles 1 (plain line) and 2 (night disc like the symbol).
 
-- Learning loop: `apps/web/src/components/LearningLoop.tsx`. Four nodes clockwise from the top (useful task, clear criteria, practice, worked solution) around a gold sun, on a white arch replacing the large home symbol card. The drawing is decorative and textless; a visible ordered list carries the steps.
+- Learning loop (replaced on the home page by the challenge, JUV-137, 2026-12-24; the learner and her sun stay, in `HeroLearner.tsx`): four nodes clockwise from the top (useful task, clear criteria, practice, worked solution) around a gold sun, on a white arch replacing the large home symbol card. The drawing is decorative and textless; a visible ordered list carries the steps.
 - Icons: `apps/web/src/components/icons.tsx`. 24 px grid, 2 px round stroke in `currentColor`, with a gold sun disc behind the top right. Always `aria-hidden` next to visible text; never the only carrier of meaning.
 - All artwork is original to the project; no external asset or library. The symbol, palette and typography are unchanged.
 
@@ -79,7 +79,7 @@ The owner approved the JUV-118 plan on 2026-12-10. It adds a dark scheme and reu
 
 One primary action per screen. Concrete verbs: “Resume the lesson”, “Submit my exercise”, “View my payment” (localized into French for launch). Explain the next step after an error. No false counters, fictional testimonials, autonomous-AI promises or misleading certificates.
 
-## Light scheme — 2026-12-19
+## Light scheme — 2026-12-19 (colours superseded by DEC-39)
 
 The owner chose variant B of the [comparison](../operations/OWNER-ACTIONS.md#6-choose-the-appearance-decided) for the light scheme and kept the dark scheme as it was ([DEC-37](../product/DECISIONS.md#dec-37-appearance-light-variant-b-dark-unchanged--2026-12-19), JUV-135). This replaces the cream page and night buttons of the light palette.
 
@@ -88,7 +88,7 @@ The owner chose variant B of the [comparison](../operations/OWNER-ACTIONS.md#6-c
 - **Notes keep their meaning:** orange edge for « À retenir », brown for « Attention », gold for « Astuce », night for a practice note.
 - **On night panels** the section label takes the panel's text colour, because orange is too dark there. JUV-136 uses gold instead, which is readable on night.
 
-## Depth and light — 2026-12-19 (JUV-136, DEC-38)
+## Depth and light — 2026-12-19 (JUV-136, DEC-38; colours and light superseded by DEC-39)
 
 Adopted by the owner on 2026-12-20 ([DEC-38](../product/DECISIONS.md#dec-38-visual-design-the-juv-136-proposal-is-adopted--2026-12-20)). The owner had found JUV-135 clear and airy but dull, and asked for a much richer design with the same colours. The palette values, the logo and the typefaces do not change. What changes is how much of the page each colour covers, and the relief.
 
@@ -103,3 +103,13 @@ Adopted by the owner on 2026-12-20 ([DEC-38](../product/DECISIONS.md#dec-38-visu
 - **Forced colours (high contrast):** the footer lockup keeps its night field, and the current tab and appearance choice take the system highlight.
 - **Enlarged text (up to 200%):** the steps around the learner never meet, the home facts grow downwards, the course programme title keeps its words whole, and phone tab labels stop growing at 15 px so that "Ma progression" stays one word.
 - **French typography:** a non-breaking space now precedes `: ; ? ! »` and follows `«` in the interface copy, so that a line never starts with a lone sign. The same space joins a number to its unit (`1 h 15`, `15 min`) and a lesson to its number. No word changed.
+
+## One action colour — 2026-12-24 (JUV-137, DEC-39)
+
+- **White page, flat neutral areas.** No gradient or light layer, no night or gold area, no curved horizon, no marker before labels and headings.
+- **One action colour per scheme:** blue `#1D4ED8` with white text by day, `#93B4FF` with night text in the dark scheme.
+- **Gold is the sun:** its drawings, the learner, reading progress and the line under the home title.
+- **Green and red only say right and wrong;** the warning note keeps its light orange surface.
+- **Labels** are plain muted text, not small orange capitals.
+- **Dark scheme:** same composition. Neutral areas `#16233F`, cards `#1A2847`, page `#0E1830`.
+- The learner's hairband and earrings take the action colour. The logo, app icons and attestation image do not change.

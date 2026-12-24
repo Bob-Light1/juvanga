@@ -8,7 +8,7 @@ Juvanga; symbol B (J + sun); night/sand/gold; React/TypeScript/Vite/Motion. M0 i
 
 ## Repository
 
-Latest deployment: JUV-122, JUV-130 and JUV-131 merged and pushed on 2026-12-13; `e5f186c` passed CI and all 97 live files match its build ([evidence](operations/M0-RELEASE.md#juv-122-juv-130-and-juv-131-deployment-evidence--2026-12-13)). Use isolated Node 24/npm 11. Pages serves `main` with automatic deployments, so every merge to `main` republishes the public nonindexable technical site.
+Latest deployment: JUV-135, JUV-136 and JUV-138 on `main`; `7cb137a` passed CI on 2026-12-24 and all 97 live files match its build ([evidence](operations/M0-RELEASE.md#juv-135-juv-136-and-juv-138-deployment-evidence--2026-12-24)). Use isolated Node 24/npm 11. Pages serves `main` with automatic deployments, so every merge to `main` republishes the public nonindexable technical site.
 
 ## Current work and evidence
 

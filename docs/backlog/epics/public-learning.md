@@ -1141,7 +1141,7 @@ Evidence: none — task not delivered.
 
 ## JUV-138 — Keep the site usable on a very weak connection
 
-Milestone **M0** · Frontend · 1.5–3 person-days · status **todo**
+Milestone **M0** · Frontend · 1.5–3 person-days · status **in_review**
 
 Dependencies: JUV-112.
 
@@ -1169,6 +1169,6 @@ Requirements: USR-04, USR-07.
 
 References: [docs/architecture/decisions/013-public-offline.md](../../../docs/architecture/decisions/013-public-offline.md) ; [docs/reviews/M0-ACCEPTANCE.md](../../../docs/reviews/M0-ACCEPTANCE.md) ; [docs/delivery/QUALITY.md](../../../docs/delivery/QUALITY.md).
 
-Owner: unassigned ; branch: —.
+Owner: Claude ; branch: feat/JUV-138-weak-connection.
 
-Evidence: none — task not delivered.
+Evidence: docs/delivery/VALIDATION-JUV-138.md ; docs/architecture/decisions/013-public-offline.md ; docs/sessions/2026-12-24-weak-connection.md.

@@ -20,8 +20,11 @@ async function openViewer(browser: Browser, phone: boolean) {
   await figure.getByRole('button', { name: 'Afficher l’image' }).click();
   const link = figure.getByRole('link', { name: 'Agrandir l’image' });
   await expect(link).toHaveAttribute('href', '/media/n0-chatgpt-data-controls.webp');
+  // JUV-138: the worker keeps the image just shown; enlarging it may read that copy, never the network.
+  await expect.poll(() => page.evaluate(async src => Boolean(await caches.match(src)), '/media/n0-chatgpt-data-controls.webp'), { timeout: 30000 }).toBe(true);
   const requests: string[] = [];
-  page.on('request', request => { if (request.url().includes('/media/')) requests.push(request.url()); });
+  page.on('response', response => { if (response.url().includes('/media/') && !response.fromServiceWorker()) requests.push(response.url()); });
+  context.on('request', request => { if (request.serviceWorker() && request.url().includes('/media/')) requests.push(request.url()); });
   await link.click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();

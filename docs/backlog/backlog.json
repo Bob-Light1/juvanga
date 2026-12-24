@@ -2151,10 +2151,10 @@
       "title": "Keep the site usable on a very weak connection",
       "role": "Frontend",
       "priority": "P1",
-      "status": "todo",
+      "status": "in_review",
       "updated_at": "2026-12-24",
-      "owner": null,
-      "branch": null,
+      "owner": "Claude",
+      "branch": "feat/JUV-138-weak-connection",
       "blocker": null,
       "depends_on": [
         "JUV-112"
@@ -2185,7 +2185,11 @@
         "docs/reviews/M0-ACCEPTANCE.md",
         "docs/delivery/QUALITY.md"
       ],
-      "evidence": [],
+      "evidence": [
+        "docs/delivery/VALIDATION-JUV-138.md",
+        "docs/architecture/decisions/013-public-offline.md",
+        "docs/sessions/2026-12-24-weak-connection.md"
+      ],
       "estimate_days": [
         1.5,
         3

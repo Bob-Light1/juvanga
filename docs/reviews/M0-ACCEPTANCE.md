@@ -110,6 +110,28 @@ These entries are not observations and do not count toward the five sessions. Ea
 | Ref | Owner's summary given | Device / browser (as reported) | Summary | Interpretation | Follow-up |
 | --- | --- | --- | --- | --- | --- |
 | R1 | 2026-12-17; message date not recorded | Phone and computer, Chrome; used both the light and dark schemes; no help needed. The tester took part in the 2026-12-16 session, then continued at home (owner statement) | Appearance: the tester finds the app fun, but the background colour bothers them, though they grant it is easy on the eyes. They expect the app to be judged on form before content, and ask for brighter colours. Content: as a student who uses AI assistants every day, they already do what the course teaches and want more substantial content. Clarified by the owner: the tester wants more brightness in the background. | Both schemes were used, so the remark covers both ([DEC-20](../product/DECISIONS.md#dec-20-appearance-choice-stored-on-the-device--2026-12-11)). In light, the page is cream sand `#FBF3E4` with many night `#14213D` buttons and panels; in dark, the page is very dark navy `#0E1830` ([brand palette](../design/BRAND.md#canonical-palette)). "More brightness" most likely means a whiter page and livelier accents. The tester is outside N0's [audience](../product/N0-COURSE.md#outcome-and-audience), people new to AI assistants; the content remark concerns N1, and whether the course page states its level. One message is not a pattern. | Compare with the other testers before any design or content change. Nothing decided. |
+| R2 | 2026-12-24; message of the same day, seen by Claude in a screenshot | Not reported | A young professional in N0's target audience stopped at the entry: the platform felt too formal, like a dull class. | Stopping is itself the result: a real visitor leaves without explaining. Which screen ended the visit, and which release was seen, are unknown. | [JUV-137](../backlog/epics/public-learning.md#juv-137). Ask which screen, what felt dull and what was expected |
+| R3 | 2026-12-24; date of the exchange not recorded | Not reported | Another young professional understood nothing and could do nothing in the application. | The most serious entry of this group. Possible causes, not verified: three buttons before the first lesson, and exercises done in another application that needs an account. | [JUV-137](../backlog/epics/public-learning.md#juv-137). Observe this person for about ten minutes without help |
+| R4 | 2026-12-24; date of the exchange not recorded | Apple devices including an iPhone, Safari | Finds the platform fairly intuitive and had no difficulty moving around. | Navigation works for this person. It says nothing about the course itself. | None |
+| R5 | 2026-12-24; date of the exchange not recorded | Android; browser not reported | A student likes the platform, but on a very weak connection in Cameroon had to reload the page several times and wait a few minutes. | Consistent with the measurements below, which do not prove the cause. | [JUV-138](../backlog/epics/public-learning.md#juv-138) |
+
+R2 to R5 were added on 2026-12-24. The owner did not say whether these people are among the five recruited testers, or whether they were alone. **Claude's reading:** moving around the site works (R4, R5), but the entry failed for both people known to be in the target audience (R2, R3). Four reports are not a rate. The four testers of 2026-12-16 had the owner beside them, which may have hidden this problem.
+
+## Weak connection measured — 2026-12-24
+
+Claude measured a local build in headless Chromium at 390 × 844 px, with an empty cache, a simulated connection and the service worker blocked. The build came from the main folder while it held uncommitted font-fallback changes (JUV-136). The local server is not Cloudflare, so live times will differ.
+
+| Page | Connection | First content | Page loaded | Transferred |
+| --- | --- | --- | --- | --- |
+| Home | 400 kbit/s, 400 ms latency | 2.7 s | 7.4 s | 314 KiB |
+| Lesson 1 | 400 kbit/s, 400 ms latency | 2.9 s | 7.9 s | 352 KiB |
+| Home | 100 kbit/s, 800 ms latency | 7.7 s | 27.5 s | 314 KiB |
+| Lesson 1 | 100 kbit/s, 800 ms latency | 9.1 s | 30.2 s | 352 KiB |
+
+JavaScript is 196 KiB of each total and fonts are 84 KiB.
+
+- **Offline snapshot, computed and not timed:** the worker then downloads 75 files one after the other, about 676 KiB compressed. That is at least 55 s at 100 kbit/s, before latency. It includes the script and fonts the page has just loaded, and the lessons of course version 1.
+- **Read in the code, not reproduced:** if one of these files fails, `scripts/public-worker.js` deletes everything already stored, and a later attempt starts again from zero. This is the atomic installation chosen in [ADR-013](../architecture/decisions/013-public-offline.md), which asks to remeasure this traffic before the catalogue grows.
 
 ## Exit and handoff
 

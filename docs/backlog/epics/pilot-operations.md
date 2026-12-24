@@ -198,3 +198,41 @@ References: [docs/operations/DEPLOYMENT.md](../../../docs/operations/DEPLOYMENT.
 Owner: unassigned ; branch: —.
 
 Evidence: none — task not delivered.
+
+---
+
+<a id="juv-142"></a>
+
+## JUV-142 — Test a WhatsApp group and one live session with the N0 testers
+
+Milestone **M0** · Operations/education · 1–2 person-days · status **todo**
+
+Dependencies: none.
+
+### Work
+
+- Owner decision, 2026-12-24 (DEC-40): make the human side visible with a WhatsApp group per cohort and a short live session; start with a first test
+- Claude compares a WhatsApp group, a community and a channel on what each member sees of the others, phone numbers included, from WhatsApp's own help pages read that day and recorded in docs/SOURCES.md
+- The owner chooses the format and the number that runs it (personal or business; DEC-16 declined a WhatsApp contact without a published business number)
+- Claude drafts the group rules for the owner: purpose, no personal or confidential data, fictional data in exercises, how to leave; members are told what others will see before they join
+- The owner runs one live session of 30 to 45 minutes on an N0 exercise; the tool is chosen for the data it costs participants; no recording by default
+
+### Acceptance criteria
+
+- [ ] The owner chooses the format and number after the comparison; every member is told before joining what the others will see
+- [ ] The group rules are approved by the owner and posted in the group
+- [ ] One live session is held with at least three testers; attendance, connection problems and questions are recorded without names
+- [ ] After 14 days, the number of questions asked, the testers' opinion and the owner's time spent are recorded
+- [ ] No member data is stored in the repository; the owner decides to continue, change or stop
+
+### Verification
+
+- Owner review of the comparison and the rules; results recorded in docs/delivery/VALIDATION-JUV-142.md; npm run check:docs
+
+Requirements: DATA-06, DATA-07.
+
+References: [docs/product/DECISIONS.md](../../../docs/product/DECISIONS.md) ; [docs/reviews/M0-ACCEPTANCE.md](../../../docs/reviews/M0-ACCEPTANCE.md) ; [docs/operations/OWNER-ACTIONS.md](../../../docs/operations/OWNER-ACTIONS.md).
+
+Owner: unassigned ; branch: —.
+
+Evidence: none — task not delivered.

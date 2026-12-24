@@ -197,3 +197,40 @@ References: [docs/architecture/ARCHITECTURE.md](../../../docs/architecture/ARCHI
 Owner: unassigned ; branch: —.
 
 Evidence: none — task not delivered.
+
+---
+
+<a id="juv-140"></a>
+
+## JUV-140 — Test short vertical videos that bring newcomers to the free course
+
+Milestone **M0** · Product/marketing · 1–2 person-days · status **todo**
+
+Dependencies: none.
+
+### Work
+
+- Owner decision, 2026-12-24 (DEC-40): short vertical videos made for acquisition and hosted on social platforms, not inside the courses; start with a first test
+- Claude writes three scripts of 30 to 60 seconds, each showing one real gain from the N0 course with fictional data, and no time-saving or result claim that has not been demonstrated (DEC-16)
+- The owner chooses the platforms (for example TikTok, WhatsApp status, Facebook) and records with their own face and voice; accounts stay with the owner and are marked not configured until verified
+- Each video carries captions and a link to the free course; whether it lands on the home page or the course page depends on JUV-137's state at the time
+- Measure with each platform's own statistics only; any measurement on the site needs a separate decision (DATA-07)
+
+### Acceptance criteria
+
+- [ ] The owner approves three scripts; each claim is checked against the course and every example uses fictional data
+- [ ] The three videos are published on at least one platform, with captions and the course link
+- [ ] After 14 days, views, average watch time and link clicks per video are recorded with the owner's reading; Juvanga collects no viewer data
+- [ ] The owner decides to continue, change or stop, and the decision is recorded
+
+### Verification
+
+- Owner review of the scripts; platform statistics recorded in docs/delivery/VALIDATION-JUV-140.md; npm run check:docs
+
+Requirements: DATA-07, USR-04.
+
+References: [docs/product/DECISIONS.md](../../../docs/product/DECISIONS.md) ; [docs/product/OFFERS.md](../../../docs/product/OFFERS.md) ; [docs/reviews/M0-ACCEPTANCE.md](../../../docs/reviews/M0-ACCEPTANCE.md).
+
+Owner: unassigned ; branch: —.
+
+Evidence: none — task not delivered.

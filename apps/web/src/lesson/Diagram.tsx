@@ -1,8 +1,9 @@
 import { useRef } from 'react';
 import type { ContentBlock, DiagramFigure } from '../content/schema.ts';
+import { messages } from '../i18n/index.ts';
 import { useEntrance } from './use-entrance.ts';
 
-
+const copy = messages.reader;
 type DiagramBlock = Extract<ContentBlock, { type: 'diagram' }>;
 
 // ADR-016: shapes belong to the app, words come from the course. Delays use classes because the
@@ -17,20 +18,29 @@ function ToneIcon({ tone }: { tone: 'good' | 'check' | 'avoid' }) {
   </svg>;
 }
 
-// A generic assistant on a phone, not a reproduction of any vendor's interface.
-const markers = [[96, 48], [168, 86], [276, 84], [284, 222], [64, 394], [168, 394], [272, 394]] as const;
+// A generic assistant on a phone, not a reproduction of any vendor's interface. JUV-143: the status bar, message box and
+// icons of a real phone replace the grey shapes; the seven markers keep their meaning.
+const markers = [[90, 61], [224, 61], [284, 94], [284, 236], [88, 421], [222, 375], [264, 384]] as const;
 
 function InterfaceArt() {
   return <svg className="diagram-phone" viewBox="0 0 320 470" width="320" height="470" aria-hidden="true" focusable="false">
-    <rect className="phone-body" x="20" y="4" width="280" height="460" rx="36" />
-    <path className="phone-line" d="M44 40h24M44 48h24M44 56h24" />
-    <rect className="phone-chip" x="122" y="32" width="92" height="30" rx="15" />
-    <path className="phone-line" d="M240 38h-12v22h22v-10M236 54l14-14" />
-    <rect className="phone-bubble" x="150" y="104" width="126" height="56" rx="16" />
-    <g className="phone-text"><rect x="40" y="186" width="230" height="9" rx="4.5" /><rect x="40" y="208" width="210" height="9" rx="4.5" /><rect x="40" y="230" width="222" height="9" rx="4.5" /><rect x="40" y="252" width="150" height="9" rx="4.5" /></g>
-    <rect className="phone-input" x="36" y="420" width="248" height="34" rx="17" />
-    <path className="phone-line" d="M64 430v14M57 437h14" />
-    <circle className="phone-send" cx="272" cy="437" r="13" />
+    <rect className="phone-body" x="20" y="4" width="280" height="462" rx="38" />
+    <circle className="phone-lens" cx="160" cy="22" r="5.5" />
+    <g className="phone-small"><text x="46" y="27">{copy.phoneTime}</text><text x="238" y="27">{copy.phoneNetwork}</text></g>
+    <rect className="phone-line" x="259" y="18" width="19" height="10" rx="3" /><path className="phone-solid" d="M261.5 20.5h10v5h-10z" />
+    <path className="phone-line" d="M46 58h20M46 66h13" />
+    <text className="phone-name" x="160" y="67" textAnchor="middle">{copy.phoneApp}</text>
+    <path className="phone-line" d="M268 53h-8a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-8M264 64l1-4 9-9 3 3-9 9z" />
+    <path className="phone-rule" d="M24 82h272" />
+    <rect className="phone-bubble" x="118" y="116" width="152" height="46" rx="18" />
+    <g className="phone-text"><rect x="134" y="129" width="118" height="7" rx="3.5" /><rect x="134" y="143" width="82" height="7" rx="3.5" /></g>
+    <circle className="phone-send" cx="52" cy="190" r="10" />
+    <g className="phone-text"><rect x="42" y="212" width="218" height="8" rx="4" /><rect x="42" y="230" width="204" height="8" rx="4" /><rect x="42" y="248" width="222" height="8" rx="4" /><rect x="42" y="266" width="140" height="8" rx="4" /></g>
+    <path className="phone-line phone-faint" d="M46 292h9v10h-9zM43 299v-10h9M74 293v9h3v-9zM77 293l3-6c2 0 2 2 1 4h5l-2 11h-7M104 296v-7h3v7zM107 296l3 6c2 0 2-2 1-4h5l-2-9h-7" />
+    <rect className="phone-input" x="34" y="352" width="252" height="86" rx="24" /><text className="phone-hint" x="52" y="380">{copy.demoComposer}</text>
+    <path className="phone-line" d="M58 414v14M51 421h14M226 411a4 4 0 0 0-4 4v5a4 4 0 0 0 8 0v-5a4 4 0 0 0-4-4zM217 420a9 9 0 0 0 18 0M226 429v4" />
+    <circle className="phone-send" cx="262" cy="420" r="13" /><path className="phone-arrow" d="M262 426v-12M257 419l5-5 5 5" />
+    <path className="phone-home" d="M124 455h72" />
     {markers.map(([x, y], index) => <g key={index} className={`phone-marker ${delay(index + 1)}`}>
       <circle cx={x} cy={y} r="15" /><text x={x} y={y + 6} textAnchor="middle">{index + 1}</text>
     </g>)}

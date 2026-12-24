@@ -123,3 +123,22 @@ test('without JavaScript the transcript opens in the same fixed phone and scroll
   await expect(figure.getByText('[DATE À CONFIRMER]').first()).toBeAttached();
   await context.close();
 });
+
+// JUV-143: the phone keyboard is up only while a request is typed, and never with reduced motion.
+test('the keyboard slides in while the request is typed, over a conversation that keeps its place', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const figure = await open(page, 'give-context', 'demo-attach');
+  const keyboard = figure.locator('.phone-keyboard');
+  const inside = () => figure.evaluate(element => element.querySelector('.phone-keyboard')!.getBoundingClientRect().top < element.querySelector('.demo-phone')!.getBoundingClientRect().bottom - 20);
+  await figure.getByRole('button', { name: /Lancer la démo/ }).click();
+  await expect.poll(inside).toBe(true);
+  await expect(keyboard).toBeVisible();
+  await expect(figure.locator('.demo-composer')).toContainText('courrier-fournisseur.pdf');
+  await expect.poll(inside, { timeout: 15_000 }).toBe(false);
+  await expect(figure.locator('.demo-dock')).toHaveAttribute('aria-hidden', 'true');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await figure.getByRole('button', { name: /Lancer la démo/ }).click();
+  await expect(figure.locator('.demo-user')).toBeVisible();
+  expect(await figure.locator('.demo-phone[data-keyboard]').count()).toBe(0);
+});

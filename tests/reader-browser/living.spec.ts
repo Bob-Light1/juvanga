@@ -165,7 +165,8 @@ test('a demo plays like a short film, pauses, shows everything on request and en
   const read = demo.locator('.demo-transcript > summary');
   await read.click();
   await expect(demo.getByText('Heure fausse.')).toBeVisible();
-  await expect(demo.getByText('Second assistant')).toBeVisible();
+  // The name also shows in the drawn app bar (JUV-143).
+  await expect(demo.locator('.demo-speaker', { hasText: 'Second assistant' })).toBeVisible();
   await expect(read.getByText('Masquer le texte de la démo')).toBeVisible();
   await read.click();
   await expect(demo.getByText('Heure fausse.')).toBeHidden();

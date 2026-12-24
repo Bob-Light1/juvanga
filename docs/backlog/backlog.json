@@ -2149,6 +2149,57 @@
       ]
     },
     {
+      "id": "JUV-143",
+      "milestone": "M0",
+      "epic": "public-learning",
+      "title": "Home page in steps, title animation and realistic demo phones",
+      "role": "Frontend/design",
+      "priority": "P0",
+      "status": "in_review",
+      "updated_at": "2026-12-24",
+      "owner": "Claude",
+      "branch": "feat/JUV-143-home-steps",
+      "blocker": null,
+      "depends_on": [
+        "JUV-120"
+      ],
+      "steps": [
+        "Owner request, 2026-12-24 (DEC-41): present the home page as steps with next and previous controls",
+        "Remove the gold line under the home title; add a small animation around the title",
+        "Propose a strategy to replace most of the text with images, icons, demos and charts; the owner chooses before any further stage",
+        "Make the demos and examples closer to real life, with real phone screens; published course content stays unchanged"
+      ],
+      "acceptance": [
+        "The home page shows one step at a time; next, previous and the browser's Back button move by one step",
+        "The first step keeps the one-minute challenge above the fixed bars on a 360px phone",
+        "Without JavaScript every step is readable, and the steps work before the script arrives",
+        "The title animation plays once, for less than three seconds, and never with reduced motion",
+        "Every published demo shows a phone with a status bar, an app bar, a message box and a keyboard while typing, without any vendor's brand",
+        "The owner approves the result, the new French words and one option of the visual strategy"
+      ],
+      "verification": [
+        "npm run verify; main and reader browser suites; captures at 360 and 1280 px in both schemes"
+      ],
+      "requirements": [
+        "USR-04",
+        "USR-07",
+        "USR-08"
+      ],
+      "references": [
+        "docs/design/VISUAL-STRATEGY.md",
+        "docs/design/MOTION.md",
+        "docs/product/DECISIONS.md"
+      ],
+      "evidence": [
+        "docs/delivery/VALIDATION-JUV-143.md",
+        "docs/sessions/2026-12-24-home-steps.md"
+      ],
+      "estimate_days": [
+        2,
+        4
+      ]
+    },
+    {
       "id": "JUV-138",
       "milestone": "M0",
       "epic": "public-learning",

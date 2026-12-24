@@ -34,16 +34,6 @@ p, li { text-wrap: pretty; }
 .section { padding-block: clamp(3.5rem, 8vw, 7rem); scroll-margin-top: 24px; }
 .band { position: relative; isolation: isolate; margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%); }
 .band-tint { background: var(--color-inset); }
-.band-stage { background: var(--color-stage); color: var(--color-on-stage); }
-.band-stage .intro { color: var(--color-on-stage-muted); }
-.section-head { margin-bottom: clamp(1.75rem, 4vw, 3.25rem); }
-.section-head h2 { margin: 0; }
-.section-head .intro { margin: var(--space-4) 0 0; }
-@media (min-width: 900px) {
-  .section-head { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); column-gap: var(--space-16); align-items: end; }
-  .section-head .eyebrow { grid-column: 1 / -1; }
-  .section-head .intro { margin: 0 0 var(--space-1); }
-}
 
 /* 3. Shared pieces ------------------------------------------------------------------------------------------- */
 .eyebrow { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-3); font-size: .92rem; letter-spacing: .01em; font-weight: 600; color: var(--eyebrow-color); }
@@ -174,33 +164,43 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 @media (max-width: 345px) { .public-header .main-nav a { padding-inline: 0; font-size: min(.74rem, 14px); } }
 
 /* 5. Home ------------------------------------------------------------------------------------------------------ */
-.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 64px; align-items: center; padding-block: 24px clamp(5rem, 9vw, 8rem); }
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 64px; align-items: center; padding-block: 8px var(--space-8); }
 .hero > * { min-width: 0; }
 /* Flat children: the 1fr rows centre the text beside the taller window. */
 .public-hero { grid-template-rows: 1fr auto auto auto 1fr; }
 .public-hero > * { grid-column: 1; }
-.public-hero > h1 { grid-row: 2; }
+.public-hero > .home-title { grid-row: 2; }
 .public-hero > .intro { grid-row: 3; }
 .public-hero > .hero-next { grid-row: 4; }
 .public-hero > .hero-challenge { grid-column: 2; grid-row: 1 / -1; }
 .public-hero h1 { font-size: clamp(2.1rem, 4.75vw, 4.25rem); line-height: 1.06; margin: var(--space-2) 0 var(--space-6); }
 .public-hero .intro { margin: 0 0 var(--space-8); font-size: 1.19rem; }
-/* The promise sits on the gold line: the page's horizon, drawn once when the page opens. */
-.sunline { position: relative; isolation: isolate; display: inline-block; max-width: 100%; }
-.sunline::after { content: ''; position: absolute; z-index: -1; left: -.04em; right: -.02em; bottom: -.02em; height: .3em; background: var(--color-gold); transform-origin: left;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M3 15C70 6 160 3 250 5c60 1 105 4 147 8-50-1-100-2-150-1C160 12 80 15 12 22 6 22 1 18 3 15z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M3 15C70 6 160 3 250 5c60 1 105 4 147 8-50-1-100-2-150-1C160 12 80 15 12 22 6 22 1 18 3 15z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+/* JUV-143: office papers fly in around the title, settle and are ticked off (TitleScene). The title itself never moves. */
+.home-title { position: relative; }
+.home-title h1:focus, .home-step h2:focus { outline: none; }
+.title-end { display: inline-block; }
+.title-scene { display: flex; gap: 18px; margin-bottom: var(--space-4); }
+.title-object { position: relative; display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid var(--hairline); border-radius: 16px; background: var(--color-white); box-shadow: var(--shadow-md); }
+.title-object .icon-sun { r: 5px; }
+.title-tick { position: absolute; right: -7px; bottom: -7px; }
+.title-tick circle { fill: var(--color-leaf); }
+.title-tick path { fill: none; stroke: var(--color-white); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 701px) {
+  .home-title { display: flex; flex-direction: column-reverse; }
+  .title-object:nth-child(odd) { translate: 0 10px; rotate: -5deg; }
+  .title-object:nth-child(even) { rotate: 5deg; }
+}
 
 /* The challenge (JUV-137): the learner rises behind the card, as the sun does behind the horizon. */
 .hero-challenge { position: relative; display: grid; justify-items: center; }
-.hero-learner { width: min(62%, 17rem); margin-bottom: -10px; }
+.hero-learner { width: min(46%, 12.5rem); margin-bottom: -8px; }
 .loop-art { display: block; width: 100%; height: auto; overflow: visible; }
 .loop-halo { fill: var(--sun-halo); }
 .loop-learner { animation: juv-fade 260ms var(--ease-standard) backwards; }
 .challenge-card { position: relative; box-sizing: border-box; width: 100%; padding: var(--space-6) var(--space-8) var(--space-4); border: 1px solid var(--hairline); border-radius: var(--radius-xl); background: var(--color-white); box-shadow: var(--shadow-lg); }
 .challenge-head .eyebrow { margin-bottom: var(--space-2); }
 .challenge-head h2 { margin: 0 0 var(--space-4); font-size: 1.6rem; line-height: 1.15; }
-.challenge-source { margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--color-inset); font-size: .97rem; line-height: 1.5; }
+.challenge-source { display: flex; gap: var(--space-3); margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--color-inset); font-size: .97rem; line-height: 1.5; }
 .challenge-reply { min-width: 0; margin: 0; padding: 0; border: 0; }
 .challenge-reply legend { padding: 0; margin-bottom: var(--space-1); font-weight: 700; }
 .challenge-text { line-height: 1.7; }
@@ -227,9 +227,16 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 @media (forced-colors: active) { .challenge-pick input:checked + span { border-width: 4px; } }
 @media (min-width: 701px) and (max-width: 1279px) { .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 48px; } }
 @media (max-width: 700px) {
-  .hero { grid-template-columns: 1fr; padding: var(--space-1) 0 var(--space-16); }
+  .hero { grid-template-columns: 1fr; padding: 0 0 var(--space-6); }
+  /* The papers take the free space at the right of the two title lines. */
+  .title-scene { position: absolute; right: 4px; top: -6px; margin: 0; display: grid; grid-template-columns: auto auto; gap: 6px 10px; }
+  .title-object { width: 38px; height: 38px; border-radius: 11px; }
+  .title-object .icon { width: 21px; height: 21px; }
+  .title-object:nth-child(odd) { rotate: -5deg; }
+  .title-object:nth-child(even) { rotate: 5deg; translate: 0 5px; }
+  .title-tick { width: 15px; height: 15px; right: -5px; bottom: -5px; }
   .public-hero { grid-template-rows: none; }
-  .public-hero > *, .public-hero > :is(h1, .intro, .hero-next, .hero-challenge) { grid-column: 1; grid-row: auto; }
+  .public-hero > *, .public-hero > :is(.home-title, .intro, .hero-next, .hero-challenge) { grid-column: 1; grid-row: auto; }
   .public-hero h1 { font-size: clamp(1.9rem, 9.7vw, 2.6rem); margin: 0 0 var(--space-3); }
   .public-hero .intro { font-size: 1.02rem; line-height: 1.5; margin: 0 0 var(--space-3); }
   .challenge-source { margin-bottom: var(--space-3); padding: var(--space-2) var(--space-3); line-height: 1.45; }
@@ -245,31 +252,88 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .hero-next { display: grid; justify-items: start; gap: var(--space-6); justify-self: stretch; }
 .hero-facts, .hero-resume { min-block-size: 3.5rem; }
 .hero-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-content: center; gap: 4px 20px; font-weight: 500; font-variant-numeric: tabular-nums; }
-.hero-facts li { position: relative; padding: 0 0 0 24px; line-height: 1.6; }
-.hero-facts li::before { content: ''; position: absolute; left: 3px; top: .42em; width: 12px; height: 6px; border: solid var(--color-leaf); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
+.hero-facts li { display: inline-flex; align-items: center; gap: 6px; padding: 0; line-height: 1.6; }
 .hero-resume { display: flex; align-items: center; }
 .hero-resume .course-progress { margin: 0; }
 .hero-action { min-height: 58px; padding-inline: 32px; border-radius: 29px; font-size: 1.08rem; }
 @media (max-width: 700px) { .hero-next { gap: var(--space-4); } .hero-action { justify-self: stretch; min-height: 54px; padding-inline: 20px; } .hero-facts { font-size: .95rem; } }
 
-/* The demo sits on a flat neutral area. */
-.home-demo .demo { margin: 0; padding: 0; background: none; border-radius: 0; box-shadow: none; }
-.section-link { margin: var(--space-8) 0 0; }
+/* Steps (JUV-143): one at a time as soon as scripts can run; all of them, one under the other, without scripts and on paper.
+   Until the page is ready the address decides (#voir), so the first taps already work on a slow connection. */
+@media screen {
+  .home-steps[data-ready] > .home-step:not([data-current]) { display: none; }
+  @media (scripting: enabled) {
+    .home-steps:not([data-ready]) > .home-step:not([data-current], :target) { display: none; }
+    .home-steps:not([data-ready]):has(> .home-step:target) > .home-step:not(:target) { display: none; }
+  }
+}
+.home-step { scroll-margin-top: var(--sticky-top, 90px); }
+.home-step > div > h2 { margin: var(--space-6) 0; font-size: clamp(1.75rem, 3.6vw, 2.9rem); }
+.home-featured > .hero-facts { margin-bottom: var(--space-6); min-block-size: 0; }
+.step-bar { position: sticky; bottom: 16px; z-index: 12; box-sizing: border-box; width: min(100%, 46rem); margin: 0 auto var(--space-8); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-3); padding: 7px; border: 1px solid var(--hairline); border-radius: 999px; background: var(--color-white); box-shadow: 0 1px 2px rgb(20 33 61 / .08), 0 16px 36px -10px rgb(20 33 61 / .3); }
+@media (scripting: none) { .step-bar { display: none; } }
+@media print { .step-bar { display: none; } }
+.step-bar .button { min-height: 48px; padding: 0 22px; white-space: nowrap; }
+.step-previous { grid-column: 1; justify-self: start; }
+.step-next { grid-column: 3; justify-self: end; }
+.step-bar ol { grid-column: 2; list-style: none; display: flex; margin: 0; padding: 0; }
+.step-bar li { display: flex; align-items: center; gap: var(--space-2); padding: 0; color: var(--color-muted); font-size: .92rem; font-weight: 600; }
+.step-bar li + li::before { content: ''; width: 18px; height: 2px; margin-left: var(--space-2); background: var(--color-line); }
+.step-number { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--color-highlight); color: var(--color-night); font-size: .85rem; font-weight: 700; }
+.step-bar [aria-current] { color: var(--color-night); }
+.step-bar [aria-current] .step-number { background: var(--color-action); color: var(--button-text); }
+.step-bar [data-done] .step-number { outline: 2px solid var(--color-action); outline-offset: -2px; }
+@media (forced-colors: active) { .step-bar [aria-current] .step-number { outline: 3px solid Highlight; } }
+@media (max-width: 700px) {
+  /* Just above the phone's tab bar, always under the thumb. */
+  .step-bar { bottom: calc(82px + env(safe-area-inset-bottom, 0px)); gap: 2px; padding: 5px; margin-bottom: 0; }
+  .step-bar .button { min-height: 44px; padding: 0 13px; font-size: .93rem; }
+  .step-bar .button-arrow { display: none; }
+  .step-bar li { gap: 3px; }
+  .step-bar li + li::before { width: 5px; margin-left: 3px; }
+  .step-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .home-step > div > h2 { margin: var(--space-2) 0 var(--space-3); font-size: 1.6rem; }
+  /* A phone shows the letter as a slip above the assistant, so both fit in one screen. */
+  .home-demo .demo-actions { gap: var(--space-2); }
+  .home-demo .demo-source { padding: var(--space-3) var(--space-4); font-size: .9rem; line-height: 1.4; }
+  .home-demo .demo-source-letter::after, .home-demo .letter-head { display: none; }
+  .home-demo .demo-sources { margin-bottom: var(--space-3); }
+  /* The last line of the conversation stays above the two bars at the bottom of the screen. */
+  .home-demo .demo-phone { --keyboard: 10.5rem; }
+  .home-demo .demo-viewport { height: clamp(11.5rem, calc(100svh - 36.5rem), 28rem); }
+}
+
+/* The step's own title says what the demo shows; the demo keeps its title for assistive technology. */
+.home-demo .demo { margin: 0; padding: 0; background: none; border-radius: 0; }
+.home-demo .demo-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.section-link { margin: var(--space-6) 0 var(--space-8); }
 /* The arrow follows the last word when the title wraps. */
 .section-link .text-link { display: inline-block; padding-block: 9px; font-weight: 600; }
 .section-link .button-arrow { margin-left: var(--space-2); vertical-align: -.3em; }
 @media (min-width: 900px) {
-  /* Left: what plays, its controls and the letter. Right: the phone, whose fixed height rules the row. */
-  .home-demo .demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); grid-template-rows: auto auto 1fr; column-gap: var(--space-16); }
+  /* Left: the controls and the letter. Right: the phone, which rises beside the title. */
+  .home-demo > h2 { max-width: 14ch; }
+  .home-demo .demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: var(--space-12); }
   .home-demo .demo-actions, .home-demo .demo-body { display: contents; }
-  .home-demo .demo-title, .home-demo .demo-controls, .home-demo .demo-sources { grid-column: 1; }
-  .home-demo .demo-title { font-size: 2.1rem; margin: var(--space-8) 0 var(--space-6); }
+  .home-demo .demo-controls, .home-demo .demo-sources { grid-column: 1; }
   .home-demo .demo-controls { align-self: start; }
-  .home-demo .demo-sources { grid-row: 3; align-self: start; margin-top: var(--space-12); }
-  .home-demo .demo-source { padding: var(--space-6) var(--space-8) var(--space-8); font-size: 1.06rem; }
-  .home-demo .demo-phone { grid-column: 2; grid-row: 1 / span 3; width: 100%; margin-inline: auto 0; }
-  .home-demo .demo-screen { height: clamp(16rem, 52vh, 27rem); }
+  .home-demo .demo-sources { grid-row: 2; align-self: start; margin-top: var(--space-8); max-width: 30rem; rotate: -1.5deg; }
+  .home-demo .demo-phone { grid-column: 2; grid-row: 1 / span 2; margin-top: -9.5rem; }
+  .home-demo .demo-viewport { height: clamp(15rem, 46vh, 30rem); }
 }
+
+/* The programme as pictures: one tile per lesson, the whole tile opens it. */
+.lesson-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+.lesson-tiles li { position: relative; display: grid; align-content: start; gap: var(--space-2); padding: var(--space-6) var(--space-4) var(--space-4); border: 1px solid var(--hairline); border-radius: var(--radius-lg); background: var(--color-white); box-shadow: var(--shadow-md); transition: transform var(--duration-normal) var(--ease-standard); }
+.lesson-tiles a { display: block; min-height: 44px; font-weight: 650; line-height: 1.3; text-decoration: none; }
+.lesson-tiles a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.lesson-tiles a:focus-visible { outline: none; }
+.lesson-tiles a:focus-visible::after { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.lesson-tiles .path-minutes { position: absolute; top: 12px; right: 48px; font-size: .85rem; line-height: 28px; }
+.tile-number { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--color-highlight); font-size: .85rem; font-weight: 700; }
+.lesson-tiles [data-read] .tile-number { background: var(--color-leaf); color: var(--color-white); }
+@media (hover: hover) { .lesson-tiles li:hover { transform: translateY(-3px); } }
+@media (max-width: 900px) { .lesson-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); } .lesson-tiles li { padding: var(--space-3); border-radius: 20px; } .lesson-tiles li > .icon { width: 30px; height: 30px; } .lesson-tiles a { font-size: .95rem; } }
 
 /* 6. Course card and lesson path --------------------------------------------------------------------------------- */
 .overview-grid { display: grid; gap: var(--space-8); }
@@ -654,13 +718,21 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .diagram-phone { width: 100%; max-width: 270px; height: auto; }
 .diagram-layout-interface .diagram-phone { padding: 0; filter: drop-shadow(0 18px 22px rgb(20 33 61 / .18)); }
 .diagram-legend { justify-self: stretch; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--space-1) var(--space-8); }
-.phone-body { fill: var(--color-inset); stroke: var(--color-night); stroke-width: 3; }
-.phone-line { fill: none; stroke: var(--color-night); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.phone-chip { fill: var(--color-white); stroke: var(--color-border); stroke-width: 2; }
-.phone-bubble { fill: var(--color-white); }
-.phone-text rect { fill: var(--color-border); opacity: .45; }
-.phone-input { fill: var(--color-white); stroke: var(--color-border); stroke-width: 2; }
-.phone-send { fill: var(--color-night); }
+.phone-line { fill: none; stroke: var(--color-night); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.phone-body { stroke: #10131A; stroke-width: 6; fill: var(--color-sand); }
+.phone-lens { fill: #10131A; }
+.phone-solid { fill: var(--color-night); }
+.phone-small text, .phone-hint { font: 650 11px var(--font-body); fill: var(--color-night); }
+.phone-hint { font-weight: 400; font-size: 12.5px; fill: var(--color-muted); }
+.phone-name { font: 700 14px var(--font-body); fill: var(--color-night); }
+.phone-faint { stroke: var(--color-muted); stroke-width: 1.5; }
+.phone-rule { stroke: var(--hairline); stroke-width: 1.5; }
+.phone-arrow { fill: none; stroke: var(--button-text); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.phone-home { stroke: var(--color-night); stroke-width: 4; stroke-linecap: round; opacity: .7; }
+.phone-bubble { fill: var(--color-highlight); }
+.phone-text rect { fill: var(--color-muted); opacity: .35; }
+.phone-input { fill: var(--color-white); stroke: var(--color-border); stroke-width: 1.5; }
+.phone-send { fill: var(--color-action); }
 .phone-marker circle { fill: var(--color-gold); stroke: var(--color-night); stroke-width: 2.5; }
 .phone-marker text { font: 700 17px var(--font-body); fill: var(--color-on-gold); }
 .phone-marker { transform-box: fill-box; transform-origin: center; }
@@ -758,38 +830,63 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .demo-button svg { fill: currentColor; }
 .demo-controls .demo-button { border-color: var(--color-action); background: var(--color-white); color: var(--color-action); }
 .demo-sources { display: grid; gap: var(--space-3); margin-bottom: var(--space-4); }
-/* The letter: a sheet of paper on the stage. */
-.demo-source { position: relative; padding: var(--space-4) var(--space-6) var(--space-6); border-radius: 6px 24px 18px 18px; background: var(--color-white); color: var(--color-night); box-shadow: var(--shadow-md); }
-.demo-source-label { margin: 0 0 var(--space-1); font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-muted); }
+/* What the request starts from: notes, or a letter on paper with its folded corner (JUV-143). */
+.demo-source { position: relative; padding: var(--space-4) var(--space-6) var(--space-6); border: 1px solid var(--hairline); border-radius: 14px; background: var(--color-white); color: var(--color-night); box-shadow: var(--shadow-md); }
+.demo-source-letter { border-radius: 3px 26px 3px 3px; padding-bottom: 3.4rem; }
+.demo-source-letter::before { content: ''; position: absolute; top: -1px; right: -1px; width: 26px; height: 26px; border-bottom-left-radius: 8px; background: linear-gradient(45deg, var(--color-line) 50%, transparent 50%); }
+.demo-source-letter::after { content: ''; position: absolute; left: var(--space-6); right: 34%; bottom: 1.5rem; height: 16px; background: linear-gradient(var(--color-line) 0 5px, transparent 5px 11px, var(--color-line) 11px); opacity: .7; }
+.letter-head { display: block; width: 100%; height: auto; max-width: 240px; margin: 2px 0 var(--space-3); }
+.letter-logo { fill: var(--color-line); }
+.letter-lines { fill: none; stroke: var(--color-line); stroke-width: 4; stroke-linecap: round; }
+.demo-source-label { margin: 0 0 var(--space-1); font-size: .85rem; font-weight: 700; color: var(--color-muted); }
 .demo-source .demo-text { margin: 0; }
 .demo-source .demo-mark { padding-inline: 0; }
-.demo-phone { max-width: 34rem; margin-inline: auto; border: 9px solid var(--stage-depth); border-radius: 42px; background: var(--color-sand); color: var(--color-night); overflow: hidden; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--color-on-stage) 26%, transparent), var(--shadow-lg); }
-.demo-phone::before { content: ''; display: block; width: 72px; height: 5px; margin: 10px auto 6px; border-radius: 3px; background: color-mix(in srgb, var(--color-night) 20%, transparent); }
-.demo-viewport { position: relative; }
+/* The phone (JUV-143): the proportions, status bar, app bar, message box and keyboard of a real one. */
+.demo-phone { --keyboard: 12.5rem; --composer: 6.4rem; position: relative; box-sizing: border-box; width: 100%; max-width: 23.5rem; margin-inline: auto; border: 8px solid #10131A; border-radius: 44px; background: var(--color-sand); color: var(--color-night); overflow: hidden; box-shadow: 0 0 0 2px #596070, 0 30px 50px -24px rgb(20 33 61 / .55); }
+.phone-status { position: relative; display: flex; justify-content: space-between; align-items: center; height: 34px; padding: 0 20px; font-size: .8rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.phone-camera { position: absolute; left: 50%; top: 10px; width: 13px; height: 13px; margin-left: -6px; border-radius: 50%; background: #10131A; box-shadow: inset 0 0 0 3px #232A3A; }
+.phone-signals { display: inline-flex; align-items: center; gap: 5px; }
+.phone-signals svg { fill: currentColor; }
+.phone-battery { fill: none; stroke: currentColor; stroke-width: 1.3; }
+.phone-appbar { display: flex; justify-content: space-between; align-items: center; height: 44px; padding: 0 16px; border-bottom: 1px solid var(--hairline); font-size: .97rem; font-weight: 650; }
+.phone-appbar span { display: inline-flex; align-items: center; gap: 2px; }
+.phone-appbar svg, .phone-tools, .demo-composer-tools svg, .phone-key svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.phone-tools { display: block; margin-top: 2px; color: var(--color-muted); stroke-width: 1.5; }
+.demo-viewport { position: relative; height: clamp(15rem, 54vh, 32rem); margin-bottom: var(--composer); }
 /* JUV-123: one fixed height whether the transcript is shown, playing or finished; the text scrolls inside.
    The local/scroll gradient pairs draw a soft shadow at an edge only while more text lies beyond it. */
-.demo-screen { height: clamp(16rem, 60vh, 30rem); padding: var(--space-4); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--color-night) 40%, transparent) transparent;
+.demo-screen { box-sizing: border-box; height: 100%; padding: var(--space-4); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--color-night) 40%, transparent) transparent;
   background: linear-gradient(var(--color-sand) 30%, transparent) top / 100% 2.5rem no-repeat local, linear-gradient(transparent, var(--color-sand) 70%) bottom / 100% 2.5rem no-repeat local,
     radial-gradient(farthest-side at 50% 0, color-mix(in srgb, var(--color-night) 22%, transparent), transparent) top / 100% .75rem no-repeat scroll,
     radial-gradient(farthest-side at 50% 100%, color-mix(in srgb, var(--color-night) 22%, transparent), transparent) bottom / 100% .75rem no-repeat scroll, var(--color-sand); }
 .demo-screen:focus-visible { outline-offset: -3px; }
 .demo-jump { position: absolute; left: 50%; bottom: var(--space-3); transform: translateX(-50%); display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; padding: 0 var(--space-4); border: 2px solid var(--color-night); border-radius: 999px; background: var(--color-night); color: var(--color-sand); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgb(20 33 61 / .25); transition: transform var(--duration-fast) var(--ease-standard); }
+.demo-phone[data-keyboard] .demo-screen { height: calc(100% - var(--keyboard)); }
+.demo-phone[data-keyboard] .demo-jump { bottom: calc(var(--keyboard) + var(--space-3)); }
 .demo-jump svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.demo-chat { display: grid; gap: var(--space-4); list-style: none; margin: 0; padding: 0; font-size: 1rem; line-height: 1.55; }
+.demo-chat { display: grid; gap: var(--space-6); list-style: none; margin: 0; padding: 0; font-size: .97rem; line-height: 1.5; }
 .demo-chat > :where(li) { padding: 0; }
 .demo-text { white-space: pre-line; overflow-wrap: anywhere; }
-.demo-message { display: grid; gap: var(--space-1); max-width: 88%; }
-.demo-user { justify-self: end; justify-items: end; }
-.demo-speaker { margin: 0; font-size: .78rem; font-weight: 700; color: var(--color-muted); }
-.demo-bubble { margin: 0; padding: var(--space-3) var(--space-4); border-radius: 20px; line-height: 1.5; }
-.demo-user .demo-bubble { border-bottom-right-radius: 6px; background: var(--color-night); color: var(--color-white); }
-.demo-draft .demo-bubble { background: var(--color-white); color: var(--color-night); border: 2px dashed var(--color-danger); }
-.demo-assistant .demo-bubble { border-bottom-left-radius: 6px; background: var(--color-inset); border: 1px solid var(--hairline); }
-.demo-second .demo-bubble { background: var(--color-mint); border: 1.5px solid var(--color-leaf); }
-.demo-second .demo-speaker { color: var(--color-leaf); }
+.demo-message { display: grid; gap: var(--space-2); }
+.demo-user { justify-self: end; justify-items: end; max-width: 86%; }
+.demo-speaker { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-size: .85rem; font-weight: 700; }
+.demo-draft .demo-speaker { color: var(--color-danger); }
+.demo-avatar circle { fill: var(--color-action); }
+.demo-avatar path { fill: var(--color-white); }
+.demo-second .demo-avatar circle { fill: var(--color-leaf); }
+/* As in the real tools: the request is a tinted bubble on the right, the answer is plain text on the page. */
+.demo-bubble { margin: 0; line-height: 1.5; }
+.demo-user .demo-bubble { padding: 10px var(--space-4); border-radius: 22px 22px 6px; background: var(--color-highlight); }
+.demo-draft .demo-bubble { background: var(--color-white); border: 2px dashed var(--color-danger); }
+.demo-mail { overflow: hidden; padding: 0 var(--space-3) var(--space-3); border: 1px solid var(--hairline); border-radius: 14px; }
+.demo-mail::before { content: attr(data-label); display: block; margin: 0 calc(-1 * var(--space-3)) 10px; padding: 6px var(--space-3); background: var(--color-inset); color: var(--color-muted); font-size: .8rem; font-weight: 700; }
 .demo-attachments { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
-.demo-file { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); border: 1.5px solid var(--color-night); border-radius: 12px; background: var(--color-white); font-size: .85rem; font-weight: 600; }
-.demo-file svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.demo-file { display: inline-flex; align-items: center; gap: var(--space-2); padding: 6px 12px 6px 8px; border: 1px solid var(--hairline); border-radius: 14px; background: var(--color-white); box-shadow: var(--shadow-sm); font-size: .82rem; font-weight: 600; overflow-wrap: anywhere; }
+.file-thumb { flex: none; }
+.file-page { fill: var(--color-white); stroke: var(--color-border); stroke-width: 1.5; stroke-linejoin: round; }
+.file-lines { fill: none; stroke: var(--color-line); stroke-width: 2.5; stroke-linecap: round; }
+.file-type { fill: #B42318; }
+.file-thumb text { fill: #FFFFFF; font: 700 9px var(--font-body); }
 /* Marks: tinted highlight plus a numbered badge that matches the note under the message. */
 .demo-mark { padding: 0 .15em; border-radius: 4px; color: inherit; background: color-mix(in srgb, var(--color-gold) 35%, transparent); box-decoration-break: clone; }
 .demo-mark-avoid { background: color-mix(in srgb, var(--color-danger) 18%, var(--color-white)); color: var(--color-night); box-shadow: inset 0 -3px 0 var(--color-danger); }
@@ -807,15 +904,27 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .demo-new-chat::before, .demo-new-chat::after { content: ''; flex: 1; height: 1px; background: var(--color-border); opacity: .5; }
 .demo-thinking { display: inline-flex; gap: 5px; align-items: center; min-height: 2.6em; }
 .demo-thinking span[aria-hidden] { width: 8px; height: 8px; border-radius: 50%; background: var(--color-muted); }
-/* Fixed composer: two typed lines, plus a reserved row in demos that attach a file, so typing never grows the phone. */
-.demo-composer { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-end; gap: var(--space-2); height: 3.9rem; overflow: hidden; margin: 0 var(--space-3) var(--space-3); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); border: 1.5px solid var(--color-border); border-radius: 24px; background: var(--color-white); }
-.demo-composer-files { height: 6.5rem; }
-.demo-composer .demo-attachments { flex-basis: 100%; }
-.demo-input { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; min-height: 1.5em; max-height: 2.9em; overflow: hidden; color: var(--color-muted); font-size: .92rem; line-height: 1.5; overflow-wrap: anywhere; }
+/* The message box keeps one size: two typed lines, its tools under them. An attached file sits just above it, over the
+   conversation, so nothing in the phone ever grows. */
+.demo-dock { position: absolute; inset: auto 0 0; transform: translateY(var(--keyboard)); transition: transform var(--duration-normal) var(--ease-standard); }
+.demo-phone[data-keyboard] .demo-dock { transform: none; }
+.demo-composer { position: relative; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 2px; height: calc(var(--composer) - 12px); margin: 0 10px 12px; padding: 9px 9px 7px 15px; border: 1px solid var(--color-border); border-radius: 24px; background: var(--color-white); }
+.demo-composer .demo-attachments { position: absolute; left: 6px; bottom: calc(100% + 6px); }
+.demo-composer-tools { display: flex; align-items: center; gap: var(--space-3); color: var(--color-muted); }
+.demo-composer-tools > :nth-child(2) { margin-left: auto; }
+.phone-keyboard { display: grid; grid-template-rows: repeat(4, 1fr); gap: 7px; box-sizing: border-box; height: var(--keyboard); padding: 8px 5px 14px; background: var(--color-line); }
+.phone-keyboard > div { display: flex; justify-content: center; gap: 5px; }
+.phone-key { flex: 0 1 8.6%; display: grid; place-items: center; border-radius: 6px; background: var(--color-white); font-size: .97rem; box-shadow: 0 1px 0 rgb(20 33 61 / .3); }
+.phone-key-wide { flex-basis: 13%; font-size: .8rem; }
+.phone-key-space { flex-basis: 46%; font-size: .78rem; color: var(--color-muted); }
+.phone-key-enter { background: var(--color-action); color: var(--button-text); }
+/* A low window has no room for a keyboard. */
+@media (max-height: 600px) { .demo-phone { --keyboard: 0rem; } .phone-keyboard { display: none; } }
+.demo-input { flex: none; display: flex; flex-direction: column; justify-content: flex-end; min-height: 1.5em; max-height: 2.9em; overflow: hidden; color: var(--color-muted); font-size: .92rem; line-height: 1.5; overflow-wrap: anywhere; }
 .demo-input.is-typing { color: var(--color-night); }
 .demo-input.is-typing .demo-typed::after { content: ''; display: inline-block; width: 2px; height: 1.1em; margin-left: 1px; vertical-align: text-bottom; background: var(--color-night); animation: juv-caret 900ms steps(1) infinite; }
-.demo-send { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--color-night); }
-.demo-send::before { content: ''; width: 9px; height: 9px; margin-top: 4px; border: solid var(--color-white); border-width: 2.5px 0 0 2.5px; transform: rotate(45deg); }
+.demo-send { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--color-action); }
+.demo-send::before { content: ''; width: 9px; height: 9px; margin-top: 4px; border: solid var(--button-text); border-width: 2.5px 0 0 2.5px; transform: rotate(45deg); }
 @media (prefers-reduced-motion: no-preference) {
   .demo[data-playing] .demo-chat > li:last-child, .demo[data-playing] .demo-source:last-child { animation: juv-rise 260ms var(--ease-standard) both; }
   .demo[data-playing] .demo-note.is-active { animation: juv-rise 260ms var(--ease-standard) both; }
@@ -827,12 +936,13 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 }
 @media (max-width: 700px) {
   .demo { border-radius: 28px; }
-  .demo-phone { border-width: 6px; border-radius: 34px; }
+  .demo-phone { border-width: 6px; border-radius: 36px; }
   .demo-screen { padding: var(--space-3); }
-  .demo-message { max-width: 94%; }
+  .demo-user { max-width: 90%; }
 }
 @media print {
-  .demo-controls, .demo-composer, .demo-jump, .demo-transcript > summary { display: none; }
+  .demo-controls, .demo-dock, .phone-status, .phone-appbar, .phone-tools, .demo-jump, .demo-transcript > summary { display: none; }
+  .demo-viewport { height: auto; margin-bottom: 0; }
   .demo-screen { height: auto; overflow: visible; background: none; }
   /* A folded demo still prints in full where the browser supports ::details-content. */
   .demo-transcript::details-content { content-visibility: visible; }
@@ -1064,6 +1174,9 @@ html.viewer-open { overflow: hidden; }
 
 /* 15. Motion ----------------------------------------------------------------------------------------------------------------- */
 @keyframes juv-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes juv-paper { from { opacity: 0; translate: var(--from); rotate: var(--turn); } 60% { opacity: 1; } }
+@keyframes juv-step { from { transform: translateX(8px); } }
+@keyframes juv-step-back { from { transform: translateX(-8px); } }
 @keyframes juv-lift { from { transform: translateY(40px); } to { transform: none; } }
 @keyframes juv-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes juv-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -1076,7 +1189,20 @@ html.viewer-open { overflow: hidden; }
 @keyframes juv-cheer { 50% { transform: translateY(-9px); } }
 @keyframes juv-twinkle { 0% { opacity: 0; } 60% { opacity: 1; } 80% { opacity: .55; } 100% { opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) {
-  .sunline::after { animation: juv-grow 700ms 420ms var(--ease-standard) backwards; }
+  /* JUV-143: the papers arrive in disorder, settle, then get their tick: about two seconds, once each time the step is shown. */
+  .title-object { animation: juv-paper 720ms var(--ease-standard) backwards; }
+  .title-object:nth-child(1) { --from: -46px -38px; --turn: -50deg; animation-delay: 200ms; }
+  .title-object:nth-child(2) { --from: 28px -60px; --turn: 42deg; animation-delay: 320ms; }
+  .title-object:nth-child(3) { --from: -34px 52px; --turn: 60deg; animation-delay: 440ms; }
+  .title-object:nth-child(4) { --from: 44px 34px; --turn: -46deg; animation-delay: 560ms; }
+  .title-tick { animation: juv-pop 360ms 1250ms var(--ease-standard) backwards; }
+  .title-tick path { stroke-dasharray: 1; animation: juv-draw 240ms 1450ms var(--ease-standard) backwards; }
+  .title-object:nth-child(2) .title-tick { animation-delay: 1430ms; } .title-object:nth-child(2) .title-tick path { animation-delay: 1630ms; }
+  .title-object:nth-child(3) .title-tick { animation-delay: 1610ms; } .title-object:nth-child(3) .title-tick path { animation-delay: 1810ms; }
+  .title-object:nth-child(4) .title-tick { animation-delay: 1790ms; } .title-object:nth-child(4) .title-tick path { animation-delay: 1990ms; }
+  /* A new step comes in from the side it sits on. Position only: its text is readable at every moment. */
+  .home-steps[data-ready] > .home-step[data-current]:not(:first-of-type) > div { animation: juv-step 220ms var(--ease-standard); }
+  .home-steps[data-direction="previous"] > .home-step[data-current]:not(:first-of-type) > div { animation-name: juv-step-back; }
   .learner-scene { animation: juv-pop 500ms var(--ease-standard) backwards; }
   .learner-scene-celebrate .learner-arms { animation: juv-cheer 640ms 360ms var(--ease-standard) 2; }
   .scene-sparkle { animation: juv-twinkle 900ms var(--ease-standard) backwards; }
@@ -1086,7 +1212,7 @@ html.viewer-open { overflow: hidden; }
   /* Areas of the home and course pages slide into place as they enter. Position only, never opacity: text keeps its
      contrast at every moment of the scroll. */
   @supports (animation-timeline: view()) {
-    .home-demo .demo, .course-card, .lesson-outline-linked li, .course-objectives li, .attestation-teaser { animation: juv-lift linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    .course-card, .lesson-outline-linked li, .course-objectives li, .attestation-teaser { animation: juv-lift linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
   }
 }
 
@@ -1167,7 +1293,7 @@ html.viewer-open { overflow: hidden; }
   .course-cover .medallion, .course-cover .pill, .lesson-practice .medallion { background: var(--color-white); }
   *, ::before, ::after { animation: none !important; }
   .quiz, .course-card, .lesson-outline-linked li, .challenge-card, .lesson-practice, .demo-message { break-inside: avoid; }
-  h2, h3, .section-head { break-after: avoid; }
+  h2, h3 { break-after: avoid; }
   .button { background-color: var(--color-white); box-shadow: none; }
   .demo-user .demo-bubble { background: var(--color-white); color: var(--color-night); }
   .demo-user .demo-bubble { border: 1px solid var(--hairline); }

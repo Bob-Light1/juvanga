@@ -1138,6 +1138,44 @@ Evidence: docs/delivery/VALIDATION-JUV-137.md ; docs/sessions/2026-12-24-home-ch
 
 ---
 
+<a id="juv-143"></a>
+
+## JUV-143 — Home page in steps, title animation and realistic demo phones
+
+Milestone **M0** · Frontend/design · 2–4 person-days · status **in_review**
+
+Dependencies: JUV-120.
+
+### Work
+
+- Owner request, 2026-12-24 (DEC-41): present the home page as steps with next and previous controls
+- Remove the gold line under the home title; add a small animation around the title
+- Propose a strategy to replace most of the text with images, icons, demos and charts; the owner chooses before any further stage
+- Make the demos and examples closer to real life, with real phone screens; published course content stays unchanged
+
+### Acceptance criteria
+
+- [ ] The home page shows one step at a time; next, previous and the browser's Back button move by one step
+- [ ] The first step keeps the one-minute challenge above the fixed bars on a 360px phone
+- [ ] Without JavaScript every step is readable, and the steps work before the script arrives
+- [ ] The title animation plays once, for less than three seconds, and never with reduced motion
+- [ ] Every published demo shows a phone with a status bar, an app bar, a message box and a keyboard while typing, without any vendor's brand
+- [ ] The owner approves the result, the new French words and one option of the visual strategy
+
+### Verification
+
+- npm run verify; main and reader browser suites; captures at 360 and 1280 px in both schemes
+
+Requirements: USR-04, USR-07, USR-08.
+
+References: [docs/design/VISUAL-STRATEGY.md](../../../docs/design/VISUAL-STRATEGY.md) ; [docs/design/MOTION.md](../../../docs/design/MOTION.md) ; [docs/product/DECISIONS.md](../../../docs/product/DECISIONS.md).
+
+Owner: Claude ; branch: feat/JUV-143-home-steps.
+
+Evidence: docs/delivery/VALIDATION-JUV-143.md ; docs/sessions/2026-12-24-home-steps.md.
+
+---
+
 <a id="juv-138"></a>
 
 ## JUV-138 — Keep the site usable on a very weak connection

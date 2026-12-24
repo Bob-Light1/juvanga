@@ -33,11 +33,11 @@ test('light scheme has a white page, blue buttons and the original lockup', asyn
   await page.goto('/');
   const background = (selector: string) => page.locator(selector).first().evaluate(element => getComputedStyle(element).backgroundColor);
   expect(await background('body')).toBe('rgb(255, 255, 255)');
-  expect(await background('.public-hero .button')).toBe('rgb(29, 78, 216)');
+  expect(await background('.step-next')).toBe('rgb(29, 78, 216)');
   expect(await background('.challenge-source')).toBe('rgb(245, 247, 251)');
   expect(await page.locator('.brand-link img:visible').evaluate(image => (image as HTMLImageElement).currentSrc)).toMatch(/juvanga-lockup\.svg$/);
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
-  await expect.poll(() => background('.public-hero .button')).toBe('rgb(147, 180, 255)');
+  await expect.poll(() => background('.step-next')).toBe('rgb(147, 180, 255)');
   await expect.poll(() => background('.challenge-source')).toBe('rgb(14, 24, 48)');
 });
 

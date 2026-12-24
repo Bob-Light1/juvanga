@@ -33,9 +33,10 @@ function recordShifts() {
   }).observe({ type: 'layout-shift', buffered: true });
 }
 const shifts = (page: Page) => page.evaluate(() => (window as unknown as ShiftWindow).shifts);
-const hydrated = (page: Page) => expect(page.locator('.home-demo').getByRole('button', { name: /Lancer la démo/ })).toBeVisible();
+const hydrated = (page: Page) => expect(page.locator('.home-steps')).toHaveAttribute('data-ready');
+const bar = (page: Page) => page.getByRole('navigation', { name: 'Étapes de la visite' });
+const next = (page: Page) => bar(page).getByRole('link', { name: 'Suivant' }).click();
 const pick = (page: Page, name: string) => page.locator('.hero-challenge').getByRole('checkbox', { name, exact: true });
-const showDemo = (page: Page) => page.locator('.home-demo .demo').evaluate(element => window.scrollTo(0, element.getBoundingClientRect().top + window.scrollY - 60));
 async function store(page: Page, record: object | null) {
   await page.evaluate(value => value ? localStorage.setItem('juvanga.reading-progress', value) : localStorage.removeItem('juvanga.reading-progress'), record && JSON.stringify(record));
   await page.reload();
@@ -45,11 +46,13 @@ test('static home states the course facts and shows the demo and the challenge w
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } });
   const page = await context.newPage();
   await page.goto('/');
-  await expect(page.getByRole('list', { name: 'Le parcours gratuit en bref' }).getByRole('listitem'))
+  await expect(page.locator('.public-hero').getByRole('list', { name: 'Le parcours gratuit en bref' }).getByRole('listitem'))
     .toHaveText([`${lessons.length} leçons`, `environ ${duration}`, 'gratuit', 'sans compte Juvanga']);
   // DEC-23: the owner removed the before/after section; the home goes from the hero to the demo.
   await expect(page.getByRole('main').getByRole('heading', { level: 2 }))
     .toHaveText(['Trouvez les deux erreurs de l’IA.', 'Une réponse que vous pouvez vérifier.', 'Un premier pas concret.']);
+  // JUV-143: without scripts there is no step to choose; the three follow each other.
+  await expect(page.locator('.step-bar:visible')).toHaveCount(0);
   await expect(page.getByText('[DATE À CONFIRMER]')).toHaveCount(0);
   const demo = page.locator('.home-demo');
   await expect(demo.getByText(/réceptionner la livraison/u)).toBeVisible();
@@ -77,7 +80,7 @@ test('the demo plays once in view, pauses, shows everything and replays without 
   await hydrated(page);
   const demo = page.locator('.home-demo .demo');
   await expect(demo).not.toHaveAttribute('data-playing');
-  await showDemo(page);
+  await next(page);
   await expect(demo).toHaveAttribute('data-playing', 'on');
   await page.waitForTimeout(3000);
   expect(await shifts(page)).toBeLessThan(0.01);
@@ -87,8 +90,10 @@ test('the demo plays once in view, pauses, shows everything and replays without 
   await expect(demo).not.toHaveAttribute('data-playing');
   await expect(demo.getByRole('button', { name: 'Revoir la démo' })).toBeVisible();
   await expect(demo.getByText(/réceptionner la livraison/u)).toBeVisible();
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await showDemo(page);
+  // Leaving the step and coming back does not start the film again.
+  await bar(page).getByRole('link', { name: 'Précédent' }).click();
+  await expect(demo).toBeHidden();
+  await next(page);
   await page.waitForTimeout(800);
   await expect(demo).not.toHaveAttribute('data-playing');
   await demo.getByRole('button', { name: 'Revoir la démo' }).click();
@@ -100,7 +105,7 @@ test('with reduced motion the demo never starts by itself', async ({ page }) => 
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/');
   await hydrated(page);
-  await showDemo(page);
+  await next(page);
   await page.waitForTimeout(1500);
   const demo = page.locator('.home-demo .demo');
   await expect(demo).not.toHaveAttribute('data-playing');
@@ -113,13 +118,13 @@ test('the hero row becomes a resume only with consented progress, in the same bo
   await page.goto('/');
   await hydrated(page);
   await expect(page.locator('.hero-action', { hasText: 'Commencer le parcours' })).toBeVisible();
-  const facts = await page.locator('.hero-facts').boundingBox();
+  const facts = await page.locator('.public-hero .hero-facts').boundingBox();
 
   await store(page, { schemaVersion: 2, consent: true, reading: reading(lessons[2].id), completed: lessons.slice(0, 3).map(lesson => ref(lesson.id)), study: { days: 4, last: '2026-12-10' } });
   const resume = page.getByRole('group', { name: `Votre avancement sur cet appareil : ${course.title}` });
   await expect(resume).toContainText(`3 leçons lues sur ${lessons.length}`);
   await expect(page.getByRole('link', { name: 'Continuer avec la leçon 4' })).toHaveAttribute('href', lessonPath(lessons[3].id));
-  await expect(page.locator('.hero-facts')).toHaveCount(0);
+  await expect(page.locator('.public-hero .hero-facts')).toHaveCount(0);
   await expect(resume.locator('.sun-ray[data-read]')).toHaveCount(3);
   expect(await resume.boundingBox()).toMatchObject({ y: facts!.y, height: facts!.height });
   await page.waitForTimeout(300);
@@ -141,20 +146,20 @@ test('the hero row becomes a resume only with consented progress, in the same bo
   await expect(page.locator('.hero-resume')).toHaveCount(0);
 });
 
-test('the challenge can be played in the first phone screen, above the tab bar', async ({ page }) => {
+test('the challenge can be played in the first phone screen, above the step bar', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
-  const bar = (await page.getByRole('navigation').first().boundingBox())!.y;
+  const top = (await bar(page).boundingBox())!.y;
   for (const box of await page.locator('.challenge-pick').all()) {
     const { y, width, height } = (await box.boundingBox())!;
-    expect(y + height).toBeLessThanOrEqual(bar);
+    expect(y + height).toBeLessThanOrEqual(top);
     expect(Math.min(width, height)).toBeGreaterThanOrEqual(44);
   }
   // On a shorter visible area, as with the browser's own bars, the title and the instruction still show.
   await page.setViewportSize({ width: 360, height: 640 });
-  const shorter = (await page.getByRole('navigation').first().boundingBox())!.y;
+  const shorter = (await bar(page).boundingBox())!.y;
   const instruction = (await page.getByText('Touchez ce qui est faux ou inventé.').boundingBox())!;
   expect(instruction.y + instruction.height).toBeLessThanOrEqual(shorter);
 });
@@ -204,8 +209,99 @@ for (const width of [360, 1280]) {
     await hydrated(page);
     expect((await axe(page)).violations).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await next(page);
+    expect((await axe(page)).violations).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.locator('.home-demo .demo-screen').focus();
     await expect(page.locator('.home-demo .demo-screen')).toBeFocused();
+    await next(page);
+    expect((await axe(page)).violations).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    const targets = await page.locator('main a:visible').evaluateAll(links => links.map(link => { const { width, height } = link.getBoundingClientRect(); return Math.min(width, height); }));
+    expect(Math.min(...targets)).toBeGreaterThanOrEqual(44);
+    // The controls of the bar stay apart and inside it.
+    const boxes = await bar(page).locator('a, ol').evaluateAll(links => links.map(link => { const { left, right } = link.getBoundingClientRect(); return [left, right]; }));
+    boxes.slice(1).forEach(([left], index) => expect(left).toBeGreaterThanOrEqual(boxes[index][1] - 1));
     expect(errors).toEqual([]);
   });
 }
+
+// JUV-143: the home page is a visit in steps.
+const titles = ['Utilisez l’IA au bureau', 'Une réponse que vous pouvez vérifier.', 'Un premier pas concret.'];
+
+test('next, previous and the browser history move one step at a time, with the title focused', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/');
+  await hydrated(page);
+  const heading = (index: number) => page.getByRole('heading', { name: titles[index] }).last();
+  const only = async (index: number) => {
+    await expect(page.locator('.home-step:visible')).toHaveCount(1);
+    await expect(heading(index)).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(titles[0]);
+    await expect(bar(page).locator('[aria-current="step"]')).toContainText(String(index + 1));
+  };
+  await only(0);
+  await expect(bar(page).getByRole('link', { name: 'Précédent' })).toHaveCount(0);
+  await page.evaluate(() => window.scrollTo(0, 400));
+  await next(page);
+  await only(1);
+  await expect(page).toHaveURL('/#voir');
+  await expect(heading(1)).toBeFocused();
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await bar(page).getByRole('link', { name: 'Suivant' }).press('Enter');
+  await only(2);
+  await expect(bar(page).getByRole('link', { name: 'Suivant' })).toHaveCount(0);
+  await expect(page.locator('.lesson-tiles a')).toHaveCount(lessons.length);
+  // Back returns to the previous step, not to the previous site.
+  await page.goBack();
+  await only(1);
+  // The skip link changes the address without leaving the step.
+  await page.getByRole('link', { name: 'Aller au contenu' }).press('Enter');
+  await only(1);
+  await bar(page).getByRole('link', { name: 'Précédent' }).click();
+  await only(0);
+  await expect(page.locator('#home-title')).toBeFocused();
+  await next(page);
+  await next(page);
+  await only(2);
+  await bar(page).getByRole('link', { name: 'Commencer le parcours' }).click();
+  await expect(page).toHaveURL(lessonPath(lessons[0].id));
+  await page.goBack();
+  await only(2);
+  await page.getByRole('navigation', { name: 'Navigation principale' }).getByRole('link', { name: 'Accueil' }).click();
+  await only(0);
+});
+
+test('the steps already work while the script is still loading, and keep their place once it runs', async ({ page }) => {
+  let release = () => {};
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/assets/*.js', async route => { await gate; await route.continue(); });
+  await page.goto('/', { waitUntil: 'commit' });
+  await expect(page.locator('.home-step:visible')).toHaveCount(1);
+  await expect(page.locator('#essayer')).toBeVisible();
+  await next(page);
+  await expect(page.locator('.home-step:visible')).toHaveCount(1);
+  await expect(page.locator('#voir')).toBeVisible();
+  await next(page);
+  await expect(page.locator('#commencer')).toBeVisible();
+  await bar(page).getByRole('link', { name: 'Précédent' }).click();
+  await expect(page.locator('#voir')).toBeVisible();
+  release();
+  await hydrated(page);
+  await expect(page.locator('.home-step:visible')).toHaveCount(1);
+  await expect(page.locator('#voir')).toBeVisible();
+  await expect(bar(page).locator('[aria-current="step"]')).toContainText('2');
+});
+
+test('the title keeps still while its papers settle, and reduced motion shows them in place', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/');
+  await expect(page.locator('.title-scene')).toHaveAttribute('aria-hidden', 'true');
+  expect(await page.locator('#home-title').evaluate(title => title.getAnimations({ subtree: true }).length)).toBe(0);
+  const end = await page.locator('.title-scene').evaluate(scene => Math.max(...scene.getAnimations({ subtree: true }).map(animation => Number(animation.effect!.getComputedTiming().endTime))));
+  expect(end).toBeGreaterThan(500);
+  expect(end).toBeLessThan(3000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  expect(await page.locator('.title-scene').evaluate(scene => scene.getAnimations({ subtree: true }).length)).toBe(0);
+});

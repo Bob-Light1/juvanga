@@ -381,3 +381,14 @@ The owner asked for Claude's expert opinion on six ideas: motion design througho
 - **Not taken up in this decision:** light interactive simulations of the real tools, a less formal tone, and an entry that makes newcomers act at once. The last two overlap JUV-137 (DEC-39 on its branch).
 - **Not chosen:** the six original ideas as stated. Video and autoplay stay out of self-paced courses (ADR-016) until JUV-141's ADR amends it for optional audio only.
 - **Effect:** every test ends with the owner's decision to continue, change or stop. No provider account is configured until it is verified.
+
+## DEC-41 Home page in steps, no line under the title, realistic demo phones — 2026-12-24
+
+The owner asked: "Je voudrais qu'on presente la page d'acceuil sous forme d'etapes. Pour passer d'une etape a l'autre, on navigue avec suivant ou precedent", "Enleve le trait jaune qui sous ligne le titre en bas. Fais une petite animation autour de ce titre", a strategy to replace most of the text, and demos closer to real life, "Vrai ecrans de telephones, etc..." (JUV-143).
+
+- **Steps.** Claude kept the three existing sections as steps: « Essayer » (the challenge, still first, DEC-39), « Voir » (the demo), « Commencer » (the programme).
+- **Title.** The gold line is removed. Office papers settle around the title once.
+- **Demo phones.** A generic phone modelled on the published captures, without a vendor's name or logo, labelled « écran reconstitué ». Published course content is unchanged.
+- **Strategy.** Shown the result and the [visual strategy](../design/VISUAL-STRATEGY.md), the owner answered the same day: "Commite, fusionne dans main et pousse, puis commence les exercices en cartes". Stage 1 starts in JUV-144; the later stages are not decided.
+
+Effect: supersedes the gold line of DEC-39 and the long home page of JUV-120.

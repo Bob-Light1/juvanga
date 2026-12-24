@@ -102,7 +102,7 @@ test('client missing-page metadata, release policy, sitemap and publication boun
       expect(sitemap).toContain(`<loc>${origin}${route}</loc>`);
     } else await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
     const html = await (await request.get(route)).text();
-    expect(html).toContain('Gratuit');
+    expect(html).toMatch(/gratuit/iu);
     expect(html).not.toMatch(/100[\s\u00a0]?000|XAF|workedSolution|classify-welcome/);
     if (origin) {
       expect(html).toContain(`rel="canonical" href="${origin}${route}"`);

@@ -13,7 +13,6 @@ const mixed = lessons.find(lesson => new Set(lesson.exercise.rubric.criteria.map
 test('home states who the course is for and drops the repeated approach section', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Utilisez l’IA au bureau');
-  await expect(page.locator('#featured-title').locator('xpath=preceding-sibling::p[1]')).toHaveText('Pour commencer');
   await expect(page.getByRole('heading', { name: 'Apprendre en faisant.' })).toHaveCount(0);
   await page.goto(`/courses/${course.id}`);
   await expect(page.getByText('Débutant · Sans inscription sur Juvanga')).toBeVisible();

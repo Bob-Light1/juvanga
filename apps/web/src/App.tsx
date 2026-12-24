@@ -20,9 +20,11 @@ import { ThemeSwitch } from './components/ThemeSwitch';
 import { CourseProgress, courseReading } from './CourseProgress';
 import { AttestationPointer, CourseAttestation } from './sharing/Sharing';
 import { useProgress } from './progress/use-progress.ts';
-import { showcaseCourse } from './content/showcase.ts';
+import { findExcerpt, showcase, showcaseCourse } from './content/showcase.ts';
 import { HomeChallenge } from './home/HomeChallenge';
-import { DemoSection, HeroNext } from './home/HomeSections';
+import { CourseStep, DemoStep, HeroNext, StepFinish } from './home/HomeSections';
+import { HomeSteps, type HomeStep } from './home/HomeSteps';
+import { TitleScene } from './home/TitleScene';
 import type { CourseOverview } from './content/overview.ts';
 import { coursePath } from './content/overview.ts';
 import courses from 'virtual:public-overviews';
@@ -45,22 +47,26 @@ function OverviewCards() {
   })}</div>;
 }
 
-// JUV-137: the first screen says what a visitor can do here and lets them try it at once; the course facts and one button
-// follow. JUV-120: figures and excerpts come from the published course.
+// JUV-143: the home page is a visit in three steps: try, see, start. JUV-137: the first one says what a visitor can do here
+// and lets them try it at once. JUV-120: figures and excerpts come from the published course.
 function Home() {
   const featured = showcaseCourse(readers);
-  return <>
-    <section className="hero public-hero" aria-labelledby="home-title">
+  const demo = findExcerpt(featured, showcase.demo, 'demo');
+  const [start, end] = copy.homeTitle;
+  const [tryName, seeName, startName] = messages.home.stepNames;
+  const steps: HomeStep[] = [
+    { id: 'essayer', name: tryName, titleId: 'home-title', className: 'hero public-hero', content: <>
       {/* Flat children: computers place the challenge in its own column; phones keep it in the first screen, under the title. */}
-      <h1 id="home-title">{copy.homeTitle[0]} <span className="sunline">{copy.homeTitle[1]}</span></h1>
+      <div className="home-title"><h1 id="home-title" tabIndex={-1}>{start} <span className="title-end">{end}</span></h1><TitleScene /></div>
       <p className="intro">{copy.homeIntro}</p>
       <HomeChallenge course={featured} />
       <HeroNext courses={readers} featured={featured} />
-    </section>
-    <DemoSection course={featured} />
-    {/* DEC-23 removed the before/after section; lesson 3 keeps that demo. DEC-21: the card badge already says "Gratuit"; the former "Apprendre en faisant" section repeated the loop. */}
-    <section className="section home-featured" aria-labelledby="featured-title"><div className="section-head"><p className="eyebrow">{copy.featuredEyebrow}</p><h2 id="featured-title">{copy.featured}</h2></div><OverviewCards /></section>
-  </>;
+    </> },
+    ...(featured && demo ? [{ id: 'voir', name: seeName, titleId: 'home-demo-title', className: 'home-demo', content: <DemoStep course={featured} excerpt={demo} /> }] : []),
+    { id: 'commencer', name: startName, titleId: 'featured-title', className: 'home-featured',
+      content: featured ? <CourseStep course={featured} /> : <><h2 id="featured-title" tabIndex={-1}>{copy.featured}</h2><OverviewCards /></> },
+  ];
+  return <HomeSteps title={copy.homeTitle.join(' ')} steps={steps} finish={<StepFinish courses={readers} featured={featured} />} />;
 }
 
 function Catalogue() {

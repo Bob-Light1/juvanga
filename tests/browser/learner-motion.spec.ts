@@ -65,6 +65,35 @@ test('the home learner waves once in view, again on tap, then rests', async ({ b
   await context.close();
 });
 
+// JUV-145: the owner saw hands that looked glued on. Each part must end where the next one starts, at every moment.
+test('her hand stays on her sleeve and inside the screen during the whole wave', async ({ browser }) => {
+  const { context, page, errors } = await open(browser, 'no-preference');
+  await page.goto('/');
+  await expect.poll(async () => (await arm(page)).wave, { timeout: 4000, intervals: [50] }).toBeGreaterThan(0.5);
+  const seen = await page.evaluate(() => {
+    const art = document.querySelector('.loop-art')!;
+    const part = (name: string) => art.querySelector(`.learner-arm-right .learner-${name}`)!;
+    const matrix = (name: string) => new DOMMatrix(getComputedStyle(part(name)).transform);
+    const animations = art.getAnimations({ subtree: true });
+    animations.forEach(animation => animation.pause());
+    let gap = 0, right = 0, highest = Infinity;
+    for (let time = 0; time < 1900; time += 20) {
+      animations.forEach(animation => { animation.currentTime = time; });
+      gap = Math.max(gap, Math.abs(matrix('upper').d * 76 - matrix('elbow').f), Math.abs(matrix('fore').d * 68 - matrix('wrist').f));
+      const hand = part('wave').getBoundingClientRect();
+      right = Math.max(right, hand.right);
+      highest = Math.min(highest, hand.top);
+    }
+    return { moving: animations.length, gap, right, raised: highest < art.querySelector('.learner-lips')!.getBoundingClientRect().top };
+  });
+  expect(seen.moving).toBeGreaterThanOrEqual(7);
+  expect(seen.gap).toBeLessThan(0.5);
+  expect(seen.right).toBeLessThanOrEqual(360);
+  expect(seen.raised).toBe(true);
+  expect(errors).toEqual([]);
+  await context.close();
+});
+
 test('reduced motion keeps the learner still', async ({ browser }) => {
   const { context, page, errors } = await open(browser, 'reduce');
   await page.goto('/');
@@ -152,6 +181,8 @@ test('the greeting plays once per visit, and mouse hovers replay it at most ever
   // Coming back to the home page during the visit does not greet again.
   await page.getByRole('navigation').getByRole('link', { name: 'Parcours', exact: true }).click();
   await expect(page).toHaveURL('/courses');
+  // Wait for the page itself: going back too early would find the first home page, about to be replaced.
+  await expect(page.locator('.loop-art')).toHaveCount(0);
   await page.goBack();
   await expect(page).toHaveURL('/');
   // The URL changes before the page view transition swaps in the home page.

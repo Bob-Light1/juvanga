@@ -73,6 +73,18 @@ export function formatDuration(minutes: number): string {
   return rest ? copy.hoursMinutes.replace('{hours}', String(hours)).replace('{minutes}', String(rest).padStart(2, '0')) : copy.hours.replace('{hours}', String(hours));
 }
 
+// JUV-145: how long a recording lasts ("1 min 32 s") and what it costs in mobile data ("2,4 Mo").
+export function formatRecording(seconds: number): string {
+  const copy = messages.media, total = Math.round(seconds);
+  if (total < 60) return copy.seconds.replace('{seconds}', String(total));
+  // Beyond three minutes the seconds say nothing useful.
+  if (total >= 180) return copy.minutes.replace('{minutes}', String(Math.round(total / 60)));
+  return (total % 60 ? copy.minutesSeconds : copy.minutes).replace('{minutes}', String(Math.floor(total / 60))).replace('{seconds}', String(total % 60));
+}
+export function formatWeight(bytes: number): string {
+  return messages.media.weight.replace('{size}', new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(bytes / 1_000_000));
+}
+
 export function formatXaf(amount: number): string {
   if (!Number.isSafeInteger(amount)) throw new RangeError('XAF amounts must be safe integers');
   return new Intl.NumberFormat(locale, { style: 'currency', currency: 'XAF', maximumFractionDigits: 0 }).format(amount);

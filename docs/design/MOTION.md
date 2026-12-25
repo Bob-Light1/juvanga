@@ -29,7 +29,7 @@ Visual polish (JUV-118, owner-approved plan, 2026-12-10):
 - Page changes use React's `<ViewTransition>` around the page content (React 19.3; React Router's own `viewTransition` prop is deprecated). Only the new page body animates: it fades in and rises 8 px in 200 ms (`--duration-normal`). The frame (header, footer, background), the phone tab bar and the old page switch at once. Focus and scroll move in a layout effect, before the browser captures the new page. Browsers without view transitions swap pages instantly, and browser Back/Forward does not animate.
 - Revised after the owner's phone review on 2026-12-11. The first version faded the old page out in 120 ms and let the browser morph the page snapshot. That snapshot sat wherever the reader had scrolled, so text slid across the screen, over the fixed tab bar, while both pages were half transparent. The phone tab bar now has its own `view-transition-name` (`juv-tabs`) so the incoming page is painted under it, as on the live page. Do not reintroduce an old-page or group animation on a scrolled page body.
 - Buttons, demo buttons and quiz options scale to 0.97 while pressed (120 ms).
-- Illustrated states (not-found, missing lesson, offline, empty catalogue, empty resume, course end) pop in once (500 ms). At the course end the learner raises her arms twice (640 ms) and four sparkles twinkle once in sequence. Nothing loops.
+- Illustrated states (not-found, missing lesson, offline, empty catalogue, empty resume, course end) pop in once (500 ms). At the course end the learner lifts her raised arms a little higher, twice, from the shoulder (640 ms) and four sparkles twinkle once in sequence. Nothing loops.
 - A short vibration (12 ms) confirms a right quiz answer; a completed quiz or a fully self-assessed exercise vibrates `[12, 70, 18]`. It only follows a learner gesture and never runs with reduced motion or without the Vibration API.
 - Reduced motion removes view-transition animations, the pressed scale, scene motion and vibration.
 
@@ -70,18 +70,25 @@ Still the "lively" level. Nothing plays without a page opening, a scroll or a ge
 
 The learner is animated with Motion's small WAAPI animator (`useAnimateMini`), not Rive ([DEC-26](../product/DECISIONS.md#dec-26-rive-dropped-the-learner-is-animated-with-motion--2026-12-13)). A Rive plan from earlier that day ([ADR-017](../architecture/decisions/017-rive-animation.md)) was rejected.
 
-- **Home loop:** she waves 0.7 s after 60% of the loop is in view with the tab visible. Her right hand leaves the notebook, the arm swings up (300 ms) and the forearm waves twice (1 s). She blinks once (200 ms), then the arm drops back; the whole greeting lasts 1.6 s.
+- **Home loop:** she waves 0.7 s after 60% of the loop is in view with the tab visible. Her right hand leaves the notebook and opens on its way up (420 ms), then the forearm waves twice (1 s), the wrist following 50 ms late. She blinks once (200 ms), then the arm comes back to the notebook; the whole greeting lasts 1.9 s. Since JUV-145 (2026-12-25) it is one jointed arm that moves: a joint and the part before it must share the same moments, or the hand leaves its sleeve.
 - **When she greets by herself:** once per page load, not on each return to the home page during the visit. A page opened in a background tab greets when it is shown. Leaving the loop before the greeting starts postpones it.
 - **Replays:** a click or a tap replays the wave; a mouse hover does so at most once every 5 s after the last wave. Nothing restarts while a wave plays. A scroll gesture that starts on her does not count as a tap. The movement is decorative, so the learner is not a focusable control.
 - **Lesson recap:** a small learner sits beside "Ce que vous venez d’apprendre", or above it where the title would otherwise wrap to three lines (phones). When she is fully in view, above the bottom fifth of the screen, she takes the celebrate pose: arms and sparkles as at the course end, and the scene bounces once (600 ms). The last lesson leaves this to the course-end scene.
 - Nothing repeats by itself, and nothing moves for more than about 2 s.
 - **Reduced motion:** nothing moves; the recap learner takes the celebrate pose without movement. The preference is read when each movement starts, so switching it on during a visit takes effect at once.
-- **No JavaScript and prerendered HTML:** she is at rest. The raised arm is hidden by a class, not an inline style.
+- **No JavaScript and prerendered HTML:** she is at rest. The open hand is hidden by a class, not an inline style.
 - **Cost:** about 2 KB gzip of initial JavaScript.
 
 ## Home steps and demo phones (JUV-143, 2026-12-24, DEC-41)
 
 - **Title:** four office papers (mail, document, calendar, chat) fly in around the home title, settle, and get a green tick one after the other. It takes about two seconds, plays each time the first step is shown, and never moves the title.
+- **Welcome screen, phones only (JUV-146, DEC-43):** a ring closes around the arrow of « Suivant » in five seconds, then the challenge opens. Once per visit. A touch, a key, a scroll or a focus stops it for good; hiding the tab starts it again from zero. No count with reduced motion, on a computer or for a returning learner. Nothing else on the site changes page by itself.
 - **Steps:** a new step slides 8 px from the side it sits on (220 ms), without fading. The page returns to its top and the step's title takes focus.
 - **Demo keyboard:** it slides in (200 ms) while a request is typed and leaves when it is sent. Only the dock moves; the phone and the conversation keep their size. Windows under 600 px tall have no keyboard.
 - **Reduced motion:** the papers and their ticks are in place, steps change at once and the keyboard stays down.
+
+Lesson films (JUV-145, [ADR-019](../architecture/decisions/019-lesson-media.md), 2026-12-24): the only place where motion is continuous, because the learner starts it, can pause it and can read its text instead.
+
+- Nothing moves before a press. The film never starts by itself, and it stops when the reading starts.
+- Inside a film, one idea per scene; pictures follow the words. No repeated flashes: the only one is the camera shutter of lesson 6.
+- In the page, the audio bar rises 16 px in 200 ms and the passage being read gets a soft tint. Following the voice scrolls smoothly, or at once with reduced motion, and stops as soon as the learner scrolls.

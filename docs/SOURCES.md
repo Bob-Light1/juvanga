@@ -196,6 +196,17 @@ Official pages read on 2026-12-17 for the N1 rehearsal in session 7, through a w
 - **Claude.** Voice mode, "a full two-way conversation", is "available to all plans (Free, Pro, Max, Ultra, Team, and Enterprise)" on "Claude Mobile (iOS and Android), Claude Desktop, and the web". The changelog names French, and Free includes "every available language", but "Support for languages other than English is in beta". Voice "count[s] toward your regular usage limits", with no figure.
 - Neither page names a regional restriction; availability in Cameroon was not tested.
 
+## JUV-145 studio tools and licences
+
+Consulted on 2026-12-24, before making the films and readings of the free course with the [studio](../studio/README.md):
+
+- [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), voice model, and its [licence](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE) (OpenRAIL-M): commercial use allowed, no right claimed on the output, and a duty to say that the content is machine-made. Voices F3 (guide and learner) and M1 (assistant).
+- [Whisper small](https://huggingface.co/openai/whisper-small), in its [8-bit conversion](https://huggingface.co/rhasspy/faster-whisper-small-int8): checks and times the sentences.
+- [GeneralUser GS 2.0.3](https://github.com/mrbumpy409/GeneralUser-GS), instrument bank, and its [licence](https://github.com/mrbumpy409/GeneralUser-GS/blob/main/documentation/LICENSE.txt): free for private or commercial music. Its author cannot trace every sample; the project publishes only music played with it, not the bank.
+- Live host, tested on `juvanga.pages.dev`: a request for a byte range gets status 200 and the whole file ([ADR-019](architecture/decisions/019-lesson-media.md)).
+
+Music and effects are original. The drawings reuse the project's own characters, fonts and palette.
+
 ## Order of authority
 
 Current user instruction → explicit project decisions → source requirements not superseded → documented assumptions. Resolve and trace significant contradictions; ADRs do not cancel financial requirements for technical convenience.

@@ -392,3 +392,26 @@ The owner asked: "Je voudrais qu'on presente la page d'acceuil sous forme d'etap
 - **Strategy.** Shown the result and the [visual strategy](../design/VISUAL-STRATEGY.md), the owner answered the same day: "Commite, fusionne dans main et pousse, puis commence les exercices en cartes". Stage 1 starts in JUV-144; the later stages are not decided.
 
 Effect: supersedes the gold line of DEC-39 and the long home page of JUV-120.
+
+## DEC-42 Narrated videos and audio readings for the free course — 2026-12-24
+
+The owner asked: "J'aimerais que tu produises toute les videos et les sons de ce cours, sans mon intervention. Utilise toutes les plateformes externes gratuites que tu veux, mais produits un resultats execellent, qui contribuera a demontrer tes capacites d'expert. Tu peux augmenter les limites de poids de videos imposees par ce projet eactuellement. Le plus important c'est de faire faire le cours soit plus digeste et visuel et agreablement mouvemente." (JUV-145)
+
+- **"Ce cours"** is read as the published free course, N0 v2.
+- **What.** A narrated film of one to two minutes and a full audio reading for each of the eight lessons, at the top of the lesson page. The lesson text does not change and stays complete without them.
+- **Voices.** Synthetic, and declared as such on the page, in each film and at the end of each reading. This replaces the owner's own recording planned by JUV-141, which stays possible later.
+- **Weight.** Films may weigh several megabytes. A light version is the default on phones, and the weight is written before any download.
+- **Tools.** Two hosted demonstrations of open voice models were tried; their free quota ended after a few sentences. The films and readings are made on the project's own machine with open tools, without any account ([ADR-019](../architecture/decisions/019-lesson-media.md)). Commercial generators were not evaluated.
+
+Effect: lifts, for the N0 course, the ban on video of ADR-016 and DEC-40; autoplay stays forbidden. Publication waits for the owner's explicit decision.
+
+## DEC-43 The phone home page opens on a welcome screen — 2026-12-25
+
+Before publishing JUV-145, the owner asked: "je voudrais que la premiere page sur telephone soit un peux plus aeree et bien mieux presentee", and proposed two ways: "Un premier ayant le titre et les 04 icones de decorration... L'utilisateur peut cliquer sur suivant, sinon cette page est la seule qui va automatiquement vers la page suivante apres 5secondes... Une autre page contenant uniquement le premier chalenge, avec une meilleure presentation et accroche", or the same page, improved (JUV-146).
+
+- **Choice.** Claude took the first way. The screen held the title, its papers, the presenter and the whole challenge; making it airier in one piece would have pushed the answers under the fixed bars.
+- **Phones only.** Computers have the room and keep one screen.
+- **Moving on.** After five seconds, as asked, with limits set by Claude: once per visit, never after a touch, a key or a scroll, never with reduced motion, and never for a returning learner, whose « Continuer » button is on that screen.
+- **Hook.** « L’IA s’est trompée deux fois. Trouvez où ! » replaces « Trouvez les deux erreurs de l’IA. », on computers too.
+
+Effect: on phones, the challenge of DEC-39 is no longer on the very first screen but on the second. This is the only page of the site that changes by itself. Shown both screens, the owner answered the same day: "Oui, enregistre, envoie sur GitHub et fusionne dans main", with JUV-145.

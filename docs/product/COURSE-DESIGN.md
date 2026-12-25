@@ -73,7 +73,8 @@ N0 lesson 4, « Vérifier et améliorer la réponse », is the reference lesson:
 - **Diagrams** use the reader's layouts (interface, cards, steps, checklist; [ADR-016](../architecture/decisions/016-living-lessons.md)). No SVG, image or markup in content.
 - **Demos** replace textual examples where showing beats telling: a request typed, a file attached, an error marked in the answer and in the source. They stay folded until the learner plays or opens them.
 - **Screenshots** only where the real interface matters, such as account creation or privacy settings. The owner captures them with a new, neutral test account. Crops exclude personal data. Captions add only what the image shows, with its capture date; the text alternative describes the steps. Tool-specific images load on request.
-- **No video, Lottie or autoplay** in self-paced courses ([ADR-016](../architecture/decisions/016-living-lessons.md), [MOTION.md](../design/MOTION.md)). A lesson stays complete without images and without JavaScript.
+- **Films and readings are optional companions.** Each N0 lesson has a captioned film of one to two minutes and a full audio reading, made in the [studio](../../studio/README.md) ([ADR-019](../architecture/decisions/019-lesson-media.md), [DEC-42](DECISIONS.md#dec-42-narrated-videos-and-audio-readings-for-the-free-course--2026-12-24)). They restate the published lesson, add no fact, and say that the voices are synthetic. Make them after the lesson is approved: a new course version needs new recordings.
+- **No autoplay, no Lottie, no external player** ([MOTION.md](../design/MOTION.md)). Weight and duration are shown before a download. A lesson stays complete without images, sound or JavaScript.
 
 ## 7. Assessment and honesty
 

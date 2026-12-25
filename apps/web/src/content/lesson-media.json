@@ -1,0 +1,989 @@
+{
+ "courses": {
+  "premiers-pas-ia": {
+   "version": 2,
+   "lessons": {
+    "account-and-interface": {
+     "video": {
+      "seconds": 100.6,
+      "high": {
+       "src": "/media/lessons/premiers-pas-ia-v2/1-high.644694f157.mp4",
+       "bytes": 7602553,
+       "type": "video/mp4; codecs=\"avc1.640028, mp4a.40.2\"",
+       "width": 1080,
+       "height": 1350
+      },
+      "light": {
+       "src": "/media/lessons/premiers-pas-ia-v2/1-light.243ef8b312.mp4",
+       "bytes": 3940313,
+       "type": "video/mp4; codecs=\"avc1.64001f, mp4a.40.2\"",
+       "width": 720,
+       "height": 900
+      },
+      "open": {
+       "src": "/media/lessons/premiers-pas-ia-v2/1-open.6af795930b.mp4",
+       "bytes": 4801027,
+       "type": "video/mp4; codecs=\"av01.0.08M.08, opus\"",
+       "width": 1080,
+       "height": 1350
+      },
+      "poster": {
+       "src": "/media/lessons/premiers-pas-ia-v2/1-poster.e57a7e7934.webp",
+       "width": 864,
+       "height": 756
+      },
+      "transcript": [
+       {
+        "voice": "narrator",
+        "text": "Bonjour, et bienvenue ! Dans ce cours, vous allez apprendre à travailler avec un assistant IA : ChatGPT, ou Claude. Votre téléphone suffit, et c’est gratuit."
+       },
+       {
+        "voice": "narrator",
+        "text": "Premier réflexe : la bonne adresse. chatgpt.com, ou claude.ai. Des applications imitent ces noms, pour collecter vos données, ou vous faire payer. Restez sur le site officiel, ou sur l’application officielle."
+       },
+       {
+        "voice": "narrator",
+        "text": "Pour créer votre compte, il faut une adresse e-mail. Vous recevez un code, ou un lien : confirmez. Puis choisissez l’offre gratuite. Aucun paiement n’est nécessaire pour ce cours."
+       },
+       {
+        "voice": "narrator",
+        "text": "Maintenant, un réglage à ne pas manquer. Par défaut, vos conversations peuvent servir à entraîner les futurs modèles. Pour un usage professionnel, désactivez cette option. Vous la trouverez dans les paramètres."
+       },
+       {
+        "voice": "narrator",
+        "text": "Voici votre tableau de bord. En haut, le menu : il garde vos anciennes conversations. Le nom du modèle : gardez celui proposé. Et ici, une nouvelle conversation. Au milieu, les réponses. En bas, le bouton plus, pour joindre un fichier ; le champ, où vous écrivez ; et le bouton d’envoi."
+       },
+       {
+        "voice": "narrator",
+        "text": "Une bonne habitude : un sujet, une conversation. Nouveau sujet ? Nouvelle conversation. Ainsi, rien ne se mélange."
+       },
+       {
+        "voice": "narrator",
+        "text": "À vous de jouer ! Créez votre compte, réglez la confidentialité, et dites bonjour à votre assistant."
+       }
+      ]
+     },
+     "audio": {
+      "src": "/media/lessons/premiers-pas-ia-v2/1-reading.93b8942160.m4a",
+      "bytes": 1900296,
+      "type": "audio/mp4; codecs=\"mp4a.40.2\"",
+      "open": {
+       "src": "/media/lessons/premiers-pas-ia-v2/1-reading-open.cfb6382c58.m4a",
+       "bytes": 1585313,
+       "type": "audio/mp4; codecs=\"opus\""
+      },
+      "seconds": 407.75,
+      "blocks": [
+       [
+        "intro-welcome",
+        26.35
+       ],
+       [
+        "intro-time",
+        44.46
+       ],
+       [
+        "intro-independence",
+        56.14
+       ],
+       [
+        "account-official",
+        72.14
+       ],
+       [
+        "account-steps-heading",
+        93.47
+       ],
+       [
+        "account-steps",
+        96.25
+       ],
+       [
+        "account-signup-training",
+        157.31
+       ],
+       [
+        "account-english-ui",
+        176.58
+       ],
+       [
+        "account-zones-heading",
+        184.08
+       ],
+       [
+        "interface-map",
+        186.65
+       ],
+       [
+        "interface-quiz",
+        226.32
+       ],
+       [
+        "account-privacy-heading",
+        273.45
+       ],
+       [
+        "account-privacy-text",
+        276.01
+       ],
+       [
+        "account-privacy-paths",
+        289.78
+       ],
+       [
+        "account-privacy-tip",
+        319.96
+       ],
+       [
+        null,
+        334.29
+       ],
+       [
+        "demo-new-chat",
+        336.7
+       ],
+       [
+        null,
+        384.95
+       ]
+      ]
+     }
+    },
+    "what-an-assistant-does": {
+     "video": {
+      "seconds": 87.733,
+      "high": {
+       "src": "/media/lessons/premiers-pas-ia-v2/2-high.cd90639733.mp4",
+       "bytes": 6852505,
+       "type": "video/mp4; codecs=\"avc1.640028, mp4a.40.2\"",
+       "width": 1080,
+       "height": 1350
+      },
+      "light": {
+       "src": "/media/lessons/premiers-pas-ia-v2/2-light.090c5847fa.mp4",
+       "bytes": 3439583,
+       "type": "video/mp4; codecs=\"avc1.64001f, mp4a.40.2\"",
+       "width": 720,
+       "height": 900
+      },
+      "open": {
+       "src": "/media/lessons/premiers-pas-ia-v2/2-open.589f06a1a4.mp4",
+       "bytes": 4244361,
+       "type": "video/mp4; codecs=\"av01.0.08M.08, opus\"",
+       "width": 1080,
+       "height": 1350
+      },
+      "poster": {
+       "src": "/media/lessons/premiers-pas-ia-v2/2-poster.62fede9d10.webp",
+       "width": 864,
+       "height": 756
+      },
+      "transcript": [
+       {
+        "voice": "user",
+        "text": "Combien d’agents travaillent à l’Office fictif des archives du Littoral ?"
+       },
+       {
+        "voice": "bot",
+        "text": "Environ 45 agents, répartis en trois services : courrier, personnel et logistique."
+       },
+       {
+        "voice": "narrator",
+        "text": "Une réponse précise, et sûre d’elle. Un seul problème : cet office n’existe pas."
+       },
+       {
+        "voice": "narrator",
+        "text": "Que s’est-il passé ? Un assistant IA ne sait pas les choses comme une personne. Il a appris sur une très grande quantité de textes. Et mot après mot, il prédit la suite la plus probable."
+       },
+       {
+        "voice": "narrator",
+        "text": "C’est rapide, c’est fluide. Mais parfois, c’est faux. Et le ton reste aussi assuré. Cela porte un nom : une hallucination."
+       },
+       {
+        "voice": "narrator",
+        "text": "Alors, que lui confier ? Un premier jet, une reformulation, le résumé d’un texte que vous fournissez : c’est utile. Un calcul, une date, un article de loi : utile, si vous vérifiez. Décider d’une sanction, traiter des données confidentielles : à éviter."
+       },
+       {
+        "voice": "narrator",
+        "text": "La règle est simple. Plus une erreur coûterait cher, plus vous devez vérifier."
+       },
+       {
+        "voice": "narrator",
+        "text": "Voyez-le comme un stagiaire rapide et cultivé. Très utile pour un premier jet. Mais vous relisez tout, avant de signer."
+       },
+       {
+        "voice": "narrator",
+        "text": "À vous de jouer ! Posez-lui une question impossible. Et observez : avoue-t-il, ou invente-t-il ?"
+       }
+      ]
+     },
+     "audio": {
+      "src": "/media/lessons/premiers-pas-ia-v2/2-reading.1d96965937.m4a",
+      "bytes": 1008239,
+      "type": "audio/mp4; codecs=\"mp4a.40.2\"",
+      "open": {
+       "src": "/media/lessons/premiers-pas-ia-v2/2-reading-open.8e57158c51.m4a",
+       "bytes": 856432,
+       "type": "audio/mp4; codecs=\"opus\""
+      },
+      "seconds": 220.23,
+      "blocks": [
+       [
+        "what-time",
+        27.99
+       ],
+       [
+        "what-heading",
+        36.07
+       ],
+       [
+        "what-definition",
+        38.93
+       ],
+       [
+        "what-consequences",
+        58.13
+       ],
+       [
+        "task-map",
+        80.11
+       ],
+       [
+        "rule-heading",
+        117.03
+       ],
+       [
+        "rule-text",
+        118.95
+       ],
+       [
+        "rule-tip",
+        131.19
+       ],
+       [
+        null,
+        144.43
+       ],
+       [
+        "demo-invented",
+        146.84
+       ],
+       [
+        null,
+        198.22
+       ]
+      ]
+     }
+    },
+    "write-a-clear-request": {
+     "video": {
+      "seconds": 85.133,
+      "high": {
+       "src": "/media/lessons/premiers-pas-ia-v2/3-high.9ee4e1ad6b.mp4",
+       "bytes": 6624683,
+       "type": "video/mp4; codecs=\"avc1.640028, mp4a.40.2\"",
+       "width": 1080,
+       "height": 1350
+      },
+      "light": {
+       "src": "/media/lessons/premiers-pas-ia-v2/3-light.67aa45f32f.mp4",
+       "bytes": 3368316,
+       "type": "video/mp4; codecs=\"avc1.64001f, mp4a.40.2\"",
+       "width": 720,
+       "height": 900
+      },
+      "open": {
+       "src": "/media/lessons/premiers-pas-ia-v2/3-open.101f7d494f.mp4",
+       "bytes": 4205098,
+       "type": "video/mp4; codecs=\"av01.0.08M.08, opus\"",
+       "width": 1080,
+       "height": 1350
+      },
+      "poster": {
+       "src": "/media/lessons/premiers-pas-ia-v2/3-poster.bd2a1695ef.webp",
+       "width": 864,
+       "height": 756
+      },
+      "transcript": [
+       {
+        "voice": "narrator",
+        "text": "Une demande, vite envoyée."
+       },
+       {
+        "voice": "user",
+        "text": "Écris un mail pour reporter la réunion."
+       },
+       {
+        "voice": "bot",
+        "text": "En raison d’un empêchement, la réunion est reportée au jeudi 14, à 9 h."
+       },
+       {
+        "voice": "narrator",
+        "text": "Jeudi 14 ? Personne n’a parlé de jeudi."
+       },
+       {
+        "voice": "narrator",
+        "text": "Quand votre demande laisse des vides, l’assistant les comble au hasard. À vous de les remplir, avec quatre éléments."
+       },
+       {
+        "voice": "narrator",
+        "text": "Le contexte : qui vous êtes, et la situation. La demande : ce que vous voulez, avec un verbe d’action. Le format : la longueur, le ton, la présentation. Et les limites : ce qu’il ne doit pas inventer."
+       },
+       {
+        "voice": "narrator",
+        "text": "Reprenons."
+       },
+       {
+        "voice": "user",
+        "text": "Je travaille au secrétariat de direction d’un office public, à Douala. Rédigez un e-mail aux chefs de service, pour reporter la réunion de lundi, car la salle n’est pas disponible. Cinq phrases au maximum, ton courtois. N’inventez pas de nouvelle date : écrivez « date à confirmer »."
+       },
+       {
+        "voice": "narrator",
+        "text": "Cette fois, le ton est juste, la longueur aussi. Et le repère entre crochets vous montre ce qu’il reste à compléter."
+       },
+       {
+        "voice": "narrator",
+        "text": "Ce n’est pas parfait du premier coup ? C’est normal. Précisez, comme dans une conversation."
+       },
+       {
+        "voice": "narrator",
+        "text": "À vous de jouer ! Envoyez la demande vague, puis la demande claire. Et comparez."
+       }
+      ]
+     },
+     "audio": {
+      "src": "/media/lessons/premiers-pas-ia-v2/3-reading.cef74ba498.m4a",
+      "bytes": 1334241,
+      "type": "audio/mp4; codecs=\"mp4a.40.2\"",
+      "open": {
+       "src": "/media/lessons/premiers-pas-ia-v2/3-reading-open.c4deca8649.m4a",
+       "bytes": 1109859,
+       "type": "audio/mp4; codecs=\"opus\""
+      },
+      "seconds": 288.1,
+      "blocks": [
+       [
+        "request-time",
+        26.88
+       ],
+       [
+        "request-card",
+        37.18
+       ],
+       [
+        "request-iterate",
+        78.84
+       ],
+       [
+        "request-tip",
+        95.21
+       ],
+       [
+        "missing-element",
+        105.57
+       ],
+       [
+        null,
+        165.26
+       ],
+       [
+        "demo-vague-clear",
+        167.67
+       ],
+       [
+        null,
+        266.88
+       ]
+      ]
+     }
+    },
+    "check-and-improve": {
+     "video": {
+      "seconds": 74.167,
+      "high": {
+       "src": "/media/lessons/premiers-pas-ia-v2/4-high.e3968a6104.mp4",
+       "bytes": 6004681,
+       "type": "video/mp4; codecs=\"avc1.640028, mp4a.40.2\"",
+       "width": 1080,
+       "height": 1350
+      },
+      "light": {
+       "src": "/media/lessons/premiers-pas-ia-v2/4-light.91abdbdee9.mp4",
+       "bytes": 3087708,
+       "type": "video/mp4; codecs=\"avc1.64001f, mp4a.40.2\"",
+       "width": 720,
+       "height": 900
+      },
+      "open": {
+       "src": "/media/lessons/premiers-pas-ia-v2/4-open.19d2a209c4.mp4",
+       "bytes": 3850418,
+       "type": "video/mp4; codecs=\"av01.0.08M.08, opus\"",
+       "width": 1080,
+       "height": 1350
+      },
+      "poster": {
+       "src": "/media/lessons/premiers-pas-ia-v2/4-poster.b8c466d720.webp",
+       "width": 864,
+       "height": 756
+      },
+      "transcript": [
+       {
+        "voice": "narrator",
+        "text": "Ce texte est bien écrit, bien présenté, bien poli. Et pourtant, il contient une erreur. La voyez-vous ?"
+       },
+       {
+        "voice": "narrator",
+        "text": "Comparons avec vos informations. La réunion est à 15 h. Pas à 16 h. Et la présence obligatoire ? Vous ne l’avez jamais demandée."
+       },
+       {
+        "voice": "narrator",
+        "text": "Un texte bien écrit n’est pas forcément exact. Avant d’utiliser une réponse, comparez-la à votre source."
+       },
+       {
+        "voice": "narrator",
+        "text": "Vérifiez d’abord les noms et les fonctions. Les dates, les heures, les lieux. Les chiffres. Et tout ce qui a été ajouté."
+       },
+       {
+        "voice": "narrator",
+        "text": "Une erreur ? Ne recommencez pas tout. Répondez dans la même conversation, en citant le problème."
+       },
+       {
+        "voice": "user",
+        "text": "La réunion est à 15 h, et la présence n’est pas obligatoire. Corrigez ces deux points."
+       },
+       {
+        "voice": "narrator",
+        "text": "Avec une relance précise, inutile de tout réécrire."
+       },
+       {
+        "voice": "narrator",
+        "text": "Puis relisez tout, une dernière fois. Le texte partira sous votre nom."
+       },
+       {
+        "voice": "narrator",
+        "text": "À vous de jouer ! Faites rédiger une note, cherchez les erreurs, et corrigez-les par une relance."
+       }
+      ]
+     },
+     "audio": {
+      "src": "/media/lessons/premiers-pas-ia-v2/4-reading.378abcaf6b.m4a",
+      "bytes": 1084468,
+      "type": "audio/mp4; codecs=\"mp4a.40.2\"",
+      "open": {
+       "src": "/media/lessons/premiers-pas-ia-v2/4-reading-open.3a5b1867ed.m4a",
+       "bytes": 929216,
+       "type": "audio/mp4; codecs=\"opus\""
+      },
+      "seconds": 246.47,
+      "blocks": [
+       [
+        "check-time",
+        24.24
+       ],
+       [
+        "check-loop",
+        32.75
+       ],
+       [
+        "check-what-heading",
+        57.92
+       ],
+       [
+        "check-what",
+        60.81
+       ],
+       [
+        "check-follow-up-heading",
+        78.3
+       ],
+       [
+        "check-follow-up",
+        80.72
+       ],
+       [
+        "faithful-or-not",
+        98.22
+       ],
+       [
+        null,
+        152.91
+       ],
+       [
+        "demo-check",
+        155.32
+       ],
+       [
+        null,
+        223.64
+       ]
+      ]
+     }
+    },
+    "protect-information": {
+     "video": {
+      "seconds": 72.133,
+      "high": {
+       "src": "/media/lessons/premiers-pas-ia-v2/5-high.b219ac0545.mp4",
+       "bytes": 5385565,
+       "type": "video/mp4; codecs=\"avc1.640028, mp4a.40.2\"",
+       "width": 1080,
+       "height": 1350
+      },
+      "light": {
+       "src": "/media/lessons/premiers-pas-ia-v2/5-light.099788a2e6.mp4",
+       "bytes": 2799149,
+       "type": "video/mp4; codecs=\"avc1.64001f, mp4a.40.2\"",
+       "width": 720,
+       "height": 900
+      },
+      "open": {
+       "src": "/media/lessons/premiers-pas-ia-v2/5-open.64b64f0c5b.mp4",
+       "bytes": 3484566,
+       "type": "video/mp4; codecs=\"av01.0.08M.08, opus\"",
+       "width": 1080,
+       "height": 1350
+      },
+      "poster": {
+       "src": "/media/lessons/premiers-pas-ia-v2/5-poster.ce3cdd53cb.webp",
+       "width": 864,
+       "height": 756
+      },
+      "transcript": [
+       {
+        "voice": "narrator",
+        "text": "Copier. Coller. Envoyer. Quelques secondes, et votre texte a quitté votre appareil. Il est traité par l’entreprise qui fournit l’assistant, souvent hors du Cameroun."
+       },
+       {
+        "voice": "narrator",
+        "text": "Voici ce qui ne s’y colle jamais. Les mots de passe. Les données personnelles : noms, téléphones, salaires. Les documents confidentiels. Les dossiers de vos usagers."
+       },
+       {
+        "voice": "narrator",
+        "text": "Faut-il renoncer ? Non. Anonymisez, en trois gestes. Un : repérez ce qui identifie une personne. Deux : remplacez-le par un repère entre crochets. Trois : relisez. Quelqu’un pourrait-il encore reconnaître la personne ? Si oui, continuez."
+       },
+       {
+        "voice": "narrator",
+        "text": "L’assistant rédige avec les repères. Et vous remettez les vraies informations vous-même, dans votre document."
+       },
+       {
+        "voice": "narrator",
+        "text": "Votre organisation a une règle sur l’IA ? Elle passe avant ce cours. Un doute sur un document ? Ne le collez pas."
+       },
+       {
+        "voice": "narrator",
+        "text": "À vous de jouer ! Anonymisez le texte de l’exercice, vérifiez-le, puis envoyez-le."
+       }
+      ]
+     },
+     "audio": {
+      "src": "/media/lessons/premiers-pas-ia-v2/5-reading.f4464737a5.m4a",
+      "bytes": 1283153,
+      "type": "audio/mp4; codecs=\"mp4a.40.2\"",
+      "open": {
+       "src": "/media/lessons/premiers-pas-ia-v2/5-reading-open.0e5cc6ad09.m4a",
+       "bytes": 1087005,
+       "type": "audio/mp4; codecs=\"opus\""
+      },
+      "seconds": 283.22,
+      "blocks": [
+       [
+        "protect-time",
+        24.06
+       ],
+       [
+        "protect-chart",
+        35.07
+       ],
+       [
+        "protect-method-heading",
+        64.45
+       ],
+       [
+        "protect-method",
+        66.96
+       ],
+       [
+        "protect-after",
+        89.83
+       ],
+       [
+        "protect-policy",
+        98.92
+       ],
+       [
+        "protect-health",
+        110.21
+       ],
+       [
+        "send-or-not",
+        122.49
+       ],
+       [
+        null,
+        184.39
+       ],
+       [
+        "demo-anonymize",
+        186.8
+       ],
+       [
+        null,
+        261.42
+       ]
+      ]
+     }
+    },
+    "give-context": {
+     "video": {
+      "seconds": 75.8,
+      "high": {
+       "src": "/media/lessons/premiers-pas-ia-v2/6-high.abc01d71d1.mp4",
+       "bytes": 6403473,
+       "type": "video/mp4; codecs=\"avc1.640028, mp4a.40.2\"",
+       "width": 1080,
+       "height": 1350
+      },
+      "light": {
+       "src": "/media/lessons/premiers-pas-ia-v2/6-light.2177ac2010.mp4",
+       "bytes": 3233089,
+       "type": "video/mp4; codecs=\"avc1.64001f, mp4a.40.2\"",
+       "width": 720,
+       "height": 900
+      },
+      "open": {
+       "src": "/media/lessons/premiers-pas-ia-v2/6-open.90d2a80190.mp4",
+       "bytes": 4005212,
+       "type": "video/mp4; codecs=\"av01.0.08M.08, opus\"",
+       "width": 1080,
+       "height": 1350
+      },
+      "poster": {
+       "src": "/media/lessons/premiers-pas-ia-v2/6-poster.e3d9800164.webp",
+       "width": 864,
+       "height": 756
+      },
+      "transcript": [
+       {
+        "voice": "user",
+        "text": "Quelles sont les dates importantes de ce courrier ?"
+       },
+       {
+        "voice": "bot",
+        "text": "Quel courrier ?"
+       },
+       {
+        "voice": "narrator",
+        "text": "L’assistant ne voit pas votre bureau. Sans document, il devine. Et s’il lisait, au lieu de deviner ?"
+       },
+       {
+        "voice": "narrator",
+        "text": "Vous avez trois façons de lui montrer. Coller le texte : cela fonctionne partout. Joindre un fichier, avec le bouton plus. Ou prendre une photo, bien nette, de la page."
+       },
+       {
+        "voice": "narrator",
+        "text": "Puis, dites-lui trois choses. Ce qu’est le document. Ce que vous voulez en faire. Et surtout :"
+       },
+       {
+        "voice": "user",
+        "text": "N’utilisez que ce document, et citez la phrase d’origine."
+       },
+       {
+        "voice": "narrator",
+        "text": "Pourquoi la phrase d’origine ? Parce qu’elle permet de vérifier en quelques secondes. Le 15 mars, retourner le bon de commande : c’est dans le courrier. Le 2 avril, la livraison : c’est dans le courrier."
+       },
+       {
+        "voice": "narrator",
+        "text": "Attention aux captures d’écran : elles montrent souvent plus que prévu. Un nom, un numéro, un autre onglet. Recadrez avant d’envoyer. Et jamais de document confidentiel."
+       },
+       {
+        "voice": "narrator",
+        "text": "À vous de jouer ! Donnez un document fictif à votre assistant, posez votre question, et demandez-lui ses preuves."
+       }
+      ]
+     },
+     "audio": {
+      "src": "/media/lessons/premiers-pas-ia-v2/6-reading.49df8833d8.m4a",
+      "bytes": 1314140,
+      "type": "audio/mp4; codecs=\"mp4a.40.2\"",
+      "open": {
+       "src": "/media/lessons/premiers-pas-ia-v2/6-reading-open.275363afb8.m4a",
+       "bytes": 1118313,
+       "type": "audio/mp4; codecs=\"opus\""
+      },
+      "seconds": 285.59,
+      "blocks": [
+       [
+        "context-intro",
+        25.41
+       ],
+       [
+        "context-ways",
+        42.91
+       ],
+       [
+        "context-request-heading",
+        73.08
+       ],
+       [
+        "context-request",
+        75.7
+       ],
+       [
+        "context-warning",
+        105.35
+       ],
+       [
+        "context-limits",
+        126.77
+       ],
+       [
+        "best-context-request",
+        144.09
+       ],
+       [
+        null,
+        189.64
+       ],
+       [
+        "demo-attach",
+        192.05
+       ],
+       [
+        null,
+        263.69
+       ]
+      ]
+     }
+    },
+    "second-opinion": {
+     "video": {
+      "seconds": 69.433,
+      "high": {
+       "src": "/media/lessons/premiers-pas-ia-v2/7-high.98a3199b7e.mp4",
+       "bytes": 6865711,
+       "type": "video/mp4; codecs=\"avc1.640028, mp4a.40.2\"",
+       "width": 1080,
+       "height": 1350
+      },
+      "light": {
+       "src": "/media/lessons/premiers-pas-ia-v2/7-light.071d961ba7.mp4",
+       "bytes": 3370615,
+       "type": "video/mp4; codecs=\"avc1.64001f, mp4a.40.2\"",
+       "width": 720,
+       "height": 900
+      },
+      "open": {
+       "src": "/media/lessons/premiers-pas-ia-v2/7-open.7df2006312.mp4",
+       "bytes": 4467158,
+       "type": "video/mp4; codecs=\"av01.0.08M.08, opus\"",
+       "width": 1080,
+       "height": 1350
+      },
+      "poster": {
+       "src": "/media/lessons/premiers-pas-ia-v2/7-poster.b1c973f62b.webp",
+       "width": 864,
+       "height": 756
+      },
+      "transcript": [
+       {
+        "voice": "narrator",
+        "text": "Cinq slogans, pour accueillir les usagers. Tous semblent bons. Lequel choisir, quand ce n’est pas votre métier ?"
+       },
+       {
+        "voice": "narrator",
+        "text": "Demandez un second avis. Collez les réponses dans un autre assistant, ou dans une nouvelle conversation. Puis demandez :"
+       },
+       {
+        "voice": "user",
+        "text": "Classez-les, et expliquez vos critères."
+       },
+       {
+        "voice": "narrator",
+        "text": "Clarté. Longueur. Ton. En quelques minutes, vous découvrez ce qui fait un bon slogan. Et un piège : « Optimisons l’expérience usager », c’est du jargon."
+       },
+       {
+        "voice": "narrator",
+        "text": "Vous choisissez : « Ici, chaque usager compte. » Et vous savez dire pourquoi."
+       },
+       {
+        "voice": "narrator",
+        "text": "Mais attention. Deux assistants d’accord ne prouvent rien. Ils ont appris sur des textes semblables, et peuvent se tromper de la même façon."
+       },
+       {
+        "voice": "narrator",
+        "text": "Une loi, un montant, une question de santé ? Il faut une source fiable : un texte officiel, ou une personne compétente."
+       },
+       {
+        "voice": "narrator",
+        "text": "À vous de jouer ! Faites critiquer vos titres, notez les critères, et décidez vous-même."
+       }
+      ]
+     },
+     "audio": {
+      "src": "/media/lessons/premiers-pas-ia-v2/7-reading.a449552971.m4a",
+      "bytes": 1564285,
+      "type": "audio/mp4; codecs=\"mp4a.40.2\"",
+      "open": {
+       "src": "/media/lessons/premiers-pas-ia-v2/7-reading-open.46a88a75e9.m4a",
+       "bytes": 1324868,
+       "type": "audio/mp4; codecs=\"opus\""
+      },
+      "seconds": 342.8,
+      "blocks": [
+       [
+        "opinion-intro",
+        24.95
+       ],
+       [
+        "opinion-method",
+        39.99
+       ],
+       [
+        "opinion-steps",
+        53.21
+       ],
+       [
+        "opinion-why-heading",
+        97.34
+       ],
+       [
+        "opinion-why",
+        100.04
+       ],
+       [
+        "opinion-warning",
+        116.35
+       ],
+       [
+        "opinion-creative",
+        137.46
+       ],
+       [
+        "opinion-tip",
+        155.93
+       ],
+       [
+        "opinion-enough",
+        172.53
+       ],
+       [
+        null,
+        235.15
+       ],
+       [
+        "demo-second-opinion",
+        237.56
+       ],
+       [
+        null,
+        319.65
+       ]
+      ]
+     }
+    },
+    "final-exercise": {
+     "video": {
+      "seconds": 64.967,
+      "high": {
+       "src": "/media/lessons/premiers-pas-ia-v2/8-high.a78a9b0610.mp4",
+       "bytes": 5867176,
+       "type": "video/mp4; codecs=\"avc1.640028, mp4a.40.2\"",
+       "width": 1080,
+       "height": 1350
+      },
+      "light": {
+       "src": "/media/lessons/premiers-pas-ia-v2/8-light.95a357efce.mp4",
+       "bytes": 2914657,
+       "type": "video/mp4; codecs=\"avc1.64001f, mp4a.40.2\"",
+       "width": 720,
+       "height": 900
+      },
+      "open": {
+       "src": "/media/lessons/premiers-pas-ia-v2/8-open.bb3e487df9.mp4",
+       "bytes": 4038230,
+       "type": "video/mp4; codecs=\"av01.0.08M.08, opus\"",
+       "width": 1080,
+       "height": 1350
+      },
+      "poster": {
+       "src": "/media/lessons/premiers-pas-ia-v2/8-poster.2229037334.webp",
+       "width": 864,
+       "height": 756
+      },
+      "transcript": [
+       {
+        "voice": "narrator",
+        "text": "Jeudi après-midi, le bureau courrier ferme pour inventaire. Votre chef vous demande de prévenir tout le personnel. Vous avez un assistant, et une méthode."
+       },
+       {
+        "voice": "narrator",
+        "text": "Un : demandez clairement. Contexte, demande, format, limites."
+       },
+       {
+        "voice": "narrator",
+        "text": "Deux : protégez. Aucun vrai nom, aucune donnée sensible."
+       },
+       {
+        "voice": "narrator",
+        "text": "Trois : vérifiez. Le jour, la demi-journée, l’endroit où déposer les plis urgents, l’heure de reprise."
+       },
+       {
+        "voice": "narrator",
+        "text": "Attention aux pièges ! Une heure de fermeture inventée. Un nom de responsable ajouté. Une fermeture étendue à toute la journée. Quatre : corrigez par une relance, et relisez vous-même."
+       },
+       {
+        "voice": "narrator",
+        "text": "Et voici votre note : claire, exacte, prête à diffuser."
+       },
+       {
+        "voice": "narrator",
+        "text": "Au début du cours, vous aviez une page vide. Aujourd’hui, vous savez demander, vérifier, et protéger. Le reste, c’est de la pratique. À vous de jouer !"
+       }
+      ]
+     },
+     "audio": {
+      "src": "/media/lessons/premiers-pas-ia-v2/8-reading.3b89ffe6b3.m4a",
+      "bytes": 599187,
+      "type": "audio/mp4; codecs=\"mp4a.40.2\"",
+      "open": {
+       "src": "/media/lessons/premiers-pas-ia-v2/8-reading-open.c3c5ad3bdb.m4a",
+       "bytes": 504839,
+       "type": "audio/mp4; codecs=\"opus\""
+      },
+      "seconds": 128.27,
+      "blocks": [
+       [
+        "final-time",
+        22.5
+       ],
+       [
+        "final-brief-heading",
+        30.26
+       ],
+       [
+        "final-brief",
+        32.17
+       ],
+       [
+        "final-reminder",
+        52.58
+       ],
+       [
+        null,
+        72.56
+       ],
+       [
+        "final-example",
+        74.97
+       ],
+       [
+        null,
+        104.36
+       ]
+      ]
+     }
+    }
+   }
+  }
+ }
+}

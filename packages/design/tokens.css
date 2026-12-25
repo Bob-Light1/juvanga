@@ -61,6 +61,7 @@
   --card-hover-shadow: 0 1px 2px rgb(20 33 61 / 0.05), 0 16px 32px -18px rgb(20 33 61 / 0.26);
   --sun-halo: rgb(245 184 46 / 0.14);
   --sun-ray-rest: #FFFFFF;
+  --learner-edge: #434D64;
   --stage-depth: #14213D;
   --medallion: var(--color-highlight);
   --focus-ring: var(--color-action);
@@ -106,6 +107,7 @@
   --card-hover-shadow: 0 10px 28px rgb(0 0 0 / .35);
   --sun-halo: rgb(245 184 46 / 0.12);
   --sun-ray-rest: rgb(244 235 219 / 0.24);
+  --learner-edge: #8C9ABA;
   --stage-depth: #33446B;
   --medallion: rgb(122 148 214 / 0.2);
   --lockup-light-display: none;
@@ -147,6 +149,7 @@
     --card-hover-shadow: 0 10px 28px rgb(0 0 0 / .35);
     --sun-halo: rgb(245 184 46 / 0.12);
     --sun-ray-rest: rgb(244 235 219 / 0.24);
+    --learner-edge: #8C9ABA;
     --stage-depth: #33446B;
     --medallion: rgb(122 148 214 / 0.2);
     --lockup-light-display: none;

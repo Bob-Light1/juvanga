@@ -39,6 +39,8 @@ const paths = {
   'zoom-out': ['M10.5 3.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM15.5 15.5l5 5', 'M7.5 10.5h6'],
   fit: ['M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5', 'M9 9h6v6H9z'],
   close: ['M6 6l12 12', 'M18 6L6 18'],
+  // JUV-145: the lesson read aloud.
+  listen: ['M4 15v-2.5a8 8 0 0 1 16 0V15', 'M4 14.5h2.5a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1h-1A1.5 1.5 0 0 1 4 18.5zM20 14.5h-2.5a1 1 0 0 0-1 1V19a1 1 0 0 0 1 1h1a1.5 1.5 0 0 0 1.5-1.5z'],
   // JUV-124 appearance choice (owner request, 2026-12-11): drawn without the sun accent, which would blur the
   // difference between the three. "auto" is a half-filled circle: one half light, one half dark.
   'theme-auto': ['M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17z', 'M12 3.5a8.5 8.5 0 0 1 0 17z'],

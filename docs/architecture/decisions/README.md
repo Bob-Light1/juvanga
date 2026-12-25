@@ -33,4 +33,6 @@
 
 | [ADR-018](018-appearance-choice.md) | Appearance choice applied before the first paint | Adopted for JUV-124; ADR-017 is reserved for JUV-122 |
 
+| [ADR-019](019-lesson-media.md) | A narrated video and an audio reading for each lesson | Adopted for JUV-145; amends ADR-016 |
+
 Create a new decision to supersede an old one; do not rewrite history. Template: `docs/templates/ADR.md`.

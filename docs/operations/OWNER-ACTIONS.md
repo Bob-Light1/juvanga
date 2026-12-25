@@ -75,7 +75,9 @@ The owner adopted the JUV-136 design on 2026-12-20 ([DEC-38](../product/DECISION
 ## 8. Run the three first tests (DEC-40)
 
 - **[JUV-140](../backlog/epics/growth.md#juv-140):** approve the three scripts, choose the platforms, record and publish the videos, then send the platform statistics after 14 days.
-- **[JUV-141](../backlog/epics/public-learning.md#juv-141):** accept the audio ADR, then record lesson 1 on a phone in a quiet room.
+- **[JUV-146](../backlog/epics/public-learning.md#juv-146):** publication approved on 2026-12-25. Watch whether newcomers get past the welcome screen.
+- **[JUV-145](../backlog/epics/public-learning.md#juv-145):** the corrected words and the films are approved, the readings play normally on your phone, and publication is approved (2026-12-25). [Moments worth a listen](../delivery/VALIDATION-JUV-145.md#where-to-listen-first) are listed if you want to check more.
+- **[JUV-141](../backlog/epics/public-learning.md#juv-141):** no recording is needed any more: JUV-145 provides synthetic readings of every lesson. Say whether you still want your own voice; the same player can use it.
 - **[JUV-142](../backlog/epics/pilot-operations.md#juv-142):** choose the WhatsApp format and number after the comparison, approve the rules, then run the live session.
 
 ## Later M1 gates

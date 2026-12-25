@@ -22,6 +22,7 @@ import { AttestationPointer, CourseAttestation } from './sharing/Sharing';
 import { useProgress } from './progress/use-progress.ts';
 import { findExcerpt, showcase, showcaseCourse } from './content/showcase.ts';
 import { HomeChallenge } from './home/HomeChallenge';
+import { CoverControls } from './home/HomeCover';
 import { CourseStep, DemoStep, HeroNext, StepFinish } from './home/HomeSections';
 import { Steps, type Step } from './components/Steps';
 import { TitleScene } from './home/TitleScene';
@@ -66,7 +67,8 @@ function Home() {
     { id: 'commencer', name: startName, titleId: 'featured-title', className: 'home-featured',
       content: featured ? <CourseStep course={featured} /> : <><h2 id="featured-title" tabIndex={-1}>{copy.featured}</h2><OverviewCards /></> },
   ];
-  return <Steps title={copy.homeTitle.join(' ')} label={messages.home.stepsLabel} steps={steps} finish={<StepFinish courses={readers} featured={featured} />} />;
+  return <Steps title={copy.homeTitle.join(' ')} label={messages.home.stepsLabel} steps={steps} finish={<StepFinish courses={readers} featured={featured} />}
+    cover={{ titleId: 'challenge-title', controls: <CoverControls courses={readers} target={steps[0].id} /> }} />;
 }
 
 function Catalogue() {

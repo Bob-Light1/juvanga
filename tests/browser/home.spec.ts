@@ -35,12 +35,16 @@ function recordShifts() {
 const shifts = (page: Page) => page.evaluate(() => (window as unknown as ShiftWindow).shifts);
 const hydrated = (page: Page) => expect(page.locator('.step-flow')).toHaveAttribute('data-ready');
 const bar = (page: Page) => page.getByRole('navigation', { name: 'Étapes de la visite' });
+// JUV-146: on a phone the page opens on a welcome screen; the challenge has its own address.
+const challengePath = '/#essayer';
 // The step changes a moment after its address. A second click sent in between would wait for ever on the hidden step.
 const next = async (page: Page) => {
   const link = bar(page).getByRole('link', { name: 'Suivant' });
   const target = (await link.getAttribute('href'))!.split('#')[1];
   await link.click();
   await expect(page.locator(`#${target}`)).toBeVisible();
+  // The welcome screen of a phone and the challenge share one step.
+  if (target === 'essayer') await expect(page.locator('.challenge-card')).toBeVisible();
 };
 const pick = (page: Page, name: string) => page.locator('.hero-challenge').getByRole('checkbox', { name, exact: true });
 async function store(page: Page, record: object | null) {
@@ -56,9 +60,11 @@ test('static home states the course facts and shows the demo and the challenge w
     .toHaveText([`${lessons.length} leçons`, `environ ${duration}`, 'gratuit', 'sans compte Juvanga']);
   // DEC-23: the owner removed the before/after section; the home goes from the hero to the demo.
   await expect(page.getByRole('main').getByRole('heading', { level: 2 }))
-    .toHaveText(['Trouvez les deux erreurs de l’IA.', 'Une réponse que vous pouvez vérifier.', 'Un premier pas concret.']);
+    .toHaveText(['L’IA s’est trompée deux fois. Trouvez où !', 'Une réponse que vous pouvez vérifier.', 'Un premier pas concret.']);
   // JUV-143: without scripts there is no step to choose; the three follow each other.
   await expect(page.locator('.step-bar:visible')).toHaveCount(0);
+  await expect(page.locator('.hero-action')).toBeVisible();
+  await expect(page.locator('.challenge-card')).toBeVisible();
   await expect(page.getByText('[DATE À CONFIRMER]')).toHaveCount(0);
   const demo = page.locator('.home-demo');
   await expect(demo.getByText(/réceptionner la livraison/u)).toBeVisible();
@@ -82,7 +88,7 @@ test('static home states the course facts and shows the demo and the challenge w
 test('the demo plays once in view, pauses, shows everything and replays without moving the page', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.addInitScript(recordShifts);
-  await page.goto('/');
+  await page.goto(challengePath);
   await hydrated(page);
   const demo = page.locator('.home-demo .demo');
   await expect(demo).not.toHaveAttribute('data-playing');
@@ -109,7 +115,7 @@ test('the demo plays once in view, pauses, shows everything and replays without 
 test('with reduced motion the demo never starts by itself', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto('/');
+  await page.goto(challengePath);
   await hydrated(page);
   await next(page);
   await page.waitForTimeout(1500);
@@ -123,7 +129,8 @@ test('the hero row becomes a resume only with consented progress, in the same bo
   await page.addInitScript(recordShifts);
   await page.goto('/');
   await hydrated(page);
-  await expect(page.locator('.hero-action', { hasText: 'Commencer le parcours' })).toBeVisible();
+  // JUV-146: the welcome screen has one button; a returning learner's way back joins it, in the same bar.
+  await expect(bar(page).getByRole('link')).toHaveText(['Suivant']);
   const facts = await page.locator('.public-hero .hero-facts').boundingBox();
 
   await store(page, { schemaVersion: 2, consent: true, reading: reading(lessons[2].id), completed: lessons.slice(0, 3).map(lesson => ref(lesson.id)), study: { days: 4, last: '2026-12-10' } });
@@ -148,14 +155,14 @@ test('the hero row becomes a resume only with consented progress, in the same bo
   expect(JSON.parse((await page.evaluate(() => localStorage.getItem('juvanga.reading-progress')))!).schemaVersion).toBe(1);
 
   await store(page, null);
-  await expect(page.locator('.hero-action', { hasText: 'Commencer le parcours' })).toBeVisible();
+  await expect(bar(page).getByRole('link')).toHaveText(['Suivant']);
   await expect(page.locator('.hero-resume')).toHaveCount(0);
 });
 
 test('the challenge can be played in the first phone screen, above the step bar', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto('/');
+  await page.goto(challengePath);
   await page.evaluate(() => document.fonts.ready);
   const top = (await bar(page).boundingBox())!.y;
   for (const box of await page.locator('.challenge-pick').all()) {
@@ -173,7 +180,7 @@ test('the challenge can be played in the first phone screen, above the step bar'
 test('the challenge answers from the keyboard, refuses "tick everything" and stores nothing', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto('/');
+  await page.goto(challengePath);
   await hydrated(page);
   const done = page.getByText('Bravo, vous avez trouvé les deux.');
   const faithful = page.getByText('Non : « jeudi » figure bien dans vos informations.');
@@ -195,7 +202,7 @@ test('an answer given while the script is still loading is kept once it runs', a
   let release = () => {};
   const gate = new Promise<void>(resolve => { release = resolve; });
   await page.route('**/assets/*.js', async route => { await gate; await route.continue(); });
-  await page.goto('/', { waitUntil: 'commit' });
+  await page.goto(challengePath, { waitUntil: 'commit' });
   await pick(page, '16 h').check();
   await expect(page.locator('.challenge-notes').getByText('Faux : vos informations disent 15 h.')).toBeVisible();
   release();
@@ -213,11 +220,12 @@ for (const width of [360, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     await hydrated(page);
-    expect((await axe(page)).violations).toEqual([]);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await next(page);
-    expect((await axe(page)).violations).toEqual([]);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    // The welcome screen of a phone is one more screen than on a computer.
+    for (let screen = width === 360 ? 0 : 1; screen < 3; screen += 1) {
+      expect((await axe(page)).violations).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      if (screen < 2) await next(page);
+    }
     await page.locator('.home-demo .demo-screen').focus();
     await expect(page.locator('.home-demo .demo-screen')).toBeFocused();
     await next(page);
@@ -237,9 +245,10 @@ const titles = ['Utilisez l’IA au bureau', 'Une réponse que vous pouvez véri
 
 test('next, previous and the browser history move one step at a time, with the title focused', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto('/');
+  await page.goto(challengePath);
   await hydrated(page);
   const heading = (index: number) => page.getByRole('heading', { name: titles[index] }).last();
+  const challenge = page.locator('#challenge-title');
   const only = async (index: number) => {
     await expect(page.locator('.step-page:visible')).toHaveCount(1);
     await expect(heading(index)).toBeVisible();
@@ -247,7 +256,7 @@ test('next, previous and the browser history move one step at a time, with the t
     await expect(bar(page).locator('[aria-current="step"]')).toContainText(String(index + 1));
   };
   await only(0);
-  await expect(bar(page).getByRole('link', { name: 'Précédent' })).toHaveCount(0);
+  await expect(challenge).toBeVisible();
   await page.evaluate(() => window.scrollTo(0, 400));
   await next(page);
   await only(1);
@@ -266,7 +275,14 @@ test('next, previous and the browser history move one step at a time, with the t
   await only(1);
   await bar(page).getByRole('link', { name: 'Précédent' }).click();
   await only(0);
+  await expect(challenge).toBeFocused();
+  // One screen further back is the welcome, where there is nothing before.
+  await bar(page).getByRole('link', { name: 'Précédent' }).click();
   await expect(page.locator('#home-title')).toBeFocused();
+  await expect(challenge).toBeHidden();
+  await expect(page).toHaveURL('/');
+  await expect(bar(page).getByRole('link')).toHaveText(['Suivant']);
+  await next(page);
   await next(page);
   await next(page);
   await only(2);
@@ -275,14 +291,15 @@ test('next, previous and the browser history move one step at a time, with the t
   await page.goBack();
   await only(2);
   await page.getByRole('navigation', { name: 'Navigation principale' }).getByRole('link', { name: 'Accueil' }).click();
-  await only(0);
+  await expect(page.locator('#home-title')).toBeVisible();
+  await expect(challenge).toBeHidden();
 });
 
 test('the steps already work while the script is still loading, and keep their place once it runs', async ({ page }) => {
   let release = () => {};
   const gate = new Promise<void>(resolve => { release = resolve; });
   await page.route('**/assets/*.js', async route => { await gate; await route.continue(); });
-  await page.goto('/', { waitUntil: 'commit' });
+  await page.goto(challengePath, { waitUntil: 'commit' });
   await expect(page.locator('.step-page:visible')).toHaveCount(1);
   await expect(page.locator('#essayer')).toBeVisible();
   await next(page);
@@ -297,6 +314,65 @@ test('the steps already work while the script is still loading, and keep their p
   await expect(page.locator('.step-page:visible')).toHaveCount(1);
   await expect(page.locator('#voir')).toBeVisible();
   await expect(bar(page).locator('[aria-current="step"]')).toContainText('2');
+});
+
+// JUV-146 (owner request, 2026-12-25): the welcome screen is the only one that moves on by itself.
+const settle = 5600;
+test('the welcome screen opens the challenge after five seconds, once', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.addInitScript(recordShifts);
+  await page.goto('/');
+  await expect(page.locator('.challenge-card')).toBeHidden();
+  await expect(page.locator('.cover-count')).toBeVisible();
+  await page.waitForTimeout(3500);
+  await expect(page.locator('#home-title')).toBeVisible();
+  await expect(page.locator('#challenge-title')).toBeFocused({ timeout: 4000 });
+  await expect(page).toHaveURL(challengePath);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  expect(await shifts(page)).toBeLessThan(0.01);
+  // Coming back is a choice: she stays there.
+  await bar(page).getByRole('link', { name: 'Précédent' }).click();
+  await expect(page.locator('.cover-count')).toHaveCount(0);
+  await page.waitForTimeout(settle);
+  await expect(page.locator('#home-title')).toBeVisible();
+  await expect(page).toHaveURL('/');
+});
+
+for (const [name, prepare, act] of [
+  ['a touch', undefined, (page: Page) => page.locator('#home-title').click()],
+  ['a key', undefined, (page: Page) => page.keyboard.press('Tab')],
+  ['reduced motion', (page: Page) => page.emulateMedia({ reducedMotion: 'reduce' }), undefined],
+  ['a computer', (page: Page) => page.setViewportSize({ width: 1280, height: 860 }), undefined],
+  ['a returning learner', (page: Page) => page.addInitScript(value => localStorage.setItem('juvanga.reading-progress', value), JSON.stringify({ schemaVersion: 2, consent: true, reading: reading(lessons[2].id), completed: [ref(lessons[0].id)], study: { days: 1, last: '2026-12-10' } })), undefined],
+] as const) {
+  test(`the welcome screen stays with ${name}`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await prepare?.(page);
+    await page.goto('/');
+    await hydrated(page);
+    if (act) { await expect(page.locator('.cover-count')).toBeVisible(); await act(page); }
+    await expect(page.locator('.cover-count')).toHaveCount(0);
+    await page.waitForTimeout(settle);
+    await expect(page).toHaveURL('/');
+    await expect(page.locator('#home-title')).toBeVisible();
+  });
+}
+
+test('the welcome screen shows its title and its button without scrolling, and the learner stands on the first card', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [width, height] of [[320, 568], [360, 640], [360, 800], [412, 915]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await hydrated(page);
+    await page.evaluate(() => document.fonts.ready);
+    const button = (await bar(page).boundingBox())!;
+    const title = (await page.locator('#home-title').boundingBox())!;
+    expect(title.y + title.height, `${width}x${height}`).toBeLessThanOrEqual(button.y);
+    await next(page);
+    const learner = (await page.locator('.hero-learner').boundingBox())!;
+    const card = (await page.locator('.challenge-source').boundingBox())!;
+    expect(Math.abs(learner.y + learner.height - card.y), `${width}px`).toBeLessThanOrEqual(3);
+  }
 });
 
 test('the title keeps still while its papers settle, and reduced motion shows them in place', async ({ page }) => {

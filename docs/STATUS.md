@@ -8,13 +8,13 @@ Juvanga; symbol B (J + sun); night/sand/gold; React/TypeScript/Vite/Motion. M0 i
 
 ## Repository
 
-Latest deployment: JUV-143 and JUV-144 on `main`; `31291b0` passed CI on 2026-12-24 and all 97 live files match its build ([evidence](operations/M0-RELEASE.md#juv-143-and-juv-144-deployment-evidence--2026-12-24)). Use isolated Node 24/npm 11. Pages serves `main` with automatic deployments, so every merge to `main` republishes the public nonindexable technical site.
+Latest deployment: JUV-145 and JUV-146 on `main` as `0633bb8`, 2026-12-25; all live files match its build and every film and reading plays ([evidence](operations/M0-RELEASE.md#juv-145-and-juv-146-deployment-evidence--2026-12-25)). Use isolated Node 24/npm 11. Pages serves `main` with automatic deployments, so every merge to `main` republishes the public nonindexable technical site.
 
 ## Current work and evidence
 
-**JUV-145** (Claude, `feat/JUV-145-course-media`, 2026-12-24, `in_review`, publication approved): every lesson of the free course offers a captioned film and a full audio reading, made on the owner's computer with synthetic voices ([DEC-42](product/DECISIONS.md#dec-42-narrated-videos-and-audio-readings-for-the-free-course--2026-12-24), [ADR-019](architecture/decisions/019-lesson-media.md), [evidence](delivery/VALIDATION-JUV-145.md)). Corrected after the owner's viewing, for Opera on Linux, then on the pages, where the presenter has the arms of the films. The owner approved the words and films, then the publication, on 2026-12-25.
+**JUV-145** (Claude, `feat/JUV-145-course-media`, 2026-12-24, `in_review`, live): every lesson of the free course offers a captioned film and a full audio reading, made on the owner's computer with synthetic voices ([DEC-42](product/DECISIONS.md#dec-42-narrated-videos-and-audio-readings-for-the-free-course--2026-12-24), [ADR-019](architecture/decisions/019-lesson-media.md), [evidence](delivery/VALIDATION-JUV-145.md)). Corrected after the owner's viewing, for Opera on Linux, then on the pages, where the presenter has the arms of the films. The owner approved the words and films, then the publication, on 2026-12-25.
 
-**JUV-146** (Claude, `feat/JUV-146-phone-home`, from JUV-145, 2026-12-25, `in_review`, publication approved): on phones the home page opens on a welcome screen, then the challenge alone ([DEC-43](product/DECISIONS.md#dec-43-the-phone-home-page-opens-on-a-welcome-screen--2026-12-25), [evidence](delivery/VALIDATION-JUV-146.md)). The owner approved publishing it with JUV-145.
+**JUV-146** (Claude, `feat/JUV-146-phone-home`, from JUV-145, 2026-12-25, `in_review`, live): on phones the home page opens on a welcome screen, then the challenge alone ([DEC-43](product/DECISIONS.md#dec-43-the-phone-home-page-opens-on-a-welcome-screen--2026-12-25), [evidence](delivery/VALIDATION-JUV-146.md)). The owner approved publishing it with JUV-145.
 
 **JUV-143** (Claude, `feat/JUV-143-home-steps`, 2026-12-24, `in_review`, merged): home page in three steps, papers around the title, realistic demo phones ([DEC-41](product/DECISIONS.md#dec-41-home-page-in-steps-no-line-under-the-title-realistic-demo-phones--2026-12-24), [evidence](delivery/VALIDATION-JUV-143.md)); [visual strategy](design/VISUAL-STRATEGY.md) stage 1 chosen.
 

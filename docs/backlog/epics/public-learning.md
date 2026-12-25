@@ -1256,6 +1256,43 @@ Evidence: docs/delivery/VALIDATION-JUV-145.md ; docs/sessions/2026-12-24-course-
 
 ---
 
+<a id="juv-146"></a>
+
+## JUV-146 — Phone home page: a welcome screen, then the challenge alone
+
+Milestone **M0** · Frontend/design · 0.5–1 person-days · status **in_review**
+
+Dependencies: JUV-120.
+
+### Work
+
+- Owner request, 2026-12-25 (DEC-43), before publishing JUV-145: make the first phone screen airier and better presented, as two screens or as one
+- Two screens on phones: a welcome with the title and the four papers, then the challenge alone; computers keep one screen
+- The welcome moves on by itself after five seconds, once, and stays at the first touch
+- Better presentation and hook for the challenge
+
+### Acceptance criteria
+
+- [ ] On a phone the welcome shows its title and its button without scrolling
+- [ ] It opens the challenge after five seconds, only once per visit, and never after a touch, a key or a scroll, with reduced motion, on a computer, or for a returning learner
+- [ ] The whole challenge can be played above the fixed bars on a 360 x 800 phone
+- [ ] Without JavaScript the welcome and the challenge follow each other, and both screens work before the script arrives
+- [ ] The owner approves the two screens and the new French words
+
+### Verification
+
+- npm run verify; main and reader browser suites; captures at 320, 360, 392, 600 and 1280 px
+
+Requirements: USR-04, USR-07.
+
+References: [docs/design/MOTION.md](../../../docs/design/MOTION.md) ; [docs/design/UX.md](../../../docs/design/UX.md) ; [docs/product/DECISIONS.md](../../../docs/product/DECISIONS.md).
+
+Owner: Claude ; branch: feat/JUV-146-phone-home.
+
+Evidence: docs/delivery/VALIDATION-JUV-146.md ; docs/sessions/2026-12-25-phone-home.md.
+
+---
+
 <a id="juv-138"></a>
 
 ## JUV-138 — Keep the site usable on a very weak connection

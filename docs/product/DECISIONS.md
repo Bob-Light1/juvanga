@@ -404,3 +404,14 @@ The owner asked: "J'aimerais que tu produises toute les videos et les sons de ce
 - **Tools.** Two hosted demonstrations of open voice models were tried; their free quota ended after a few sentences. The films and readings are made on the project's own machine with open tools, without any account ([ADR-019](../architecture/decisions/019-lesson-media.md)). Commercial generators were not evaluated.
 
 Effect: lifts, for the N0 course, the ban on video of ADR-016 and DEC-40; autoplay stays forbidden. Publication waits for the owner's explicit decision.
+
+## DEC-43 The phone home page opens on a welcome screen — 2026-12-25
+
+Before publishing JUV-145, the owner asked: "je voudrais que la premiere page sur telephone soit un peux plus aeree et bien mieux presentee", and proposed two ways: "Un premier ayant le titre et les 04 icones de decorration... L'utilisateur peut cliquer sur suivant, sinon cette page est la seule qui va automatiquement vers la page suivante apres 5secondes... Une autre page contenant uniquement le premier chalenge, avec une meilleure presentation et accroche", or the same page, improved (JUV-146).
+
+- **Choice.** Claude took the first way. The screen held the title, its papers, the presenter and the whole challenge; making it airier in one piece would have pushed the answers under the fixed bars.
+- **Phones only.** Computers have the room and keep one screen.
+- **Moving on.** After five seconds, as asked, with limits set by Claude: once per visit, never after a touch, a key or a scroll, never with reduced motion, and never for a returning learner, whose « Continuer » button is on that screen.
+- **Hook.** « L’IA s’est trompée deux fois. Trouvez où ! » replaces « Trouvez les deux erreurs de l’IA. », on computers too.
+
+Effect: on phones, the challenge of DEC-39 is no longer on the very first screen but on the second. This is the only page of the site that changes by itself. Shown both screens, the owner answered the same day: "Oui, enregistre, envoie sur GitHub et fusionne dans main", with JUV-145.

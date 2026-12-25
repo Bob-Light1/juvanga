@@ -20,13 +20,13 @@ export function HomeChallenge({ course }: { course?: ReadingCourse }) {
     <HeroLearner />
     <div className="challenge-card">
       <div className="challenge-head">
-        <p className="eyebrow">{copy.challengeEyebrow}</p>
-        <h2 id="challenge-title">{copy.challengeTitle}</h2>
+        <p className="eyebrow">{copy.challengeEyebrow}<span className="challenge-found" aria-hidden="true"><i /><i /></span></p>
+        <h2 id="challenge-title" tabIndex={-1}>{copy.challengeTitle}</h2>
       </div>
       <p className="challenge-source"><Icon name="calendar" /><span><strong>{`${source.label}\u00a0:`}</strong> {source.text}</span></p>
       <fieldset className="challenge-reply">
         <legend>{copy.challengeInstruction}</legend>
-        <div className="challenge-text"><strong>{copy.challengeReply}</strong> {challenge.segments.map((segment, index) => typeof segment === 'string' ? segment
+        <div className="challenge-text"><strong className="challenge-voice"><Icon name="chat" />{copy.challengeReply}</strong> {challenge.segments.map((segment, index) => typeof segment === 'string' ? segment
           : <label key={index} className="challenge-pick" data-pick={passages.indexOf(segment)} data-wrong={segment.wrong || undefined}>
             <input type="checkbox" autoComplete="off" onChange={event => {
               if (!event.target.checked) return;

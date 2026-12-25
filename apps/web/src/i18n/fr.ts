@@ -67,7 +67,7 @@ export const fr = {
     stepContinue: 'Continuer',
     stepReread: 'Relire',
     challengeEyebrow: 'Défi d’une minute',
-    challengeTitle: 'Trouvez les deux erreurs de l’IA.',
+    challengeTitle: 'L’IA s’est trompée deux fois. Trouvez où !',
     challengeReply: 'L’IA écrit :',
     challengeInstruction: 'Touchez ce qui est faux ou inventé.',
     challengeFaithful: 'Non : « {quote} » figure bien dans vos informations. Touchez-le à nouveau pour le retirer.',

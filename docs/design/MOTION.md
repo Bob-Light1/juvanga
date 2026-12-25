@@ -82,6 +82,7 @@ The learner is animated with Motion's small WAAPI animator (`useAnimateMini`), n
 ## Home steps and demo phones (JUV-143, 2026-12-24, DEC-41)
 
 - **Title:** four office papers (mail, document, calendar, chat) fly in around the home title, settle, and get a green tick one after the other. It takes about two seconds, plays each time the first step is shown, and never moves the title.
+- **Welcome screen, phones only (JUV-146, DEC-43):** a ring closes around the arrow of « Suivant » in five seconds, then the challenge opens. Once per visit. A touch, a key, a scroll or a focus stops it for good; hiding the tab starts it again from zero. No count with reduced motion, on a computer or for a returning learner. Nothing else on the site changes page by itself.
 - **Steps:** a new step slides 8 px from the side it sits on (220 ms), without fading. The page returns to its top and the step's title takes focus.
 - **Demo keyboard:** it slides in (200 ms) while a request is typed and leaves when it is sent. Only the dock moves; the phone and the conversation keep their size. Windows under 600 px tall have no keyboard.
 - **Reduced motion:** the papers and their ticks are in place, steps change at once and the keyboard stays down.

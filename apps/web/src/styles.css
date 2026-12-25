@@ -212,6 +212,12 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .challenge-pick input:focus-visible + span { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .challenge-pick input:checked + span { border-style: solid; border-color: var(--color-night); background: var(--color-inset); }
 .challenge-pick[data-wrong] input:checked + span { border-color: var(--color-leaf); background: var(--color-mint); text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--color-danger); }
+.challenge-head h2:focus { outline: none; }
+.challenge-voice .icon { display: none; }
+/* Two marks fill up as the two errors are found; the notes say the same in words. */
+.challenge-found { display: inline-flex; gap: 6px; }
+.challenge-found i { box-sizing: border-box; width: 16px; height: 16px; border: 2px solid var(--color-border); border-radius: 50%; transition: background-color var(--duration-fast), border-color var(--duration-fast); }
+.challenge-card:has([data-wrong] input:checked) .challenge-found i:first-child, .challenge-card:not(:has([data-wrong] input:not(:checked))) .challenge-found i { border-color: var(--color-leaf); background: var(--color-leaf); }
 .challenge-notes { scroll-margin-bottom: 7rem; }
 .challenge-notes > * { display: none; margin: var(--space-3) 0 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--color-inset); }
 .challenge-notes > [data-wrong] { background: var(--color-mint); }
@@ -228,24 +234,13 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 @media (min-width: 701px) and (max-width: 1279px) { .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 48px; } }
 @media (max-width: 700px) {
   .hero { grid-template-columns: 1fr; padding: 0 0 var(--space-6); }
-  /* The papers take the free space at the right of the two title lines. */
-  .title-scene { position: absolute; right: 4px; top: -6px; margin: 0; display: grid; grid-template-columns: auto auto; gap: 6px 10px; }
-  .title-object { width: 38px; height: 38px; border-radius: 11px; }
-  .title-object .icon { width: 21px; height: 21px; }
+  .title-object .icon { width: 25px; height: 25px; }
+  .title-object { width: 50px; height: 50px; border-radius: 14px; }
   .title-object:nth-child(odd) { rotate: -5deg; }
-  .title-object:nth-child(even) { rotate: 5deg; translate: 0 5px; }
-  .title-tick { width: 15px; height: 15px; right: -5px; bottom: -5px; }
+  .title-object:nth-child(even) { rotate: 5deg; translate: 0 6px; }
+  .title-tick { width: 18px; height: 18px; right: -6px; bottom: -6px; }
   .public-hero { grid-template-rows: none; }
   .public-hero > *, .public-hero > :is(.home-title, .intro, .hero-next, .hero-challenge) { grid-column: 1; grid-row: auto; }
-  .public-hero h1 { font-size: clamp(1.9rem, 9.7vw, 2.6rem); margin: 0 0 var(--space-3); }
-  .public-hero .intro { font-size: 1.02rem; line-height: 1.5; margin: 0 0 var(--space-3); }
-  .challenge-source { margin-bottom: var(--space-3); padding: var(--space-2) var(--space-3); line-height: 1.45; }
-  .hero-challenge { margin-bottom: var(--space-6); }
-  /* Phones: she stands beside the title, inside the card, so that the challenge starts in the first screen. */
-  .hero-learner { position: absolute; z-index: 1; top: 10px; right: 10px; width: 96px; margin: 0; }
-  .challenge-card { padding: var(--space-4) var(--space-4) var(--space-2); }
-  .challenge-head { min-height: 84px; padding-right: 100px; }
-  .challenge-head h2 { margin-bottom: var(--space-3); font-size: 1.3rem; }
 }
 
 /* One fixed-height row holds the course facts or a returning learner's resume: the swap never moves the page. */
@@ -257,6 +252,66 @@ details[open] > summary .more-closed, details:not([open]) > summary .more-opened
 .hero-resume .course-progress { margin: 0; }
 .hero-action { min-height: 58px; padding-inline: 32px; border-radius: 29px; font-size: 1.08rem; }
 @media (max-width: 700px) { .hero-next { gap: var(--space-4); } .hero-action { justify-self: stretch; min-height: 54px; padding-inline: 20px; } .hero-facts { font-size: .95rem; } }
+
+/* JUV-146: on phones the first step is two screens. The welcome screen has the title, the learner at her desk with the four
+   papers, and the course in four facts; the challenge follows, alone. [data-cover] says which one is open; before the script
+   runs, the address does (#essayer). Without scripts the welcome is on top and the challenge below it. */
+.step-bar.cover-bar, .step-bar .to-cover, .uncovered-title { display: none; }
+@media (max-width: 700px) {
+  .public-hero { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .public-hero > .home-title, .public-hero > .hero-challenge { display: contents; }
+  .hero-learner { order: -2; width: min(64vw, 15rem, 34svh); margin: 0; }
+  .title-scene { order: -1; position: relative; justify-content: center; gap: 14px; width: min(100%, 19rem); margin: -26px 0 var(--space-6); }
+  .title-scene::before { content: ''; position: absolute; inset: 24px 0 auto; height: 5px; border-radius: 3px; background: var(--color-action); }
+  .public-hero h1 { margin: 0 0 var(--space-3); font-size: clamp(2.3rem, 12.4vw, 3.4rem); line-height: 1.04; }
+  .public-hero .intro { margin: 0 0 var(--space-6); font-size: clamp(1rem, 4.6vw, 1.15rem); line-height: 1.45; }
+  .public-hero > .hero-next { align-self: stretch; justify-items: stretch; }
+  .public-hero .hero-facts { justify-content: center; max-width: 21rem; margin-inline: auto; color: var(--color-muted); }
+  .public-hero .hero-resume { justify-content: center; text-align: start; }
+  .challenge-card { order: 1; margin-block: var(--space-6); padding: 0; border: 0; background: none; box-shadow: none; text-align: start; }
+  /* The learner stands on the first card: its top follows from the three lines of the title. */
+  .hero-challenge { --hook: clamp(1.3rem, 6.2vw, 1.7rem); --hook-block: calc(33px + 3.45 * var(--hook)); --stand: 117px; }
+  .challenge-head { min-height: var(--hook-block); margin-bottom: 10px; }
+  .challenge-head h2 { margin: 0; font-size: var(--hook); }
+  .challenge-source, .challenge-text { padding: var(--space-3); border: 1px solid var(--hairline); border-radius: var(--radius-lg); font-size: 1rem; }
+  .challenge-source { margin-bottom: 14px; padding-inline: var(--space-4); }
+  .challenge-source strong { display: block; }
+  .challenge-reply legend { margin-bottom: var(--space-2); font-size: 1.06rem; }
+  .challenge-text { border-bottom-left-radius: 6px; background: var(--color-white); box-shadow: var(--shadow-lg); line-height: 1.9; }
+  .challenge-voice { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-1); }
+  .challenge-voice .icon { display: block; }
+  .challenge-pick { margin: 4px 1px; }
+  .challenge-pick span { padding-inline: 10px; font-size: .97rem; }
+  .challenge-answers { margin-top: var(--space-3); }
+}
+@media (max-width: 345px) { .hero-challenge { --stand: 94px; } }
+@media (max-width: 700px) and (scripting: enabled) { .public-hero .hero-action { display: none; } }
+@media screen and (max-width: 700px) {
+  .step-flow[data-cover]:is([data-ready], :not(:has(> .step-page:target))) .public-hero { justify-content: center; box-sizing: border-box; min-height: calc(100svh - 190px - env(safe-area-inset-bottom, 0px)); padding-bottom: var(--space-3); }
+  .step-flow[data-cover]:is([data-ready], :not(:has(> .step-page:target))) :is(.challenge-card, .step-bar) { display: none; }
+  .step-flow[data-cover]:is([data-ready], :not(:has(> .step-page:target))) .cover-bar { display: flex; }
+  .step-flow:is(:not([data-cover]), :not([data-ready]):has(> .step-page:target)) .public-hero > :is(.home-title, .intro, .hero-next) { display: none; }
+  .step-flow:is(:not([data-cover]), :not([data-ready]):has(> .step-page:target)) .public-hero > .hero-challenge { position: relative; display: block; width: 100%; }
+  .step-flow:is(:not([data-cover]), :not([data-ready]):has(> .step-page:target)) .hero-learner { position: absolute; z-index: 1; top: calc(var(--hook-block) + 10px - var(--stand) * .909); right: 4px; width: var(--stand); height: calc(var(--stand) * .909); }
+  .step-flow:is(:not([data-cover]), :not([data-ready]):has(> .step-page:target)) .challenge-card { margin-top: 0; }
+  .step-flow:is(:not([data-cover]), :not([data-ready]):has(> .step-page:target)) .challenge-head { padding-right: calc(var(--stand) + 5px); }
+  .step-flow:is(:not([data-cover]), :not([data-ready]):has(> .step-page:target)) .to-cover { display: inline-flex; }
+  .step-flow:is(:not([data-cover]), :not([data-ready]):has(> .step-page:target)) .uncovered-title { display: block; }
+  @media (scripting: none) {
+    .step-flow[data-cover] .public-hero.public-hero.public-hero { min-height: 0; }
+    .step-flow[data-cover] .challenge-card.challenge-card.challenge-card { display: block; }
+    .step-flow[data-cover] .step-bar.step-bar.step-bar { display: none; }
+  }
+}
+.cover-bar { gap: 5px; }
+.cover-bar .button { flex: 1 1 auto; border-radius: 999px; }
+.cover-bar .cover-next { min-height: 52px; gap: var(--space-3); font-size: 1.08rem; }
+.cover-bar .cover-resume { flex-grow: 3; min-height: 52px; }
+.cover-bar .cover-resume + .cover-next { font-size: .93rem; }
+.cover-arrow { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cover-ring { opacity: .35; }
+/* The ring closes in the five seconds before the challenge opens by itself (HomeCover.tsx). */
+.cover-count { transform: rotate(-90deg); transform-origin: 50% 50%; stroke-dasharray: 1; animation: juv-draw 5s linear both; }
 
 /* Steps (JUV-143): one at a time as soon as scripts can run; all of them, one under the other, without scripts and on paper.
    Until the page is ready the address decides (#voir), so the first taps already work on a slow connection. */
@@ -1313,6 +1368,7 @@ html.viewer-open { overflow: hidden; }
   /* A new step comes in from the side it sits on. Position only: its text is readable at every moment. */
   .step-flow[data-ready] > .step-page[data-current]:not(:first-of-type) > div { animation: juv-step 220ms var(--ease-standard); }
   .step-flow[data-direction="previous"] > .step-page[data-current]:not(:first-of-type) > div { animation-name: juv-step-back; }
+  @media (max-width: 700px) { .step-flow[data-ready]:not([data-cover]) .challenge-card { animation: juv-step 220ms var(--ease-standard); } }
   .learner-scene { animation: juv-pop 500ms var(--ease-standard) backwards; }
   .learner-scene-celebrate .learner-arm { animation: juv-cheer 640ms 360ms var(--ease-standard) 2; }
   .scene-sparkle { animation: juv-twinkle 900ms var(--ease-standard) backwards; }

@@ -8,7 +8,7 @@ Every screen describes initial, loading, empty, success, error, access-denied an
 
 | Target route | Goal | Primary action | Specific states |
 | --- | --- | --- | --- |
-| `/` | Understand the promise and try it at once | Find the two errors of an AI reply, then « Suivant » | Three steps (JUV-143): « Essayer », « Voir », « Commencer »; each has its address (`/#voir`), so Back returns to the previous one. Without JavaScript the steps follow each other. The challenge is playable in the first phone screen, its text, errors and explanations taken from a published lesson (JUV-137); figures computed from the published course; resume row only with consented progress (JUV-120) |
+| `/` | Understand the promise and try it at once | Find the two errors of an AI reply, then « Suivant » | Three steps (JUV-143): « Essayer », « Voir », « Commencer »; each has its address (`/#voir`), so Back returns to the previous one. Without JavaScript the steps follow each other. On phones the first step is two screens (JUV-146, DEC-43): a welcome at `/`, then the challenge at `/#essayer`. The challenge is playable without scrolling on a 360 × 800 phone, its text, errors and explanations taken from a published lesson (JUV-137); figures computed from the published course; resume row only with consented progress (JUV-120) |
 | `/courses` | Choose a course | Open a course | No filter results, loading |
 | `/courses/:slug` | Learn objectives/prerequisites | Start | Archived, not found |
 | `/learn/:slug/:lesson` | Read and practise | Do the exercise | Missing lesson, unavailable content |

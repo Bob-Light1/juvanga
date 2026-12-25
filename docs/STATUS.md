@@ -1,6 +1,6 @@
 # Current status — Juvanga
 
-Updated on 2026-12-25. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course v1 published (DEC-18), v2 published beside it (DEC-22); frontend plan JUV-118–122, JUV-130 (audit fixes) and JUV-131 (app icons) done; JUV-123–128 (owner corrections, appearance, copy audit, interface copy, course v2, home fix) done; JUV-113 and JUV-137 in progress, JUV-133, JUV-135, JUV-136, JUV-138, JUV-139, JUV-143, JUV-144 and JUV-145 in review, JUV-132 done, JUV-114 blocked. M1 local database foundation (JUV-201) done.**
+Updated on 2026-12-25. **F0 complete; M0 underway. JUV-101–112 and JUV-115–117 done; N0 course v1 published (DEC-18), v2 published beside it (DEC-22); frontend plan JUV-118–122, JUV-130 (audit fixes) and JUV-131 (app icons) done; JUV-123–128 (owner corrections, appearance, copy audit, interface copy, course v2, home fix) done; JUV-113 and JUV-137 in progress, JUV-133, JUV-135, JUV-136, JUV-138, JUV-139, JUV-143, JUV-144, JUV-145 and JUV-146 in review, JUV-132 done, JUV-114 blocked. M1 local database foundation (JUV-201) done.**
 
 ## Stable decisions
 
@@ -12,7 +12,9 @@ Latest deployment: JUV-143 and JUV-144 on `main`; `31291b0` passed CI on 2026-12
 
 ## Current work and evidence
 
-**JUV-145** (Claude, `feat/JUV-145-course-media`, 2026-12-24, `in_review`, not merged): every lesson of the free course offers a captioned film and a full audio reading, made on the owner's computer with synthetic voices ([DEC-42](product/DECISIONS.md#dec-42-narrated-videos-and-audio-readings-for-the-free-course--2026-12-24), [ADR-019](architecture/decisions/019-lesson-media.md), [evidence](delivery/VALIDATION-JUV-145.md)). Corrected after the owner's viewing, for Opera on Linux, then on the pages, where the presenter has the arms of the films. The owner approved the corrected words and films on 2026-12-25; publication is theirs to decide.
+**JUV-145** (Claude, `feat/JUV-145-course-media`, 2026-12-24, `in_review`, publication approved): every lesson of the free course offers a captioned film and a full audio reading, made on the owner's computer with synthetic voices ([DEC-42](product/DECISIONS.md#dec-42-narrated-videos-and-audio-readings-for-the-free-course--2026-12-24), [ADR-019](architecture/decisions/019-lesson-media.md), [evidence](delivery/VALIDATION-JUV-145.md)). Corrected after the owner's viewing, for Opera on Linux, then on the pages, where the presenter has the arms of the films. The owner approved the words and films, then the publication, on 2026-12-25.
+
+**JUV-146** (Claude, `feat/JUV-146-phone-home`, from JUV-145, 2026-12-25, `in_review`, publication approved): on phones the home page opens on a welcome screen, then the challenge alone ([DEC-43](product/DECISIONS.md#dec-43-the-phone-home-page-opens-on-a-welcome-screen--2026-12-25), [evidence](delivery/VALIDATION-JUV-146.md)). The owner approved publishing it with JUV-145.
 
 **JUV-143** (Claude, `feat/JUV-143-home-steps`, 2026-12-24, `in_review`, merged): home page in three steps, papers around the title, realistic demo phones ([DEC-41](product/DECISIONS.md#dec-41-home-page-in-steps-no-line-under-the-title-realistic-demo-phones--2026-12-24), [evidence](delivery/VALIDATION-JUV-143.md)); [visual strategy](design/VISUAL-STRATEGY.md) stage 1 chosen.
 
@@ -42,4 +44,4 @@ Commands: `npm run context`, `npm run next`, `npm run verify`, `node scripts/pre
 
 **Next:** the owner watches and listens to JUV-145, then decides on publication; owner's look at the exercise cards and their words, then three newcomers alone (JUV-144); [DEC-40](product/DECISIONS.md#dec-40-three-proposals-adopted-for-a-first-test-acquisition-videos-lesson-audio-a-visible-human-side--2026-12-24) tests JUV-140–142 (P0); retest JUV-138 on Android; JUV-139 check on the owner's phone; JUV-137 unassisted retest; a tester retests JUV-133 (copy approved); remaining JUV-113 sessions; [N1 plan](product/N1-COURSE.md) approved ([DEC-34](product/DECISIONS.md#dec-34-n1-plan-approved-workshops-in-person--2026-12-17)); its French materials need a ticket. JUV-409 (P1) plans notifications ([DEC-29](product/DECISIONS.md#dec-29-notifications-limited-to-new-courses-and-course-promotions--2026-12-13)). JUV-202 depends on JUV-114.
 
-Latest handoff: [films and readings](sessions/2026-12-24-course-media.md).
+Latest handoffs: [phone home page](sessions/2026-12-25-phone-home.md), [films and readings](sessions/2026-12-24-course-media.md).

@@ -1,6 +1,6 @@
 # JUV-145 — A narrated film and an audio reading for each lesson
 
-Owner: Claude · Branch: `feat/JUV-145-course-media`, from `main` at `b9b68f2` · Date: 2026-12-24 · Status: `in_review`. Publication approved by the owner on 2026-12-25, with [JUV-146](VALIDATION-JUV-146.md). Requested by the owner ([DEC-42](../product/DECISIONS.md#dec-42-narrated-videos-and-audio-readings-for-the-free-course--2026-12-24)). Design: [ADR-019](../architecture/decisions/019-lesson-media.md). Making them again: [studio guide](../../studio/README.md).
+Owner: Claude · Branch: `feat/JUV-145-course-media`, from `main` at `b9b68f2` · Date: 2026-12-24 · Status: `in_review`. Live since 2026-12-25, with [JUV-146](VALIDATION-JUV-146.md) ([checks on the live site](../operations/M0-RELEASE.md#juv-145-and-juv-146-deployment-evidence--2026-12-25)). Requested by the owner ([DEC-42](../product/DECISIONS.md#dec-42-narrated-videos-and-audio-readings-for-the-free-course--2026-12-24)). Design: [ADR-019](../architecture/decisions/019-lesson-media.md). Making them again: [studio guide](../../studio/README.md).
 
 **First viewing, 2026-12-24.** The owner watched the films and called them good work for a first version, already usable. They reported five words that sounded wrong and a presenter whose hands looked stuck on her back, and asked to change only what would surely be better. Both are [corrected below](#after-the-first-viewing).
 
@@ -176,5 +176,4 @@ On a first visit, an image opened just before the offline worker takes control o
 
 - **Listening:** on 2026-12-25 the owner confirmed the five corrected words, and said that the readings play normally on a phone. They did not say whether they heard a whole one. A recogniser judges words, not tone or rhythm.
 - **Devices:** Firefox and a phone play everything according to the owner; Claude tested neither. No Safari or iPhone, no screen reader, no Opera on Windows, macOS or a phone. The path for browsers without `MediaSource` was tested only by removing it from Chrome.
-- **Live host:** playback on `juvanga.pages.dev` itself. The tests imitate its answers and its security policy.
 - **Learners:** whether films make the course easier to follow.

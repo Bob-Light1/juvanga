@@ -243,6 +243,17 @@ This supersedes the `1af160e` artifact above. `feat/JUV-143-home-steps` was merg
 
 Not verified: real phones, Safari, Firefox, screen readers and newcomers. Any later merge to `main` replaces this artifact.
 
+## JUV-145 and JUV-146 deployment evidence — 2026-12-25
+
+This supersedes the `31291b0` artifact above. `feat/JUV-146-phone-home`, which contains JUV-145, was pushed at the owner's request; GitHub passed `verify`, `database` and Cloudflare Pages on `3ff78ec`. It was merged into `main` through pull request 10, on GitHub, as `0633bb8`. Both commits hold the same tree.
+
+- On `0633bb8`, GitHub passed `verify`, `database` and Cloudflare Pages.
+- Read-only comparison with the local Node 24 build of the same tree: the 97 public files and the 48 films, readings and posters match by SHA-256, `_headers` excluded.
+- On the live site, the eight films and eight readings start, jump to their middle and near their end, and have the right length, in Chrome (light films) and in the owner's Opera (open copies). Films started in 1 to 2.5 seconds, except the first ones of each run (4 to 12 seconds), measured while other checks used the connection; the two slowest in Chrome took 1.1 and 1.8 seconds when played alone.
+- On the live site at 392 px, the welcome screen opened the challenge after five seconds, once, and stayed for a returning learner.
+
+Not verified: the high films in play, a real phone on the live site, Safari, screen readers and newcomers. Any later merge to `main` replaces this artifact.
+
 ## Official-release entry checklist (not executed)
 
 1. Complete JUV-111 and JUV-113; record the five real consenting tester sessions, resolved defects and named acceptance review. Select the actual accepted course and code versions. Do not use synthetic reader fixtures in a deployment.
